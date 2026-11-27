@@ -2,14 +2,14 @@
   {
     "id": "R01",
     "priority": 1,
-    "status": "open",
+    "status": "review_pending",
     "path": "literature",
     "hypothesis": "Audit known existence bounds and classification theorems."
   },
   {
     "id": "R02",
     "priority": 2,
-    "status": "open",
+    "status": "review_pending",
     "path": "research/stabilizer",
     "hypothesis": "Verify maximum distance of self-dual additive GF(9) codes at length 11."
   },

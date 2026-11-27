@@ -1,5 +1,4 @@
 # Literature audit
-- [QIQCOP unresolved AME parameters](https://qiqc-op.com/problem/op_439ae5e7e9b3b043/): problem listing.
-- [Danielsen, graph-based classification](https://arxiv.org/abs/0801.3773): graph/stabilizer correspondence and MDS bounds.
-- [Hermitian self-dual additive codes over GF(9)](https://www.codetables.de/larsed/gf9selfdual.pdf): length-11 optimal-code classification; verify exact theorem and scope before marking ruled out.
+- The unrestricted eleven-qutrit problem is listed as open in the QIQCOP entry and the current Formal Conjectures benchmark. [QIQCOP](https://qiqc-op.com/problem/op_439ae5e7e9b3b043/), [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/35.lean)
+- Danielsen's later length-11 classification gives maximum minimum distance 5 for trace-Hermitian self-dual additive codes over GF(9). Section VI reports the distance-6 exclusion and the exhaustive lengthening procedure for codes of distance at least 5. The earlier paper discusses the bound conditional on the classical MDS conjecture. The later classification is the basis of the [stabilizer exclusion](../proofs/stabilizer.md). [2011 classification, Section VI](https://arxiv.org/pdf/1106.2428#page=7), [2009 graph-based classification, Section 5](https://arxiv.org/abs/0801.3773)
 - [Auto-research-agent](https://github.com/rohanarun/Auto-research-agent): workflow inspiration.

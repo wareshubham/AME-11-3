@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "R02",
+    "family": "Pauli stabilizer states and their local-unitary orbits",
+    "assumptions": "Eleven qutrits and all five-site marginals maximally mixed",
+    "proof": "proofs/stabilizer.md",
+    "status": "review_pending"
+  }
+]
