@@ -45,3 +45,36 @@ argument. Complex conjugation interchanges the two possible nonzero
 multipliers. The orthogonality inequalities still need testing. The scope
 is this support and ternary phases; arbitrary continuous phases and the
 unrestricted question remain open. Independent review pending.
+
+## Exhaustion of the exceptional quartic case
+
+For each interacting cut choose generators d,e of the two disjoint
+one-dimensional subcodes as in affine-support-phases.md. The centered
+exponent difference
+
+    f(d+e) + f(-d-e) - f(d-e) - f(-d+e)
+
+must be nonzero in F3: it compares two different column ratios of two
+orthogonal rows. This necessary condition at the origin already suffices.
+The odd part of f cancels. The rank computation above expresses the even
+part as a constant, a homogeneous quadratic, and a scalar multiple of
+one fixed quartic representative (which may itself have lower terms).
+A zero scalar was excluded by the quadratic stabilizer argument.
+Complex conjugation reduces the other two scalars to one.
+
+Form the 66-vector of centered differences for the chosen representative.
+Adding the monomial x_i x_j shifts its cut entry by
+4 (d_i e_j + e_i d_j), also for i=j. These 21 columns span a
+ten-dimensional image over F3. The script golay_quartic.py enumerates
+all 59049 vectors of the resulting affine space. Zero vectors with all
+66 coordinates nonzero are found. Thus **no assignment of ternary phases**
+on this particular 729-word support gives an AME(11,3). This conclusion
+requires neither assumptions on the degree of the odd part nor tests at
+other centers beyond those used to compute the necessary linear kernel.
+
+The first attempt on a single cut with arbitrary affine corrections
+found no obstruction. Directly evaluating every translation in the
+chosen quartic representative gives a constant mixed difference on each
+individual cut. The contradiction comes from using a common quadratic
+correction across the cuts. Independent review of the combined proof
+is pending. Arbitrary unit phases on the code remain open.

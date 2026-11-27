@@ -61,6 +61,7 @@ def main():
     # Rows of inv_eval give the coefficients of 1,x,x^2 from values at 0,1,2.
     inv_eval = np.array([[1, 0, 0], [0, 2, 1], [2, 2, 2]])
     degrees = []
+    representative = None
     for free in sorted(set(range(matrix.shape[1])) - set(pivcols)):
         v = np.zeros(matrix.shape[1], dtype=int)
         v[free] = 1
@@ -72,7 +73,10 @@ def main():
         for axis in range(6):
             coeff = np.moveaxis(np.tensordot(inv_eval, coeff, axes=(1, axis)), 0, axis) % 3
         degrees.append(int(np.max(np.argwhere(coeff).sum(axis=1))))
+        if degrees[-1] == 4 and representative is None:
+            representative = v[orbit]
     print("largest reduced polynomial degree in kernel", max(degrees))
+    return m, words, representative
 
 
 
