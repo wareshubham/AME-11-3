@@ -5,5 +5,12 @@
     "assumptions": "Eleven qutrits and all five-site marginals maximally mixed",
     "proof": "proofs/stabilizer.md",
     "status": "review_pending"
+  },
+  {
+    "id": "R03",
+    "family": "States with product-basis supports of size less than 729 or from 730 to 734, states with 729 real coefficients up to global phase, and states with nonnegative coefficients up to global phase",
+    "assumptions": "Eleven qutrits and all five-site marginals maximally mixed",
+    "proof": "proofs/support.md",
+    "status": "review_pending"
   }
 ]

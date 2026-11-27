@@ -16,9 +16,16 @@
   {
     "id": "R03",
     "priority": 3,
-    "status": "open",
+    "status": "review_pending",
     "path": "research/minimal_support",
     "hypothesis": "Test orthogonal array constraints for OA(243,11,3,5)."
+  },
+  {
+    "id": "R03b",
+    "priority": 3,
+    "status": "open",
+    "path": "proofs/support.md",
+    "hypothesis": "Determine whether any complex phase function on the ternary Golay code satisfies the exact five-cut constraints."
   },
   {
     "id": "R04",
