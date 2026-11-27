@@ -1,0 +1,1 @@
+{"base_commit":"fb9390f3f2046dcf25c509841fe77f6e730b0419","hypothesis":"The surviving weight-six-or-higher logical directions cannot carry the purity of three logical qutrits.","scope":"eleven coordinate hyperplane subcodes of the recorded rank-nine graph subcode","seed":null,"budget_seconds":90,"command":"python3 research/rank_eight.py","output":"results/experiments.jsonl"}
