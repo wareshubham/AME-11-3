@@ -1,0 +1,33 @@
+{
+  "id": "r04-projector-overlap",
+  "utc": "2026-11-27T17:40:57.864450+00:00",
+  "status": "registered",
+  "hypothesis": "At least one two-copy swap expectation of the AME(11,3) marginal projector pairs is negative.",
+  "scope": "Necessary conditions for every pure AME(11,3) state, on any fixed seven-site subset.",
+  "parameters": {
+    "parties": 11,
+    "local_dimension": 3,
+    "subset_size": 7,
+    "controls": [
+      "two-qutrit product",
+      "two-qutrit Bell"
+    ]
+  },
+  "seed": null,
+  "timeout_seconds": 300,
+  "address_space_bytes": 536870912,
+  "command": [
+    "prlimit",
+    "--as=536870912:536870912",
+    "--",
+    "python",
+    "-B",
+    "research/weight_enumerators/projector_shadows.py"
+  ],
+  "commit": "5dd3359a879e84288f9cab2f944cec4b0b18615d",
+  "sha256": {
+    "research/weight_enumerators/projector_shadows.py": "c4370fa0292f4a18698f958c38d47e536f59ba73328a5f1e4d6d2c0078ea0fc2"
+  },
+  "manifest": "experiments/r04-projector-overlap.manifest.json",
+  "output": "experiments/r04-projector-overlap.output.json"
+}

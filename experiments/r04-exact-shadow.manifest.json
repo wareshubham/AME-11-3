@@ -1,0 +1,39 @@
+{
+  "id": "r04-exact-shadow",
+  "utc": "2026-11-27T17:30:51.602205+00:00",
+  "status": "registered",
+  "hypothesis": "One of the exact sector lengths or two-copy shadow coefficients is negative for AME(11,3).",
+  "scope": "Necessary conditions for unrestricted pure states.",
+  "target": [
+    11,
+    3
+  ],
+  "controls": [
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      7,
+      2
+    ]
+  ],
+  "seed": null,
+  "timeout_seconds": 300,
+  "command": [
+    "python",
+    "-B",
+    "research/weight_enumerators/shadow.py"
+  ],
+  "commit": "5dd3359a879e84288f9cab2f944cec4b0b18615d",
+  "sha256": {
+    "research/weight_enumerators/shadow.py": "35b16c6f3603acd74293ee2425f418cd2cc38acb6339034f1f4a854869da6e8c",
+    "research/weight_enumerators/baseline.py": "623f65ef7a8996da862c6ccdf400b26225e1e11fd46669a1bd3308f2b050bbab"
+  },
+  "manifest": "experiments/r04-exact-shadow.manifest.json",
+  "output": "experiments/r04-exact-shadow.output.json"
+}

@@ -1,0 +1,39 @@
+{
+  "status": "finished",
+  "returncode": 0,
+  "stderr": "",
+  "data": {
+    "direct_overlap_control_checks": {
+      "product": 40,
+      "bell": 40
+    },
+    "anchors": {
+      "trace_P": 81,
+      "trace_Q": 729,
+      "distinct_Q_overlap": 243
+    },
+    "projector_pairs": 120,
+    "counts": {
+      "negative": 0,
+      "zero": 0,
+      "positive": 15360
+    },
+    "minimum": {
+      "pair": [
+        "P",
+        "P"
+      ],
+      "antisymmetric_sites": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "value": "27/8"
+    },
+    "negative_coefficients": []
+  }
+}
