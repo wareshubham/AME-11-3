@@ -1,0 +1,107 @@
+{
+  "status": "finished",
+  "returncode": 0,
+  "stderr": "",
+  "data": {
+    "controls": [
+      {
+        "n": 2,
+        "d": 3,
+        "sectors": [
+          1,
+          0,
+          8
+        ],
+        "shadow_numerators": [
+          8,
+          0,
+          4
+        ],
+        "shadow_denominator": 12,
+        "negative_shadows": []
+      },
+      {
+        "n": 4,
+        "d": 2,
+        "sectors": [
+          1,
+          0,
+          0,
+          12,
+          3
+        ],
+        "shadow_numerators": [
+          30,
+          0,
+          36,
+          0,
+          -2
+        ],
+        "shadow_denominator": 64,
+        "negative_shadows": [
+          4
+        ]
+      },
+      {
+        "n": 7,
+        "d": 2,
+        "sectors": [
+          1,
+          0,
+          0,
+          0,
+          35,
+          42,
+          28,
+          22
+        ],
+        "shadow_numerators": [
+          226,
+          0,
+          714,
+          0,
+          70,
+          0,
+          14,
+          0
+        ],
+        "shadow_denominator": 1024,
+        "negative_shadows": []
+      }
+    ],
+    "target": {
+      "n": 11,
+      "d": 3,
+      "sectors": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        924,
+        3960,
+        14850,
+        42680,
+        66132,
+        48600
+      ],
+      "shadow_numerators": [
+        11112,
+        0,
+        159720,
+        0,
+        234960,
+        0,
+        85008,
+        0,
+        6600,
+        0,
+        264,
+        0
+      ],
+      "shadow_denominator": 497664,
+      "negative_shadows": []
+    }
+  }
+}
