@@ -1,0 +1,8 @@
+{
+ "hypothesis":"One state realizes the flat spectra for every union of the eight membership blocks of three labeled six-site cuts.",
+ "block_sizes_in_binary_order":[1,1,1,2,1,2,2,1],
+ "seed":3312,"max_trials":15000,"timeout_seconds":60,
+ "base_commit":"5dd3359a879e84288f9cab2f944cec4b0b18615d",
+ "command":"python3 research/coupled_triple.py",
+ "output":"results/experiments.jsonl"
+}
