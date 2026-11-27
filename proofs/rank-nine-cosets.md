@@ -1,0 +1,201 @@
+# A rank-nine codespace with all 80 nonidentity logical expectations forced to zero
+
+Work over GF(3). Take the symmetric adjacency G from the coupled-triple
+experiment and the rank-two matrix H printed by the rank-nine run.
+The stabilizer label space consists of (x,Gx) for Hx=0, with column vectors x.
+Its dimension is nine. Symplectic orthogonality gives the entire centralizer
+as (x,Gx+H^T t), with t in GF(3)^2, since the annihilator of ker H is
+the row space of H. Two such words differ by a stabilizer exactly when
+both t and Hx agree. These two ordered pairs therefore label all logical
+Paulis modulo phases on the nine-dimensional joint eigenspace.
+
+The recorded 9-by-9 array gives minimum physical weight for each coset
+in lexicographic order of t (rows) and Hx (columns), omitting the identity
+word in the top left. Every nonidentity logical coset has a representative
+of weight four or five. AME would force all 80 expectations to vanish.
+Orthogonality of the logical Pauli basis then gives logical density I/9,
+contradicting purity. This excludes every syndrome sector of this specific
+label space, although its own minimum nonzero stabilizer weight is six.
+The argument also transfers under local unitaries and site permutations.
+
+The exhaustion visits 3^11 choices of x for each of nine t values. The
+matrix and deterministic script are sufficient to reproduce the result.
+Independent review pending. The classification of arbitrary rank-nine
+label spaces and the unrestricted AME problem remain open here.
+
+## Necessary condition for every rank-nine candidate
+
+Let p_v be the squared expectation modulus on a logical Pauli direction v
+(a pair of inverse nonidentity Paulis). There are 40 directions. Pauli
+orthogonality and purity in dimension nine give sum_v p_v = 4.
+Assume the physical stabilizer itself has no word of weight at most five,
+since otherwise AME already fails.
+
+A maximal commuting logical subgroup L has four directions and extends the
+physical stabilizer to rank eleven. Danielsen's theorem, as used in
+[support-and-pauli.md](support-and-pauli.md), forces a physical word of
+weight at most five in this extension. Thus at least one direction in L
+has zero expectation. The joint eigenbasis probabilities of L have uniform
+marginal along that direction: the three eigenvalues are the cube roots of
+unity and their weighted sum vanishes only for equal weights. Each joint
+probability is consequently at most 1/3. The sum of their squares is at
+most 1/3. Parseval on the nine joint outcomes now gives
+1 + 2 sum_(u in L) p_u <= 3, hence the line sum is at most one.
+
+For any direction v, dephase the pure logical state by averaging its three
+conjugates under powers of its Pauli. The output purity is (1+2p_v)/3,
+by the pure-state overlap formula for each pair of conjugates.
+In the Pauli expansion dephasing retains exactly the commuting terms,
+so the same purity is (1+2 sum_(u commuting with v) p_u)/9, including
+v itself in the sum. Thus the commuting sum is 1+3p_v.
+The four maximal commuting subgroups through v partition all the other
+commuting directions: these subgroups correspond to the four directions
+of the two-dimensional symplectic quotient v-perp/span(v) over GF(3).
+Adding their line sums counts v three extra times. This yields
+1+6p_v <= 4, or p_v <= 1/2.
+
+Consequently at least eight logical directions (sixteen nonidentity Pauli
+labels) must have no physical representative of weight at most five.
+This criterion excludes any rank-nine subgroup with at most seven such
+directions, regardless of its generators or logical basis. Subgroups
+passing the count still have to satisfy purity and the line constraints.
+This analytic argument awaits independent review.
+
+In fact the bound is strict. If p_v = 1/2, every line through v has
+line sum one. Equality of the classical purity bound on any such line
+forces exactly three occupied joint outcomes of probability 1/3 each.
+Their marginal counts for v, up to permutation, are (3,0,0), (2,1,0)
+or (1,1,1). The squared modulus of their average cube root of unity is
+respectively 1, 1/3 or 0. None equals 1/2. Thus each p_v < 1/2,
+and sum_v p_v = 4 requires at least nine directions with no low-weight
+representative. In particular eight surviving directions are also excluded.
+
+## Conditioning improves the lower bound to sixteen directions
+
+Fix any logical Pauli direction v. Choose symplectic logical coordinates
+in which v acts as Z on the first logical qutrit. Such coordinates exist
+by completing a nonzero symplectic vector to a symplectic basis. Write the
+pure state as a sum over first-qutrit outcomes j of sqrt(q_j) |j>|f_j>,
+with unit second-qutrit vectors f_j (arbitrary when q_j=0). Let omega be
+a primitive cube root of unity. If the v expectation vanishes, its three
+outcomes are uniform. Otherwise use the four single-qutrit Pauli directions
+b on the second qutrit, choosing a representative W_b for each.
+
+For each b, the maximal commuting subgroup generated by Z and W_b contains
+a forced zero by the length-eleven classification. Since v is nonzero in
+expectation, this zero belongs to a direction represented by Z^k W_b for
+some k=k(b) in {0,1,2}. Its vanishing says
+
+    sum_j q_j omega^(j k(b)) <f_j|W_b|f_j> = 0.
+
+Assemble the four entries indexed by b into a complex vector u_j for each
+outcome j, including the displayed phase but excluding the factor q_j.
+Each u_j has Euclidean norm one: Pauli Parseval for a pure single qutrit
+gives 1 + 2 sum_b |<f_j|W_b|f_j>|^2 = 3. Therefore sum_j q_j u_j=0
+implies q_j <= sum_{i distinct from j} q_i for each j by the triangle
+inequality. Every outcome of every logical Pauli thus has probability at
+most 1/2, including the uniform case.
+
+The squared expectation p_v equals (3 sum_j q_j^2 - 1)/2. Since
+sum_j q_j^2 <= (1/2) sum_j q_j = 1/2, this gives p_v <= 1/4.
+The two-qutrit purity identity sum_v p_v=4 now requires at least
+sixteen directions with nonzero expectation, all without low-weight
+physical representatives. Equality in the count would require all
+sixteen spectra of measurement probabilities to be permutations of
+(1/2,1/2,0), with the remaining twenty-four uniform. The next argument tests this equality pattern.
+Independent review pending.
+
+## Sixteen directions cannot attain equality
+
+Suppose exactly sixteen directions have nonzero expectation. Each then has
+measurement probabilities (0,1/2,1/2) up to permutation by the equality
+condition above. Fix a maximal commuting subgroup. Its nine joint outcomes
+form an affine plane over GF(3). The three outcomes for each of the four
+directions are the parallel lines of one slope; their probabilities are
+the line sums of the joint distribution. For any point x, summing the four
+line probabilities through x counts every other point once and x four times.
+Thus this sum equals 1 + 3 Pr(x).
+
+Let t be the number of nonuniform directions in the subgroup. At least one
+direction is forced uniform, so t <= 3. If t > 0, choose x on a zero-mass
+line. Its probability is zero. If h of the t nonuniform directions have
+their zero line through x, the incidence identity becomes
+
+    1 = (4-t)/3 + (t-h)/2, hence 3h = 2+t.
+
+Among 1,2,3 only t=1 satisfies this congruence. Hence every maximal
+commuting subgroup contains at most one of the sixteen directions.
+Each direction belongs to four such subgroups and each subgroup contains
+four directions, giving forty subgroups in total. Sixteen directions
+would require 64 distinct incidences with capacity only 40. Contradiction.
+
+Every rank-nine candidate therefore needs at least seventeen directions
+with no physical representative of weight at most five. This result only
+uses the classification and logical purity. Independent review pending.
+
+## A local purity bound implies at least eighteen directions
+
+Fix a maximal commuting logical subgroup and label its nine joint outcomes
+by an affine plane of order three. Choose a forced uniform direction as
+the rows. The nonnegative array has row sums 1/3, and each of the nine
+lines of the other slopes has mass at most 1/2 by conditioning above.
+The registered logical-line computation clips the product of three row
+simplices successively by these nine inequalities. A clipping step keeps
+the feasible old vertices and intersects every strictly crossing edge with
+the new boundary. Two vertices share an edge precisely when they are the
+only vertices satisfying all inequalities tight at both. This enumerates
+198 final vertices in rational arithmetic. Convexity gives the maximum of
+the sum of squared cell probabilities at a vertex. It is 5/24, attained at
+rows (3,1,0), (3,1,0), (0,3,1), all divided by 12.
+
+Parseval bounds each subgroup's sum of squared Pauli expectations by
+(9 times 5/24 minus 1)/2 = 7/16. Across forty subgroups these sums must
+total 16, since each direction occurs four times and purity gives total
+direction weight four. Let n0 and n1 count subgroups with respectively
+zero and one nonzero direction. Their sums are at most 0 and 1/4, so
+7 n0 + 3 n1 <= 24 by comparing with forty copies of the maximum 7/16.
+In particular 2 n0 + n1 <= 8. Counting directions incident to the forty
+subgroups yields at least 80 - 2 n0 - n1 >= 72 incidences. Each direction
+is counted four times. Hence at least eighteen logical directions must
+have nonzero expectation and lack any physical representative of weight
+at most five. The one-subgroup bound alone exceeds the required average
+joint purity 1/5. The count uses the additional shared incidence structure.
+Independent review pending.
+
+Equality at eighteen would force eight subgroups with one nonzero direction
+and thirty-two with two, each of the latter attaining 5/24. Indeed the
+incidence and deficit inequalities would both be equalities, forcing
+n0=0 and excluding three-direction subgroups. Strict convexity of squared
+norm makes every maximizer a vertex. Among the enumerated vertices exactly
+eighteen attain 5/24; each has all three non-row directions nonuniform.
+This last check simply sums the three entries on each affine line of each
+slope at every maximizing vertex. No two-direction subgroup can attain the
+required maximum. Hence at least nineteen directions must survive.
+
+## Contradiction for every rank-nine codespace
+
+Use the dephasing identity above for a fixed logical direction v. The sum
+of the four subgroup sums through v is exactly 1+6p_v. Each subgroup sum
+is at most 7/16 by the joint-distribution calculation. Hence
+
+    1 + 6 p_v <= 4 (7/16), so p_v <= 1/8.
+
+Every one of the forty maximal commuting subgroups contains a forced-zero
+direction. Since any direction belongs to only four subgroups, there must
+be at least ten distinct zero directions. The other at most thirty
+directions contribute at most 30/8 = 15/4 in total. Purity requires four.
+This strict contradiction rules out every joint eigenspace of nine
+independent commuting physical Pauli labels, for arbitrary complex
+amplitudes in that eigenspace. Higher symmetry ranks contain rank-nine
+subgroups. Local-unitary images of the excluded states are excluded as well.
+
+An independent exact algorithm checked the only polytope constant used.
+Three row equations leave six degrees of freedom; all coordinates 1/9
+are strictly feasible. At each vertex six independent active inequalities
+can therefore be appended to the row equations. check_logical_line.py
+enumerates all 18564 choices from the eighteen boundaries, solves the
+systems by integer elimination and rational back substitution, filters by
+every inequality, and recovers 198 vertices and maximum purity 5/24.
+This cross-check concerns the numerical constant. Independent review of
+the full proof is pending. Rank at most eight and the unrestricted
+existence question remain open here.
