@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R01",
+    "priority": 1,
+    "status": "open",
+    "path": "literature",
+    "hypothesis": "Audit known existence bounds and classification theorems."
+  },
+  {
+    "id": "R02",
+    "priority": 2,
+    "status": "open",
+    "path": "research/stabilizer",
+    "hypothesis": "Verify maximum distance of self-dual additive GF(9) codes at length 11."
+  },
+  {
+    "id": "R03",
+    "priority": 3,
+    "status": "open",
+    "path": "research/minimal_support",
+    "hypothesis": "Test orthogonal array constraints for OA(243,11,3,5)."
+  },
+  {
+    "id": "R04",
+    "priority": 4,
+    "status": "open",
+    "path": "research/weight_enumerators",
+    "hypothesis": "Determine feasibility of exact sector lengths and stronger inequalities."
+  },
+  {
+    "id": "R05",
+    "priority": 5,
+    "status": "open",
+    "path": "research/symmetry",
+    "hypothesis": "Analyze cyclic and permutation symmetry restrictions."
+  },
+  {
+    "id": "R06",
+    "priority": 6,
+    "status": "open",
+    "path": "research/non_stabilizer",
+    "hypothesis": "Explore nonquadratic phases and non-stabilizer tensor constructions."
+  }
+]
