@@ -58,9 +58,16 @@
   {
     "id": "R04e",
     "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_ppt_blocks.md",
+    "hypothesis": "Derive the local partial-transpose block matrices and test full positive semidefiniteness of the three-copy witness that passes the product tests."
+  },
+  {
+    "id": "R04f",
+    "priority": 4,
     "status": "open",
     "path": "research/weight_enumerators",
-    "hypothesis": "Derive the local partial-transpose block matrices and test full positive semidefiniteness of the three-copy witness that passes the product tests."
+    "hypothesis": "Test general three-copy PPT feasibility using the local block transform and permutation-invariant semidefinite constraints."
   },
   {
     "id": "R05",

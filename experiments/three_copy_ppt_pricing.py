@@ -152,8 +152,8 @@ def direct_features(term, feature_indices):
     return [values[i] for i in range(len(feature_indices))], sum(c**2 for c in vector.values())
 
 
-def verify(certificate, model, independent=False):
-    blocks, margins, screens = model
+def weighted_features(certificate, model, independent=False):
+    blocks, margins, _ = model
     feature_count = len(margins[0])
     feature_indices = {row: i for i, row in enumerate(full_pair_types())} if independent else None
     totals = [Fraction(0)] * feature_count
@@ -174,6 +174,12 @@ def verify(certificate, model, independent=False):
             totals[i] += scale * int(raw[i])
     if normalization != 1:
         raise ValueError("Witness is not normalized")
+    return totals
+
+
+def verify(certificate, model, independent=False):
+    _, margins, screens = model
+    totals = weighted_features(certificate, model, independent)
     observed = [sum(a * b for a, b in zip(row, totals) if a and b) for row in margins]
     if observed != equations()[1]:
         raise ValueError("A five-site marginal equation failed")
