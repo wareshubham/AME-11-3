@@ -60,6 +60,16 @@ def verify(certificate):
     if mode not in MODES:
         raise ValueError("Unknown relaxation")
     counts, matrix, rhs = equations(mode)
+    if "separator" in certificate:
+        vector = [Fraction(value) for value in certificate["separator"]]
+        if len(vector) != len(rhs):
+            raise ValueError("Separator has the wrong length")
+        if any(sum(a * y for a, y in zip(col, vector)) < 0 for col in zip(*matrix)):
+            raise ValueError("A column has a negative separator value")
+        objective = sum(b * y for b, y in zip(rhs, vector))
+        if objective >= 0:
+            raise ValueError("The separator does not exclude the target")
+        return {"verified": True, "mode": mode, "separator_value": str(objective)}
     allowed = set(counts)
     weights = {}
     for entry in certificate["weights"]:
@@ -124,14 +134,51 @@ def solve_mode(mode):
     return None, {"mode": mode, "solver_status": int(result.status), "exact_recovery": False}
 
 
+def separate_extension():
+    import numpy as np
+    from scipy.optimize import linprog
+
+    mode = "symmetric_extension"
+    _, matrix, rhs = equations(mode)
+    result = linprog(
+        [float(x) for x in rhs], A_ub=-np.array(matrix).T, b_ub=np.zeros(len(matrix[0])),
+        bounds=(-1, 1), method="highs",
+    )
+    if not result.success:
+        return None
+    for denominator in (100, 10_000, 1_000_000):
+        vector = [Fraction(round(float(value) * denominator), denominator) for value in result.x]
+        # The diagonal rows sum to choose(N,K) in every column. A small
+        # rational shift in those rows repairs any rounding slack exactly.
+        minimum = min(sum(a * y for a, y in zip(col, vector)) for col in zip(*matrix))
+        shift = max(Fraction(0), -minimum) / comb(N, K)
+        vector = [value + shift if target else value for value, target in zip(vector, rhs)]
+        certificate = {"mode": mode, "separator": [str(value) for value in vector]}
+        try:
+            return certificate, verify(certificate)
+        except ValueError:
+            continue
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--find", type=Path, help="find and save an exact rational witness")
     action.add_argument("--verify", type=Path, help="check a saved witness using only exact arithmetic")
+    action.add_argument("--separate", type=Path, help="find an exact separator for the swap-orbit model")
     args = parser.parse_args()
     if args.verify is not None:
         print(json.dumps(verify(json.loads(args.verify.read_text())), sort_keys=True))
+        return 0
+    if args.separate is not None:
+        answer = separate_extension()
+        if answer is None:
+            print(json.dumps({"exact_separator_found": False}))
+            return 1
+        certificate, status = answer
+        args.separate.write_text(json.dumps(certificate, indent=2) + "\n")
+        print(json.dumps(status, sort_keys=True))
         return 0
     for mode in reversed(MODES):
         certificate, status = solve_mode(mode)

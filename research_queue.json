@@ -30,9 +30,16 @@
   {
     "id": "R04",
     "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_relaxation.md",
+    "hypothesis": "Test exact joint-projector probabilities and a restricted three-copy symmetric extension."
+  },
+  {
+    "id": "R04b",
+    "priority": 4,
     "status": "open",
     "path": "research/weight_enumerators",
-    "hypothesis": "Determine feasibility of exact sector lengths and stronger inequalities."
+    "hypothesis": "Test whether more general three-copy coherences can satisfy the five-site marginals in the globally symmetric subspace."
   },
   {
     "id": "R05",
