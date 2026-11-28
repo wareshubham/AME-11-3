@@ -1,6 +1,6 @@
 # Three-copy tests for AME(11,3)
 
-The three-copy joint-projector relaxation is feasible. A restricted positive extension that only uses coherences between globally flipped charge words is infeasible. Both claims have rational certificates. This leaves general three-copy feasibility and AME(11,3) existence open.
+The three-copy joint-projector relaxation is feasible. A restricted positive extension that only uses coherences between globally flipped charge words is infeasible. Both claims have rational certificates. An [extension with additional coherences](three_copy_coherences.md) establishes feasibility of the unrestricted positive extension relaxation. AME(11,3) existence remains open.
 
 ## Joint-projector probabilities
 
