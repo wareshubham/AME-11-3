@@ -44,9 +44,16 @@
   {
     "id": "R04c",
     "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_ppt_screen.md",
+    "hypothesis": "Test product expectations of the full-copy partial transpose on the one- and two-orbit extension cone."
+  },
+  {
+    "id": "R04d",
+    "priority": 4,
     "status": "open",
     "path": "research/weight_enumerators",
-    "hypothesis": "Test three-copy symmetric extensions with the additional necessary condition of positivity under partial transpose across one full copy."
+    "hypothesis": "Test the partial-transpose product inequalities on general positive three-copy extensions by pricing superpositions in each global invariant charge block."
   },
   {
     "id": "R05",
