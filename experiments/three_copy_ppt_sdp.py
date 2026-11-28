@@ -4,7 +4,6 @@ import argparse
 from collections import defaultdict
 from fractions import Fraction
 from functools import lru_cache
-
 import json
 from math import comb, factorial, prod, sqrt
 from pathlib import Path
@@ -115,7 +114,7 @@ def dicke_counts(m, singlets, k, l):
     return tuple(terms.items())
 
 
-def active_dicke_vectors(a, j, m, transpose, r):
+def active_dicke_vectors(a, j, m, transpose):
     if transpose:
         return [((k, 1),) for k in range(m + 1) if (a + j + m - k) % 2 == 0]
     result = []
@@ -137,7 +136,7 @@ def spin_blocks(rows, transpose):
             t = N - a - r
             for j in range(r // 2 + 1):
                 m = r - 2 * j
-                basis = active_dicke_vectors(a, j, m, transpose, r)
+                basis = active_dicke_vectors(a, j, m, transpose)
                 if not basis:
                     continue
                 upper = []
@@ -200,46 +199,161 @@ def verify(certificate, setup):
 
 
 def affine_system(equalities, targets):
+    from scipy.linalg import qr
     from sympy import Matrix
 
-    rows = [row + [target] for row, target in zip(equalities, targets) if any(row) or target]
+    ordered = [(row, target) for row, target in zip(equalities, targets) if any(row) or target]
+    reference = np.array([row for row, _ in ordered], dtype=float)
+    normal = np.max(np.abs(reference), axis=1)
+    normal[normal == 0] = 1
+    _, _, order = qr(reference / normal[:, None], pivoting=True, mode="economic")
+    rows = [[row[i] for i in order] + [target] for row, target in ordered]
     rref, pivots = Matrix(rows).rref()
     variable_count = len(equalities[0])
-    assert variable_count not in pivots
+    if variable_count in pivots:
+        raise ValueError("Inconsistent affine equations")
     free = [i for i in range(variable_count) if i not in pivots]
     translation = [Fraction(0)] * variable_count
     directions = [dict() for _ in range(variable_count)]
     for j, i in enumerate(free):
-        directions[i][j] = Fraction(1)
+        directions[order[i]][j] = Fraction(1)
     for k, i in enumerate(pivots):
-        translation[i] = Fraction(rref[k, -1])
-        directions[i] = {j: -Fraction(rref[k, l]) for j, l in enumerate(free) if rref[k, l]}
+        translation[order[i]] = Fraction(rref[k, -1])
+        directions[order[i]] = {j: -Fraction(rref[k, l]) for j, l in enumerate(free) if rref[k, l]}
     return translation, directions, len(free)
 
 
-def solve(setup):
+def upper_index(i, j):
+    i, j = min(i, j), max(i, j)
+    return j * (j + 1) // 2 + i
+
+
+def kernel_complement(data, size, numeric, translation, directions, free_count):
+    """Find a coordinate complement to the common kernel on the affine space."""
+    from sympy import Matrix
+
+    indices = np.array([[upper_index(i, j) for j in range(size)] for i in range(size)])
+    stacked = numeric[indices].transpose(0, 2, 1).reshape((-1, size))
+    column_norms = np.maximum(np.linalg.norm(stacked, axis=0), 1)
+    if np.linalg.matrix_rank(stacked / column_norms) == size:
+        return tuple(range(size))
+    forms = []
+    for row in data:
+        exact = [Fraction(0)] * (free_count + 1)
+        for variable, coefficient in row.items():
+            exact[-1] += translation[variable] * coefficient
+            for j, value in directions[variable].items():
+                exact[j] += value * coefficient
+        forms.append(exact)
+    stack = [
+        [forms[upper_index(i, j)][k] for j in range(size)]
+        for i in range(size) for k in range(free_count + 1)
+    ]
+    return Matrix(stack).rref()[1]
+
+
+def proposed_face(vector, blocks, reference_weights):
+    """Propose simple rational null vectors for blocks failing exact PSD."""
+    from scipy.linalg import qr
+
+    extra_rows, names = [], []
+    for name, size, data in blocks:
+        entries = [sum(coef * vector[i] for i, coef in row.items()) for row in data]
+        if psd(entries, size):
+            continue
+        values = np.array([[float(entries[upper_index(i, j)]) for j in range(size)] for i in range(size)])
+        norms = np.array([
+            float(sum(coef * reference_weights[k] for k, coef in data[upper_index(i, i)].items()))
+            for i in range(size)
+        ])
+        if np.any(norms <= 0):
+            continue
+        relative = values / np.sqrt(norms[:, None] * norms[None, :])
+        eigen = np.linalg.eigvalsh(relative)
+        rank = int(np.count_nonzero(eigen > 1e-7))
+        if rank == size:
+            continue
+        _, _, order = qr(relative, pivoting=True, mode="economic")
+        pivots, free = list(order[:rank]), list(order[rank:])
+        for free_index in free:
+            kernel = np.zeros(size)
+            kernel[free_index] = 1
+            # Solve in well-scaled coordinates, then undo the congruence.
+            if rank:
+                kernel[pivots] = np.linalg.lstsq(relative[:, pivots], -relative[:, free_index],
+                                                 rcond=None)[0]
+            kernel /= np.sqrt(norms)
+            kernel /= max(abs(kernel))
+            rational = [Fraction(float(value)).limit_denominator(256) for value in kernel]
+            estimated = np.asarray(rational, dtype=float) * np.sqrt(norms)
+            residual = np.linalg.norm(relative @ estimated) / np.linalg.norm(estimated)
+            if residual > 1e-6:
+                continue
+            names.append(name)
+            for row in range(size):
+                equation = [Fraction(0)] * len(vector)
+                for col, coefficient in enumerate(rational):
+                    if coefficient:
+                        for variable, value in data[upper_index(row, col)].items():
+                            equation[variable] += coefficient * value
+                if any(equation):
+                    extra_rows.append(equation)
+    return extra_rows, names
+
+
+def solve(setup, additional_rows=(), allow_face_recovery=True):
     import clarabel
     from scipy import sparse
 
     reps, (equalities, targets), blocks = setup
-    translation, directions, free_count = affine_system(equalities, targets)
+    haar_dim = comb(3**N + 2, 3)
+    scales, reference = [], []
+    for counts in reps:
+        t, a, pp, pm, mp, mm = counts
+        charges = pp + pm + mp + mm
+        multinomial = factorial(N) // prod(factorial(count) for count in counts)
+        scales.append(Fraction(4 * multinomial * 10**t * 8**charges, haar_dim))
+        if not charges:
+            reference.append(1.0)
+        elif pm + mp == 0:
+            reference.append(0.5)
+        elif pp + mm == 0:
+            reference.append((-1)**a * 0.5)
+        else:
+            reference.append(0.0)
+    scaled_equalities = [[entry * scale for entry, scale in zip(row, scales)]
+                        for row in (*equalities, *additional_rows)]
+    translation, directions, free_count = affine_system(scaled_equalities,
+                                                        targets + [0] * len(additional_rows))
     translation_float = np.array(translation, dtype=float)
     linear = np.zeros((len(reps), free_count))
     for i, direction in enumerate(directions):
         for j, value in direction.items():
             linear[i, j] = float(value)
     cone_matrices, cone_rhs, cones = [], [], []
+    dropped_dimensions = 0
     for _, size, data in blocks:
         values = np.zeros((len(data), len(reps)))
-        for i, row in enumerate(data):
+        scaled_data = [{j: coefficient * scales[j] for j, coefficient in row.items()} for row in data]
+        for i, row in enumerate(scaled_data):
             for j, coefficient in row.items():
                 values[i, j] = coefficient
-        diagonals = [j * (j + 3) // 2 for j in range(size)]
-        norms = [max(np.max(np.abs(values[index])), 1) for index in diagonals]
+        affine = np.column_stack((values @ linear, values @ translation_float))
+        keep = kernel_complement(scaled_data, size, affine, translation, directions, free_count)
+        dropped_dimensions += size - len(keep)
+        if not keep:
+            continue
+        selected = [upper_index(i, j) for k, j in enumerate(keep) for i in keep[:k + 1]]
+        values = values[selected]
+        size = len(keep)
+        diagonals = [upper_index(j, j) for j in range(size)]
+        reference_diagonals = values[diagonals] @ reference
+        norms = [diag if diag > 0 else np.max(np.abs(values[index]))
+                 for diag, index in zip(reference_diagonals, diagonals)]
         row_factors = [(1 if i == j else sqrt(2)) / sqrt(norms[i] * norms[j])
                        for j in range(size) for i in range(j + 1)]
         values *= np.array(row_factors)[:, None]
-        margin = np.zeros(len(data))
+        margin = np.zeros(len(values))
         margin[diagonals] = 1
         cone_matrices.append(np.column_stack((-(values @ linear), margin)))
         cone_rhs.append(values @ translation_float)
@@ -265,19 +379,36 @@ def solve(setup):
             "scaled_margin": float(result.x[-1]), "variables": len(reps),
             "free_variables": free_count, "blocks": len(blocks),
             "largest_block": max(size for _, size, _ in blocks),
+            "dropped_kernel_dimensions": dropped_dimensions,
             "primal_residual": float(result.r_prim), "dual_residual": float(result.r_dual)}
     if str(result.status) not in ("Solved", "AlmostSolved"):
         return None, info
+    failures = []
     for denominator in (10**6, 10**9, 10**12, 10**15):
         free = [Fraction(round(value * denominator), denominator) for value in result.x[:-1]]
-        vector = [constant + sum(value * free[j] for j, value in direction.items())
-                  for constant, direction in zip(translation, directions)]
+        vector = [scale * (constant + sum(value * free[j] for j, value in direction.items()))
+                  for scale, constant, direction in zip(scales, translation, directions)]
         certificate = {"weights": list(map(str, vector))}
         try:
             return certificate, {**info, **verify(certificate, setup)}
-        except ValueError:
-            continue
-    return None, {**info, "exact_recovery": False}
+        except ValueError as error:
+            failures.append(str(error))
+    if allow_face_recovery:
+        haar_weights = [scale * Fraction(value) for scale, value in zip(scales, reference)]
+        rows, names = proposed_face(vector, blocks, haar_weights)
+        if rows:
+            try:
+                result, recovery = solve(setup, rows, allow_face_recovery=False)
+            except ValueError as error:
+                if str(error) != "Inconsistent affine equations":
+                    raise
+                recovery = {"candidate_face_inconsistent": True}
+                result = None
+            if result is not None:
+                return result, {**recovery, "proposed_face_blocks": names}
+            return None, {**info, "candidate_face_recovery": recovery,
+                          "proposed_face_blocks": names, "rounding_failures": failures}
+    return None, {**info, "exact_recovery": False, "rounding_failures": failures}
 
 
 def main():

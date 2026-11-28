@@ -65,9 +65,16 @@
   {
     "id": "R04f",
     "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_ppt_sdp.md",
+    "hypothesis": "Test general three-copy PPT feasibility using the local block transform and permutation-invariant semidefinite constraints."
+  },
+  {
+    "id": "R04g",
+    "priority": 4,
     "status": "open",
     "path": "research/weight_enumerators",
-    "hypothesis": "Test general three-copy PPT feasibility using the local block transform and permutation-invariant semidefinite constraints."
+    "hypothesis": "Resolve the near-singular three-copy PPT SDP by exact facial reduction or an independently checkable rational dual separator."
   },
   {
     "id": "R05",
