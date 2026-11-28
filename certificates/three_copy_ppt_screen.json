@@ -1,0 +1,51 @@
+{
+  "expectation": "-735739439162971/25115694094632562428425011200",
+  "local_table": [
+    [
+      "1/30",
+      "0",
+      "1/24",
+      "1/24",
+      "1/24",
+      "1/24"
+    ],
+    [
+      "0",
+      "1/3",
+      "1/24",
+      "-1/24",
+      "-1/24",
+      "1/24"
+    ],
+    [
+      "1/6",
+      "0",
+      "-1/24",
+      "-1/24",
+      "-1/24",
+      "-1/24"
+    ],
+    [
+      "0",
+      "-1/3",
+      "1/12",
+      "-1/12",
+      "-1/12",
+      "1/12"
+    ]
+  ],
+  "negative": 33,
+  "negative_test_counts": [
+    0,
+    1,
+    7,
+    3
+  ],
+  "replacement": {
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "nonzero_screen_rows": 182,
+    "solver_status": 2,
+    "tested_generators": 750
+  },
+  "tests": 364
+}
