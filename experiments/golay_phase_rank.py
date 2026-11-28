@@ -54,6 +54,40 @@ def unit_elimination(matrix, modulus):
     return rank
 
 
+def independent_columns(matrix):
+    """Return the original columns selected by elimination over GF(3)."""
+    echelon = matrix.copy()
+    indices = []
+    for index in range(echelon.shape[1]):
+        column = echelon[:, index]
+        pivots = np.flatnonzero(column)
+        if not pivots.size:
+            continue
+        pivot = int(pivots[0])
+        indices.append(index)
+        # Nonzero residues are their own inverses in GF(3).
+        multiples = (echelon[pivot, index + 1 :] * column[pivot]) % 3
+        tail = echelon[:, index + 1 :]
+        tail[:] = (tail - column[:, None] * multiples) % 3
+    return matrix[:, indices]
+
+
+def check_quadratic_phases(messages, pairs):
+    # Columns evaluate D_u D_v of the 21 quadratic monomials x_i x_j.
+    evaluations = np.array([
+        [messages[u, i] * messages[v, j] + messages[u, j] * messages[v, i]
+         for i in range(6) for j in range(i, 6)]
+        for u, v in pairs
+    ], dtype=np.int16) % 3
+    basis = independent_columns(evaluations)
+    dimension = basis.shape[1]
+    assert unit_elimination(evaluations.copy(), 3) == dimension
+    coefficients = np.array(list(product(range(3), repeat=dimension)), dtype=np.int16)
+    phase_patterns = (coefficients @ basis.T) % 3
+    survivors = np.count_nonzero(np.all(phase_patterns != 0, axis=1))
+    return dimension, len(coefficients), int(survivors)
+
+
 def check(seed, sample_size):
     messages, pairs, plus = golay_data()
     size = len(messages)
@@ -84,7 +118,9 @@ def check(seed, sample_size):
     assert np.all(residual % 3 == 0)
     valuation_one_rank = unit_elimination(residual // 3, 3)
 
-    quadratic_dimension = 1 + 6 + 6 * 7 // 2
+    image_rank, patterns, survivors = check_quadratic_phases(messages, pairs)
+    components_bound_certified = unit_rank + valuation_one_rank == rational_rank
+    image_covered = components_bound_certified and image_rank == valuation_one_rank
     return {
         "golay_words": size,
         "paired_directions": len(pairs),
@@ -93,11 +129,11 @@ def check(seed, sample_size):
         "rational_rank": rational_rank,
         "sample_smith_valuation_zero": unit_rank,
         "sample_smith_valuation_one": valuation_one_rank,
-        "quadratic_kernel_dimension": quadratic_dimension,
-        "quadratic_rigidity_certificate": (
-            unit_rank == size - quadratic_dimension
-            and unit_rank + valuation_one_rank == rational_rank
-        ),
+        "quadratic_image_rank": image_rank,
+        "quadratic_patterns_checked": patterns,
+        "quadratic_patterns_surviving": survivors,
+        "quadratic_image_covers_all_complex_phases": image_covered,
+        "golay_phase_impossibility_certificate": image_covered and survivors == 0,
     }
 
 

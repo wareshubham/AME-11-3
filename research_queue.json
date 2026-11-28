@@ -23,8 +23,8 @@
   {
     "id": "R03b",
     "priority": 3,
-    "status": "open",
-    "path": "proofs/support.md",
+    "status": "review_pending",
+    "path": "proofs/golay_phases.md",
     "hypothesis": "Determine whether any complex phase function on the ternary Golay code satisfies the exact five-cut constraints."
   },
   {
