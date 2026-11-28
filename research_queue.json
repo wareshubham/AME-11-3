@@ -72,9 +72,16 @@
   {
     "id": "R04g",
     "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_factorization.md",
+    "hypothesis": "Derive and check exact copy-factorization constraints stronger than the existing three-copy SDP marginal equations."
+  },
+  {
+    "id": "R04h",
+    "priority": 4,
     "status": "open",
     "path": "research/weight_enumerators",
-    "hypothesis": "Resolve the near-singular three-copy PPT SDP by exact facial reduction or an independently checkable rational dual separator."
+    "hypothesis": "Test full three-copy PPT feasibility on the 24-dimensional affine space satisfying the exact copy-factorization equations."
   },
   {
     "id": "R05",
