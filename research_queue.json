@@ -51,9 +51,16 @@
   {
     "id": "R04d",
     "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_ppt_pricing.md",
+    "hypothesis": "Test the partial-transpose product inequalities on general positive three-copy extensions by pricing superpositions in each global invariant charge block."
+  },
+  {
+    "id": "R04e",
+    "priority": 4,
     "status": "open",
     "path": "research/weight_enumerators",
-    "hypothesis": "Test the partial-transpose product inequalities on general positive three-copy extensions by pricing superpositions in each global invariant charge block."
+    "hypothesis": "Derive the local partial-transpose block matrices and test full positive semidefiniteness of the three-copy witness that passes the product tests."
   },
   {
     "id": "R05",
