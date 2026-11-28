@@ -1,0 +1,21 @@
+# Lean formalization of the AME(11,3) support obstruction
+
+This project uses Lean 4.19.0 and mathlib v4.19.0. Run these commands from this directory.
+
+```sh
+MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+lake exe cache get  # optional precompiled mathlib modules
+lake build
+```
+
+A source build with `lake build` is also possible when the mathlib cache is unavailable.
+
+`IsAME` represents a pure-state coefficient array and defines its subsystem marginal entries by a finite sum over the complementary outcomes. It requires maximally mixed marginals on at most five sites. The empty subsystem condition includes normalization.
+
+- `ame_probability_le` bounds every squared coefficient by `1/729`.
+- `three_completions` and `ame_support_size` give the completion bound and the support gap. `boundary_row_card` gives the exact count at 729.
+- `probability_eq_of_support_card`, `support_minimum_distance`, and `exists_distance_five` give the code parameters at equality. `golay_support_of_uniqueness` takes the classical Golay uniqueness theorem as an explicit hypothesis.
+- `no_ame_nonnegative_up_to_phase` excludes nonnegative amplitudes up to a common phase.
+- `flat_five_cut_iff` characterizes a five-site marginal by the three-term phase equations for an affine-closed support with three entries per row. `no_ame_real_boundary_of_uniqueness` excludes real amplitudes at 729 given Golay uniqueness and affine closure of the reference code.
+
+The classical Golay uniqueness and stabilizer classification are external results. The existence of complex phases satisfying the equations and the unrestricted AME(11,3) existence question remain open.
