@@ -1,0 +1,12 @@
+{
+  "id": "two-golay-cosets-cut-geometry",
+  "branch": "research/ame-pilot-review",
+  "base_commit": "11691fe413f0bb1e668dcb4a61cfc626ede9b159",
+  "hypothesis": "Every nonzero Golay coset has a minimum-weight representative inducing a fixed-point-free translation of the monochromatic 3-by-3 row and column blocks on a weight-five cut.",
+  "scope": "The two distinct full ternary Golay cosets used in the flat-coset proof. The run verifies only the finite cut geometry.",
+  "parameters": {"seed": null, "traversal": "lexicographic cuts and low-weight representatives", "python": "3.12.14"},
+  "budget": {"seconds": 300, "memory_mib": 512},
+  "command": "ulimit -v 524288 && timeout 300s python -S experiments/golay_two_cosets.py",
+  "script_sha256": "141b45dca02006d9a152bde0f42bab682656139d1f7d416bf4522f429835cef8",
+  "artifacts": ["experiments/golay_two_cosets.output.json", "proofs/two-golay-cosets.md", "results/experiments.jsonl"]
+}
