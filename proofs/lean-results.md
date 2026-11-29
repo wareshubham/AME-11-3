@@ -17,6 +17,8 @@ workflow passed. [PR #2](https://github.com/wareshubham/AME-11-3/pull/2)
 | `ame_complex_border_rank_ge_244` | A hypothetical AME(11,3) has unrestricted complex border rank at least 244. The approximating factors and coefficients can be arbitrary. |
 | `RankEight.no_graph_sector_ame` | The eleven recorded rank-eight graph subcodes exclude an eleven-qutrit AME state from every joint eigenspace. The theorem allows arbitrary eigenvalues for the graph subcode labels. |
 | `ame_weyl_expectation_zero` | Every nonidentity physical Pauli of weight at most five has zero expectation in an AME(11,3). |
+| `ame_stabilizer_overlap_le_third` | The squared overlap of a hypothetical AME(11,3) with any unit stabilizer state is at most one third, using Danielsen's classification as an explicit premise. |
+| `ame_rankTen_sector_mass_le_two_thirds` | Any rank-ten common eigenspace receives at most two thirds of the probability of a hypothetical AME(11,3), using Danielsen's classification as a premise. |
 | `branch_isometry`, `conditionalSchmidtProjector_weyl_zero` | The one-site conditional projector has trace three and satisfies the four-site Pauli erasure identity. |
 
 The 761 proofs use the nonnegative deficit obtained by scaling the probabilities
@@ -42,6 +44,7 @@ argument bounds the number of symbols used on every selected site.
 | `LogicalLine.nonRowWeight_le`, `LogicalLine.nonRowWeight_eq_fourier`, `ternaryFourier_outcome_deviation` | The near-uniform table rescaling bound, its interpretation as three Fourier weights, and the estimate that yields the row-mass deviation hypothesis. |
 | `weyl_cross_parseval`, `weyl_commuting_expectation_sum` | Operator Parseval and dephasing for normalized pure qutrit states, with every physical label counted. |
 | `RankNine.ten_le_hitting_set`, `RankNine.no_logical_state` | The commuting-subgroup incidence argument and contradiction for a pure two-qutrit state, given a small direction and the stated cap in each subgroup. |
+| `RankNine.dephasing_relaxation_feasible` | An exact witness assigns weight one third to twelve directions. The weights sum to four, satisfy all forty dephasing equations, and vanish on at least one direction in every commuting subgroup. Some subgroup has total weight one, above the quantum cap of 7/16. |
 | `limit_mem_range_of_bounded_below` | Operator-norm convergence preserves membership of limiting vectors in the limiting flattening range when the limiting map is bounded below and its range is closed. |
 
 The border-rank proof checks the one-site contraction identity in a

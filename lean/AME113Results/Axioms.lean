@@ -79,3 +79,14 @@ import AME113Results
 #print axioms AME113Results.ame_productState_overlap_le
 #print axioms AME113Results.hasComplexBorderRankAtMost_iff_mem_closure
 #print axioms AME113Results.ame_complex_border_rank_ge_244
+#print axioms AME113Results.RankNine.dephasing_witness_exact
+#print axioms AME113Results.RankNine.dephasing_relaxation_feasible
+#print axioms AME113Results.weyl_pow_three
+#print axioms AME113Results.ame_cyclicAverage_expectation
+#print axioms AME113Results.ame_low_weight_eigenvector_overlap_le
+#print axioms AME113Results.ame_stabilizer_overlap_le_third
+#print axioms AME113Results.pauliForm_nondegenerate
+#print axioms AME113Results.finrank_pauliCentralizer
+#print axioms AME113Results.isotropic_extend
+#print axioms AME113Results.expectation_starProjection_add
+#print axioms AME113Results.ame_rankTen_sector_mass_le_two_thirds

@@ -23,6 +23,8 @@ import AME113Results.RankEightLogical
 import AME113Results.RankNineBound
 import AME113Results.RankNineGeometry
 import AME113Results.RankNineLogical
+import AME113Results.RankNineRelaxation
+import AME113Results.RankTen
 import AME113Results.SectorDephasing
 import AME113Results.SchmidtErasure
 import AME113Results.ShadowData
@@ -30,3 +32,5 @@ import AME113Results.ThreeCopyData
 import AME113Results.WeylDephasing
 import AME113Results.WeylEigenvectors
 import AME113Results.WeylParseval
+import AME113Results.WeylSectors
+import AME113Results.WeylSpectrum

@@ -2,6 +2,7 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.Tactic.Ring
 
 /-! The ternary symplectic label model and the one-site extension of a commuting code. -/
@@ -80,6 +81,100 @@ private theorem commutation_self {n : ℕ} (x : PauliLabel n) : commutation x x 
   apply Finset.sum_eq_zero
   intro i _
   ring
+
+/-- The bilinear symplectic form on physical Pauli labels. -/
+def pauliForm (n : ℕ) : LinearMap.BilinForm Trit (PauliLabel n) :=
+  LinearMap.mk₂ Trit commutation commutation_add_left commutation_smul_left
+    commutation_add_right commutation_smul_right
+
+theorem pauliForm_apply {n : ℕ} (u v : PauliLabel n) :
+    pauliForm n u v = commutation u v := rfl
+
+theorem pauliForm_isRefl (n : ℕ) : (pauliForm n).IsRefl := by
+  intro u v h
+  change commutation v u = 0
+  rw [commutation_swap v u, ← pauliForm_apply, h, neg_zero]
+
+theorem pauliForm_nondegenerate (n : ℕ) : (pauliForm n).Nondegenerate := by
+  classical
+  have hz (u : PauliLabel n) (h : ∀ v, pauliForm n u v = 0) : u = 0 := by
+    funext i
+    have ha := h (Pi.single i ((0 : Trit), (1 : Trit)))
+    have hb := h (Pi.single i ((1 : Trit), (0 : Trit)))
+    rw [pauliForm_apply, commutation, Finset.sum_eq_single i] at ha hb
+    · apply Prod.ext
+      · simpa using ha
+      · simpa using hb
+    all_goals simp_all
+  exact ⟨hz, fun u h => hz u fun v => pauliForm_isRefl n v u (h v)⟩
+
+theorem finrank_pauliLabel (n : ℕ) : Module.finrank Trit (PauliLabel n) = 2*n := by
+  simp [Module.finrank_pi_fintype, Module.finrank_prod, Nat.mul_comm]
+
+/-- The physical labels that commute with every element of a submodule. -/
+def pauliCentralizer {n : ℕ} (L : Submodule Trit (PauliLabel n)) :
+    Submodule Trit (PauliLabel n) := (pauliForm n).orthogonal L
+
+theorem mem_pauliCentralizer {n : ℕ} {L : Submodule Trit (PauliLabel n)} {u : PauliLabel n} :
+    u ∈ pauliCentralizer L ↔ ∀ v ∈ L, commutation u v = 0 := by
+  change (∀ v ∈ L, commutation v u = 0) ↔ _
+  simp only [commutation_swap _ u, neg_eq_zero]
+
+theorem finrank_pauliCentralizer {n : ℕ} (L : Submodule Trit (PauliLabel n)) :
+    Module.finrank Trit (pauliCentralizer L) = 2*n - Module.finrank Trit L := by
+  rw [pauliCentralizer, (pauliForm n).finrank_orthogonal (pauliForm_nondegenerate n),
+    finrank_pauliLabel]
+
+theorem le_pauliCentralizer {n : ℕ} {L : Submodule Trit (PauliLabel n)}
+    (hL : IsIsotropic L) : L ≤ pauliCentralizer L :=
+  fun u hu => mem_pauliCentralizer.mpr (hL u hu)
+
+/-- A centralizing direction outside an isotropic code increases the rank by one. -/
+theorem isotropic_extend {n : ℕ} {L : Submodule Trit (PauliLabel n)}
+    (hL : IsIsotropic L) {u : PauliLabel n} (hc : u ∈ pauliCentralizer L) (hu : u ∉ L) :
+    IsIsotropic (L ⊔ Trit ∙ u) ∧
+      Module.finrank Trit (L ⊔ Trit ∙ u : Submodule Trit (PauliLabel n)) =
+        Module.finrank Trit L + 1 := by
+  have hcu := mem_pauliCentralizer.mp hc
+  have h0 : u ≠ 0 := fun h => hu (h ▸ L.zero_mem)
+  have hdis : Disjoint L (Trit ∙ u) := by
+    rw [Submodule.disjoint_def]
+    intro v hv hv'
+    obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hv'
+    by_contra hn
+    have ha : a ≠ 0 := by intro h; simp [h] at hn
+    exact hu (by
+      have hm := L.smul_mem a⁻¹ hv
+      rwa [smul_smul, inv_mul_cancel₀ ha, one_smul] at hm)
+  refine ⟨?_, ?_⟩
+  · intro v hv w hw
+    obtain ⟨v', hv', a, ha, rfl⟩ := Submodule.mem_sup.mp hv
+    obtain ⟨w', hw', b, hb, rfl⟩ := Submodule.mem_sup.mp hw
+    obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.mp ha
+    obtain ⟨s, rfl⟩ := Submodule.mem_span_singleton.mp hb
+    rw [commutation_add_left, commutation_add_right, commutation_add_right,
+      commutation_smul_left, commutation_smul_left, commutation_smul_right,
+      commutation_smul_right, hL v' hv' w' hw', hcu w' hw', commutation_self,
+      commutation_swap v' u, hcu v' hv']
+    simp
+  · have h := Submodule.finrank_sup_add_finrank_inf_eq L (Trit ∙ u)
+    rw [disjoint_iff] at hdis
+    rwa [hdis, finrank_bot, add_zero, finrank_span_singleton h0] at h
+
+theorem low_weight_of_rank_ten_extension (hD : DanielsenDistanceBound)
+    {L : Submodule Trit (PauliLabel 11)} (hL : IsIsotropic L) (hd : Module.finrank Trit L = 10)
+    (hn : ∀ w ∈ L, w ≠ 0 → 5 < pauliWeight w)
+    {u : PauliLabel 11} (hc : u ∈ pauliCentralizer L) (hu : u ∉ L) :
+    ∃ v ∈ L, ∃ a : Trit, a ≠ 0 ∧ v + a • u ≠ 0 ∧ pauliWeight (v + a • u) ≤ 5 := by
+  obtain ⟨hi, hr⟩ := isotropic_extend hL hc hu
+  rw [hd] at hr
+  obtain ⟨w, hw, hw0, hwt⟩ := hD _ hr hi
+  obtain ⟨v, hv, q, hq, rfl⟩ := Submodule.mem_sup.mp hw
+  obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hq
+  refine ⟨v, hv, a, ?_, hw0, hwt⟩
+  rintro rfl
+  simp only [zero_smul, add_zero] at hw0 hwt
+  exact (not_lt_of_ge hwt) (hn v hv hw0)
 
 private def flag {n : ℕ} (x z : Trit) (tail : PauliLabel n) : PauliLabel (n+1) :=
   Fin.cons (x,z) tail
