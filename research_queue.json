@@ -2,23 +2,26 @@
   {
     "id": "R01",
     "priority": 1,
-    "status": "open",
+    "status": "completed",
     "path": "literature",
-    "hypothesis": "Audit known existence bounds and classification theorems."
+    "hypothesis": "Audit known existence bounds and classification theorems.",
+    "evidence": "literature/README.md"
   },
   {
     "id": "R02",
     "priority": 2,
-    "status": "open",
+    "status": "completed",
     "path": "research/stabilizer",
-    "hypothesis": "Verify maximum distance of self-dual additive GF(9) codes at length 11."
+    "hypothesis": "Independently verify the length-11 GF(9) distance classification and its application to qutrit stabilizer states.",
+    "evidence": "proofs/golay-equality-review.md"
   },
   {
     "id": "R03",
     "priority": 3,
-    "status": "open",
+    "status": "completed",
     "path": "research/minimal_support",
-    "hypothesis": "Test orthogonal array constraints for OA(243,11,3,5)."
+    "hypothesis": "Test orthogonal array constraints for OA(243,11,3,5).",
+    "evidence": "proofs/ame-11-3-scoped.md"
   },
   {
     "id": "R04",
@@ -40,5 +43,13 @@
     "status": "open",
     "path": "research/non_stabilizer",
     "hypothesis": "Explore nonquadratic phases and non-stabilizer tensor constructions."
+  },
+  {
+    "id": "R07",
+    "priority": 7,
+    "status": "completed",
+    "path": "research/minimal_support",
+    "hypothesis": "Review the 729-term equality case and exact phase certificates.",
+    "evidence": "proofs/golay-equality-review.md"
   }
 ]
