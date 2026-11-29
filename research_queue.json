@@ -99,6 +99,14 @@
     "hypothesis": "Test the fixed archived three-copy witness against exact degree-six through degree-eleven trivial-label moments from complementary purity, rank and swap parity."
   },
   {
+    "id": "R04n-swap-compression",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_swap_compression.md",
+    "hypothesis": "Test refined eigenvalue bounds and exact ten-site trivial-label compression identities on the archived three-copy witness.",
+    "progress": "The prior law violates eleven upper bounds and one complementary-word equation. A replacement rational basis passes all 323 intervals, 11 structural zeros and three complementary-word equations along with the earlier count constraints."
+  },
+  {
     "id": "R04i",
     "priority": 4,
     "status": "review_pending",
