@@ -114,5 +114,13 @@
     "proof": "https://github.com/wareshubham/AME-11-3/blob/f53ef24919511efb4843825a8664ce28b6c7ec77/proofs/three_logical_ternary_phases.md",
     "certificate": "https://github.com/wareshubham/AME-11-3/blob/f53ef24919511efb4843825a8664ce28b6c7ec77/experiments/r05d-logical-ternary-phase-orbits.output.jsonl",
     "status": "review_pending"
+  },
+  {
+    "id": "R05e-logical-prime-power-phases",
+    "family": "Rank-eight Clifford encodings of equal-magnitude full-support three-logical-qutrit inputs with relative phase orders dividing 3p^r, and their physical local-unitary equivalents",
+    "assumptions": "For p=5 or p>=11 every ternary part is covered. For p=2 or p=7 the ternary part must belong to an orbit with a modular graph in the certificate. The encoder uses eight fixed stabilizer ancillas and the proof uses the published length-eleven distance exclusion.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/a8307ee89c1f835514761f2df75a5349b7b22a7c/proofs/three_logical_prime_power_phases.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/a8307ee89c1f835514761f2df75a5349b7b22a7c/experiments/r05e-logical-prime-power-phases.output.json",
+    "status": "review_pending"
   }
 ]
