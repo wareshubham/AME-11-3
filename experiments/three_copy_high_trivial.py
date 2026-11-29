@@ -27,7 +27,7 @@ class Moment:
 class LinearUpper:
     category: str
     label: tuple
-    upper = Fraction(0)
+    upper: Fraction = Fraction(0)
 
 
 def capped_squares(trace, cap):
@@ -98,8 +98,11 @@ def violation_report(rows, values):
     failures = {}
     for i, (row, value) in enumerate(zip(rows, values, strict=True)):
         if isinstance(row, LinearUpper):
-            if value > 0:
-                failures.setdefault(row.category, []).append({"row": i, "label": row.label, "value": str(value)})
+            if value > row.upper:
+                entry = {"row": i, "label": row.label, "value": str(value)}
+                if row.upper:
+                    entry["bound"] = str(row.upper)
+                failures.setdefault(row.category, []).append(entry)
             continue
         if value < row.lower or value > row.upper:
             bound = "lower" if value < row.lower else "upper"
@@ -169,7 +172,7 @@ def search(data, rows, high_column, seconds, *, condition_columns=False, solver_
         for i, a in high_column(count):
             indices.append(base + i)
             values.append(a)
-            if condition_columns and rows[i].upper:
+            if condition_columns and not isinstance(rows[i], LinearUpper) and rows[i].upper:
                 cell_scale = min(cell_scale, rows[i].upper / a)
         cell_scales.append(float(cell_scale))
         offsets.append(len(indices))
