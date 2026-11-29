@@ -1,0 +1,34 @@
+{
+  "branch": "research/ame-cubic-phase",
+  "source_commit": "8b1af276e3f6676ba85f3015bcb7f2e442370597",
+  "source_sha256": "92b81c726755213d5e860fe574a694107aad711eed04b392256546f7ead280b1",
+  "runs": [
+    {
+      "id": "R06-cyclic-cubic-frozen-evaluator",
+      "hypothesis": "The frozen evaluator on the best cubic state agrees with the exact worst and mean after normalizing to the common 243 times purity-excess convention.",
+      "scope": "One exact Eisenstein phase polynomial, scored numerically on all 462 five-site cuts.",
+      "parameters": {
+        "seed": null,
+        "evaluator_sha256": "5771cc0373bef89cd075ce396f96a9a7ab4f9384c33687f6d7fbcf3d39cde61b",
+        "comparison_absolute_tolerance": 1e-12
+      },
+      "budget": {"wall_seconds": 300, "virtual_memory_kib": 1048576},
+      "command": "timeout 300s bash -c 'ulimit -v 1048576 && OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m experiments.cyclic_phase_followup cubic-evaluator experiments/cyclic-cubic-phase.output.jsonl experiments/cyclic-cubic-phase.evaluator.json'",
+      "artifact": "experiments/cyclic-cubic-phase.evaluator.json"
+    },
+    {
+      "id": "R06-cyclic-quartic-survivors",
+      "hypothesis": "Centered rows from the nullspaces of the associated quadratic graphs, or additional bounded Gram tests, give direct witnesses for the 698 quartic candidates unresolved by the first pilot.",
+      "scope": "The exact unresolved coefficient triples from the registered one-orbit quartic pilot.",
+      "parameters": {
+        "seed": null,
+        "checkpoint_sha256": "f3017bd1106737103ed521ff963e43bff5801a5594a8c396eba4980717a6d595",
+        "maximum_additional_general_settings": 512,
+        "arithmetic": "Direct integer counts of cube roots"
+      },
+      "budget": {"wall_seconds": 300, "virtual_memory_kib": 1048576},
+      "command": "timeout 300s bash -c 'ulimit -v 1048576 && OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m experiments.cyclic_phase_followup quartic-survivors experiments/cyclic-quartic-phase.checkpoint.jsonl experiments/cyclic-quartic-phase.followup.json'",
+      "artifact": "experiments/cyclic-quartic-phase.followup.json"
+    }
+  ]
+}
