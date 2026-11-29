@@ -212,17 +212,24 @@ private theorem projection_doubles (H : Finset (ι → α)) (S : Finset ι)
         2 * B.card = ∑ y ∈ B, (2 : ℕ) := by simp [Nat.mul_comm]
         _ ≤ _ := Finset.sum_le_sum htwo
     change 2 ^ (insert i T).card ≤ A.card
-    rw [Finset.card_insert_of_notMem hi, pow_succ]
+    rw [Finset.card_insert_of_not_mem hi, pow_succ]
     have hprev : 2 ^ T.card ≤ B.card := ih hT
     omega
+
+/-- Named filter keeps the classical decidability instance internal. -/
+def fractionalKeys (w : (ι → α) → ℝ) (T : Finset ι) : Finset (ι → α) :=
+  (keys T).filter (fun y => ∃ x ∈ fibre T y, ¬ IntegralMass (w x))
+
+private theorem mem_fractionalKeys (w : (ι → α) → ℝ) (T : Finset ι) (y : ι → α) :
+    y ∈ fractionalKeys w T ↔ y ∈ keys T ∧ ∃ x ∈ fibre T y, ¬ IntegralMass (w x) := by
+  simp only [fractionalKeys, Finset.mem_filter]
 
 /-- Minimal nonintegral marginals have no singleton coordinate fibres. -/
 private theorem fractional_projection (w : (ι → α) → ℝ) (t : ℕ)
     (hsmall : ∀ S : Finset ι, S.card ≤ t → ∀ y, IntegralMass (mass w S y))
     (hf : ∃ x, ¬ IntegralMass (w x)) :
     ∃ T : Finset ι, T.card = t ∧
-      2 ^ t ≤ ((keys T).filter (fun y =>
-        ∃ x ∈ fibre T y, ¬ IntegralMass (w x))).card := by
+      2 ^ t ≤ (fractionalKeys w T).card := by
   classical
   let P (k : ℕ) := ∃ S : Finset ι, S.card = k ∧
     ∃ y ∈ keys S, ¬ IntegralMass (mass w S y)
@@ -300,7 +307,7 @@ private theorem fractional_projection (w : (ι → α) → ℝ) (t : ℕ)
     push_neg at hn
     exact hxF (integral_sum (fibre S x) w hn)
   obtain ⟨a, ha, haF⟩ := hfx
-  refine Finset.mem_filter.mpr ⟨mem_keys T x, a, ?_, haF⟩
+  refine (mem_fractionalKeys w T (mask T x)).mpr ⟨mem_keys T x, a, ?_, haF⟩
   refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
   rw [← mask_comp hTS a, (Finset.mem_filter.mp ha).2]
 
@@ -337,7 +344,7 @@ theorem fractional_support_gap (w : (ι → α) → ℝ) (m t : ℕ)
   by_cases hf : ∃ x, ¬ IntegralMass (w x)
   · right
     obtain ⟨T, hTc, hfrac⟩ := fractional_projection w t hsmall hf
-    let F := (keys T).filter (fun y => ∃ x ∈ fibre T y, ¬ IntegralMass (w x))
+    let F := fractionalKeys w T
     have hge : ∀ y ∈ keys T,
         m + (if y ∈ F then 1 else 0) ≤ ((support w).filter (fun x => mask T x = y)).card := by
       intro y hy
@@ -345,23 +352,24 @@ theorem fractional_support_gap (w : (ι → α) → ℝ) (m t : ℕ)
       have hm : (∑ x ∈ C, w x) = (m : ℝ) :=
         (support_mass w hn T y).symm.trans (hunif T hTc y hy)
       by_cases hyF : y ∈ F
-      · obtain ⟨x, hx, hxf⟩ := (Finset.mem_filter.mp hyF).2
+      · obtain ⟨x, hx, hxf⟩ := ((mem_fractionalKeys w T y).mp hyF).2
         have hpos : 0 < w x := by
-          by_contra hh
-          have hz : w x = 0 := le_antisymm (le_of_not_gt hh) (hn x)
-          exact hxf ⟨0, by simp [hz]⟩
+          apply lt_of_le_of_ne (hn x)
+          intro he
+          exact hxf ⟨0, by simpa using he.symm⟩
         have hlt : w x < 1 := by
-          by_contra hh
-          have hz : w x = 1 := le_antisymm (hb x) (le_of_not_gt hh)
-          exact hxf ⟨1, by simp [hz]⟩
+          apply lt_of_le_of_ne (hb x)
+          intro he
+          exact hxf ⟨1, by simpa using he⟩
         have hxC : x ∈ C := Finset.mem_filter.mpr
           ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, hpos⟩, (Finset.mem_filter.mp hx).2⟩
         have hs : (∑ x ∈ C, w x) < ∑ _x ∈ C, (1 : ℝ) :=
           Finset.sum_lt_sum (fun x _ => hb x) ⟨x, hxC, hlt⟩
         rw [hm] at hs
         have hmc : m < C.card := by exact_mod_cast (show (m : ℝ) < (C.card : ℝ) by simpa using hs)
-        simp only [hyF, if_true]
-        omega
+        change m + (if y ∈ F then 1 else 0) ≤ C.card
+        rw [if_pos hyF]
+        exact Nat.succ_le_of_lt hmc
       · have hs : (∑ x ∈ C, w x) ≤ ∑ _x ∈ C, (1 : ℝ) :=
           Finset.sum_le_sum (fun x _ => hb x)
         rw [hm] at hs
@@ -374,7 +382,7 @@ theorem fractional_support_gap (w : (ι → α) → ℝ) (m t : ℕ)
       have heq : (keys T).filter (fun y => y ∈ F) = F := by
         ext y
         simp only [Finset.mem_filter]
-        exact ⟨And.right, fun hy => ⟨(Finset.mem_filter.mp hy).1, hy⟩⟩
+        exact ⟨And.right, fun hy => ⟨((mem_fractionalKeys w T y).mp hy).1, hy⟩⟩
       rw [heq]
       simp
     rw [hind, ← hcount T] at hsum
