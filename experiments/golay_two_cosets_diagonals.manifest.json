@@ -1,0 +1,13 @@
+{
+  "id": "two-golay-cosets-diagonal-fourier",
+  "branch": "research/ame-pilot-review",
+  "base_commit": "fff0772722176f28f665ecc00fb7a361d53874e2",
+  "hypothesis": "Uniform five-site diagonals force each coset distribution to be flat because every nonidentity Golay character has low-weight representatives with at least two different phases on the coset offset.",
+  "scope": "Arbitrary nonnegative distributions supported on two complete ternary Golay cosets, allowing zero entries.",
+  "parameters": {"seed": null, "traversal": "lexicographic low-weight vectors", "numpy": "2.3.5"},
+  "budget": {"seconds": 300, "memory_mib": 512},
+  "command": "ulimit -v 524288 && OPENBLAS_NUM_THREADS=1 timeout 300s python experiments/golay_two_cosets_diagonals.py",
+  "script_sha256": "3fbaf199c16a63e6651e5b646f0912aee8422323696b6506d431a8b5eafe3ad5",
+  "geometry_script_sha256": "141b45dca02006d9a152bde0f42bab682656139d1f7d416bf4522f429835cef8",
+  "artifacts": ["experiments/golay_two_cosets_diagonals.output.json", "proofs/two-golay-cosets.md", "results/experiments.jsonl"]
+}
