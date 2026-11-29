@@ -115,6 +115,14 @@
     "progress": "The previous law fails six nonnegativity conditions and six cancellation inequalities. A rational replacement passes all 110 new rows and the earlier exact count model."
   },
   {
+    "id": "R04p-three-site-fourier",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_three_site_fourier.md",
+    "hypothesis": "Test exact joint cubic and quartic Fourier Gram positivity on all three-qutrit complementary label triples.",
+    "progress": "Five exact dual inequalities reject the previous law in the full Gram cone. A replacement satisfies all earlier rows and independently decomposes into positive Gram rays for all 75 triples."
+  },
+  {
     "id": "R04i",
     "priority": 4,
     "status": "review_pending",
