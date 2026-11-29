@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\author{Shubham Ware \and ChatGPT 6.2 (AI contributor)}
+\title{A Conditional Stabilizer Obstruction for Absolutely Maximally Entangled Qutrit States}
+\date{Technical Note CS-02, v1.0\\29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that if an absolutely maximally entangled (AME) state on an odd number of qutrits has a stabilizer ray in the Schmidt space opposite one site, then a stabilizer AME state exists with the same parameters. The proof extracts a Pauli syndrome from a second conditional vector and constructs a three-ray stabilizer purification. Danielsen's classification of self-dual additive codes over $\mathrm{GF}(9)$ excludes such a ray in every one-site Schmidt space of a hypothetical AME(11,3) state. A covering consequence for five-uniform ten-qutrit stabilizer states follows. The result is analytical, not yet formally verified in Lean, and leaves the unrestricted existence question open.
+\end{abstract}
+\noindent\textbf{Keywords:} absolutely maximally entangled states; stabilizer codes; qutrits; Pauli operators; Schmidt spaces.
+
+\section{Preliminaries}
+Let $n=2r+1$, $r\ge1$. An AME($n,3$) state is a normalized vector in $(\mathbb C^3)^{\otimes n}$ whose reduction on any $r$ sites equals $I/3^r$. All smaller reductions are likewise maximally mixed. With $\omega=e^{2\pi i/3}$, define $X|j\rangle=|j+1\rangle$ and $Z|j\rangle=\omega^j|j\rangle$, with $j\in\mathbb F_3$. A Pauli is a tensor product of powers of $X,Z$ up to scalar phase. Its weight counts nonidentity local labels.
+
+A pure stabilizer state on $2r$ sites has a maximal isotropic Pauli label space $L$ of dimension $2r$ over $\mathbb F_3$. Its common eigenbasis is indexed by characters of $L$, with the reference state labeled zero. A Pauli $E$ shifts labels by its commutation syndrome $s(E)\in L^*$. The nondegenerate symplectic pairing ensures all syndromes occur, and $s(E)=0$ precisely for labels in $L$; see \cite{gottesman,chen}.
+
+\section{Structural reduction}
+\begin{theorem}[Conditional stabilizer reduction]
+If an AME($2r+1,3$) state has a stabilizer ray in its Schmidt space opposite one site, then a stabilizer AME($2r+1,3$) state exists.
+\end{theorem}
+\begin{proof}
+The distinguished qutrit $R$ has marginal $I/3$. Choose its basis so that
+\begin{equation}
+ |\psi\rangle=\frac1{\sqrt3}(|0\rangle G+|1\rangle U+|2\rangle V),
+\end{equation}
+where $G,U,V$ are orthonormal and $G$ is a stabilizer state. This is possible for any ray in the Schmidt space because all Schmidt coefficients are equal. The $r$-site reductions containing $R$ imply that each branch is $(r-1)$-uniform and
+\begin{equation}
+ \langle U|E|G\rangle=\langle V|E|G\rangle=0
+ \qquad(\operatorname{wt}(E)\le r-1).
+\end{equation}
+The diagonal conditional blocks of these reductions are maximally mixed; their off-diagonal blocks vanish.
+
+Expand $U$ in the stabilizer eigenbasis and choose any label $b$ of nonzero coefficient. The ray $EG$ has label $s(E)$, so no weight-at-most-$(r-1)$ Pauli has syndrome $b$. Taking inverses excludes $-b$ as well. In particular $b\ne0$.
+
+Let $P$ be any nonidentity label in $L$ of weight at most $r$, phased so $PG=G$. The eigenvalue-one projector is $Q_P=(I+P+P^2)/3$. The marginal on the other $2r$ sites is
+\[
+ \rho=\tfrac13(|G\rangle\langle G|+|U\rangle\langle U|+|V\rangle\langle V|).
+\]
+Since $P,P^2$ are traceless on their support, maximal mixing yields $\operatorname{Tr}(\rho Q_P)=1/3$. The $G$ term already contributes $1/3$. Positivity gives $Q_PU=Q_PV=0$. Thus the character exponent $b(P)$ is nonzero for every such $P$, using the same chosen label $b$.
+
+Choose a Pauli $T$ with syndrome $b$ and phase $T^3=I$. Define
+\begin{equation}
+ |\Phi\rangle=\frac1{\sqrt3}\sum_{j\in\mathbb F_3}|j\rangle T^jG.
+\end{equation}
+The target rays have labels $0,b,-b$. The $2r-1$ independent generators of $\ker b\subset L$, phased to fix $G$, fix $\Phi$. So do $X_R\otimes T$ and $Z_R^{-1}\otimes P_0$, where $P_0\in L$ is phased to fix $G$ and satisfies $b(P_0)=1$. These last two have independent labels on $R$, so the $2r+1$ generators are independent. Hence $\Phi$ is a pure stabilizer state.
+
+For an $r$-site cut containing $R$, the diagonal conditional blocks are maximally mixed because $G$ is $(r-1)$-uniform and $T$ is a product Pauli. An off-diagonal matrix element of any Pauli $E$ on the other $r-1$ sites between distinct labels $jb,kb$ can be nonzero only when $s(E)=(k-j)b$. Both possible nonzero differences have been excluded. Thus all off-diagonal blocks vanish.
+
+For an $r$-site cut not containing $R$, test any nonidentity Pauli $P$ on the cut. A label outside $L$ has zero expectation on all three eigenbasis rays. For a label in $L$, the three eigenvalues differ by the factors $1,\omega^{b(P)},\omega^{2b(P)}$ whose sum is zero. Every nonidentity Pauli expectation vanishes, and Pauli operators span the local matrix algebra. Hence these reductions are maximally mixed as well. The state $\Phi$ is AME, completing the proof.
+\end{proof}
+
+\section{Eleven-qutrit consequences}
+\begin{corollary}
+For a hypothetical AME(11,3), every one-site conditional Schmidt space contains no stabilizer ray, including no product-local-unitary image of one.
+\end{corollary}
+\begin{proof}
+Theorem 1 with $r=5$ would produce a stabilizer AME(11,3). Its stabilizer label space would yield a trace-Hermitian self-dual additive code over $\mathrm{GF}(9)$ of length eleven, size $3^{11}$ and minimum distance at least six, since every nonidentity Pauli of weight at most five must have zero expectation. Danielsen's classification \cite[Sec.~VI]{danielsen} excludes distance six and the Singleton bound excludes larger distance. This is a contradiction. Product local unitaries preserve all AME marginal conditions, which proves the extension.
+\end{proof}
+\begin{corollary}[Pauli covering]
+For every five-uniform ten-qutrit stabilizer state $G$, the vectors $EG$ for Paulis with $\operatorname{wt}(E)\le4$ span the full ten-qutrit Hilbert space.
+\end{corollary}
+\begin{proof}
+Otherwise a nonzero syndrome $b$ is missing, and so is $-b$. Five-uniformity excludes any nonidentity stabilizer label of weight at most five, so the condition on $b(P)$ in the proof of Theorem 1 is vacuous. The same three-ray construction gives a stabilizer AME(11,3), again contradicting \cite{danielsen}.
+\end{proof}
+
+\section{Discussion and limitations}
+The reduction assumes no global stabilizer symmetry and imposes no ansatz on the other conditional vectors. It uses standard stabilizer and codeword-stabilized machinery \cite{gottesman,chen}; the connection between entangled subspaces and quantum error correction is treated in \cite{huber}. Novelty of the precise one-ray implication remains to be established by independent literature review. The eleven-site application depends on the external classification \cite{danielsen}. The proof is analytical and not yet Lean-verified or independently peer reviewed. An arbitrary AME(11,3) state could have Schmidt spaces without stabilizer rays, so no unrestricted nonexistence conclusion follows.
+
+\paragraph{Contribution disclosure.} Shubham Ware is credited as the human project author; ChatGPT 6.2 is credited for AI-assisted mathematical development, proof drafting and exposition, not as an accountable academic author. No institutional affiliation is asserted. This is a public technical manuscript, not a peer-reviewed journal publication. The \href{https://github.com/wareshubham/AME-11-3/blob/main/proofs/conditional-stabilizer.md}{original research proof} is preserved in the project repository.
+
+\begin{thebibliography}{9}
+\bibitem{gottesman} D. Gottesman, \emph{Stabilizer Codes and Quantum Error Correction}, PhD thesis, Caltech (1997). \href{https://arxiv.org/abs/quant-ph/9705052}{arXiv:quant-ph/9705052}.
+\bibitem{chen} X. Chen, B. Zeng and I. L. Chuang, Nonbinary codeword-stabilized quantum codes, \emph{Phys. Rev. A} 78, 062315 (2008). \href{https://doi.org/10.1103/PhysRevA.78.062315}{doi:10.1103/PhysRevA.78.062315}.
+\bibitem{danielsen} L. E. Danielsen, On the classification of Hermitian self-dual additive codes over GF(9), \emph{IEEE Trans. Inf. Theory} (2012). \href{https://arxiv.org/abs/1106.2428}{arXiv:1106.2428}, Sec.~VI.
+\bibitem{huber} F. Huber and M. Grassl, Quantum codes of maximal distance and highly entangled subspaces, \emph{Quantum} 4, 284 (2020). \href{https://doi.org/10.22331/q-2020-06-18-284}{doi:10.22331/q-2020-06-18-284}.
+\end{thebibliography}
+\end{document}
