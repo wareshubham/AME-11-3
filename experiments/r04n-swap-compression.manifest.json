@@ -1,0 +1,33 @@
+{
+  "id": "R04n-swap-compression",
+  "branch": "research/ame-swap-compression",
+  "base_commit": "74f31a215c91d2fcd8e139b76d06f13532a95720",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "The fixed three-copy witness admits an exact nine-label law respecting swap-cylinder spectral caps and the one-qutrit compression identities.",
+  "scope": "Audit the previous exact law. Run a single bounded re-fit for the same witness and require exact arithmetic for a mathematical decision.",
+  "parameters": {
+    "seed": null,
+    "scipy": "1.17.0",
+    "python_flint": "0.8.0",
+    "blas_threads": 1,
+    "solver": "HiGHS interior point",
+    "primal_seconds": 155
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 3072
+  },
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python -B experiments/three_copy_swap_compression.py certificates/three_copy_factorized_ppt_extension.json experiments/r04m-high-trivial.output.json --seconds 155 --output experiments/r04n-swap-compression.output.json",
+  "sha256": {
+    "experiments/three_copy_swap_compression.py": "0c85a8c1775cb0b25ce32e9e1e6b37f749e7d739c56be566cc8c64ef3aa417c0",
+    "experiments/three_copy_high_trivial.py": "9bb21ebb237e4404037cf05cee36535813cacaa75c3c306c3b58676b287b77dd",
+    "experiments/three_copy_fine_budget.py": "f321ea57d98ce00987502be0f775c4860c76a861bbf9fe726f10fd2a62d2bce2",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+    "experiments/r04m-high-trivial.output.json": "a899817522c26ea65aecbd624901fe01f1cb4a537aa287f5eef98ba7b8473176"
+  },
+  "artifacts": [
+    "experiments/r04n-swap-compression.output.json",
+    "proofs/three_copy_swap_compression.md",
+    "results/experiments.jsonl"
+  ]
+}
