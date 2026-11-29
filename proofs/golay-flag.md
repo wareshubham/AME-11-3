@@ -29,7 +29,7 @@ Thus \(M(y)\) depends on at most one of \(\lambda(y)\) and \(\mu(y)\). It cannot
 
 A unitary at site \(i\) sends that basis to the computational basis. It preserves every AME marginal, and the transformed state has exactly one nonzero amplitude above each \(y\in P\). Its support has size 729, contrary to the [arbitrary-phase 729-term exclusion](golay_phases.md) based on Golay uniqueness. This completes the proof.
 
-The weight-two short representative is outside this argument. Splitting off both affected sites gives a joint local system, and a unitary on that pair need not preserve the five-site marginals that split it. Unrestricted AME(11,3) remains open.
+The separate weight-two argument uses only five-site cuts that keep the affected pair together. Unrestricted AME(11,3) remains open. [Two-site proof](golay-pair.md)
 
 Reproduce both character calculations from the repository root.
 

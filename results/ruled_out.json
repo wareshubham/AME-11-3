@@ -75,5 +75,13 @@
     "proof": "proofs/golay-flag.md",
     "certificate": "experiments/golay-flag-characters.output.json",
     "status": "review_pending"
+  },
+  {
+    "id": "R06-golay-pair",
+    "family": "States supported within at most three ternary Golay cosets in a product basis, and images of single-coset-supported states under an arbitrary unitary on a single pair of sites",
+    "assumptions": "Eleven qutrits with arbitrary complex amplitudes. The remaining weight-two collinear case reduces to the exact nonsplitting phase screen, using the earlier results for the other coset configurations.",
+    "proof": "proofs/golay-pair.md",
+    "certificate": "experiments/golay-pair-phase-image.output.json",
+    "status": "review_pending"
   }
 ]

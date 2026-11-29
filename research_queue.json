@@ -134,5 +134,13 @@
     "path": "proofs/golay-flag.md",
     "hypothesis": "Determine whether rank-one conditional projectors can satisfy AME on a one-site Golay line extension.",
     "progress": "The two missing Fourier character pairs yield an additive two-index family. Rank-one rigidity and one-site uniformity reduce it by a local unitary to the excluded 729-term case."
+  },
+  {
+    "id": "R06-golay-pair",
+    "priority": 6,
+    "status": "review_pending",
+    "path": "proofs/golay-pair.md",
+    "hypothesis": "Determine whether the nonsplitting marginal equations exclude weight-two Golay line extensions.",
+    "progress": "A pair unitary reduces a putative candidate to phased Golay support. The full 13-dimensional mixed-difference image has no solution on the 30 retained interacting cuts, covering all 55 pairs by an exact site symmetry check."
   }
 ]

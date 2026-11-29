@@ -1,0 +1,18 @@
+{
+  "checked_assignments": 1594323,
+  "constraints_applied": 64,
+  "constraints_up_to_sign": 90,
+  "image_rank": 13,
+  "nonsplitting_cuts_exclude_all_phases": true,
+  "pair_orbit_size": 55,
+  "rational_rank": 700,
+  "representative_pair": [
+    1,
+    2
+  ],
+  "retained_cuts": 30,
+  "sample_kernel_satisfies_all_homogeneous_rows": true,
+  "sample_mod_three_rank": 687,
+  "sample_valuation_one": 13,
+  "survivors": 0
+}
