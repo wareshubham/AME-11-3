@@ -46,4 +46,4 @@ Run from the repository root:
 python experiments/three_copy_ppt_blocks.py certificates/three_copy_ppt_product_extension.json --verify certificates/three_copy_ppt_negative_minor.json
 ```
 
-This test concerns one extension. The full local block representation can also be used to impose semidefinite constraints in a search for other extensions. General three-copy PPT feasibility and unrestricted AME(11,3) existence remain open.
+This test concerns one extension. The full local block representation can also be used to impose semidefinite constraints in a search for other extensions. A [different rational extension](three_copy_factorized_sdp.md) passes the full test. Unrestricted AME(11,3) existence remains open.

@@ -26,4 +26,4 @@ Run from the repository root. NumPy is required for the verifier. SciPy and SymP
 python experiments/three_copy_ppt_pricing.py --verify certificates/three_copy_ppt_product_extension.json
 ```
 
-This certificate establishes feasibility of the product-test relaxation even though the one- and two-orbit cone is infeasible. Full PPT additionally tests vectors that need not factor over sites. An [exact negative principal minor](three_copy_ppt_blocks.md) shows that this witness fails full PPT. General PPT feasibility and AME(11,3) existence remain open.
+This certificate establishes feasibility of the product-test relaxation even though the one- and two-orbit cone is infeasible. Full PPT additionally tests vectors that need not factor over sites. An [exact negative principal minor](three_copy_ppt_blocks.md) shows that this witness fails full PPT. The [factorized SDP](three_copy_factorized_sdp.md) later produced a different witness that passes full PPT. AME(11,3) existence remains open.

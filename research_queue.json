@@ -79,9 +79,16 @@
   {
     "id": "R04h",
     "priority": 4,
-    "status": "open",
-    "path": "research/weight_enumerators",
+    "status": "review_pending",
+    "path": "proofs/three_copy_factorized_sdp.md",
     "hypothesis": "Test full three-copy PPT feasibility on the 24-dimensional affine space satisfying the exact copy-factorization equations."
+  },
+  {
+    "id": "R05a",
+    "priority": 5,
+    "status": "open",
+    "path": "research/non_stabilizer",
+    "hypothesis": "Audit ten-qutrit distance-five quantum codes and test whether purifying a rank-three code projector can give AME(11,3)."
   },
   {
     "id": "R05",

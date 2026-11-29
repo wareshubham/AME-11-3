@@ -26,7 +26,7 @@ The earlier explicit positive extension gives the expected check of these formul
 
 Clarabel returned `AlmostSolved` from the 93-dimensional marginal affine space, with scaled cone margin about −5.7e−9 after scaling by the Haar three-copy moment. The proposed-face retry inferred simple rational null vectors and reduced the affine dimension to 35. It still returned `AlmostSolved`, with scaled margin about −9.8e−9. Rounded candidates satisfied the affine equalities exactly but failed PSD in the verifier. The suggested kernel constraints are search restrictions until justified independently. Neither the numerical margins nor the failed recoveries certify infeasibility.
 
-The initial attempt used less suitable scaling and also failed exact recovery. During the common-kernel retry a block-shape error was corrected and the search was rerun. The [experiment log](../results/experiments.jsonl) retains those outcomes. No full PPT certificate was produced.
+The initial attempt used less suitable scaling and also failed exact recovery. During the common-kernel retry a block-shape error was corrected and the search was rerun. The [experiment log](../results/experiments.jsonl) retains those outcomes. These attempts produced no full PPT certificate. The [factorized SDP](three_copy_factorized_sdp.md) later recovered an exact witness.
 
 ## Reproduction
 

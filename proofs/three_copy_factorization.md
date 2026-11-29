@@ -57,7 +57,7 @@ Multiplying by \(4D24^6\) makes the left coefficients integers and leaves exact 
 
 There are 252 retained count patterns and seven outside swap weights, giving 1,764 equations in the 151 signed variables. Sparse rational elimination gives rank 127. An independent rational RREF reproduces that rank and consistency. Exact substitution also verifies that the saved particular solution satisfies the earlier marginal equations. The solution fails 166 of the 303 original or transposed PSD blocks, so its consistency does not give a PPT extension.
 
-As a separate exact diagnostic, 30 block diagonals vanish identically on the strengthened affine space. Their off-diagonal rows already vanish there. No block diagonal is a fixed negative constant. This diagnostic does not establish semidefinite feasibility. The next test adds the new affine constraints to the full PSD model.
+As a separate exact diagnostic, 30 block diagonals vanish identically on the strengthened affine space. Their off-diagonal rows already vanish there. No block diagonal is a fixed negative constant. This diagnostic does not establish semidefinite feasibility. The [factorized SDP](three_copy_factorized_sdp.md) adds the new affine constraints to the full model and gives an exact PPT witness.
 
 Run from the repository root:
 ```sh
