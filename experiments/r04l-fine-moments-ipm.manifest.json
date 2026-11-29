@@ -1,0 +1,13 @@
+{
+  "id": "R04l-full-nine-label-moments-interior-retry",
+  "branch": "research/ame-fine-moments",
+  "base_commit": "b841bcab95bb2ce38c244eb36f10f08bcb3e76cc",
+  "hypothesis": "An interior-point solver can identify a recoverable rational certificate for the full fine-label test after the bounded dual-simplex timeout.",
+  "scope": "The identical fixed-witness LP and rational verification, with the earlier nonconclusive solver output retained.",
+  "parameters": {"seed": null, "scipy": "1.17.0", "python_flint": "0.8.0", "solver": "HiGHS interior point", "primal_seconds": 155, "blas_threads": 1},
+  "budget": {"seconds": 300, "memory_mib": 3072},
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python -B experiments/three_copy_fine_budget.py certificates/three_copy_factorized_ppt_extension.json --method highs-ipm --seconds 155 --output experiments/r04l-fine-moments-ipm.output.json",
+  "script_sha256": "f321ea57d98ce00987502be0f775c4860c76a861bbf9fe726f10fd2a62d2bce2",
+  "witness_sha256": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+  "artifacts": ["experiments/r04l-fine-moments-ipm.output.json", "proofs/three_copy_fine_budget.md", "results/experiments.jsonl"]
+}

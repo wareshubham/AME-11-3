@@ -150,13 +150,17 @@ def verify_dual(certificate, data):
     return {"status": "exact_infeasible_for_archived_witness", "separator_value": str(value)}
 
 
-def search(data, seconds):
+def search(data, seconds, method):
     import numpy as np
     from scipy.linalg import qr
     from scipy.optimize import linprog
     from scipy.sparse import csc_matrix, diags
 
     cells, _, shapes, column, targets, residual = data
+    negative = next((i for i, value in enumerate(residual) if value < 0), None)
+    if negative is not None:
+        certificate = {"type": "separator", "multipliers": [str(int(i == negative)) for i in range(len(residual))]}
+        return certificate, verify_dual(certificate, data)
     indices, values, indptr = array("i"), array("i"), array("i", [0])
     for count in cells:
         for i, a in column(count):
@@ -170,10 +174,10 @@ def search(data, seconds):
     matrix = (diags(inverse) @ raw @ diags(masses)).tocsc()
     rhs = np.asarray(residual, dtype=float) * inverse
     result = linprog(np.zeros(len(cells)), A_eq=matrix, b_eq=rhs,
-                     bounds=(0, None), method="highs-ds",
+                     bounds=(0, None), method=method,
                      options={"time_limit": seconds, "primal_feasibility_tolerance": 1e-9,
                               "dual_feasibility_tolerance": 1e-9})
-    status = {"solver_status": int(result.status), "solver_message": result.message,
+    status = {"solver_method": method, "solver_status": int(result.status), "solver_message": result.message,
               "solver_iterations": int(result.nit), "matrix_nonzeros": int(matrix.nnz)}
     print(json.dumps(status, sort_keys=True), flush=True)
     if result.success:
@@ -214,7 +218,10 @@ def main():
     action.add_argument("--output", type=Path)
     action.add_argument("--verify", type=Path)
     parser.add_argument("--seconds", type=float, default=145)
+    parser.add_argument("--method", choices=("highs-ds", "highs-ipm"), default="highs-ds")
     args = parser.parse_args()
+    if args.seconds <= 0:
+        parser.error("--seconds must be positive")
     data = model(args.witness)
     cells, lower, shapes, _, targets, _ = data
     summary = {"free_cells": len(cells), "positive_swap_shapes": len(shapes),
@@ -234,7 +241,7 @@ def main():
         print(json.dumps({**summary, **verified, "verified": True}, sort_keys=True))
         return
     print(json.dumps(summary, sort_keys=True), flush=True)
-    certificate, report = search(data, args.seconds)
+    certificate, report = search(data, args.seconds, args.method)
     summary.update(status="inconclusive", **{key: value for key, value in report.items() if key != "status"})
     if certificate is not None:
         summary["status"] = report["status"]
