@@ -107,6 +107,14 @@
     "progress": "The prior law violates eleven upper bounds and one complementary-word equation. A replacement rational basis passes all 323 intervals, 11 structural zeros and three complementary-word equations along with the earlier count constraints."
   },
   {
+    "id": "R04o-two-site-fourier",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_two_site_fourier.md",
+    "hypothesis": "Test the two-qutrit complementary Fourier energy and partial-trace inequalities on the archived three-copy witness.",
+    "progress": "The previous law fails six nonnegativity conditions and six cancellation inequalities. A rational replacement passes all 110 new rows and the earlier exact count model."
+  },
+  {
     "id": "R04i",
     "priority": 4,
     "status": "review_pending",
