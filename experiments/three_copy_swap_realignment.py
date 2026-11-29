@@ -93,7 +93,8 @@ def refine(source, masses, coarse_alphas):
         by_swaps[swaps] += requirement * multiplicity
         swap_cap[swaps] = cap
         if not s:
-            if simple_budget != requirement:
+            ss, aa, _, _ = swaps
+            if cap / (6**ss * 3**aa) != requirement:
                 raise ValueError("The all-trivial block differs from its fixed swap budget")
             trivial_checks += 1
         if requirement > simple_budget:
