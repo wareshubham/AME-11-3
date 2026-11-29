@@ -106,6 +106,14 @@
     "progress": "Proved a 32-zero necessary condition and a rational subsystem purity gap. An exact signed Fourier certificate excludes the tensor lift's fixed zero pattern. General Lagrangian zero covers remain open."
   },
   {
+    "id": "R05d-logical-ternary-phase-orbits",
+    "priority": 5,
+    "status": "review_pending",
+    "path": "proofs/three_logical_ternary_phases.md",
+    "hypothesis": "Test whether every equimagnitude full-support pure three-qutrit input with ternary phases has a complete Weyl Lagrangian.",
+    "progress": "All 3^17 quadratic phase classes belong to 833 affine orbits with exact graph witnesses. Every covered Clifford encoding has normalized worst five-site defect at least 2/81."
+  },
+  {
     "id": "R05",
     "priority": 5,
     "status": "open",

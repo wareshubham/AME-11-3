@@ -35,5 +35,13 @@
     "proof": "proofs/two_logical_qutrits_joint_caps.md",
     "status": "review_pending",
     "certificate": "certificates/weyl_joint_cap_infeasible.json.gz"
+  },
+  {
+    "id": "R05d-logical-ternary-phase-orbits",
+    "family": "Eleven-qutrit Clifford encodings of full-support equal-magnitude three-qutrit inputs with ternary relative phases and eight stabilizer ancillas, including physical local-unitary equivalents",
+    "assumptions": "Exact ternary relative phases on all 27 input words and the published distance-six exclusion for length-eleven trace-Hermitian self-dual additive GF(9) codes.",
+    "proof": "proofs/three_logical_ternary_phases.md",
+    "certificate": "experiments/r05d-logical-ternary-phase-orbits.output.jsonl",
+    "status": "review_pending"
   }
 ]
