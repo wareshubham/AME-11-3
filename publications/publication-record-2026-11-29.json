@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-11-29T20:11:56.740230+00:00",
+  "repository": "wareshubham/AME-11-3",
+  "audited_source_commit": "ba5c319203a77aa8b0c17f4978da9ec5b09563ab",
+  "publication_source_commit": "a8adf883b5c309b80d3edc0e58e8729e87be58bb",
+  "publication_pdf_commit": "7f16ddd13d71970adb8b985fbdcbded69bf9d306",
+  "pdf_workflow": {
+    "run_id": 46304607426,
+    "conclusion": "success"
+  },
+  "problem": "OpenQuantumProblem35.ame_11_3_open",
+  "problem_url": "https://lefttosolve.com/p/OpenQuantumProblem35.ame_11_3_open",
+  "public_notes": [
+    {
+      "id": 484666,
+      "handle": "wareshubham",
+      "at": "2026-11-29T20:10:57.577247+00:00",
+      "report": "FR-03 and CS-02 v1.1",
+      "verified_against_public_board": true
+    },
+    {
+      "id": 484693,
+      "handle": "wareshubham",
+      "at": "2026-11-29T20:11:07.051176+00:00",
+      "report": "BR-04",
+      "verified_against_public_board": true
+    }
+  ],
+  "verification_url": "https://lefttosolve.com/api/desk/board?problem=OpenQuantumProblem35.ame_11_3_open&since=159807",
+  "lease_released": true,
+  "release_reason": "other",
+  "scope": "Public partial-results notes only. No full-solution submission or claim that AME(11,3) is resolved."
+}
