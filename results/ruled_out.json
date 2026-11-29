@@ -35,5 +35,13 @@
     "proof": "proofs/two_logical_qutrits_joint_caps.md",
     "status": "review_pending",
     "certificate": "certificates/weyl_joint_cap_infeasible.json.gz"
+  },
+  {
+    "id": "R04t-tripartition-saturation",
+    "family": "Pure AME(11,3) states attaining the site-averaged one-five-five Fourier-energy endpoint, or having product-diagonal six-site marginals on every six-subset",
+    "assumptions": "Eleven qutrits, pure state, all five-site marginals maximally mixed, and the published distance-six exclusion for length-eleven trace-Hermitian self-dual additive GF(9) codes.",
+    "proof": "proofs/three_copy_tripartition_saturation.md",
+    "certificate": "experiments/r04t-tripartition-saturation.output.json",
+    "status": "review_pending"
   }
 ]

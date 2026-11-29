@@ -147,6 +147,14 @@
     "progress": "The archived law passes the exact relation across orders six through ten and all twelve shared intervals. Each of the four inferred energies saturates its universal cap."
   },
   {
+    "id": "R04t-tripartition-saturation",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_tripartition_saturation.md",
+    "hypothesis": "Determine whether a pure AME(11,3) state can saturate the one-five-five Fourier-energy endpoint.",
+    "progress": "Saturation makes all six-site marginals product diagonal and forces a rank-eleven local Pauli stabilizer. The published distance bound excludes the endpoint and the archived law that attains it."
+  },
+  {
     "id": "R04i",
     "priority": 4,
     "status": "review_pending",

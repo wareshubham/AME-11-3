@@ -1,0 +1,18 @@
+{
+  "archived_1_5_5_energy": "1/177147",
+  "archived_law_sha256": "d8295c71eb88d1e43aecf19b2da30a7cf0050ac931a9a1a3f4ad0b09b9bda177",
+  "archived_order_ten_energy": "4184/6561",
+  "control_cycle_saturated_channels": 30,
+  "control_cycle_shortening_sets": 16,
+  "forced_shortening_dimensions": {
+    "10": 9,
+    "11": 11,
+    "6": 1,
+    "7": 3,
+    "8": 5,
+    "9": 7
+  },
+  "status": "exact_controls_passed",
+  "ternary_latin_squares": 12,
+  "witness_sha256": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a"
+}
