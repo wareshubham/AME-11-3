@@ -86,9 +86,16 @@
   {
     "id": "R05a",
     "priority": 5,
+    "status": "review_pending",
+    "path": "proofs/codeword_stabilized_purification.md",
+    "hypothesis": "Exclude purifications of ten-qutrit rank-three projectors diagonal in a Pauli stabilizer eigenbasis."
+  },
+  {
+    "id": "R05b",
+    "priority": 5,
     "status": "open",
     "path": "research/non_stabilizer",
-    "hypothesis": "Audit ten-qutrit distance-five quantum codes and test whether purifying a rank-three code projector can give AME(11,3)."
+    "hypothesis": "Investigate whether every pure two-qutrit state has a commuting Weyl plane on which all four projective expectations are nonzero, as an obstruction to two-logical-qutrit Clifford encodings."
   },
   {
     "id": "R05",

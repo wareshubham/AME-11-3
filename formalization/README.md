@@ -18,4 +18,6 @@ A source build with `lake build` is also possible when the mathlib cache is unav
 - `no_ame_nonnegative_up_to_phase` excludes nonnegative amplitudes up to a common phase.
 - `flat_five_cut_iff` characterizes a five-site marginal by the three-term phase equations for an affine-closed support with three entries per row. `no_ame_real_boundary_of_uniqueness` excludes real amplitudes at 729 given Golay uniqueness and affine closure of the reference code.
 
+- `Ame11_3.CodewordStabilized` checks the ternary affine-line replacement of three eigencharacter labels. The [purification obstruction](../proofs/codeword_stabilized_purification.md) connects those label conditions to Pauli compressions.
+
 The classical Golay uniqueness and stabilizer classification are external results. The [Golay phase exclusion](../proofs/golay_phases.md) uses an exact integer certificate and an argument about the component group that remain outside the Lean project. The unrestricted AME(11,3) existence question remains open.

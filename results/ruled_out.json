@@ -20,5 +20,12 @@
     "proof": "proofs/golay_phases.md",
     "certificate": "certificates/golay_phase_rank.json",
     "status": "review_pending"
+  },
+  {
+    "id": "R05a",
+    "family": "Purifications of rank-three ten-qutrit projectors diagonal in a maximal commuting Pauli eigenbasis, including local-unitary equivalents",
+    "assumptions": "Eleven qutrits, all five-site marginals maximally mixed, and the published exclusion of AME(11,3) stabilizer states",
+    "proof": "proofs/codeword_stabilized_purification.md",
+    "status": "review_pending"
   }
 ]
