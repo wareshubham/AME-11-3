@@ -118,5 +118,13 @@
     "status": "open",
     "path": "research/non_stabilizer",
     "hypothesis": "Explore nonquadratic phases and non-stabilizer tensor constructions."
+  },
+  {
+    "id": "R06-golay-short-shifts",
+    "priority": 6,
+    "status": "review_pending",
+    "path": "proofs/golay-short-shifts.md",
+    "hypothesis": "Check whether short physical Weyl shifts give a complete Fourier screen on the Golay code.",
+    "progress": "All 66 short-shift supports cover all 729 Golay characters. This excludes three noncollinear Golay cosets and support equal to four whole cosets. Collinear line extensions have 12 or 18 uncovered frequencies."
   }
 ]

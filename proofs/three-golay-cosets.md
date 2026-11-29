@@ -18,4 +18,4 @@ After labeling matching row and column classes by the same quotient, the three o
 
 For a coset of mass \(p_j\), the squared Frobenius norm of a block in the flattening scaled by \(\sqrt{243}\) is \(3p_j\). It is the positive rank of the block. Three positive integer ranks with sum three must each be one. Thus each coset has mass \(1/3\), all 2,187 coefficients have the same magnitude, and each monochromatic block on the selected cut factors as a rank-one matrix.
 
-The result is a necessary condition. Compatibility of the rank-one phases from different cuts and the collinear three-coset family remain open.
+These are necessary conditions. A separate short-shift argument excludes the noncollinear three-coset family for arbitrary phases. The collinear family remains open. [Short-shift Fourier obstruction](golay-short-shifts.md)
