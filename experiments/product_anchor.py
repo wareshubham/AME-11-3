@@ -290,6 +290,59 @@ def substitute(form, affine):
     return constant, coefficients
 
 
+def triangular_positions(size):
+    for col in range(size):
+        for row in range(col + 1):
+            yield row, col
+
+
+def reduce_face(width, rows, blocks):
+    """A zero diagonal in a PSD matrix forces every entry in its row to vanish."""
+    effective_rows = list(rows)
+    while True:
+        affine, contradiction = eliminate(width, effective_rows)
+        if affine is None:
+            return effective_rows, None, contradiction
+        new_rows = []
+        for _, size, entries in blocks:
+            transformed = [substitute(form, affine) for form in entries]
+            zeros = {
+                row for (row, col), (value, form) in zip(triangular_positions(size), transformed)
+                if row == col and not value and not form
+            }
+            for (row, col), original, (value, form) in zip(
+                triangular_positions(size), entries, transformed,
+            ):
+                if row != col and (row in zeros or col in zeros) and (value or form):
+                    new_rows.append((original, Fraction()))
+        if not new_rows:
+            return effective_rows, affine, None
+        # Distinct blocks can force the same equation.
+        distinct = {tuple(sorted(form.items())) for form, _ in new_rows}
+        effective_rows.extend((dict(form), Fraction()) for form in sorted(distinct))
+
+
+def common_kernel_complement(size, affine_entries):
+    """Choose coordinate vectors complementary to the exact joint kernel."""
+    stacked = defaultdict(dict)
+    for (row, col), (value, coefficients) in zip(triangular_positions(size), affine_entries):
+        for variable, coefficient in [(-1, value), *coefficients.items()]:
+            if coefficient:
+                stacked[variable, row][col] = coefficient
+                stacked[variable, col][row] = coefficient
+    pivots = {}
+    for row in stacked.values():
+        remaining = dict(row)
+        while remaining:
+            j = min(remaining)
+            factor = remaining[j]
+            if j not in pivots:
+                pivots[j] = {k: v / factor for k, v in remaining.items()}
+                break
+            subtract_multiple(remaining, pivots[j], factor)
+    return sorted(pivots)
+
+
 def solve_psd(width, rows, blocks, affine, seconds):
     import clarabel
     import numpy as np
@@ -303,31 +356,51 @@ def solve_psd(width, rows, blocks, affine, seconds):
         return status, vector if status["verified"] else None
     scale = 9 ** 11
     cones, rhs, ii, jj, data = [], [], [], [], []
-    for _, size, entries in blocks:
-        cones.append(clarabel.PSDTriangleConeT(size))
-        values = iter(entries)
-        for col in range(size):
-            for row in range(col + 1):
-                constant, form = substitute(next(values), affine)
-                svec = 1 if col == row else 2 ** 0.5
-                rhs.append(float(constant * scale) * svec)
-                for j, value in form.items():
-                    ii.append(len(rhs) - 1)
-                    jj.append(free_index[j])
-                    data.append(-float(value) * svec)
-    count = len(free)
+    retained = []
+    for name, size, entries in blocks:
+        transformed = [substitute(form, affine) for form in entries]
+        complement = common_kernel_complement(size, transformed)
+        if not complement:
+            continue
+        retained.append(len(complement))
+        cones.append(clarabel.PSDTriangleConeT(len(complement)))
+        residual = size - 1
+        singlets = name[-1]
+        norms = [2 ** singlets * comb(residual, i) for i in range(size)]
+        allowed = set(complement)
+        for (row, col), (constant, form) in zip(triangular_positions(size), transformed):
+            if row not in allowed or col not in allowed:
+                continue
+            entry = len(rhs)
+            svec = (1 if col == row else 2 ** 0.5) / (norms[row] * norms[col]) ** 0.5
+            rhs.append(float(constant * scale) * svec)
+            for j, value in form.items():
+                ii.append(entry)
+                jj.append(free_index[j])
+                data.append(-float(value) * svec)
+            if row == col:
+                ii.append(entry)
+                jj.append(len(free))
+                data.append(1.0)
+    count = len(free) + 1
     matrix = csc_matrix((data, (ii, jj)), shape=(len(rhs), count))
     settings = clarabel.DefaultSettings()
     settings.verbose = False
     settings.time_limit = seconds
     settings.max_iter = 150
-    solver = clarabel.DefaultSolver(csc_matrix((count, count)), np.zeros(count),
+    objective = np.r_[np.zeros(len(free)), -1.0]
+    solver = clarabel.DefaultSolver(csc_matrix((count, count)), objective,
                                     matrix, np.asarray(rhs), cones, settings)
     solution = solver.solve()
-    status = {"verified": False, "solver_status": str(solution.status), "iterations": solution.iterations}
+    status = {"verified": False, "solver_status": str(solution.status), "iterations": solution.iterations,
+              "compressed_blocks": len(retained), "largest_compressed_block": max(retained),
+              "removed_kernel_dimensions": sum(size for _, size, _ in blocks) - sum(retained)}
     if str(solution.status) not in {"Solved", "AlmostSolved"}:
         return status, None
-    for bound in (100, 10000, 1000000, 100000000):
+    status["scaled_margin"] = solution.x[-1]
+    if solution.x[-1] < -1e-10:
+        return status, None
+    for bound in (100, 10000, 1000000, 100000000, 10000000000, 1000000000000):
         point = {j: Fraction(solution.x[i] / scale).limit_denominator(bound)
                  for i, j in enumerate(free)}
         vector = [constant + sum(value * point[j] for j, value in row.items())
@@ -342,9 +415,10 @@ def endpoint(seconds):
     reps, rows, blocks = endpoint_model()
     summary = {"variables": len(reps), "equations": len(rows), "psd_blocks": len(blocks),
                "largest_block": max(size for _, size, _ in blocks)}
-    affine, contradiction = eliminate(len(reps), rows)
+    effective_rows, affine, contradiction = reduce_face(len(reps), rows, blocks)
+    summary["facial_equations"] = len(effective_rows) - len(rows)
     if contradiction is not None:
-        if not check_inconsistent_equations(rows, contradiction):
+        if not check_inconsistent_equations(effective_rows, contradiction):
             raise ValueError("Invalid affine inconsistency certificate")
         cert = {"type": "equations", "multipliers": {str(i): str(v) for i, v in contradiction.items()}}
         return {**summary, "status": "proven_infeasible", "certificate": cert}
@@ -370,10 +444,11 @@ def main():
         reps, rows, blocks = endpoint_model()
         certificate = json.loads(args.verify.read_text())["endpoint"]["certificate"]
         if certificate["type"] == "equations":
-            if any(not 0 <= int(i) < len(rows) for i in certificate["multipliers"]):
+            effective_rows, _, _ = reduce_face(len(reps), rows, blocks)
+            if any(not 0 <= int(i) < len(effective_rows) for i in certificate["multipliers"]):
                 raise ValueError("Certificate names an invalid equation")
             verified = check_inconsistent_equations(
-                rows, {int(i): Fraction(v) for i, v in certificate["multipliers"].items()},
+                effective_rows, {int(i): Fraction(v) for i, v in certificate["multipliers"].items()},
             )
         elif certificate["type"] == "weights":
             vector = list(map(Fraction, certificate["weights"]))

@@ -1,0 +1,20 @@
+{
+  "endpoint": {
+    "equations": 3258,
+    "free_variables": 126,
+    "largest_block": 12,
+    "psd_blocks": 389,
+    "solver": {
+      "iterations": 14,
+      "solver_status": "NumericalError",
+      "verified": false
+    },
+    "status": "inconclusive",
+    "variables": 467
+  },
+  "ghz": {
+    "equations": 29,
+    "psd_blocks": 4,
+    "verified": true
+  }
+}
