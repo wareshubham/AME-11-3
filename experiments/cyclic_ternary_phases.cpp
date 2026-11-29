@@ -131,13 +131,12 @@ std::vector<Cut> cuts(int n, bool cyclic) {
 std::vector<Point> shifts(int size) {
     std::vector<Point> result;
     for (int code = 1; code < pow3[size]; ++code) {
-        if (code % 3 == 2) {
-            continue;
+        int leading = code;
+        while (leading % 3 == 0) {
+            leading /= 3;
         }
-        const Point value = digits(code, size);
-        const auto first = std::find_if(value.begin(), value.end(), [](int digit) { return digit; });
-        if (*first == 1) {
-            result.push_back(value);
+        if (leading % 3 == 1) {
+            result.push_back(digits(code, size));
         }
     }
     return result;
@@ -641,22 +640,137 @@ void run_cubic(std::ostream& checkpoint, int start, int count) {
     std::cout << "}\n";
 }
 
+struct QuarticScreen {
+    int tests = 0;
+    std::array<bool, baselines> active{};
+    int remaining = baselines;
+    int smallest_witness_norm = std::numeric_limits<int>::max();
+
+    QuarticScreen() {
+        active.fill(true);
+    }
+};
+
+void screen_gram(QuarticScreen& screen, const Polynomial& p, const Cut& cut,
+                 const Point& row, const Point& shift) {
+    const auto transform = row_fourier(p, cut, row, shift);
+    const auto cross = affine_vectors(cross_generators(cut, shift), {});
+    ++screen.tests;
+    for (int code = 0; code < baselines; ++code) {
+        if (!screen.active[code]) {
+            continue;
+        }
+        const int norm = transform[index(cross[code])].norm();
+        if (norm == 0) {
+            continue;
+        }
+        // Rebuild the whole polynomial and sum directly, including the local
+        // row-only phase dropped by the screen. That phase preserves the norm.
+        auto full = graph_phase(circulant(sites, code), sites);
+        full.insert(full.end(), p.begin(), p.end());
+        const int direct_norm = direct_gram(full, cut, row, shift).norm();
+        require(direct_norm == norm, "Quartic witness failed against the direct Gram calculation");
+        screen.smallest_witness_norm = std::min(screen.smallest_witness_norm, norm);
+        screen.active[code] = false;
+        --screen.remaining;
+    }
+}
+
+QuarticScreen quartic_screen(const Polynomial& p, const std::vector<Cut>& all_cuts,
+                             const std::vector<Point>& all_shifts, int max_tests) {
+    QuarticScreen screen;
+    for (int s = 0; s < pow3[rows]; ++s) {
+        const auto row = digits(s, rows);
+        for (const auto& shift : all_shifts) {
+            for (const auto& cut : all_cuts) {
+                if (screen.remaining == 0 || screen.tests == max_tests) {
+                    return screen;
+                }
+                screen_gram(screen, p, cut, row, shift);
+            }
+        }
+    }
+    return screen;
+}
+
+void run_quartic(std::ostream& checkpoint, int start, int count, int max_tests) {
+    const auto orbits = translation_orbits(4);
+    const auto all_cuts = cuts(sites, true);
+    const auto all_shifts = shifts(rows);
+    require(orbits.size() == 80 && all_cuts.size() == 42 && all_shifts.size() == 121,
+            "Wrong quartic orbit geometry");
+    int checked = 0;
+    int unresolved = 0;
+    int tests = 0;
+    int most_tests = 0;
+    int orbit_index = 0;
+    for (const auto& [term, orbit] : orbits) {
+        const int current = orbit_index++;
+        if (current < start || current >= start + count) {
+            continue;
+        }
+        for (int coefficient = 1; coefficient <= 2; ++coefficient) {
+            const auto screen = quartic_screen(orbit_polynomial(orbit, coefficient), all_cuts,
+                                               all_shifts, max_tests);
+            checked += baselines;
+            unresolved += screen.remaining;
+            tests += screen.tests;
+            most_tests = std::max(most_tests, screen.tests);
+            checkpoint << "{\"mode\":\"quartic\",\"orbit\":" << current
+                       << ",\"coefficient\":" << coefficient << ",\"monomial\":";
+            write_array(checkpoint, term.begin(), term.end());
+            checkpoint << ",\"gram_tests\":" << screen.tests
+                       << ",\"direct_rejections\":" << baselines - screen.remaining
+                       << ",\"smallest_unnormalized_witness_norm\":";
+            if (screen.remaining == baselines) {
+                checkpoint << "null";
+            } else {
+                checkpoint << screen.smallest_witness_norm;
+            }
+            std::vector<int> surviving_baselines;
+            for (int code = 0; code < baselines; ++code) {
+                if (screen.active[code]) {
+                    surviving_baselines.push_back(code);
+                }
+            }
+            checkpoint << ",\"unresolved_baseline_codes\":";
+            write_array(checkpoint, surviving_baselines.begin(), surviving_baselines.end());
+            checkpoint << "}\n" << std::flush;
+        }
+    }
+    require(checked > 0, "Empty quartic search range");
+    std::cout << "{\"mode\":\"quartic\",\"checked\":" << checked
+              << ",\"direct_rejections\":" << checked - unresolved
+              << ",\"unresolved\":" << unresolved << ",\"gram_tests\":" << tests
+              << ",\"maximum_gram_tests_per_orbit_coefficient\":" << most_tests << "}\n";
+}
+
 } // namespace
 
 int main(int argc, char** argv) {
     try {
-        if (argc < 3 || argc > 5) {
-            throw std::invalid_argument("Usage: cyclic_ternary_phases cubic CHECKPOINT [START_ORBIT [COUNT]]");
+        if (argc < 3 || argc > 6) {
+            throw std::invalid_argument(
+                "Usage: cyclic_ternary_phases cubic|quartic CHECKPOINT [START_ORBIT [COUNT [MAX_QUARTIC_TESTS]]]");
         }
         const std::string mode = argv[1];
-        require(mode == "cubic", "Unknown phase-search mode");
+        const bool cubic = mode == "cubic";
+        require(cubic || mode == "quartic", "Unknown phase-search mode");
+        require(!cubic || argc <= 5, "Cubic mode exhausts all shifts without a test limit");
+        const int orbits = cubic ? 25 : 80;
         const int start = argc >= 4 ? std::stoi(argv[3]) : 0;
-        const int count = argc == 5 ? std::stoi(argv[4]) : 25;
-        require(start >= 0 && count > 0 && start + count <= 25, "Invalid cubic orbit range");
+        const int count = argc >= 5 ? std::stoi(argv[4]) : orbits - start;
+        require(start >= 0 && start < orbits && count > 0 && count <= orbits - start, "Invalid orbit range");
+        const int max_tests = argc == 6 ? std::stoi(argv[5]) : 256;
+        require(max_tests > 0, "Quartic test limit must be positive");
         std::ofstream checkpoint(argv[2], std::ios::app);
         require(static_cast<bool>(checkpoint), "Unable to open checkpoint");
         write_controls(check_controls(), mode);
-        run_cubic(checkpoint, start, count);
+        if (cubic) {
+            run_cubic(checkpoint, start, count);
+        } else {
+            run_quartic(checkpoint, start, count, max_tests);
+        }
         require(static_cast<bool>(checkpoint), "Unable to write checkpoint");
     } catch (const std::exception& error) {
         std::cerr << error.what() << "\n";
