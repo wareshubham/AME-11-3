@@ -138,6 +138,7 @@ def main():
     action.add_argument("--output", type=Path)
     action.add_argument("--verify", type=Path)
     parser.add_argument("--seconds", type=float, default=155)
+    parser.add_argument("--condition-columns", action="store_true")
     args = parser.parse_args()
     if args.seconds <= 0:
         parser.error("--seconds must be positive")
@@ -183,7 +184,8 @@ def main():
         certificate = count_list(forced_zero_violation)
         report = {"status": "exact_infeasible_for_archived_witness"}
     else:
-        certificate, report = search(augmented, rows, high_column, args.seconds)
+        certificate, report = search(augmented, rows, high_column, args.seconds,
+                                     condition_columns=args.condition_columns)
         if certificate is not None:
             checked_fit(certificate, augmented, rows, high_column)
     result = {**summary, "status": "inconclusive", **report, "certificate": certificate}

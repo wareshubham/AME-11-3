@@ -1,0 +1,76 @@
+{
+  "antipodal_equalities": 3,
+  "certificate": null,
+  "forbidden_free_cells": 11,
+  "interval_rows": 323,
+  "previous_law_identity_audit": {
+    "antipodal_equalities_violated": 1,
+    "first_antipodal_violation": {
+      "first_count": [
+        6,
+        4,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "first_factor": 4,
+      "left": "0",
+      "right": "1018325/3656158440062976",
+      "second_count": [
+        4,
+        6,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "first_forbidden_cell": null,
+    "forbidden_cells_with_positive_mass": 0
+  },
+  "previous_law_interval_audit": {
+    "conditioned_upper": {
+      "count": 10,
+      "first": {
+        "aa": 1,
+        "bound": "2063215/609359740010496",
+        "row": 16,
+        "ss": 5,
+        "swap_shape": [
+          5,
+          2,
+          0,
+          4
+        ],
+        "value": "8855/2380311484416"
+      }
+    },
+    "total": 11,
+    "unconditional_upper": {
+      "count": 1,
+      "first": {
+        "aa": 6,
+        "bound": "1272425/5484237660094464",
+        "row": 295,
+        "ss": 4,
+        "swap_shape": null,
+        "value": "203665/609359740010496"
+      }
+    }
+  },
+  "previous_law_sha256": "a899817522c26ea65aecbd624901fe01f1cb4a537aa287f5eef98ba7b8473176",
+  "solver_inequalities": 435,
+  "solver_iterations": 0,
+  "solver_message": "(HiGHS Status 0: Not Set)",
+  "solver_status": 4,
+  "status": "inconclusive",
+  "strictly_tighter_upper_bounds": 238,
+  "witness_sha256": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a"
+}

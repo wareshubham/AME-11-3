@@ -138,7 +138,7 @@ def recover(certificate, data, rows, high_column):
     return weights, values
 
 
-def search(data, rows, high_column, seconds):
+def search(data, rows, high_column, seconds, *, condition_columns=False):
     import numpy as np
     from scipy.linalg import qr
     from scipy.optimize import linprog
@@ -148,31 +148,43 @@ def search(data, rows, high_column, seconds):
     fixed = moment_values(lower, rows, high_column)
     indices, values, offsets = [], [], [0]
     base = len(targets)
+    cell_scales = []
     for count in cells:
+        cell_scale = shapes[shape(count)]
         for i, a in column(count):
             indices.append(i)
             values.append(a)
         for i, a in high_column(count):
             indices.append(base + i)
             values.append(a)
+            if condition_columns and rows[i].upper:
+                cell_scale = min(cell_scale, rows[i].upper / a)
+        cell_scales.append(float(cell_scale))
         offsets.append(len(indices))
     raw = csc_matrix((values, indices, offsets), shape=(base + len(rows), len(cells)))
     raw.sort_indices()
-    masses = diags([float(shapes[shape(c)]) for c in cells])
+    masses = diags(cell_scales)
     eq_inverse = np.asarray([float(1 / target) for target in targets])
     eq = diags(eq_inverse) @ raw[:base] @ masses
     rhs = np.asarray(residual, dtype=float) * eq_inverse
     bounds = [(i, side) for i, row in enumerate(rows) if row.ss + row.aa < N
               for side in ("upper", "lower") if getattr(row, side)]
-    scales = [Fraction(1 if side == "upper" else -1, getattr(rows[i], side)) for i, side in bounds]
+    if condition_columns:
+        nonzero = raw[base:].getnnz(axis=1)
+        bounds = [(i, side) for i, side in bounds if nonzero[i]]
+    scales = [Fraction(1 if side == "upper" else -1, rows[i].upper if condition_columns else getattr(rows[i], side))
+              for i, side in bounds]
     inequalities = diags(np.asarray(scales, dtype=float)) @ raw[[base + i for i, _ in bounds]] @ masses
     inequality_rhs = [float((getattr(rows[i], side) - fixed[i]) * scale)
                       for (i, side), scale in zip(bounds, scales, strict=True)]
+    options = {"time_limit": seconds, "primal_feasibility_tolerance": 1e-9,
+               "dual_feasibility_tolerance": 1e-9}
+    if condition_columns:
+        options.update(small_matrix_value=1e-12, disp=True)
     result = linprog(
         np.zeros(len(cells)), A_eq=eq, b_eq=rhs, A_ub=inequalities, b_ub=inequality_rhs,
         bounds=(0, None), method="highs-ipm",
-        options={"time_limit": seconds, "primal_feasibility_tolerance": 1e-9,
-                 "dual_feasibility_tolerance": 1e-9},
+        options=options,
     )
     report = {"solver_status": int(result.status), "solver_message": result.message,
               "solver_iterations": int(result.nit), "solver_inequalities": len(bounds)}
