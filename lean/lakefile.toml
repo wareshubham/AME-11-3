@@ -1,0 +1,27 @@
+name = "ame113"
+defaultTargets = ["AME113", "AME113Results"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+# Every file of the formalisation, in dependency order (see check.sh).
+[[lean_lib]]
+name = "AME113"
+globs = [
+  "AME113.Defs",
+  "AME113.Certificates",
+  "AME113.Marginals",
+  "AME113.MaxModulus",
+  "AME113.Support",
+  "AME113.GolayCode",
+  "AME113.GolayPlanes",
+  "AME113.GolayData",
+  "AME113.GolayLocal",
+  "AME113.GolayMain",
+  "AME113.FormalTarget",
+]
+
+[[lean_lib]]
+name = "AME113Results"

@@ -52,14 +52,16 @@ For eleven ternary coordinates with five-wise uniformity, the separate atom boun
 |:---|:---|:---|
 | Fractional-support gap | [Lean source](formal/AME/FractionalSupport.lean) | General finite-weight theorem |
 | 729-or-761 support dichotomy | [Lean source](formal/AME/FractionalSupport.lean), [atom bound](proofs/product-overlap.md) | Scaled assumptions explicit |
-| Conditional stabilizer exclusion | [Proof](proofs/conditional-stabilizer.md) | Every one-site Schmidt space |
-| Rank-nine Pauli exclusion | [Proof](proofs/rank-nine-cosets.md) | States with at least nine independent commuting Pauli symmetries |
-| Rank-eight exclusion | [Proof](proofs/rank-eight-cosets.md) | Eleven specified codespaces only |
-| Tensor border rank at least 244 | [Proof](proofs/product-border-rank.md) | Unrestricted complex product decompositions |
+| Conditional stabilizer exclusion | [Proof](proofs/conditional-stabilizer.md), [Lean](lean/AME113Results/ConditionalStabilizer.lean) | Every one-site Schmidt space, assuming Danielsen's classification |
+| Rank-nine Pauli exclusion | [Proof](proofs/rank-nine-cosets.md), [Lean](lean/AME113Results/RankNineJoint.lean) | Physical sector mass strictly below 425/426, assuming Danielsen's classification |
+| Rank-eight exclusion | [Proof](proofs/rank-eight-cosets.md), [Lean](lean/AME113Results/RankEightGraph.lean) | Every joint eigenspace of eleven specified graph subcodes |
+| Tensor border rank at least 244 | [Proof](proofs/product-border-rank.md), [Lean](lean/AME113Results/BorderRankAME.lean) | Unrestricted complex product decompositions |
 | Arbitrary phases on Golay support | [Proof](proofs/golay-continuous.md) | Computational certificate; independent review pending |
 | Three-branch relaxation | [Experiment](proofs/grouped-branches.md) | Feasible necessary-condition relaxation |
 
-Additional research is maintained in [the Weyl zero-pattern branch](https://github.com/wareshubham/AME-11-3/tree/ame-11-3-weyl-zero-patterns); it is not represented as independently verified or merged.
+The Weyl zero-pattern research is also on `main`. Its exact joint-cap
+certificate independently excludes two-logical-qutrit Clifford encodings.
+[Derivation and verifier](proofs/two_logical_qutrits_joint_caps.md)
 
 ## 5. Formal verification
 
@@ -68,6 +70,12 @@ The main Lean theorem identifiers are `AME.fractional_support_gap` and `AME.tern
 - [Verified source commit](https://github.com/wareshubham/AME-11-3/blob/f2459d5c0acff8b554b4399e83e53856f60fcbdb/formal/AME/FractionalSupport.lean)
 - [Successful main-branch verification](https://github.com/wareshubham/AME-11-3/actions/runs/46261256665)
 - [Formalization instructions](formal/README.md)
+
+The Lean 4.33.1 package checks the physical rank-nine and rank-eight
+results, the border-rank bound, the support-761 equality conditions, the
+conditional stabilizer exclusion, and the affine quadratic phase-mask
+exclusions. [Build instructions](lean/README.md) ·
+[Results and open items](proofs/lean-results.md) · [Priority audit](literature/lean-results-priority.md)
 
 ~~~sh
 cd formal
