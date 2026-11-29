@@ -295,10 +295,39 @@ def moment_budget(n, k, required):
     return result
 
 
+def check_probability_certificate(rows, n, k, required):
+    probabilities = {}
+    for a, b, c, value in rows:
+        key = a, b, c
+        if any(type(x) is not int or x < 0 for x in key) or sum(key) != n or key in probabilities:
+            raise ValueError("Invalid isotypic count")
+        weight = Fraction(value)
+        if weight < 0:
+            raise ValueError("Negative isotypic probability")
+        probabilities[key] = weight
+    if probabilities.get((n, 0, 0), 0) != required[0]:
+        raise ValueError("The probability of all trivial labels differs from the fixed X2 norm")
+    if any(probabilities.get((n - s, s, 0), 0) < v for s, v in required.items()):
+        raise ValueError("A realignment demand exceeds its isotypic budget")
+    tests = 0
+    for i in range(k + 1):
+        for j in range(k - i + 1):
+            for ell in range(k - i - j + 1):
+                lhs = sum(p * comb(a, i) * comb(b, j) * comb(c, ell)
+                          for (a, b, c), p in probabilities.items())
+                rhs = (multinomial((i, j, ell, n - i - j - ell)) * Fraction(2, 81)**i
+                       * Fraction(32, 81)**j * Fraction(47, 81)**ell)
+                if lhs != rhs:
+                    raise ValueError(f"An exact isotypic moment failed at {(i, j, ell)}")
+                tests += 1
+    return tests
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("witness", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--verify", action="store_true", help="verify an existing feasible report without a solver")
     args = parser.parse_args()
     witness = json.loads(args.witness.read_text())
     inherited = verify(witness, factorized_model())
@@ -322,11 +351,25 @@ def main():
         "required_budget": {s: str(v) for s, v in required.items()},
         "total_required_budget": str(total),
         "five_site_cap": str(cap),
-        "budget": moment_budget(n, 5, required) if total <= cap else {"status": "exact_cap_violation"},
     })
-    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    if args.verify:
+        saved = json.loads(args.output.read_text())
+        if any(saved.get(key) != value for key, value in json.loads(json.dumps(report)).items()):
+            raise ValueError("The saved report disagrees with exact sector recomputation")
+        report["budget"] = saved["budget"]
+        if report["budget"]["status"] != "exact_feasible":
+            raise ValueError("Expected a feasible probability certificate")
+    else:
+        report["budget"] = (moment_budget(n, 5, required) if total <= cap
+                            else {"status": "exact_cap_violation"})
+    checks = None
+    if report["budget"]["status"] == "exact_feasible":
+        checks = check_probability_certificate(report["budget"]["probabilities"], n, 5, required)
+    if not args.verify:
+        args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"budget": report["budget"]["status"], "total": float(total),
-                      "cap": float(cap), "controls": report["controls"]}, sort_keys=True))
+                      "cap": float(cap), "controls": report["controls"],
+                      "full_exact_moment_checks": checks}, sort_keys=True))
 
 
 if __name__ == "__main__":

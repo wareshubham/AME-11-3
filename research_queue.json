@@ -84,6 +84,14 @@
     "hypothesis": "Test full three-copy PPT feasibility on the 24-dimensional affine space satisfying the exact copy-factorization equations."
   },
   {
+    "id": "R04i",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_realignment.md",
+    "hypothesis": "Test whether the archived three-copy PPT witness satisfies weighted realignment and exact isotypic-label moment constraints.",
+    "progress": "An exact probability budget certifies the coarse three-label relaxation for the archived witness."
+  },
+  {
     "id": "R05a",
     "priority": 5,
     "status": "review_pending",
