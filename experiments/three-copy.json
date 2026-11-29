@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Three-copy moment constraints on the unions of the blocks of two six-site cuts are inconsistent for some overlap.",
+  "base_commit": "5dd3359a879e84288f9cab2f944cec4b0b18615d",
+  "scope": "one relaxation per overlap size 1 through 5",
+  "method": "search for an explicit feasible grouped graph state and certify all union cut ranks over GF(3)",
+  "seed": 3311,
+  "budget": "1000 graphs per overlap, 30 seconds total",
+  "command": "python3 research/three_copy_overlaps.py",
+  "output": "results/experiments.jsonl (upper triangular adjacency rows)"
+}

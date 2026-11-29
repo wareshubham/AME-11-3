@@ -1,0 +1,1 @@
+{"base_commit":"062175effbb9dbfbe93d8e5e3642626bca88f454","scope":"exact local polytope bound used to exclude every rank-nine candidate","hypothesis":"Independent active-constraint enumeration gives maximum joint purity 5/24","seed":null,"budget_seconds":90,"command":"python3 research/check_logical_line.py","output":"results/experiments.jsonl"}

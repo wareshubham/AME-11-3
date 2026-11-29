@@ -1,0 +1,12 @@
+{
+  "hypothesis": "A negative two-copy local swap probability excludes AME(11,3).",
+  "scope": "arbitrary pure eleven-qutrit states with all five-site marginals maximally mixed",
+  "parameters": {"sites": 11, "dimension": 3},
+  "seed": null,
+  "base_commit": "5dd3359a879e84288f9cab2f944cec4b0b18615d",
+  "command": "python3 research/weight_enumerators/two_copy.py",
+  "runner": "coordinator.run",
+  "timeout_seconds": 30,
+  "memory_budget": "128 MiB virtual memory",
+  "output": "results/experiments.jsonl"
+}
