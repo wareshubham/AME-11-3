@@ -92,6 +92,13 @@
     "progress": "Recovered a rational mass law from an exact basis of 1,322 columns. All 2,002 mixed moments through order five, 91 swap-shape totals and 860 realignment lower bounds pass exact verification."
   },
   {
+    "id": "R04m-high-trivial-moments",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_high_trivial.md",
+    "hypothesis": "Test the fixed archived three-copy witness against exact degree-six through degree-eleven trivial-label moments from complementary purity, rank and swap parity."
+  },
+  {
     "id": "R04i",
     "priority": 4,
     "status": "review_pending",
