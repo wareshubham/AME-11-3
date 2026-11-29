@@ -11,3 +11,5 @@ The [zero-pattern follow-up](../../proofs/weyl_zero_patterns.md) checks an exact
 The [joint probability proof](../../proofs/two_logical_qutrits_joint_caps.md) closes the two-logical-qutrit Clifford case. Every AME(11,3) candidate therefore has at most eight independent Pauli stabilizer labels.
 
 The [three-logical-qutrit follow-up](../../proofs/three-logical-weyl.md) proves that a rank-eight candidate needs at least 29 logical Weyl zeros and strictly mixed one-qutrit marginals in every logical Clifford frame. An exact witness satisfies the capped linear equations and Lagrangian zero cover. It violates strict subsystem purity. The unrestricted rank-eight case remains open.
+
+The [two-coset obstruction](../../proofs/two-golay-cosets.md) excludes arbitrary complex amplitudes supported in the union of two ternary Golay cosets. Exact Fourier equations force constant magnitudes on each occupied coset. A five-site cut then requires a constant-modulus rank-two partial isometry of size three, which is impossible. Independent proof review is pending.
