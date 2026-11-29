@@ -20,4 +20,6 @@ A source build with `lake build` is also possible when the mathlib cache is unav
 
 - `Ame11_3.CodewordStabilized` checks the ternary affine-line replacement of three eigencharacter labels. The [purification obstruction](../proofs/codeword_stabilized_purification.md) connects those label conditions to Pauli compressions.
 
+- `Ame11_3.TwoQutritWeyl` verifies that ten projective Weyl directions cannot meet all the two-qutrit commuting planes and checks an explicit eleven-direction cover. The [encoding proof](../proofs/two_logical_qutrits.md) connects this finite calculation to eleven-qutrit marginals.
+
 The classical Golay uniqueness and stabilizer classification are external results. The [Golay phase exclusion](../proofs/golay_phases.md) uses an exact integer certificate and an argument about the component group that remain outside the Lean project. The unrestricted AME(11,3) existence question remains open.

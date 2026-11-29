@@ -94,8 +94,8 @@
     "id": "R05b",
     "priority": 5,
     "status": "open",
-    "path": "research/non_stabilizer",
-    "hypothesis": "Investigate whether every pure two-qutrit state has a commuting Weyl plane on which all four projective expectations are nonzero, as an obstruction to two-logical-qutrit Clifford encodings."
+    "path": "proofs/two_logical_qutrits.md",
+    "hypothesis": "Determine whether the exact zeros of a pure two-qutrit state's Weyl expectations can meet all commuting planes. Start by testing the pure-state linear identities on projective hitting sets."
   },
   {
     "id": "R05",

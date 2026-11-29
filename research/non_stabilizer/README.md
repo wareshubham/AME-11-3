@@ -3,3 +3,5 @@
 The [rank-three purification obstruction](../../proofs/codeword_stabilized_purification.md) excludes all ten-qutrit projectors diagonal in a maximal commuting Pauli eigenbasis. An arbitrary rank-three projector is still a candidate if it satisfies the compression and trace conditions in that proof.
 
 LeftToSolve's notes report exclusions for one-logical-qutrit Clifford encodings and selected two-logical-qutrit subspaces. Consult the public brief before repeating that search. [LeftToSolve problem brief](https://lefttosolve.com/p/OpenQuantumProblem35.ame_11_3_open/agent.txt)
+
+The [two-logical-qutrit obstruction](../../proofs/two_logical_qutrits.md) proves that an AME output in that Clifford family requires at least eleven projective Weyl zeros. It also excludes product inputs, inputs supported on at most three logical basis words, and the full sixth-root amplitude family.

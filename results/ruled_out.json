@@ -27,5 +27,12 @@
     "assumptions": "Eleven qutrits, all five-site marginals maximally mixed, and the published exclusion of AME(11,3) stabilizer states",
     "proof": "proofs/codeword_stabilized_purification.md",
     "status": "review_pending"
+  },
+  {
+    "id": "R05b-partial",
+    "family": "Clifford encodings of a two-qutrit pure state with nine qutrit ancillas when the input has at most ten projective Weyl zeros, is a product, has at most three nonzero computational amplitudes, or has equal-magnitude sixth-root computational amplitudes, including local-unitary equivalents",
+    "assumptions": "Eleven qutrits and the published exclusion of AME(11,3) stabilizer states. The sixth-root case is an exact finite enumeration.",
+    "proof": "proofs/two_logical_qutrits.md",
+    "status": "review_pending"
   }
 ]
