@@ -22,4 +22,6 @@ A source build with `lake build` is also possible when the mathlib cache is unav
 
 - `Ame11_3.TwoQutritWeyl` verifies that ten projective Weyl directions cannot meet all the two-qutrit commuting planes and checks an explicit eleven-direction cover. The [encoding proof](../proofs/two_logical_qutrits.md) connects this finite calculation to eleven-qutrit marginals.
 
+- `Ame11_3.WeylZeroPatterns` verifies a rational witness for the linear Weyl identities and the real norm inequality that bounds each measurement outcome by one half under a covering zero set. The quantum derivation is in the [zero-pattern proof](../proofs/weyl_zero_patterns.md).
+
 The classical Golay uniqueness and stabilizer classification are external results. The [Golay phase exclusion](../proofs/golay_phases.md) uses an exact integer certificate and an argument about the component group that remain outside the Lean project. The unrestricted AME(11,3) existence question remains open.

@@ -94,8 +94,8 @@
     "id": "R05b",
     "priority": 5,
     "status": "open",
-    "path": "proofs/two_logical_qutrits.md",
-    "hypothesis": "Determine whether the exact zeros of a pure two-qutrit state's Weyl expectations can meet all commuting planes. Start by testing the pure-state linear identities on projective hitting sets."
+    "path": "proofs/weyl_zero_patterns.md",
+    "hypothesis": "Determine whether the exact Weyl zeros of a pure two-qutrit state can meet every commuting plane. The basic linear identities admit an exact witness. Test the strengthened relaxation with all squared expectations at most 1/4."
   },
   {
     "id": "R05",

@@ -5,3 +5,5 @@ The [rank-three purification obstruction](../../proofs/codeword_stabilized_purif
 LeftToSolve's notes report exclusions for one-logical-qutrit Clifford encodings and selected two-logical-qutrit subspaces. Consult the public brief before repeating that search. [LeftToSolve problem brief](https://lefttosolve.com/p/OpenQuantumProblem35.ame_11_3_open/agent.txt)
 
 The [two-logical-qutrit obstruction](../../proofs/two_logical_qutrits.md) proves that an AME output in that Clifford family requires at least eleven projective Weyl zeros. It also excludes product inputs, inputs supported on at most three logical basis words, and the full sixth-root amplitude family.
+
+The [zero-pattern follow-up](../../proofs/weyl_zero_patterns.md) checks an exact witness for the basic linear identities and proves that a pure input with a covering zero set must have squared Weyl expectations at most one quarter.

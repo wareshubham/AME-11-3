@@ -41,4 +41,4 @@ The logical rank-one condition also implies a linear test for zero sets. Weyl or
 \]
 The first equality uses \(\rho=|\psi\rangle\langle\psi|\), and the second follows by expanding both density operators in the Weyl basis. Grouping \(w\) and \(-w\) gives a contribution of \(2t_{[w]}\) if \(w\) commutes with \(v\), and \(-t_{[w]}\) otherwise. With the identity contribution this yields \(\sum_{r\perp v}t_r-3t_v=1\). These are necessary equations for a candidate zero set that meets every plane. The [LeftToSolve brief](https://lefttosolve.com/p/OpenQuantumProblem35.ame_11_3_open/agent.txt) uses the same equations to screen selected graph syndrome spaces.
 
-Arbitrary two-qutrit inputs whose zeros meet every commuting plane remain open, as does unrestricted AME(11,3).
+The [zero-pattern follow-up](weyl_zero_patterns.md) gives an exact witness for the linear relaxation and a stronger necessary probability bound for pure states. Arbitrary two-qutrit inputs whose zeros meet every commuting plane remain open, as does unrestricted AME(11,3).

@@ -1,5 +1,6 @@
 import Ame11_3.CodewordStabilized
 import Ame11_3.TwoQutritWeyl
+import Ame11_3.WeylZeroPatterns
 import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
