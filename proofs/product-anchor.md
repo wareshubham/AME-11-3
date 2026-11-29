@@ -55,4 +55,18 @@ The exact check needs only the standard library. The optional independent PSD ch
     python -S experiments/product_anchor.py --verify experiments/product-anchor-endpoint.output.json
     python experiments/product_anchor.py --verify experiments/product-anchor-endpoint.output.json --check-minors
 
-This is an exact relaxation witness. Whether a pure AME state attains the cap remains open.
+## Full-copy partial transpose rejects the recorded point
+
+A genuine two-copy AME twirl is a mixture of product operators across the copy partition, so its transpose on one full copy is positive. To check this for the recorded endpoint witness, conjugate the first local representation. On the two-excitation sector the invariant vector is \(\omega=|11\rangle+|22\rangle\). The trivial representation now has multiplicity two, spanned by \(|00\rangle,\omega\). The single excitations belong to inequivalent representations \(V,\overline V\) and the orthogonal complement to \(\omega\) in the two-excitation sector has dimension three. As before, the one multiplicity-two sector supports exact spin-block reduction. The unnormalized basis vector \(\omega\) changes its coefficient matrix only by a positive congruence.
+
+The [partial-transpose check](../experiments/product_anchor_ppt.py) verifies the local transformation against all 567 entries of the seven local basis matrices. It then uses an exact count convolution for the full transpose and verifies the exact GHZ control. The [recorded endpoint check](../experiments/product-anchor-ppt.output.json) has 34 non-PSD blocks among 535 generated blocks. A separate computational-basis contraction verifies the negative expectation
+
+\[
+-66937790497/21351672957963600000000
+\]
+
+on a vector with 48 nonzero terms. The vector is a multiplicity singlet on two sites followed by the sum of the weight-two multiplicity vectors on three sites and \(|12\rangle\) on the remaining six sites. The multiplicity coordinates are evaluated physically as \(|00\rangle,\omega/2\), dual to the coefficient basis.
+
+    python -S experiments/product_anchor_ppt.py experiments/product-anchor-endpoint.output.json --output /tmp/product-anchor-ppt-check.json
+
+This rejects the recorded relaxation witness under the full-copy PPT strengthening. Feasibility of that stronger model and attainment of the cap by a pure AME state remain open.

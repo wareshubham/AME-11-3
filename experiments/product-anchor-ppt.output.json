@@ -1,0 +1,51 @@
+{
+  "endpoint": {
+    "first_non_psd_block": {
+      "matrix": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "6226459297/593102026610100000000",
+          "-488686890001/10675836478981800000000",
+          "0"
+        ],
+        [
+          "0",
+          "-488686890001/10675836478981800000000",
+          "-66937790497/21351672957963600000000",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "sector": [
+        0,
+        5,
+        0,
+        6,
+        1
+      ]
+    },
+    "non_psd_blocks": 34,
+    "nonzero_block_candidates": 535,
+    "ppt": false,
+    "trace": "1"
+  },
+  "ghz": {
+    "first_non_psd_block": null,
+    "non_psd_blocks": 0,
+    "nonzero_block_candidates": 5,
+    "ppt": true,
+    "trace": "1"
+  },
+  "local_transform_entries_checked": 567
+}
