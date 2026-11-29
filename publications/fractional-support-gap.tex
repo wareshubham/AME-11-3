@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\author{Shubham Ware \and ChatGPT 6.2 (AI contributor)}
+\title{A Fractional-Support Gap for Finite $t$-Wise Uniform Distributions}
+\date{Technical Note FS-01, v1.1\\29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $p$ be a $t$-wise uniform probability distribution on $n$ coordinates with alphabet size $q$, and let $m$ be a positive integer. If every atom has probability at most $1/(mq^t)$, the support size is either exactly $mq^t$ or at least $mq^t+2^t$. We give an elementary proof over real weights, requiring no rationality assumption. A scaled-weight formulation and its ternary instance are machine checked in Lean~4. For five-wise uniform distributions on eleven ternary coordinates, a degree-five polynomial atom bound yields a dichotomy of $729$ or at least $761$ support points, applicable to hypothetical AME(11,3) states.
+\end{abstract}
+\noindent\textbf{Keywords:} weighted orthogonal arrays; limited independence; support bounds; combinatorial trades; formal verification.
+
+\section{Main theorem}
+Let $A$ be a finite nonempty alphabet with $|A|=q$. A probability distribution $p$ on $A^n$ is $t$-wise uniform when, for all $T\subseteq\{1,\ldots,n\}$ with $|T|=t$ and $y\in A^T$,
+\begin{equation}
+ \sum_{x:\,x|_T=y}p(x)=q^{-t}.
+\end{equation}
+\begin{theorem}[Fractional-support gap]
+Let $0\le t\le n$, $m\in\mathbb N$, $m\ge1$, and $p$ be $t$-wise uniform. If $p(x)\le 1/(mq^t)$ for every $x$, then the number $N$ of positive atoms satisfies
+\begin{equation}
+ \boxed{N=mq^t\quad\text{or}\quad N\ge mq^t+2^t.}
+\end{equation}
+In the equality case all positive probabilities equal $1/(mq^t)$.
+\end{theorem}
+
+The Lean formulation works with real weights $w:A^n\to[0,1]$ such that each $t$-coordinate fibre has mass $m$ and all marginal entries on at most $t$ coordinates are integers. The probability formulation follows on putting $w=mq^tp$, since a marginal on $s\le t$ coordinates has scaled mass $mq^{t-s}$.
+
+\section{Proof}
+\begin{proof}
+Write $W_S(y)=\sum_{x:x|_S=y}w(x)$ for a marginal on $S$. If all weights are integral, each is zero or one; every $t$-coordinate fibre then has exactly $m$ positive entries, giving $N=mq^t$.
+
+Otherwise choose $S$ of minimum cardinality with some nonintegral $W_S(y)$. By hypothesis $|S|>t$. Let $H=\{y\in A^S:W_S(y)\notin\mathbb Z\}$. This set is nonempty. For every $y\in H$ and $i\in S$, the sum of $W_S$ over the coordinate line varying only $i$ is $W_{S\setminus\{i\}}(y|_{S\setminus\{i\}})$, an integer. A single nonintegral summand cannot give an integer when added to integers. Hence that line contains a second element of $H$.
+
+Choose any $t$-element subset $T\subset S$ and order its coordinates. Every realized prefix of length $j<t$ in the projection of $H$ extends to at least two distinct prefixes of length $j+1$: take a point realizing the prefix and its partner on the next coordinate line. Induction from the nonempty empty-prefix projection gives
+\begin{equation}
+ |\{y|_T:y\in H\}|\ge 2^t.
+\end{equation}
+Each such projected tuple is the restriction of a nonintegral marginal entry, so its original $T$-fibre contains a nonintegral weight $0<w(x)<1$. Each $T$-fibre has mass $m$ and weights at most one, thus requires at least $m$ positive entries. A fibre containing a strictly fractional weight requires at least $m+1$. Summing over the $q^t$ disjoint fibres yields $N\ge mq^t+2^t$. The equality case therefore has only integral weights, completing the proof.
+\end{proof}
+
+\section{Universal sharpness}
+The additive term cannot be increased uniformly over all parameters. Set $q=2$, $m=1$, $n=t+1$ and take the uniform distribution on the binary cube. Its $t$-coordinate marginals are uniform, its atom weights are $2^{-(t+1)}\le 2^{-t}$, and $N=2^{t+1}=2^t+2^t$. This does not establish sharpness for every fixed parameter set.
+
+\section{Eleven ternary coordinates}
+For a five-wise uniform ternary law on eleven coordinates, let $D$ be Hamming distance from an arbitrary fixed tuple $a$. The mismatch indicators are five-wise independent with mean $2/3$, so the first five moments of $D$ match those of $B\sim\operatorname{Bin}(11,2/3)$. Set
+\[
+ P(d)=\frac{(5-d)(6-d)(8-d)(9-d)(11-d)}
+ {5\cdot6\cdot8\cdot9\cdot11}.
+\]
+It is nonnegative on integer $d\in[0,11]$ and $P(0)=1$. Its expectation therefore gives
+\begin{align}
+ p(a)&\le \mathbb E[P(D)]=\mathbb E[P(B)]\\
+ &=\frac{5\,773\,680}{4\,209\,012\,720}=\frac1{729}.
+\end{align}
+Theorem 1 with $m=3,q=3,t=5$ gives
+\begin{equation}
+ \boxed{N=729\quad\text{or}\quad N\ge761.}
+\end{equation}
+The squared coefficients of an AME(11,3) state in any product orthonormal basis are five-wise uniform. Thus the dichotomy applies in every product basis. Excluding exactly 729 amplitudes needs additional quantum phase constraints and is not proved here; the unrestricted AME existence problem remains open.
+
+\newpage
+\section{Formal verification and related work}
+The following Lean declarations compiled using Lean 4.19.0 and mathlib v4.19.0, without \texttt{sorryAx} or custom axioms:
+\begin{quote}
+\small\ttfamily
+AME.fractional\_support\_gap\\
+AME.ternary\_support\_gap
+\end{quote} The standard axioms reported are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. See the \href{https://github.com/wareshubham/AME-11-3/blob/f2459d5c0acff8b554b4399e83e53856f60fcbdb/formal/AME/FractionalSupport.lean}{pinned Lean source} and \href{https://github.com/wareshubham/AME-11-3/actions/runs/46244984838}{successful CI run}. The probability reduction, sharpness example and atom-bound calculation above are analytical and outside that Lean check.
+
+Limited-independence atom bounds have a substantial literature \cite{peled}; the minimum volume of nonempty combinatorial trades also exhibits the familiar $2^t$ scale \cite{trades}. We do not claim originality for the underlying branching principle. Novelty of the fractional-weight support dichotomy and independent review remain pending.
+
+\paragraph{Contribution disclosure.} Shubham Ware is credited as the human project author. ChatGPT 6.2 is credited for AI-assisted mathematical development, formalization and writing, not as an accountable academic author. No institutional affiliation is asserted. This repository technical manuscript has not been peer reviewed or submitted to a journal.
+
+\begin{thebibliography}{9}
+\bibitem{peled} R. Peled, A. Yadin and A. Yehudayoff, The maximal probability that $k$-wise independent bits are all 1, \emph{Random Structures \& Algorithms} 38(4) (2011). \href{https://doi.org/10.1002/rsa.20329}{doi:10.1002/rsa.20329}.
+\bibitem{trades} E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov, On the volumes and affine types of trades, \emph{Electron. J. Combin.} 27(1), P1.29 (2020). \href{https://doi.org/10.37236/8367}{doi:10.37236/8367}.
+\end{thebibliography}
+\end{document}
