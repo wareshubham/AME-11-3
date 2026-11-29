@@ -1,0 +1,12 @@
+{
+  "id": "golay-four-coset-flat-endpoint-screen",
+  "branch": "research/ame-four-golay",
+  "base_commit": "2e699d73af9f4756e8a1d7ca1eb4987e2f2e159d",
+  "hypothesis": "The diagonal Fourier equations for any four occupied Golay cosets force a constant-magnitude coset incident to a unique quotient difference.",
+  "scope": "All 2332880 normalized four-coset sets containing the zero quotient class, with arbitrary complex amplitudes. Supports with fewer occupied cosets are handled by the earlier result. Cases with no certified flat endpoint are retained.",
+  "parameters": {"seed": null, "compiler": "g++ 14.2.0", "method": "verified translation and site-map orbits, exact Eisenstein minors"},
+  "budget": {"seconds": 300, "memory_mib": 512},
+  "command": "ulimit -v 524288 && g++ -std=c++20 -O3 -Wall -Wextra -pedantic experiments/golay_four_cosets.cpp -o /tmp/ame-four-golay-screen && timeout 290s /tmp/ame-four-golay-screen",
+  "script_sha256": "7db62941bc9e0e14a11e5bde2da11b043d21be81a649c92fbaf2ea462b057ff0",
+  "artifacts": ["experiments/golay-four-cosets.output.json", "proofs/golay-four-cosets.md", "results/experiments.jsonl"]
+}
