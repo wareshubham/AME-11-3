@@ -1,0 +1,37 @@
+{
+  "id": "R04q-fourier-choi-basis-retry",
+  "branch": "research/ame-fourier-choi",
+  "base_commit": "f8421a79a6aa8628da311ed58678b58d1476a331",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "The fixed archived three-copy witness admits an exact count law satisfying the Choi spectral, overlap and parity Parseval bounds.",
+  "scope": "Audit the previous law against 24 exact spectral intervals and perform a single bounded cumulative count-law re-fit if needed.",
+  "parameters": {
+    "seed": null,
+    "scipy": "1.17.0",
+    "python_flint": "0.8.0",
+    "blas_threads": 1,
+    "solver": "HiGHS interior point",
+    "solver_tolerance": 1e-07,
+    "primal_seconds": 155
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 3072
+  },
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python -B experiments/three_copy_fourier_choi.py certificates/three_copy_factorized_ppt_extension.json experiments/r04p-three-site-fourier.output.json --seconds 155 --solver-tolerance 1e-7 --output experiments/r04q-fourier-choi-basis.output.json",
+  "sha256": {
+    "experiments/three_copy_fourier_choi.py": "c280e63ccad74e59f86f68810010fad9e2865218903a97bedb02c342242b6a9a",
+    "experiments/three_copy_high_trivial.py": "e8b95b2af30b30fadc0e37bad4782f19813dcd94f14c01430e1241a4edca8321",
+    "experiments/three_copy_three_site_fourier.py": "fcb27cd84a356c9d0a01b290f6724dd8c367e029d3c8ca72d375dbcbb7d8f763",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+    "experiments/r04p-three-site-fourier.output.json": "dfe6ba14d33aa46ff6fe15ce9748f218b37d9643b81fd585f3b6aeb903858ccf",
+    "experiments/r04q-fourier-choi.output.json": "05cc4ec58d01b6ea0a1bd977a77dddebc2a9f6209bc098956b7e0abb8b2f07db"
+  },
+  "artifacts": [
+    "experiments/r04q-fourier-choi.output.json",
+    "proofs/three_copy_fourier_choi.md",
+    "results/experiments.jsonl",
+    "experiments/r04q-fourier-choi-basis.output.json"
+  ],
+  "preregistered_change": "Recover a basis at 1e-7 after the original 1e-8 crossover cleanup returned no basis. Preserve all exact numerical-model constraints and exact checks."
+}

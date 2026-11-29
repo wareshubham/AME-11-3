@@ -130,9 +130,10 @@ def main():
     action.add_argument("--output", type=Path)
     action.add_argument("--verify", type=Path)
     parser.add_argument("--seconds", type=float, default=155)
+    parser.add_argument("--solver-tolerance", type=float, default=1e-8)
     args = parser.parse_args()
-    if args.seconds <= 0:
-        parser.error("--seconds must be positive")
+    if args.seconds <= 0 or args.solver_tolerance <= 0:
+        parser.error("--seconds and --solver-tolerance must be positive")
 
     data = augment(model(args.witness))
     base_rows, base_column = gram_model(data)
@@ -169,7 +170,8 @@ def main():
 
     print(json.dumps(summary, sort_keys=True), flush=True)
     if audit["total"]:
-        certificate, report = search(data, rows, column, args.seconds, condition_columns=True, solver_tolerance=1e-8)
+        certificate, report = search(data, rows, column, args.seconds, condition_columns=True,
+                                     solver_tolerance=args.solver_tolerance)
     else:
         certificate, report = previous, {"status": "exact_feasible", "reused_previous_law": True}
     saved = {**summary, "status": "inconclusive", **report, "certificate": certificate}
