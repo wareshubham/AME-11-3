@@ -9,7 +9,7 @@ under formalization. The combined public release is pending.
 | Lean declaration | Statement |
 | --- | --- |
 | `ame_11_3_support_gap`, `ame_11_3_product_basis_support_gap` | A hypothetical AME(11,3) has 729 or at least 761 nonzero amplitudes, in every orthonormal product basis. |
-| `ame_11_3_support_eq_761_binary` | Equality at 761 confines all intermediate probabilities to two allowed symbols on each of six sites. All binary outcomes have nonintegral deficit and the five-site line totals are zero or one. |
+| `ame_11_3_support_eq_761_binary`, `ame_11_3_support_eq_761_parity` | Equality at 761 gives a six-site binary box for the intermediate probabilities. The six-site deficit alternates between two complementary values on the box. The five-site line totals are zero or one. |
 | `ame_11_3_product_basis_support_ge_761` | At least 761 amplitudes in every product basis, with the unrestricted ternary Golay uniqueness theorem as an explicit premise. The prior Golay phase exclusion is imported and rechecked. |
 | `no_three_diagonal_reductions` | The three specified extensions of a common five-site base cannot all have diagonal six-site reductions in a compatible product basis. The cuts are supplied by permutations. |
 | `ame_weyl_expectation_zero` | Every nonidentity physical Pauli of weight at most five has zero expectation in an AME(11,3). |
@@ -35,6 +35,7 @@ argument bounds the number of symbols used on every selected site.
 | `six_le_support_of_pair_bound`, `nine_le_support_of_third_bound`, `seven_le_support_of_orthogonal_shifts` | Consequences for the support of a rank-three projection, with the required basis-level hypotheses explicit. |
 | `primePower_phaseSum_nonzero`, `odd_coefficient_aeval_nonzero` | The two cyclotomic nonvanishing arguments used by the affine phase exclusions. |
 | `LogicalLine.purity_le`, `LogicalLine.purity_attained` | The sharp 5/24 purity cap for a real 3×3 table with uniform rows and non-row affine line masses at most one half. The kernel checks that 233 representative certificates under 108 affine symmetries cover all 18,564 choices of six active boundaries. |
+| `LogicalLine.nonRowWeight_le`, `ternaryFourier_outcome_deviation` | The near-uniform table rescaling bound and the three-outcome Fourier estimate that yields the row-mass deviation hypothesis. |
 | `RankNine.ten_le_hitting_set`, `RankNine.purity_contradiction_of_hitting` | The two-qutrit commuting-subgroup incidence argument and numerical contradiction, with logical dephasing and the subgroup caps as premises. |
 | `limit_mem_range_of_bounded_below` | Operator-norm convergence preserves membership of limiting vectors in the limiting flattening range when the limiting map is bounded below and its range is closed. |
 
@@ -46,7 +47,6 @@ stated relaxation. It supplies no eleven-qutrit state.
 ## Items still open or pending formalization
 
 - `ExistsAMEWithSupport761` and `LabeledConditionalBranchesFeasible` are open propositions in the package.
-- The 761 equality result checks the full binary box and each line total. A single Lean formula for the alternating parity description remains to be assembled.
 - Rank nine still needs the logical Pauli derivation, including the physical sector overlap theorem. The sharper count of surviving directions based on maximizing vertices is also pending.
 - The full physical applications of the conditional stabilizer bounds, the common-basis six-term bound, the two-stabilizer overlap bound, and the phase-family exclusions still need their remaining proof steps.
 - The unrestricted complex border-rank bound of 244 still needs the application of the flattening-range limit lemma and the product tangent argument in Lean.

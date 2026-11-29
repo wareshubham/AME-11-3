@@ -4,8 +4,10 @@ import AME113Results.ConditionalWeights
 import AME113Results.GolayCorollary
 import AME113Results.GroupedBranches
 import AME113Results.LogicalLine
+import AME113Results.LogicalLineRescaling
 import AME113Results.Observables
 import AME113Results.PhaseSums
+import AME113Results.QutritFourier
 import AME113Results.RankEight
 import AME113Results.RankNineBound
 import AME113Results.RankNineGeometry

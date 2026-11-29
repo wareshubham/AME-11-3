@@ -623,4 +623,167 @@ theorem ame_11_3_support_eq_761_box {ψ : StateVector 11 3} (hψ : IsAME ψ)
   obtain ⟨S, hS, allowed, hc, hb, _, _⟩ := ame_11_3_support_eq_761_binary hψ hs
   exact ⟨S, hS, allowed, hc, hb⟩
 
+/-- Label vertices of the selected binary box by the set of changed sites. -/
+def binaryVertex (S : Sites) (lo hi : Word) (T : Sites) : Word :=
+  mask S fun i => if i ∈ T then hi i else lo i
+
+private theorem binary_marginal_parity (a : Word → ℝ) (ha : ∀ x, 0 ≤ a x)
+    (S : Sites) (hS : S.Nonempty) (lo hi : Word) (hd : ∀ i ∈ S, lo i ≠ hi i)
+    (hb : ∀ x, 0 < a x → ∀ i ∈ S, x i = lo i ∨ x i = hi i)
+    (hf : ∀ T : Sites, T ⊆ S → ¬ Integral (marginal a S (binaryVertex S lo hi T)))
+    (hl : ∀ j ∈ S, ∀ u, marginal a (S.erase j) u = 0 ∨ marginal a (S.erase j) u = 1) :
+    ∃ t : ℝ, 0 < t ∧ t < 1 ∧ ∀ T : Sites, T ⊆ S →
+      marginal a S (binaryVertex S lo hi T) = if T.card % 2 = 0 then t else 1-t := by
+  classical
+  let F (T : Sites) := marginal a S (binaryVertex S lo hi T)
+  have hpos (T : Sites) (hT : T ⊆ S) : 0 < F T :=
+    marginal_positive_of_nonintegral ha (hf T hT)
+  have hzero (z : Word) (hz : 0 < marginal a S z) :
+      mask S z = z ∧ ∀ i ∈ S, z i = lo i ∨ z i = hi i := by
+    by_contra h
+    have he : marginal a S z = 0 := by
+      unfold marginal
+      apply sum_eq_zero
+      intro x _
+      split_ifs with hmask
+      · by_contra hx
+        have hxp : 0 < a x := lt_of_le_of_ne (ha x) (Ne.symm hx)
+        apply h
+        refine ⟨hmask ▸ mask_comp (Subset.rfl : S ⊆ S) x, ?_⟩
+        intro i hci
+        rw [← hmask]
+        simpa [mask, hci] using hb x hxp i hci
+      · rfl
+    linarith
+  have hedge (T : Sites) (hT : T ⊆ S) (j : Fin 11) (hjS : j ∈ S) (hj : j ∉ T) :
+      F T + F (insert j T) = 1 := by
+    let w := binaryVertex S lo hi T
+    let v := binaryVertex S lo hi (insert j T)
+    let U := S.erase j
+    have huv : mask U v = mask U w := by
+      apply (mask_eq_iff U _ _).mpr
+      intro i hiU
+      have hiS := (erase_subset j S) hiU
+      have hij := (mem_erase.mp hiU).1
+      simp [v, w, binaryVertex, mask, hiS, hij]
+    have hwj : w j = lo j := by simp [w, binaryVertex, mask, hjS, hj]
+    have hvj : v j = hi j := by simp [v, binaryVertex, mask, hjS]
+    have hne : w ≠ v := by
+      intro h
+      exact hd j hjS (hwj.symm.trans ((congrFun h j).trans hvj))
+    have hz (z : Word) (hzu : mask U z = mask U w) (hp : 0 < marginal a S z) :
+        z = w ∨ z = v := by
+      have ⟨hcan, hbox⟩ := hzero z hp
+      have hm (i : Fin 11) (hi : i ∈ U) : z i = w i :=
+        (mask_eq_iff U z w).mp hzu i hi
+      obtain hjz | hjz := hbox j hjS
+      · left
+        rw [← hcan]
+        change mask S z = mask S _
+        apply (mask_eq_iff S _ _).mpr
+        intro i hiS
+        by_cases eq : i = j
+        · subst i
+          rw [if_neg hj, hjz]
+        · have hw := hm i (mem_erase.mpr ⟨eq, hiS⟩)
+          simpa [w, binaryVertex, mask, hiS] using hw
+      · right
+        rw [← hcan]
+        change mask S z = mask S _
+        apply (mask_eq_iff S _ _).mpr
+        intro i hiS
+        by_cases eq : i = j
+        · subst i
+          simp [hjz]
+        · have hw := hm i (mem_erase.mpr ⟨eq, hiS⟩)
+          simpa [w, binaryVertex, mask, hiS, eq] using hw
+    let fiber := (univ : Finset Word).filter fun z => mask U z = mask U w
+    have hsub : ({w, v} : Finset Word) ⊆ fiber := by
+      intro z h
+      simp only [mem_insert, mem_singleton] at h
+      rcases h with rfl | rfl
+      · simp [fiber]
+      · simp [fiber, huv]
+    have hline : F T + F (insert j T) = marginal a U (mask U w) := by
+      rw [← marginal_comp a (erase_subset j S)]
+      change _ = ∑ z ∈ fiber, marginal a S z
+      rw [← sum_subset hsub]
+      · rw [sum_pair hne]
+      · intro z hzf hzp
+        apply le_antisymm _ (marginal_nonneg ha S z)
+        by_contra! hp
+        exact hzp (by simp only [mem_insert, mem_singleton]; exact hz z (mem_filter.mp hzf).2 hp)
+    rcases hl j hjS (mask U w) with h | h
+    · rw [h] at hline
+      have hp := hpos T hT
+      have hq := hpos (insert j T) (insert_subset hjS hT)
+      linarith
+    · exact hline.trans h
+  let t := F ∅
+  have ht : 0 < t := hpos ∅ (empty_subset S)
+  obtain ⟨j, hj⟩ := hS
+  have hlt : t < 1 := by
+    have he := hedge ∅ (empty_subset S) j hj (notMem_empty j)
+    have hp := hpos (insert j ∅) (insert_subset hj (empty_subset S))
+    linarith
+  refine ⟨t, ht, hlt, ?_⟩
+  intro T hT
+  change F T = _
+  induction T using Finset.induction_on with
+  | empty => simp [t]
+  | @insert j T hj ih =>
+    have hjS := hT (mem_insert_self j T)
+    have hTS := (subset_insert j T).trans hT
+    have he := hedge T hTS j hjS hj
+    have hp := ih hTS
+    rw [card_insert_of_notMem hj]
+    by_cases h : T.card % 2 = 0
+    · have h' : (T.card + 1) % 2 ≠ 0 := by omega
+      simp only [if_neg h']
+      rw [if_pos h] at hp
+      linarith
+    · have h' : (T.card + 1) % 2 = 0 := by omega
+      simp only [if_pos h']
+      rw [if_neg h] at hp
+      linarith
+
+/-- Equality at 761 amplitudes forces the six-site deficit marginal to
+alternate between two complementary values on the binary box. -/
+theorem ame_11_3_support_eq_761_parity {ψ : StateVector 11 3} (hψ : IsAME ψ)
+    (hs : {x : Word | ψ x ≠ 0}.ncard = 761) :
+    ∃ S : Sites, S.card = 6 ∧ ∃ lo hi : Word,
+      (∀ i ∈ S, lo i ≠ hi i) ∧
+      (∀ x, 0 < ‖ψ x‖^2 → ‖ψ x‖^2 < 1/729 → ∀ i ∈ S, x i = lo i ∨ x i = hi i) ∧
+      ∃ t : ℝ, 0 < t ∧ t < 1 ∧ ∀ T : Sites, T ⊆ S →
+        marginal (probabilityDeficit ψ) S (binaryVertex S lo hi T) =
+          if T.card % 2 = 0 then t else 1-t := by
+  classical
+  obtain ⟨S, hS, allowed, hc, hb, hf, hl⟩ := ame_11_3_support_eq_761_binary hψ hs
+  have hh (i : Fin 11) : ∃ a b : Fin 3, i ∈ S → a ≠ b ∧ allowed i = {a,b} := by
+    by_cases hi : i ∈ S
+    · obtain ⟨a, b, hab, he⟩ := card_eq_two.mp (hc i hi)
+      exact ⟨a, b, fun _ => ⟨hab, he⟩⟩
+    · exact ⟨0, 1, fun h => (hi h).elim⟩
+  choose lo hi hh using hh
+  have hab (i : Fin 11) (hiS : i ∈ S) : lo i ≠ hi i := (hh i hiS).1
+  have hmembers (i : Fin 11) (hiS : i ∈ S) (c : Fin 3) :
+      c ∈ allowed i ↔ c = lo i ∨ c = hi i := by simp [(hh i hiS).2]
+  refine ⟨S, hS, lo, hi, hab, fun x hx hx' i hiS => (hmembers i hiS _).mp (hb x hx hx' i hiS), ?_⟩
+  apply binary_marginal_parity _ (fun y => (deficit_range hψ y).1) S
+    (card_pos.mp (by omega)) lo hi hab _ _ hl
+  · intro x hx i hiS
+    by_cases hn : ψ x = 0
+    · simp [probabilityDeficit, hn] at hx
+    · have hp : 0 < ‖ψ x‖^2 := sq_pos_of_ne_zero (by simpa using hn)
+      have hlt : ‖ψ x‖^2 < 1/729 := by
+        simp only [probabilityDeficit, if_pos hn] at hx
+        linarith
+      exact (hmembers i hiS _).mp (hb x hp hlt i hiS)
+  · intro T _
+    apply hf
+    · exact mask_comp (Subset.rfl : S ⊆ S) _
+    · intro i hiS
+      apply (hmembers i hiS _).mpr
+      by_cases hT : i ∈ T <;> simp [binaryVertex, mask, hiS, hT]
+
 end AME113Results

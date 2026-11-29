@@ -6,6 +6,7 @@ import AME113Results
 #print axioms AME113Results.ame_11_3_support_gap
 #print axioms AME113Results.ame_11_3_support_eq_761_box
 #print axioms AME113Results.ame_11_3_support_eq_761_binary
+#print axioms AME113Results.ame_11_3_support_eq_761_parity
 #print axioms AME113Results.isAME_productRelabel
 #print axioms AME113Results.isAME_productBasisTransform
 #print axioms AME113Results.ame_11_3_product_basis_support_gap
@@ -42,7 +43,11 @@ import AME113Results
 #print axioms AME113Results.LogicalLine.images_cover
 #print axioms AME113Results.LogicalLine.purity_le
 #print axioms AME113Results.LogicalLine.purity_attained
+#print axioms AME113Results.LogicalLine.nonRowWeight_le
 #print axioms AME113Results.RankNine.distinct_commuting_directions_incident
 #print axioms AME113Results.RankNine.ten_le_hitting_set
 #print axioms AME113Results.RankNine.purity_contradiction_of_hitting
 #print axioms AME113Results.limit_mem_range_of_bounded_below
+#print axioms AME113Results.ternaryFourier_norm_sq
+#print axioms AME113Results.ternaryFourier_normalized_weight
+#print axioms AME113Results.ternaryFourier_outcome_deviation
