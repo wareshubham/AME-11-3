@@ -32,7 +32,7 @@ For a maximizing anchor with variable \(p\), \(X\) must also satisfy
 \qquad (x,y\in\{0,1,2\}^{11}).
 \]
 
-The inequality holds termwise in the twirl since the rotated \(x\) remains a product vector. At the cap endpoint this diagonal inequality already follows from the preceding equations and positivity. For each \(y\) with \(\sigma_{yy}>0\), the conditional diagonal on the first copy is five-wise uniform, so the Hamming bound caps every outcome by \(1/729\). If \(\sigma_{yy}=0\), the entire conditional diagonal vanishes by positivity.
+The inequality holds termwise in the twirl since the rotated \(x\) remains a product vector. At the cap endpoint the same inequality follows from the preceding equations and positivity, including its operator form for arbitrary first-copy product \(\phi\). For any second-copy test vector \(\beta\), the positive first-copy operator obtained by conditioning on \(\beta\) has trace \(\langle\beta|\sigma|\beta\rangle\) and each five-site marginal is proportional to identity. In a product basis containing \(\phi\), its normalized diagonal is five-wise uniform, so the Hamming bound caps that outcome by \(1/729\). If the trace vanishes, the whole conditional operator vanishes. Thus the first-copy contraction against \(\phi\) is bounded above by \(p\sigma\).
 
 ## Exact block coordinates
 
@@ -43,3 +43,16 @@ Swap on the right permutes the two columns of each multiplicity matrix and negat
 For fixed occupation of the four local sectors, only the \(k\) single-excitation multiplicities have non-scalar blocks. Permutation invariance on these \(k\) sites gives the usual spin decomposition of \((\mathbb C^2)^{\otimes k}\). One representative of each spin block uses \(b\) copies of the two-site singlet \(01-10\) followed by the symmetric space on \(k-2b\) remaining sites. The basis vectors of that space sum all computational words of each Hamming weight. Their Gram matrix is positive diagonal, so the unnormalized representation tests PSD by congruence. The contribution of one fixed singlet pair to a matrix entry is the count polynomial \(2z_{00}z_{11}-2z_{01}z_{10}\). The remaining coefficients are multinomial counts. This gives integer block maps without Clebsch–Gordan square roots. The endpoint model tests every such original PSD block. It omits partial transpose, additional phase-sensitive conditional inequalities, and the variable-\(p\) portion of the anchored conditions.
 
 The [pilot](../experiments/product_anchor.py) verifies the same block transform and factorization on the exact three-qutrit GHZ state. Its maximum overlap squared is \(1/3\), attained at \(000\). The eleven-qutrit branch separately checks that the radial one-copy endpoint has all five-wise uniform diagonal marginals.
+
+## Exact feasibility at the endpoint
+
+The [recorded rational witness](../experiments/product-anchor-endpoint.output.json) satisfies all 3,258 exact linear equations and all 389 original PSD blocks on 467 coefficient variables. The exact affine system has 126 free coordinates. Removing the common kernel from each affine block dropped 1,162 dimensions and reduced the numerical cones to size at most two. Exact verification uses the original block matrices. The initial numerical run and an unsuccessful rational recovery after kernel reduction are retained in the experiment log. Tighter solver tolerances and rounding in scaled coordinates yielded the verified point.
+
+The verifier also checks the variable-anchor inequalities at the witness. It has \(p=1/729\), two-copy anchor weight \(a_0=p^2\), and no weight-one or weight-two mass. Thus it satisfies \(p^2\le a_0\le(\ell+u)p-\ell u\) for \(\ell=3^{-10}\), \(u=1/729\), and the derivative bounds. It satisfies every computational product-maximality inequality, represented by the 1,365 occupation counts of pairs \((x,y)\). Its exact contraction \(p\sigma\) also satisfies any McCormick inequalities for that product over the full interval. Since the full interval contains this endpoint, a model with just these conditions is feasible. Strengthening the endpoint relaxation precedes any further interval screen.
+
+The exact check needs only the standard library. The optional independent PSD check uses exact matrix ranks and checks all potentially nonzero principal minors with SymPy.
+
+    python -S experiments/product_anchor.py --verify experiments/product-anchor-endpoint.output.json
+    python experiments/product_anchor.py --verify experiments/product-anchor-endpoint.output.json --check-minors
+
+This is an exact relaxation witness. Whether a pure AME state attains the cap remains open.

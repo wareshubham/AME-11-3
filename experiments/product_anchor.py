@@ -224,14 +224,75 @@ def ghz_control():
     return verify(equations(3, 1, sigma, lookup), list(spin_rows(3, lookup)), vector)
 
 
-def endpoint_model():
+def endpoint_coordinates():
     masses = {0: 1, 5: 132, 6: 132, 8: 330, 9: 110, 11: 24}
     sigma = [Fraction(masses.get(w, 0), 729 * comb(11, w) * 2 ** w) for w in range(12)]
     if any(sum(comb(6, rest) * 2 ** rest * sigma[kept + rest] for rest in range(7))
            != Fraction(1, 243) for kept in range(6)):
         raise ValueError("Radial one-copy endpoint fails its five-site marginals")
     reps, lookup = model_variables(11, masses)
+    return reps, lookup, sigma
+
+
+def endpoint_model():
+    reps, lookup, sigma = endpoint_coordinates()
     return reps, equations(11, 5, sigma, lookup), list(spin_rows(11, lookup))
+
+
+def check_interval_endpoint(vector):
+    """Verify the variable-anchor inequalities on the fixed endpoint."""
+    _, lookup, sigma = endpoint_coordinates()
+
+    def coefficient(count):
+        entry = lookup[count]
+        return Fraction() if entry is None else vector[entry[0]] * entry[1]
+
+    lower, upper = Fraction(1, 3 ** 10), Fraction(1, 729)
+    p = sigma[0]
+    a0 = coefficient((11, 0, 0, 0, 0, 0, 0))
+    if not (lower <= p <= upper and p ** 2 <= a0 <= (lower + upper) * p - lower * upper):
+        raise ValueError("Endpoint fails the product-overlap interval constraints")
+    if sigma[1] or comb(11, 2) * 4 * sigma[2] > 11 * p:
+        raise ValueError("Endpoint fails the derivative constraints")
+    checked = 0
+    for nn, xn, ny, same, different in compositions(11, 5):
+        y_weight = ny + same + different
+        anchored = coefficient((11 - y_weight, 0, 0, 0, y_weight, 0, 0))
+        diagonal = 2 ** same * sum(
+            comb(different, j) * coefficient((nn, xn, 0, 0, ny, same + j, different - j))
+            for j in range(different + 1)
+        )
+        if not 0 <= diagonal <= anchored == p * sigma[y_weight]:
+            raise ValueError("Endpoint fails a computational product-maximality inequality")
+        checked += 1
+    return {"p": str(p), "anchor_two_copy_weight": str(a0), "shell_one_mass": "0",
+            "shell_two_mass": "0", "computational_maximality_orbits": checked}
+
+
+def check_low_rank_minors(blocks, vector):
+    """Cross-check PSD by exact rank and all potentially nonzero minors."""
+    from sympy import Matrix
+    from sympy.polys.matrices import DomainMatrix
+
+    checked, largest_rank = 0, 0
+    for name, size, entries in blocks:
+        matrix = Matrix.zeros(size)
+        for (i, j), form in zip(triangular_positions(size), entries):
+            matrix[i, j] = matrix[j, i] = evaluate(form, vector)
+        rank = DomainMatrix.from_Matrix(matrix).rank()
+        largest_rank = max(largest_rank, rank)
+        if rank > 2:
+            raise ValueError(f"Unexpected rank for the cross-check at {name}: {rank}")
+        for i in range(size):
+            if matrix[i, i] < 0:
+                raise ValueError(f"Negative diagonal at {name}: {i}")
+            checked += 1
+            for j in range(i):
+                if matrix[i, i] * matrix[j, j] < matrix[i, j] ** 2:
+                    raise ValueError(f"Negative minor at {name}: {i}, {j}")
+                checked += 1
+    return {"matrix_blocks": len(blocks), "largest_rank": largest_rank,
+            "nontrivial_principal_minors_checked": checked}
 
 
 def eliminate(width, rows):
@@ -447,6 +508,7 @@ def main():
     action.add_argument("--output", type=Path)
     action.add_argument("--verify", type=Path)
     parser.add_argument("--seconds", type=float, default=150)
+    parser.add_argument("--check-minors", action="store_true")
     args = parser.parse_args()
     control = ghz_control()
     if not control["verified"]:
@@ -454,6 +516,7 @@ def main():
     if args.verify:
         reps, rows, blocks = endpoint_model()
         certificate = json.loads(args.verify.read_text())["endpoint"]["certificate"]
+        summary = {"ghz": control}
         if certificate["type"] == "equations":
             effective_rows, _, _ = reduce_face(len(reps), rows, blocks)
             if any(not 0 <= int(i) < len(effective_rows) for i in certificate["multipliers"]):
@@ -464,9 +527,13 @@ def main():
         elif certificate["type"] == "weights":
             vector = list(map(Fraction, certificate["weights"]))
             verified = len(vector) == len(reps) and verify(rows, blocks, vector)["verified"]
+            if verified:
+                summary["interval_endpoint"] = check_interval_endpoint(vector)
+                if args.check_minors:
+                    summary["independent_psd"] = check_low_rank_minors(blocks, vector)
         else:
             raise ValueError("Unknown certificate type")
-        print(json.dumps({"ghz": control, "endpoint_verified": verified}, sort_keys=True))
+        print(json.dumps({**summary, "endpoint_verified": verified}, sort_keys=True))
         return 0 if verified else 1
     result = {"ghz": control, "endpoint": endpoint(args.seconds)}
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
