@@ -1,0 +1,24 @@
+{
+  "id": "R06-gate-repair",
+  "branch": "research/ame-gate-repair",
+  "base_commit": "11691fe413f0bb1e668dcb4a61cfc626ede9b159",
+  "hypothesis": "An AME(11,3) repair of the published minimum-deficit graph state by one gate on at most three qutrits must pass a transfer-matrix matching test. Determine whether matching excludes each eligible placement.",
+  "scope": "Integer cut-rank and stabilizer support enumeration for Dahbi's equation (56) graph, all supports of sizes one to three, and a positive four-qutrit control. A matching only certifies feasibility of the relaxed matrix zero pattern.",
+  "parameters": {
+    "seed": null,
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "arithmetic": "integer GF(3) elimination and Pauli support counting",
+    "threads": 1
+  },
+  "budget": {"seconds": 300, "memory_mib": 512},
+  "command": "(ulimit -v 524288 && OPENBLAS_NUM_THREADS=1 timeout 300s python experiments/gate_repair.py experiments/r06-gate-repair.output.json)",
+  "script_sha256": "828ef61d7d2c2b79893eedd12c1313785343be30f0e4e185326dbdbed8d2fa9a",
+  "source": "https://arxiv.org/html/2605.05167v3#Sx13.SS3",
+  "evaluator": {"commit": "11691fe413f0bb1e668dcb4a61cfc626ede9b159", "used": false},
+  "artifacts": [
+    "experiments/gate_repair.py",
+    "experiments/r06-gate-repair.output.json",
+    "proofs/gate-repair.md"
+  ]
+}
