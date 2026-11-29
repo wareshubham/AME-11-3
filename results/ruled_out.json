@@ -43,5 +43,12 @@
     "proof": "proofs/three_copy_tripartition_saturation.md",
     "certificate": "experiments/r04t-tripartition-saturation.output.json",
     "status": "review_pending"
+  },
+  {
+    "id": "R04u-tripartition-gap",
+    "family": "Pure AME(11,3) states with site-averaged one-five-five Fourier energy at least 3^-11 minus 1e-40",
+    "assumptions": "Eleven qutrits, pure state, all five-site marginals maximally mixed, and the published distance-six exclusion for length-eleven trace-Hermitian self-dual additive GF(9) codes.",
+    "proof": "proofs/three_copy_tripartition_gap.md",
+    "status": "review_pending"
   }
 ]

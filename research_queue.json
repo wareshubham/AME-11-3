@@ -155,6 +155,14 @@
     "progress": "Saturation makes all six-site marginals product diagonal and forces a rank-eleven local Pauli stabilizer. The published distance bound excludes the endpoint and the archived law that attains it."
   },
   {
+    "id": "R04u-tripartition-gap",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_tripartition_gap.md",
+    "hypothesis": "Quantify the tripartition endpoint obstruction and test the cumulative model strictly below it.",
+    "progress": "Proved an explicit one-five-five deficit exceeding 1e-40. An exact replacement survives the cumulative model and has deficit 1/181398528."
+  },
+  {
     "id": "R04i",
     "priority": 4,
     "status": "review_pending",
