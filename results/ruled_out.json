@@ -83,5 +83,13 @@
     "proof": "proofs/golay-pair.md",
     "certificate": "experiments/golay-pair-phase-image.output.json",
     "status": "review_pending"
+  },
+  {
+    "id": "R06-golay-four",
+    "family": "States supported within at most four ternary Golay cosets in a product basis",
+    "assumptions": "Eleven qutrits with arbitrary complex amplitudes, including zeros. The four occupied cosets case uses exact diagonal Fourier ranks and the short-shift obstruction.",
+    "proof": "proofs/golay-four-cosets.md",
+    "certificate": "experiments/golay-four-masses.output.json",
+    "status": "review_pending"
   }
 ]

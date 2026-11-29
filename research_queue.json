@@ -142,5 +142,13 @@
     "path": "proofs/golay-pair.md",
     "hypothesis": "Determine whether the nonsplitting marginal equations exclude weight-two Golay line extensions.",
     "progress": "A pair unitary reduces a putative candidate to phased Golay support. The full 13-dimensional mixed-difference image has no solution on the 30 retained interacting cuts, covering all 55 pairs by an exact site symmetry check."
+  },
+  {
+    "id": "R06-golay-four",
+    "priority": 6,
+    "status": "review_pending",
+    "path": "proofs/golay-four-cosets.md",
+    "hypothesis": "Test whether the diagonal Fourier and unique short-shift equations exclude support contained in four Golay cosets allowing arbitrary holes.",
+    "progress": "The exact flat-endpoint screen leaves 24 orbit representatives. One contradicts a positive overlap. The other 23 force equal masses and a low-weight phase measurement with probabilities in quarters, contradicting uniform thirds."
   }
 ]
