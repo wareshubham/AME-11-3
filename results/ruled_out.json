@@ -59,5 +59,13 @@
     "proof": "https://github.com/wareshubham/AME-11-3/blob/fdf9429880fef783347c3c9c6ceb8d0297c83905/proofs/cyclic-ternary-phases.md",
     "certificate": "https://github.com/wareshubham/AME-11-3/blob/fdf9429880fef783347c3c9c6ceb8d0297c83905/experiments/cyclic-quartic-phase.followup.json",
     "status": "review_pending"
+  },
+  {
+    "id": "R06-golay-short-shifts",
+    "family": "States supported within three noncollinear ternary Golay cosets, or with support exactly equal to four whole ternary Golay cosets, in a product basis",
+    "assumptions": "Eleven qutrits with arbitrary complex amplitudes. For three cosets the five-site diagonal constraints force full occupation on each coset of positive mass. The four-coset clause assumes nonzero amplitudes at every word in the union.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/3e4157a24a1f362e438ed362d8c1882e04ce9655/proofs/golay-short-shifts.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/3e4157a24a1f362e438ed362d8c1882e04ce9655/experiments/golay-short-shifts.output.json",
+    "status": "review_pending"
   }
 ]
