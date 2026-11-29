@@ -1,0 +1,13 @@
+{
+  "certificate": null,
+  "five_site_count_moments": 1287,
+  "free_cells": 18984,
+  "matrix_nonzeros": 985572,
+  "positive_swap_shapes": 91,
+  "realignment_demands": 860,
+  "solver_iterations": 15011,
+  "solver_message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Infeasible)",
+  "solver_status": 1,
+  "status": "inconclusive",
+  "witness_sha256": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a"
+}
