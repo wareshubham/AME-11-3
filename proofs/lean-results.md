@@ -81,4 +81,11 @@ coefficients, Golay ranks, eleven rank-eight augmented ranks, and the 198
 vertices of the rank-nine purity calculation. All eight evaluator tests
 passed.
 
+The verifiers for the separately merged work on `main` also passed. The
+rank-nine joint-cap verifier checked 19,807 nodes and 14,838 dual leaves.
+The factorized three-copy PPT verifier checked 2,016 marginal equations,
+303 positive-semidefiniteness blocks, and 1,241 principal minors in exact
+arithmetic. [Rank-nine certificate](two_logical_qutrits_joint_caps.md) ·
+[Three-copy certificate](three_copy_factorized_sdp.md)
+
 [Lean build and axiom audit](../lean/README.md) · [Priority and attribution](../literature/lean-results-priority.md)
