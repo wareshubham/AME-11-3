@@ -203,4 +203,186 @@ theorem no_primePower_stabilizer_mask (hD : DanielsenDistanceBound)
   exact hp ((Nat.prime_dvd_prime_iff_eq (Fact.out : p.Prime) Nat.prime_three).mp
     ((Fact.out : p.Prime).dvd_of_dvd_pow h))
 
+private def polarPhase {n : ℕ} (B : LinearMap.BilinForm Trit (TritWord n)) :
+    TritWord n →ₗ[Trit] TritWord n where
+  toFun x i := B x (Pi.single i 1) + B (Pi.single i 1) x
+  map_add' x y := by
+    funext i
+    simp only [map_add, LinearMap.add_apply, Pi.add_apply]
+    abel
+  map_smul' a x := by
+    funext i
+    simp only [map_smul, LinearMap.smul_apply, Pi.smul_apply, smul_add, RingHom.id_apply]
+
+private theorem dotForm_polarPhase {n : ℕ} (B : LinearMap.BilinForm Trit (TritWord n))
+    (a x : TritWord n) : dotForm n x (polarPhase B a) = B a x + B x a := by
+  classical
+  have hsum : ∑ i : Fin n, x i • Pi.single i 1 = x := by
+    funext j
+    simp only [Finset.sum_apply, Pi.smul_apply]
+    rw [sum_eq_single j]
+    · simp
+    · intro i _ hi
+      simp [Pi.single_eq_of_ne hi.symm]
+    · simp
+  calc
+    _ = (∑ i, x i * B a (Pi.single i 1)) + ∑ i, x i * B (Pi.single i 1) a := by
+      simp only [dotForm_eq_sum, polarPhase, LinearMap.coe_mk, AddHom.coe_mk, mul_add, sum_add_distrib]
+    _ = B a (∑ i : Fin n, x i • Pi.single i 1) + B (∑ i : Fin n, x i • Pi.single i 1) a := by
+      simp only [map_sum, LinearMap.sum_apply, map_smul, LinearMap.smul_apply, smul_eq_mul]
+    _ = _ := by rw [hsum]
+
+private def quadraticLabels {n : ℕ} (C : Submodule Trit (TritWord n))
+    (B : LinearMap.BilinForm Trit (TritWord n)) :
+    (C × (dotForm n).orthogonal C) →ₗ[Trit] PauliLabel n :=
+  (translationLabel n + (phaseLabel n).comp (polarPhase B)).comp (C.subtype.comp (LinearMap.fst Trit C _)) +
+    (phaseLabel n).comp (((dotForm n).orthogonal C).subtype.comp (LinearMap.snd Trit C _))
+
+private theorem quadraticLabels_apply {n : ℕ} (C : Submodule Trit (TritWord n))
+    (B : LinearMap.BilinForm Trit (TritWord n)) (p : C × (dotForm n).orthogonal C) (i : Fin n) :
+    quadraticLabels C B p i = (p.1.val i, polarPhase B p.1.val i + p.2.val i) := by
+  change (p.1.val i + 0 + 0, 0 + polarPhase B p.1.val i + p.2.val i) = _
+  simp
+
+private theorem quadraticLabels_injective {n : ℕ} (C : Submodule Trit (TritWord n))
+    (B : LinearMap.BilinForm Trit (TritWord n)) : Function.Injective (quadraticLabels C B) := by
+  intro p q h
+  have hh (i : Fin n) := congrFun h i
+  simp only [quadraticLabels_apply] at hh
+  have ha : p.1 = q.1 := Subtype.ext (funext fun i => congrArg Prod.fst (hh i))
+  apply Prod.ext ha
+  apply Subtype.ext
+  funext i
+  have hb := congrArg Prod.snd (hh i)
+  change polarPhase B p.1.val i + p.2.val i = polarPhase B q.1.val i + q.2.val i at hb
+  rw [ha] at hb
+  exact add_left_cancel hb
+
+private theorem quadraticLabels_pairing {n : ℕ} (C : Submodule Trit (TritWord n))
+    (B : LinearMap.BilinForm Trit (TritWord n)) (p q : C × (dotForm n).orthogonal C) :
+    commutation (quadraticLabels C B p) (quadraticLabels C B q) = 0 := by
+  have h (u v : C × (dotForm n).orthogonal C) :
+      (∑ i : Fin n, (quadraticLabels C B u i).1 * (quadraticLabels C B v i).2) =
+        B v.1.val u.1.val + B u.1.val v.1.val := by
+    have hz : dotForm n u.1.val v.2.val = 0 := v.2.property _ u.1.property
+    simp only [quadraticLabels_apply, mul_add, sum_add_distrib, ← dotForm_eq_sum,
+      dotForm_polarPhase, hz, add_zero]
+  unfold commutation
+  simp only [sum_sub_distrib, mul_comm (quadraticLabels C B p _).2, h]
+  ring
+
+/-- A reference with quadratic phase and constant modulus on an affine ternary support. -/
+noncomputable def quadraticReference {n : ℕ} (ζ : ℂ) (C : Submodule Trit (Fin n → Trit))
+    (origin : Config n 3) (B : LinearMap.BilinForm Trit (Fin n → Trit)) (α : ℂ) : StateVector n 3 := by
+  classical
+  exact mkStateVector fun x =>
+    let t := configurationTrits n x - configurationTrits n origin
+    if t ∈ C then α * ternaryCharacter ζ (B t t) else 0
+
+private theorem quadraticReference_eigenvector {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1)
+    (C : Submodule Trit (TritWord n)) (origin : Config n 3)
+    (B : LinearMap.BilinForm Trit (TritWord n)) (α : ℂ) (p : C × (dotForm n).orthogonal C) :
+    ∃ z : ℂ, weylMatrix ζ (quadraticLabels C B p) *ᵥ
+      (quadraticReference ζ C origin B α : Config n 3 → ℂ) =
+      z • (quadraticReference ζ C origin B α : Config n 3 → ℂ) := by
+  classical
+  let F := configurationTrits n
+  let u := quadraticLabels C B p
+  let a := p.1.val
+  let z := polarPhase B a + p.2.val
+  let o := F origin
+  let φ := quadraticReference ζ C origin B α
+  refine ⟨ternaryCharacter ζ (dotForm n o z - B a a), ?_⟩
+  funext x
+  obtain ⟨y,rfl⟩ := (weylShift u).surjective x
+  rw [weyl_mulVec_shift hζ]
+  let t := F y - o
+  have hT : F (weylShift u y)-o = t+a := by
+    rw [show F (weylShift u y) = F y+a by
+      rw [configurationTrits_weylShift]; congr 1; funext i; exact congrArg Prod.fst (quadraticLabels_apply C B p i)]
+    dsimp [t]
+    abel
+  have hphase : (∑ i : Fin n, (u i).2 * F y i) = dotForm n (F y) z := by
+    rw [dotForm_eq_sum]
+    apply sum_congr rfl
+    intro i _
+    rw [show (u i).2 = z i from congrArg Prod.snd (quadraticLabels_apply C B p i), mul_comm]
+  change ternaryCharacter ζ (∑ i, (u i).2 * F y i) * φ y =
+    ternaryCharacter ζ (dotForm n o z-B a a) * φ (weylShift u y)
+  rw [hphase]
+  change ternaryCharacter ζ _ * (if t ∈ C then α*ternaryCharacter ζ (B t t) else 0) =
+    ternaryCharacter ζ _ * (if F (weylShift u y)-o ∈ C then
+      α*ternaryCharacter ζ (B (F (weylShift u y)-o) (F (weylShift u y)-o)) else 0)
+  rw [hT]
+  have hC : t+a ∈ C ↔ t ∈ C := C.add_mem_iff_left p.1.property
+  by_cases ht : t ∈ C
+  · rw [if_pos ht, if_pos (hC.mpr ht)]
+    have hz : dotForm n t p.2.val = 0 := p.2.property _ ht
+    have hfy : F y = t+o := by dsimp [t]; abel
+    have hdot : dotForm n (F y) z = B a t + B t a + dotForm n o z := by
+      rw [hfy, map_add (dotForm n) t o, LinearMap.add_apply]
+      change dotForm n t (polarPhase B a + p.2.val) + _ = _
+      rw [map_add, dotForm_polarPhase, hz, add_zero]
+    calc
+      _ = α * ternaryCharacter ζ (dotForm n (F y) z + B t t) := by
+        rw [ternaryCharacter_add hζ]
+        ring
+      _ = α * ternaryCharacter ζ (dotForm n o z-B a a + B (t+a) (t+a)) := by
+        rw [hdot]
+        congr 2
+        simp only [map_add, LinearMap.add_apply]
+        ring
+      _ = _ := by rw [ternaryCharacter_add hζ]; ring
+  · rw [if_neg ht, if_neg (fun h => ht (hC.mp h)), mul_zero, mul_zero]
+
+/-- The quadratic reference on any affine support has a maximal isotropic
+eigenlabel space. The phase form is defined on ambient coordinates. -/
+theorem quadraticReference_has_stabilizer {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1)
+    (C : Submodule Trit (Fin n → Trit)) (origin : Config n 3)
+    (B : LinearMap.BilinForm Trit (Fin n → Trit)) (α : ℂ) :
+    ∃ L : Submodule Trit (PauliLabel n), IsIsotropic L ∧ Module.finrank Trit L = n ∧
+      ∀ u ∈ L, ∃ z : ℂ, weylMatrix ζ u *ᵥ (quadraticReference ζ C origin B α : Config n 3 → ℂ) =
+        z • (quadraticReference ζ C origin B α : Config n 3 → ℂ) := by
+  let M := quadraticLabels C B
+  refine ⟨M.range, ?_, ?_, ?_⟩
+  · rintro _ ⟨p,rfl⟩ _ ⟨q,rfl⟩
+    exact quadraticLabels_pairing C B p q
+  · rw [LinearMap.finrank_range_of_inj (quadraticLabels_injective C B), Module.finrank_prod,
+      (dotForm n).finrank_orthogonal (dotForm_nondegenerate n), Module.finrank_fin_fun]
+    have h := Submodule.finrank_le C
+    rw [Module.finrank_fin_fun] at h
+    change Module.finrank Trit C + (n - Module.finrank Trit C) = n
+    omega
+  · rintro _ ⟨p,rfl⟩
+    exact quadraticReference_eigenvector hζ C origin B α p
+
+theorem quadraticReference_origin {n : ℕ} (ζ : ℂ) (C : Submodule Trit (Fin n → Trit))
+    (o : Config n 3) (B : LinearMap.BilinForm Trit (Fin n → Trit)) (α : ℂ) :
+    quadraticReference ζ C o B α o = α := by
+  classical
+  change (if configurationTrits n o - configurationTrits n o ∈ C then
+    α * ternaryCharacter ζ (B (configurationTrits n o - configurationTrits n o)
+      (configurationTrits n o - configurationTrits n o)) else 0) = _
+  simp
+
+theorem bilinearForm_extends_from_submodule {n : ℕ}
+    (C : Submodule Trit (Fin n → Trit)) (B : LinearMap.BilinForm Trit C) :
+    ∃ B' : LinearMap.BilinForm Trit (Fin n → Trit), ∀ u v : C, B' u.val v.val = B u v := by
+  obtain ⟨T, hT⟩ := Submodule.exists_isCompl C
+  let f := C.projectionOnto T hT
+  refine ⟨B.comp f f, fun u v => ?_⟩
+  change B (f u.val) (f v.val) = _
+  rw [Submodule.projectionOnto_apply_left, Submodule.projectionOnto_apply_left]
+
+/-- Arbitrary prime-power phases with prime different from three cannot
+turn a normalized affine quadratic reference into an AME(11,3) state. -/
+theorem no_primePower_affine_quadratic_mask (hD : DanielsenDistanceBound)
+    {ζ η : ℂ} (hζ : IsPrimitiveRoot ζ 3) {p : ℕ} [Fact p.Prime] (hp : p ≠ 3) (r : ℕ)
+    (hη : IsPrimitiveRoot η (p^(r+1))) (C : Submodule Trit (Fin 11 → Trit))
+    (o : Config 11 3) (B : LinearMap.BilinForm Trit (Fin 11 → Trit)) (α : ℂ)
+    (hn : ‖quadraticReference ζ C o B α‖ = 1) (a : Config 11 3 → ℕ) :
+    ¬ IsAME (maskedState (quadraticReference ζ C o B α) (fun x => η^a x)) := by
+  obtain ⟨L,hL,hd,he⟩ := quadraticReference_has_stabilizer hζ.pow_eq_one C o B α
+  exact no_primePower_stabilizer_mask hD hζ hp r hη L hL hd _ hn he a
+
 end AME113Results

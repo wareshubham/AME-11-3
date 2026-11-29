@@ -24,6 +24,7 @@ CS-02 is an analytical proof. [PR #2](https://github.com/wareshubham/AME-11-3/pu
 | `ame_rankTen_sector_mass_le_two_thirds` | Any rank-ten common eigenspace receives at most two thirds of the probability of a hypothetical AME(11,3), using Danielsen's classification as a premise. |
 | `ame_two_stabilizer_span_mass_le` | The span of any two unit eleven-qutrit stabilizer states receives at most 35/36 of the probability of a hypothetical AME(11,3), using Danielsen's classification as a premise. The two states can come from different stabilizer bases. |
 | `no_primePower_stabilizer_mask`, `no_antipodal_stabilizer_mask` | Danielsen's classification excludes arbitrary prime-power masks of prime other than three and antipodal root-of-unity masks on an eleven-qutrit stabilizer reference. The kernel verifies the Weyl expectation formula and the flat affine support property. |
+| `no_primePower_affine_quadratic_mask`, `no_antipodal_affine_quadratic_mask` | The same exclusions for an affine support with an explicit quadratic phase reference. A form on the support extends to ambient coordinates. |
 | `branch_isometry`, `conditionalSchmidtProjector_weyl_zero` | The one-site conditional projector has trace three and satisfies the four-site Pauli erasure identity. |
 
 The 761 proofs use the nonnegative deficit obtained by scaling the probabilities
@@ -70,7 +71,7 @@ the stated relaxation. It supplies no eleven-qutrit state.
 - `ExistsAMEWithSupport761` and `LabeledConditionalBranchesFeasible` are open propositions in the package.
 - The sharper rank-nine count of surviving directions based on maximizing vertices is still pending as a separate theorem.
 - The full physical applications of the conditional stabilizer bounds and the common-basis six-term bound still need their remaining proof steps.
-- For the phase families, the affine-quadratic reference construction and the cyclotomic-integer deformation cases remain to be connected to the physical exclusions.
+- The cyclotomic-integer deformations with changed magnitudes or additional amplitudes still need formalization.
 - The three-copy inverse minors need the graph-state-to-swap-moment derivation in Lean.
 
 The unchanged Python checks reproduced the atom bound, grouped rational

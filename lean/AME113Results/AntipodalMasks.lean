@@ -129,4 +129,18 @@ theorem no_antipodal_stabilizer_mask (hD : DanielsenDistanceBound)
   exact (mul_ne_zero hzn (mul_ne_zero (Complex.ofReal_ne_zero.mpr (pow_ne_zero _
     (norm_ne_zero_iff.mpr hx₀))) hnon)) h.symm
 
+/-- An antipodal root-of-unity mask cannot produce an AME(11,3) state on
+an affine support with a normalized quadratic reference. -/
+theorem no_antipodal_affine_quadratic_mask (hD : DanielsenDistanceBound)
+    {ζ η : ℂ} (hζ : IsPrimitiveRoot ζ 3) {N : ℕ} (hη : IsPrimitiveRoot η N) (hN : 0 < N)
+    (C : Submodule Trit (Fin 11 → Trit)) (o : Config 11 3)
+    (B : LinearMap.BilinForm Trit (Fin 11 → Trit)) {α : ℂ} (hα : α ≠ 0)
+    (hn : ‖quadraticReference ζ C o B α‖ = 1) (a : Config 11 3 → ℕ)
+    (hanti : ∀ x : Config 11 3, quadraticReference ζ C o B α x ≠ 0 →
+      η^a (configurationReflection o x) = star (η^a x)) :
+    ¬ IsAME (maskedState (quadraticReference ζ C o B α) (fun x => η^a x)) := by
+  obtain ⟨L,hL,hd,he⟩ := quadraticReference_has_stabilizer hζ.pow_eq_one C o B α
+  have ho : quadraticReference ζ C o B α o ≠ 0 := by rwa [quadraticReference_origin]
+  exact no_antipodal_stabilizer_mask hD hζ hη hN L hL hd _ hn he o ho a hanti
+
 end AME113Results

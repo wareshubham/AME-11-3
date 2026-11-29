@@ -113,3 +113,7 @@ import AME113Results
 #print axioms AME113Results.stabilizer_overlap_cardinality
 #print axioms AME113Results.projector_probability_diff_sq_le
 #print axioms AME113Results.ame_two_stabilizer_span_mass_le
+#print axioms AME113Results.quadraticReference_has_stabilizer
+#print axioms AME113Results.bilinearForm_extends_from_submodule
+#print axioms AME113Results.no_primePower_affine_quadratic_mask
+#print axioms AME113Results.no_antipodal_affine_quadratic_mask
