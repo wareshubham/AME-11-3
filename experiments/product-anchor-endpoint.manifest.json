@@ -1,0 +1,24 @@
+{
+  "id": "product-anchor-endpoint",
+  "branch": "research/ame-product-anchor",
+  "commit": "7ce0778315d66c79a0d838c8080b95560c7a2da3",
+  "script_sha256": "cc05c5d1a3b6104000cd769656f3c916a3297fc4f2c7bea1dd4acda4d35659e7",
+  "hypothesis": "The exact copy-factorization constraints and original PSD blocks at the 1/729 product-overlap endpoint admit either a rational witness or a verifiable inconsistency.",
+  "scope": "Two anchored copies on eleven qutrits, endpoint overlap 1/729, complete original PSD blocks and full-second-copy factorization. Three-qutrit GHZ is the exact positive control.",
+  "parameters": {
+    "seed": null,
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "solver": "Clarabel 0.11.1",
+    "solver_seconds": 150,
+    "blas_threads": 1
+  },
+  "budget": {"seconds": 300, "memory_mib": 3072},
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-product-anchor-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python experiments/product_anchor.py --seconds 150 --output experiments/product-anchor-endpoint.output.json",
+  "artifacts": [
+    "experiments/product_anchor.py",
+    "experiments/product-anchor-endpoint.output.json",
+    "proofs/product-anchor.md"
+  ]
+}
