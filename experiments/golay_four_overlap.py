@@ -5,7 +5,7 @@ from itertools import combinations, product
 import json
 from pathlib import Path
 
-from golay_short_shifts import CHARACTERS, GENERATOR, SITES, ambient_labels
+from golay_short_shifts import CHARACTERS, DIMENSION, GENERATOR, ambient_labels
 
 
 ROOTS = ((1, 0), (0, 1), (-1, -1))
@@ -94,7 +94,31 @@ def unique_edges(coset_words, representatives):
             yield i, j, g
 
 
-def check(path):
+def opposite(character):
+    opposite_character = 0
+    for i in range(DIMENSION):
+        character, digit = divmod(character, 3)
+        opposite_character += (-digit % 3) * 3**i
+    return opposite_character
+
+
+def mass_certificate(kernels, signs):
+    """Check the hypotheses forcing equal masses and a single active ray."""
+    characters = sorted(kernels)
+    rays = [h for h in characters if h < opposite(h)]
+    conjugate_pairs = {signed for h in rays for signed in (h, opposite(h))} == set(characters)
+    one_or_two_rays = conjugate_pairs and 1 <= len(rays) <= 2
+    norms = {h: [a*a - a*b + b*b for a, b in kernels[h]] for h in characters}
+    equal_nonzero_norms = all(values[0] > 0 and len(set(values)) == 1 for values in norms.values())
+    unique_edges_match = sorted(i for row in signs for i in row["edge"]) == [0, 1, 2, 3]
+    half_negative = all(row["twice_real_coefficients"] == [-norms[h][0] for h in characters] for row in signs)
+    verified = one_or_two_rays and equal_nonzero_norms and unique_edges_match and half_negative
+    return {"character_ray_representatives": rays, "equal_nonzero_cofactor_norms": equal_nonzero_norms,
+            "unique_edges_are_a_perfect_matching": unique_edges_match,
+            "shift_real_coefficient_is_minus_half_norm": half_negative, "verified": verified}
+
+
+def check(path, certify_masses=False):
     prior = json.loads(path.read_text())
     labels = ambient_labels()
     reps = representatives(labels)
@@ -131,10 +155,17 @@ def check(path):
             if all(value >= 0 for value in real_parts):
                 positive.append([i, j])
             signs.append({"edge": [i, j], "twice_real_coefficients": real_parts})
-        results.append({"offsets": ids[1:], "deficient_characters": sorted(kernels),
-                        "shift_coefficients": signs, "positive_edges": positive})
-    return {"representatives": len(results), "excluded_by_positive_overlap": sum(bool(x["positive_edges"]) for x in results),
-            "cases": results}
+        result = {"offsets": ids[1:], "deficient_characters": sorted(kernels),
+                  "shift_coefficients": signs, "positive_edges": positive}
+        if certify_masses and not positive:
+            result["mass_certificate"] = mass_certificate(kernels, signs)
+        results.append(result)
+    report = {"representatives": len(results), "excluded_by_positive_overlap": sum(bool(x["positive_edges"]) for x in results),
+              "cases": results}
+    if certify_masses:
+        report["excluded_by_mass_certificate"] = sum(row.get("mass_certificate", {}).get("verified", False)
+                                                    for row in results)
+    return report
 
 
 def main():
@@ -143,8 +174,9 @@ def main():
     outputs = parser.add_mutually_exclusive_group(required=True)
     outputs.add_argument("--output", type=Path)
     outputs.add_argument("--verify", type=Path)
+    parser.add_argument("--certify-masses", action="store_true")
     args = parser.parse_args()
-    report = check(args.prior)
+    report = check(args.prior, args.certify_masses)
     if args.verify is not None:
         if json.loads(args.verify.read_text()) != report:
             raise ValueError("The archived overlap report does not match exact verification")
