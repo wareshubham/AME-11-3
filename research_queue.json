@@ -114,6 +114,14 @@
     "progress": "All 3^17 quadratic phase classes belong to 833 affine orbits with exact graph witnesses. Every covered Clifford encoding has normalized worst five-site defect at least 2/81."
   },
   {
+    "id": "R05e-logical-prime-power-phases",
+    "priority": 5,
+    "status": "review_pending",
+    "path": "proofs/three_logical_prime_power_phases.md",
+    "hypothesis": "Test modular Weyl graphs that survive all prime-power phase factors over each ternary orbit.",
+    "progress": "Every orbit passes modulo 5 and every prime at least 11. The modulo-two test certifies 714 orbits and the modulo-seven test certifies 828. The remaining orbits require other arguments."
+  },
+  {
     "id": "R05",
     "priority": 5,
     "status": "open",
