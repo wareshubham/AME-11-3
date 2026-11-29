@@ -1,0 +1,30 @@
+{
+  "id": "R04m-high-trivial-moments",
+  "branch": "research/ame-high-trivial-moments",
+  "base_commit": "dcaf04cfee5a84413efa66c604fb855f4104fef3",
+  "hypothesis": "The fixed archived three-copy witness admits a rational nine-label count law obeying the conditional purity and rank bounds on six through eleven specified trivial labels.",
+  "scope": "Reconstruct and audit the previous exact law. On failure, try one bounded interior-point re-fit for the same witness, and accept a new law only after exact verification.",
+  "parameters": {
+    "seed": null,
+    "scipy": "1.17.0",
+    "python_flint": "0.8.0",
+    "blas_threads": 1,
+    "solver": "HiGHS interior point",
+    "primal_seconds": 165
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 3072
+  },
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python -B experiments/three_copy_high_trivial.py certificates/three_copy_factorized_ppt_extension.json experiments/r04l-fine-moments-ipm.output.json --seconds 165 --output experiments/r04m-high-trivial.output.json",
+  "sha256": {
+    "experiments/three_copy_high_trivial.py": "9bb21ebb237e4404037cf05cee36535813cacaa75c3c306c3b58676b287b77dd",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+    "experiments/r04l-fine-moments-ipm.output.json": "f5b906ea873d737e01c7024db7f7575edebe0873f3220b6906c7b2df869600dd"
+  },
+  "artifacts": [
+    "experiments/r04m-high-trivial.output.json",
+    "proofs/three_copy_high_trivial.md",
+    "results/experiments.jsonl"
+  ]
+}
