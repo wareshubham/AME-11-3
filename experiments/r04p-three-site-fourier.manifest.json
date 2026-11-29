@@ -1,0 +1,69 @@
+{
+  "id": "R04p-three-site-fourier",
+  "branch": "research/ame-three-site-fourier",
+  "base_commit": "70c990ac45c51f48a44faf7eaaf57174bee80769",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "The fixed three-copy witness has an exact count law in the joint degree-three and degree-four PSD Gram cone for each three-qutrit complement label triple.",
+  "scope": "Audit the archived law against a necessary rational outer screen and fit within a finite rational inner cone. Exact feasible inner laws certify full Gram feasibility, and a failed inner fit leaves the full cone undecided.",
+  "parameters": {
+    "seed": null,
+    "scipy": "1.17.0",
+    "python_flint": "0.8.0",
+    "blas_threads": 1,
+    "slopes": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        -2
+      ]
+    ],
+    "outer_bisection_steps": 20,
+    "solver": "HiGHS interior point",
+    "solver_tolerance": 1e-08,
+    "primal_seconds": 155
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 3072
+  },
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python -B experiments/three_copy_three_site_fourier.py certificates/three_copy_factorized_ppt_extension.json experiments/r04o-two-site-fourier.output.json --seconds 155 --output experiments/r04p-three-site-fourier.output.json",
+  "sha256": {
+    "experiments/three_copy_three_site_fourier.py": "fcb27cd84a356c9d0a01b290f6724dd8c367e029d3c8ca72d375dbcbb7d8f763",
+    "experiments/three_copy_two_site_fourier.py": "19c10c6a8800d2d4592d4617404c264ab2f3c6ae3592b6101ea767e9b35eb386",
+    "experiments/three_copy_high_trivial.py": "b34860f338827b40493d5f794062afe6e25c384fe171b5e44009770aa1d1b05a",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+    "experiments/r04o-two-site-fourier.output.json": "24903053fcf1149e7b2da1c7bb0554f87f33c487a59bea161ca811c326625f0d"
+  },
+  "artifacts": [
+    "experiments/r04p-three-site-fourier.output.json",
+    "proofs/three_copy_three_site_fourier.md",
+    "results/experiments.jsonl"
+  ]
+}
