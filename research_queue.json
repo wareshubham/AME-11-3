@@ -84,6 +84,14 @@
     "hypothesis": "Test full three-copy PPT feasibility on the 24-dimensional affine space satisfying the exact copy-factorization equations."
   },
   {
+    "id": "R04l-fine-moments",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_fine_budget.md",
+    "hypothesis": "Test all nine-label five-site moment equations together with the refined realignment demands on the archived rational three-copy witness.",
+    "progress": "Recovered a rational mass law from an exact basis of 1,322 columns. All 2,002 mixed moments through order five, 91 swap-shape totals and 860 realignment lower bounds pass exact verification."
+  },
+  {
     "id": "R04i",
     "priority": 4,
     "status": "review_pending",

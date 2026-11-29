@@ -57,7 +57,7 @@ The [exact swap screen](../experiments/r04j-swap-realignment.output.json) recove
 
 An adaptive coupling succeeds. For each swap shape, tabulate all compatible coarse label counts. The rank decomposition in each swap block determines compatibility: \(SS\) allows all three coarse labels, \(AA\) allows trivial and adjoint, and \(SA\) and \(AS\) allow adjoint and other. Sum all refined lower bounds over words with each given coarse count and swap shape. Impose this sum as the cell lower bound, fix the all-trivial cells, and impose the exact swap-shape law and all coarse five-wise mixed moments. A feasible cell budget can be distributed over its fine shapes by assigning each demand and allocating the remaining mass among compatible fine labels.
 
-The [joint budget certificate](../experiments/r04k-swap-budget.output.json) was recovered over the rationals and checked directly for 91 positive swap shapes, 4,431 allowed joint cells, and all 56 coarse mixed moments. Thus the archived witness survives this combined refinement. Mixed moments among all nine refined labels remain available as further constraints.
+The [joint budget certificate](../experiments/r04k-swap-budget.output.json) was recovered over the rationals and checked directly for 91 positive swap shapes, 4,431 allowed joint cells, and all 56 coarse mixed moments. Thus the archived witness survives this combined refinement. A later exact solve also satisfies the mixed moments among all nine refined labels. [Full nine-label certificate](three_copy_fine_budget.md)
 
     OPENBLAS_NUM_THREADS=1 python -B experiments/three_copy_swap_realignment.py \
       certificates/three_copy_factorized_ppt_extension.json \
