@@ -35,5 +35,29 @@
     "proof": "proofs/two_logical_qutrits_joint_caps.md",
     "status": "review_pending",
     "certificate": "certificates/weyl_joint_cap_infeasible.json.gz"
+  },
+  {
+    "id": "R05c-fixed-mask",
+    "family": "Three-logical-qutrit inputs whose Weyl zero set contains the archived tensor-lift zero pattern or a symplectic image of it",
+    "assumptions": "Pure three-qutrit logical input with at least one zero Weyl expectation in every maximal isotropic subgroup. For an AME(11,3) encoding with eight fixed stabilizer ancillas, the zero-cover reduction uses the published stabilizer distance exclusion.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/6b73df9f0d627a64b1eb7cebf3f09e341532adc0/proofs/weyl-fixed-mask.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/6b73df9f0d627a64b1eb7cebf3f09e341532adc0/experiments/r05c-fixed-mask.output.json",
+    "status": "review_pending"
+  },
+  {
+    "id": "R06-two-golay-cosets",
+    "family": "States supported in the union of two ternary Golay cosets in a product basis",
+    "assumptions": "Eleven qutrits, arbitrary complex coefficients, and ternary [11,6,5] Golay support. The case with only one occupied coset uses the existing single-coset phase exclusion.",
+    "proof": "proofs/two-golay-cosets.md",
+    "certificate": "experiments/golay_two_cosets_diagonals.output.json",
+    "status": "review_pending"
+  },
+  {
+    "id": "R06-cyclic-quartic-one-orbit",
+    "family": "Full-support constant-magnitude states with ternary phase from one cyclic quartic monomial orbit and a cyclic quadratic baseline",
+    "assumptions": "Eleven qutrits, no cubic part, and one nonzero orbit coefficient in F3. Exact five-site Gram entries reject each of the 38,880 tested polynomials.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/fdf9429880fef783347c3c9c6ceb8d0297c83905/proofs/cyclic-ternary-phases.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/fdf9429880fef783347c3c9c6ceb8d0297c83905/experiments/cyclic-quartic-phase.followup.json",
+    "status": "review_pending"
   }
 ]
