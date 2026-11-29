@@ -93,9 +93,16 @@
   {
     "id": "R05b",
     "priority": 5,
+    "status": "review_pending",
+    "path": "proofs/two_logical_qutrits_joint_caps.md",
+    "hypothesis": "Exclude all two-logical-qutrit Clifford encodings using joint Weyl probability bounds and an exact branch certificate."
+  },
+  {
+    "id": "R05c",
+    "priority": 5,
     "status": "open",
-    "path": "proofs/weyl_zero_patterns.md",
-    "hypothesis": "Determine whether the exact Weyl zeros of a pure two-qutrit state can meet every commuting plane. The basic linear identities admit an exact witness. Test the strengthened relaxation with all squared expectations at most 1/4."
+    "path": "research/non_stabilizer",
+    "hypothesis": "Investigate the Weyl support of pure three-qutrit inputs for eleven-qutrit Clifford encoders with eight stabilizer ancillas."
   },
   {
     "id": "R05",

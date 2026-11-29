@@ -7,3 +7,5 @@ LeftToSolve's notes report exclusions for one-logical-qutrit Clifford encodings 
 The [two-logical-qutrit obstruction](../../proofs/two_logical_qutrits.md) proves that an AME output in that Clifford family requires at least eleven projective Weyl zeros. It also excludes product inputs, inputs supported on at most three logical basis words, and the full sixth-root amplitude family.
 
 The [zero-pattern follow-up](../../proofs/weyl_zero_patterns.md) checks an exact witness for the basic linear identities and proves that a pure input with a covering zero set must have squared Weyl expectations at most one quarter.
+
+The [joint probability proof](../../proofs/two_logical_qutrits_joint_caps.md) closes the two-logical-qutrit Clifford case. Every AME(11,3) candidate therefore has at most eight independent Pauli stabilizer labels.

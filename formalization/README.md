@@ -24,4 +24,6 @@ A source build with `lake build` is also possible when the mathlib cache is unav
 
 - `Ame11_3.WeylZeroPatterns` verifies a rational witness for the linear Weyl identities and the real norm inequality that bounds each measurement outcome by one half under a covering zero set. The quantum derivation is in the [zero-pattern proof](../proofs/weyl_zero_patterns.md).
 
+- `Ame11_3.JointWeylCaps` verifies the joint probability bounds, a witness for the individual cap, and the nonnegative row-combination argument for a certificate leaf. The [full exclusion](../proofs/two_logical_qutrits_joint_caps.md) uses a separately verified exact branch certificate.
+
 The classical Golay uniqueness and stabilizer classification are external results. The [Golay phase exclusion](../proofs/golay_phases.md) uses an exact integer certificate and an argument about the component group that remain outside the Lean project. The unrestricted AME(11,3) existence question remains open.
