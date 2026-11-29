@@ -106,5 +106,13 @@
     "assumptions": "Eleven qutrits, pure state, all five-site marginals maximally mixed, and the published distance-six exclusion for length-eleven trace-Hermitian self-dual additive GF(9) codes.",
     "proof": "https://github.com/wareshubham/AME-11-3/blob/2bfa72418929f803c3eaeeda47715fe4ba70a024/proofs/three_copy_tripartition_gap.md",
     "status": "review_pending"
+  },
+  {
+    "id": "R05d-logical-ternary-phase-orbits",
+    "family": "Eleven-qutrit Clifford encodings of full-support equal-magnitude three-qutrit inputs with ternary relative phases and eight stabilizer ancillas, including physical local-unitary equivalents",
+    "assumptions": "Exact ternary relative phases on all 27 input words and the published distance-six exclusion for length-eleven trace-Hermitian self-dual additive GF(9) codes.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/f53ef24919511efb4843825a8664ce28b6c7ec77/proofs/three_logical_ternary_phases.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/f53ef24919511efb4843825a8664ce28b6c7ec77/experiments/r05d-logical-ternary-phase-orbits.output.jsonl",
+    "status": "review_pending"
   }
 ]
