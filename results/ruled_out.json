@@ -83,5 +83,13 @@
     "proof": "https://github.com/wareshubham/AME-11-3/blob/2e699d73af9f4756e8a1d7ca1eb4987e2f2e159d/proofs/golay-pair.md",
     "certificate": "https://github.com/wareshubham/AME-11-3/blob/2e699d73af9f4756e8a1d7ca1eb4987e2f2e159d/experiments/golay-pair-phase-image.output.json",
     "status": "review_pending"
+  },
+  {
+    "id": "R06-golay-four",
+    "family": "States supported within at most four ternary Golay cosets in a product basis",
+    "assumptions": "Eleven qutrits with arbitrary complex amplitudes, including zeros. The four occupied cosets case uses exact diagonal Fourier ranks and the short-shift obstruction.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/4451948d0fdb1a1096334d1db033c25449e84740/proofs/golay-four-cosets.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/4451948d0fdb1a1096334d1db033c25449e84740/experiments/golay-four-masses.output.json",
+    "status": "review_pending"
   }
 ]
