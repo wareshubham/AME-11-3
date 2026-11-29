@@ -388,27 +388,38 @@ def solve_psd(width, rows, blocks, affine, seconds):
     settings.verbose = False
     settings.time_limit = seconds
     settings.max_iter = 150
+    settings.max_threads = 1
+    settings.tol_feas = 1e-12
+    settings.tol_gap_abs = 1e-12
+    settings.tol_gap_rel = 1e-12
     objective = np.r_[np.zeros(len(free)), -1.0]
     solver = clarabel.DefaultSolver(csc_matrix((count, count)), objective,
                                     matrix, np.asarray(rhs), cones, settings)
     solution = solver.solve()
     status = {"verified": False, "solver_status": str(solution.status), "iterations": solution.iterations,
               "compressed_blocks": len(retained), "largest_compressed_block": max(retained),
-              "removed_kernel_dimensions": sum(size for _, size, _ in blocks) - sum(retained)}
+              "removed_kernel_dimensions": sum(size for _, size, _ in blocks) - sum(retained),
+              "primal_residual": solution.r_prim, "dual_residual": solution.r_dual}
     if str(solution.status) not in {"Solved", "AlmostSolved"}:
         return status, None
     status["scaled_margin"] = solution.x[-1]
     if solution.x[-1] < -1e-10:
         return status, None
-    for bound in (100, 10000, 1000000, 100000000, 10000000000, 1000000000000):
-        point = {j: Fraction(solution.x[i] / scale).limit_denominator(bound)
+    slack = np.asarray(rhs) - matrix @ np.asarray(solution.x)
+    status["minimum_solver_diagonal_slack"] = min(
+        slack[i] for i, j, value in zip(ii, jj, data) if j == len(free) and value == 1.0
+    )
+    for denominator in (10 ** 6, 10 ** 9, 10 ** 12, 10 ** 15):
+        point = {j: Fraction(round(solution.x[i] * denominator), denominator * scale)
                  for i, j in enumerate(free)}
         vector = [constant + sum(value * point[j] for j, value in row.items())
                   for constant, row in (affine[i] for i in range(width))]
         exact = verify(rows, blocks, vector)
         if exact["verified"]:
             return {**status, **exact}, vector
-    return {**status, "last_rational_check": exact}, None
+    failed = next((entries for name, _, entries in blocks if name == exact.get("failed_block")), ())
+    values = [float(evaluate(row, vector) * scale) for row in failed]
+    return {**status, "last_rational_check": exact, "scaled_failed_block_entries": values}, None
 
 
 def endpoint(seconds):
