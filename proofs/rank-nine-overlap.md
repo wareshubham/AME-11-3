@@ -58,3 +58,25 @@ The strict inequality follows at eps=1/425 by 420*425 + 1380 < 425^2,
 and the bound is increasing for nonnegative eps. Contradiction.
 The proof uses the exact 5/24 joint-purity bound already checked by
 two independent enumerations. Independent review of this extension is pending.
+
+## Sharper sector bound
+
+The sector probability satisfies \(t<274/275\) under the same classification
+premise. Lean checks that no ten directions can meet all forty subgroups in
+the direction ordering of the physical proof. It also checks an
+eleven-direction cover. This search adapts the corresponding calculation
+in the repository's Lean 4.19 package. [Earlier incidence proof](../formalization/Ame11_3/TwoQutritWeyl.lean) ·
+[Lean 4.33.1 incidence proof](../lean/AME113Results/RankNineGeometry.lean)
+
+With eleven weights bounded by \(\varepsilon^2\), apply the dephasing bound
+\((4L-1)/6\) to the other twenty-nine. This gives
+
+\[
+4 \le 11\varepsilon^2 + 29\frac{4L-1}{6}
+  = \frac{29}{8}+\frac{203}{2}\varepsilon+\frac{2009}{6}\varepsilon^2.
+\]
+
+The right side is increasing for nonnegative \(\varepsilon\). Its value at
+\(1/274\) is \(4-23/225228\). A sector of mass at least \(274/275\)
+would have leakage ratio \((1-t)/t\le 1/274\), giving a contradiction.
+[Physical theorem](../lean/AME113Results/RankNineJoint.lean)

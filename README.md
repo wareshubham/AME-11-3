@@ -53,7 +53,7 @@ For eleven ternary coordinates with five-wise uniformity, the separate atom boun
 | Fractional-support gap | [Lean source](formal/AME/FractionalSupport.lean) | General finite-weight theorem |
 | 729-or-761 support dichotomy | [Lean source](formal/AME/FractionalSupport.lean), [atom bound](proofs/product-overlap.md) | Scaled assumptions explicit |
 | Conditional stabilizer exclusion | [Proof](proofs/conditional-stabilizer.md), [Lean](lean/AME113Results/ConditionalStabilizer.lean) | Every one-site Schmidt space, assuming Danielsen's classification |
-| Rank-nine Pauli exclusion | [Proof](proofs/rank-nine-cosets.md), [Lean](lean/AME113Results/RankNineJoint.lean) | Physical sector mass strictly below 425/426, assuming Danielsen's classification |
+| Rank-nine Pauli exclusion | [Proof](proofs/rank-nine-overlap.md), [Lean](lean/AME113Results/RankNineJoint.lean) | Physical sector mass strictly below 274/275, assuming Danielsen's classification |
 | Rank-eight exclusion | [Proof](proofs/rank-eight-cosets.md), [Lean](lean/AME113Results/RankEightGraph.lean) | Every joint eigenspace of eleven specified graph subcodes |
 | Tensor border rank at least 244 | [Proof](proofs/product-border-rank.md), [Lean](lean/AME113Results/BorderRankAME.lean) | Unrestricted complex product decompositions |
 | Arbitrary phases on Golay support | [Proof](proofs/golay-continuous.md) | Computational certificate; independent review pending |

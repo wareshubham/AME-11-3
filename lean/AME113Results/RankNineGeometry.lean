@@ -101,10 +101,79 @@ theorem ten_le_hitting_set (s : Finset Direction)
   simp only [he, sum_const, nsmul_eq_mul, Nat.cast_id] at hge
   omega
 
-/-- The numerical rank-nine contradiction from logical dephasing, subgroup
-caps and one small direction in each subgroup. -/
-theorem purity_contradiction_of_hitting (p : Direction → ℝ) (ε : ℝ)
-    (hε₀ : 0 ≤ ε) (hε : ε ≤ 1/425) (htotal : ∑ v, p v = 4)
+/-- The search branches on the first uncovered subgroup. This adapts
+`Ame11_3.TwoQutritWeyl.canHit` to the direction table in this package. -/
+private def canHit : ℕ → List Group → Bool
+  | _, [] => true
+  | 0, _ :: _ => false
+  | n+1, g :: gs =>
+    if (g :: gs).length > 4 * (n+1) then false
+    else groups[g.val]!.any fun v => canHit n (gs.filter fun l => !incident l v)
+
+private theorem canHit_of_hits (n : ℕ) (gs : List Group) (s : Finset Direction)
+    (hc : s.card ≤ n) (hh : ∀ g ∈ gs, ∃ v ∈ s, incident g v = true)
+    (hd : ∀ v, (gs.filter fun g => incident g v).length ≤ 4) :
+    canHit n gs = true ∧ gs.length ≤ 4*n := by
+  induction n generalizing gs s with
+  | zero =>
+    cases gs with
+    | nil => simp [canHit]
+    | cons g gs =>
+      obtain ⟨v, hv, _⟩ := hh g (by simp)
+      have hs := card_eq_zero.mp (Nat.eq_zero_of_le_zero hc)
+      simp [hs] at hv
+  | succ n ih =>
+    cases gs with
+    | nil => simp [canHit]
+    | cons g gs =>
+      obtain ⟨v, hv, hgv⟩ := hh g (by simp)
+      let remaining := gs.filter fun l => !incident l v
+      have hsub : remaining.Sublist (g :: gs) :=
+        List.filter_sublist.trans (List.sublist_cons_self g gs)
+      have hrem (l : Group) (hl : l ∈ remaining) : ∃ u ∈ s.erase v, incident l u = true := by
+        obtain ⟨hls, hnot⟩ := List.mem_filter.mp hl
+        obtain ⟨u, hu, hlu⟩ := hh l (by simp [hls])
+        refine ⟨u, mem_erase.mpr ⟨?_, hu⟩, hlu⟩
+        rintro rfl
+        simp [hlu] at hnot
+      have hsize : (s.erase v).card ≤ n := by rw [card_erase_of_mem hv]; omega
+      have hdegree (u : Direction) : (remaining.filter fun l => incident l u).length ≤ 4 :=
+        ((hsub.filter _).length_le).trans (hd u)
+      obtain ⟨hcheck, hlen⟩ := ih remaining (s.erase v) hsize hrem hdegree
+      have hpart := List.length_eq_length_filter_add (l := g :: gs) (fun l => incident l v)
+      have hpart' : (g :: gs).length = ((g :: gs).filter fun l => incident l v).length +
+          remaining.length := by
+        simpa [List.filter_cons, hgv, remaining] using hpart
+      have hbound : (g :: gs).length ≤ 4*(n+1) := by
+        have := hd v
+        omega
+      refine ⟨?_, hbound⟩
+      simp only [canHit, if_neg (Nat.not_lt.mpr hbound), Array.any_eq_true']
+      exact ⟨v, Array.contains_iff_mem.mp hgv, hcheck⟩
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+/-- No set of ten directions covers the forty maximal commuting subgroups. -/
+theorem eleven_le_hitting_set (s : Finset Direction)
+    (hs : ∀ g : Group, ∃ v ∈ s, incident g v = true) : 11 ≤ s.card := by
+  have hdegree : ∀ v : Direction, ((List.finRange 40).filter fun g => incident g v).length ≤ 4 := by
+    decide +kernel
+  have hcheck : canHit 10 (List.finRange 40) = false := by decide +kernel
+  by_contra hn
+  have hc : s.card ≤ 10 := by omega
+  have h := (canHit_of_hits 10 (List.finRange 40) s hc (fun g _ => hs g) hdegree).1
+  rw [hcheck] at h
+  contradiction
+
+/-- The eleven-direction threshold is attained by a set of directions. -/
+theorem eleven_directions_can_hit_all :
+    ∃ s : Finset Direction, s.card = 11 ∧ ∀ g : Group, ∃ v ∈ s, incident g v = true := by
+  refine ⟨{13, 22, 17, 26, 35, 25, 34, 19, 37, 10, 1}, ?_⟩
+  decide +kernel
+
+/-- The rank-nine contradiction at leakage ratio at most `1/274`. -/
+theorem purity_contradiction_of_hitting_at_sharper_threshold (p : Direction → ℝ) (ε : ℝ)
+    (hε₀ : 0 ≤ ε) (hε : ε ≤ 1/274) (htotal : ∑ v, p v = 4)
     (hhit : ∀ g : Group, ∃ v, incident g v = true ∧ p v ≤ ε^2)
     (hcap : ∀ g : Group, ∑ v with incident g v = true, p v ≤ rankNineSubgroupBound ε)
     (hdephase : ∀ v : Direction,
@@ -112,11 +181,11 @@ theorem purity_contradiction_of_hitting (p : Direction → ℝ) (ε : ℝ)
     False := by
   classical
   let small := (univ : Finset Direction).filter fun v => p v ≤ ε^2
-  have hsmall : 10 ≤ small.card := ten_le_hitting_set small fun g => by
+  have hsmall : 11 ≤ small.card := eleven_le_hitting_set small fun g => by
     obtain ⟨v, hg, hp⟩ := hhit g
     exact ⟨v, mem_filter.mpr ⟨mem_univ _, hp⟩, hg⟩
   obtain ⟨s, hss, hcard⟩ := exists_subset_card_eq hsmall
-  refine rankNine_purity_contradiction p ε hε₀ hε htotal s hcard ?_ ?_
+  refine rankNine_purity_contradiction_of_eleven p ε hε₀ hε htotal s hcard ?_ ?_
   · intro v hv
     exact (mem_filter.mp (hss hv)).2
   · intro v
@@ -124,6 +193,16 @@ theorem purity_contradiction_of_hitting (p : Direction → ℝ) (ε : ℝ)
     have h := sum_le_sum (s := (univ : Finset Group).filter fun g => incident g v = true)
       (g := fun _ => rankNineSubgroupBound ε) (fun g _ => hcap g)
     simpa only [sum_const, incidence_degree, nsmul_eq_mul, Nat.cast_ofNat] using h
+
+theorem purity_contradiction_of_hitting (p : Direction → ℝ) (ε : ℝ)
+    (hε₀ : 0 ≤ ε) (hε : ε ≤ 1/425) (htotal : ∑ v, p v = 4)
+    (hhit : ∀ g : Group, ∃ v, incident g v = true ∧ p v ≤ ε^2)
+    (hcap : ∀ g : Group, ∑ v with incident g v = true, p v ≤ rankNineSubgroupBound ε)
+    (hdephase : ∀ v : Direction,
+      ∑ g with incident g v = true, (∑ w with incident g w = true, p w) = 1 + 6*p v) :
+    False :=
+  purity_contradiction_of_hitting_at_sharper_threshold p ε hε₀
+    (hε.trans (by norm_num)) htotal hhit hcap hdephase
 
 /-- Two distinct commuting directions are in exactly one maximal subgroup. -/
 theorem joint_incidence_degree : ∀ v w : Direction,

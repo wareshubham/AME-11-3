@@ -146,19 +146,26 @@ theorem physical_subgroup_weight_le {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3)
   linarith
 
 /-- Under Danielsen's distance classification, every rank-nine joint Pauli
-eigenspace receives strictly less than `425 / 426` of an AME state's mass. -/
-theorem ame_rankNine_sector_mass_lt (hD : DanielsenDistanceBound)
+eigenspace receives strictly less than `274 / 275` of an AME state's mass. -/
+theorem ame_rankNine_sector_mass_lt_sharper (hD : DanielsenDistanceBound)
     {ψ : StateVector 11 3} (hψ : IsAME ψ) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3)
     {L : Submodule Trit (PauliLabel 11)} (hL : IsIsotropic L) (hd : Module.finrank Trit L = 9)
-    (c : L → ℂ) : ‖(weylSector ζ L c).starProjection ψ‖^2 < 425/426 := by
+    (c : L → ℂ) : ‖(weylSector ζ L c).starProjection ψ‖^2 < 274/275 := by
   apply lt_of_not_ge
   intro hmass
   obtain ⟨rep, E, φ, g, hφ, hm, hE, hc, hsmall, hlarge⟩ :=
-    large_sector_exceeds_some_subgroup_cap hD hψ hζ hL hd c hmass
+    large_sector_exceeds_some_subgroup_cap_at_sharper_threshold hD hψ hζ hL hd c hmass
   let P := (weylSector ζ L c).starProjection ψ
   let ε := ‖ψ-P‖^2 / ‖P‖^2
   have hε : 0 ≤ ε := div_nonneg (sq_nonneg _) (sq_nonneg _)
   exact (not_lt_of_ge (physical_subgroup_weight_le hζ hd rep E hE hc c φ hφ hm ε hε hsmall g)) hlarge
+
+/-- The original `425 / 426` bound follows from the sharper sector bound. -/
+theorem ame_rankNine_sector_mass_lt (hD : DanielsenDistanceBound)
+    {ψ : StateVector 11 3} (hψ : IsAME ψ) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3)
+    {L : Submodule Trit (PauliLabel 11)} (hL : IsIsotropic L) (hd : Module.finrank Trit L = 9)
+    (c : L → ℂ) : ‖(weylSector ζ L c).starProjection ψ‖^2 < 425/426 :=
+  (ame_rankNine_sector_mass_lt_sharper hD hψ hζ hL hd c).trans (by norm_num)
 
 /-- In particular no AME(11,3) state lies in a nine-generator joint Pauli eigenspace. -/
 theorem ame_not_mem_rankNine_sector (hD : DanielsenDistanceBound)
