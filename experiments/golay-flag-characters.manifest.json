@@ -1,0 +1,13 @@
+{
+  "id": "golay-flag-character-coverage",
+  "branch": "research/ame-golay-flag",
+  "base_commit": "3e4157a24a1f362e438ed362d8c1882e04ce9655",
+  "hypothesis": "After deleting any physical site, the weight-five labels represent every character of the punctured Golay code, and the weight-four labels miss only two pairs of opposite nonzero characters.",
+  "scope": "All eleven one-site punctures and all 729 characters per puncture. The calculation supports an exact result for line extensions whose short representative has weight one.",
+  "parameters": {"seed": null, "python": "3.12.14", "method": "low-weight enumeration with independent minimum-weight dynamic programming"},
+  "budget": {"seconds": 60, "memory_mib": 512},
+  "command": "ulimit -v 524288 && timeout 60s python -B -S experiments/golay_flag_characters.py --output experiments/golay-flag-characters.output.json",
+  "script_sha256": "91652faf63d90d831a3d1f32024af789a91f7056ff70819e07e3c02d67e0a17d",
+  "generator_source_sha256": "326e5611dbcc865c3e92861e08475b3b3572d87cc5e4eb5ffe462a052e4f0dc2",
+  "artifacts": ["experiments/golay-flag-characters.output.json", "proofs/golay-flag.md", "results/experiments.jsonl"]
+}
