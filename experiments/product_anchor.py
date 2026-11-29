@@ -202,7 +202,7 @@ def local_twirl(a, b, c, d):
     return []
 
 
-def ghz_control():
+def ghz_coordinates():
     sigma = [Fraction(1, 3), Fraction(), Fraction(), Fraction(1, 12)]
     reps, lookup = model_variables(3, {0, 3})
     coefficients = defaultdict(Fraction)
@@ -221,6 +221,11 @@ def ghz_control():
         value = Fraction() if mapping is None else vector[mapping[0]] * mapping[1]
         if coefficients[count] != value:
             raise ValueError("GHZ twirl failed its coordinate symmetry check")
+    return lookup, sigma, vector
+
+
+def ghz_control():
+    lookup, sigma, vector = ghz_coordinates()
     return verify(equations(3, 1, sigma, lookup), list(spin_rows(3, lookup)), vector)
 
 
