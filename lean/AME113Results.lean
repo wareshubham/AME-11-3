@@ -7,10 +7,15 @@ import AME113Results.LogicalLine
 import AME113Results.LogicalLineRescaling
 import AME113Results.Observables
 import AME113Results.PhaseSums
+import AME113Results.ProjectivePauli
 import AME113Results.QutritFourier
 import AME113Results.RankEight
+import AME113Results.RankEightLogical
 import AME113Results.RankNineBound
 import AME113Results.RankNineGeometry
+import AME113Results.RankNineLogical
 import AME113Results.SchmidtErasure
 import AME113Results.ShadowData
 import AME113Results.ThreeCopyData
+import AME113Results.WeylDephasing
+import AME113Results.WeylParseval

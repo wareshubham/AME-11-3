@@ -1,4 +1,5 @@
 import AME113Results.LogicalLine
+import AME113Results.QutritFourier
 import AME113Results.RankNineBound
 
 namespace AME113Results.LogicalLine
@@ -111,5 +112,47 @@ theorem nonRowWeight_le (a : Table) (ε : ℝ) (hε : 0 ≤ ε)
     ring
   rw [hscale]
   exact (mul_le_mul_of_nonneg_left hbound (sq_nonneg m)).trans_eq (mul_comm _ _)
+
+/-- The mass of an outcome of one of the three non-row affine directions. -/
+def lineMass (a : Table) (s k : Fin 3) : ℝ :=
+  boundarySum a (otherLine ⟨3*s.val+k.val, by omega⟩)
+
+theorem nonRowWeight_eq_fourier (a : Table) (ht : ∑ j, a j = 1)
+    {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3) :
+    nonRowWeight a =
+      ∑ s : Fin 3, ‖ternaryFourier ζ (lineMass a s 0) (lineMass a s 1) (lineMass a s 2)‖^2 := by
+  have hnorm (s : Fin 3) : lineMass a s 0 + lineMass a s 1 + lineMass a s 2 = 1 := by
+    fin_cases s <;>
+      norm_num [lineMass, boundarySum, onBoundary, otherLine, Fin.sum_univ_succ] at ht ⊢ <;>
+      linarith
+  simp_rw [ternaryFourier_normalized_weight hζ _ _ _ (hnorm _)]
+  norm_num [nonRowWeight, lineMass, otherLine, Fin.sum_univ_succ, Fin.val_succ]
+  ring
+
+/-- The converse triangle inequality for conditioned single-qutrit data. -/
+theorem conditional_mass_le_of_norm_bound {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] (u : Fin 3 → E)
+    (q : Fin 3 → ℝ) (ε : ℝ)
+    (hq : ∀ j, 0 ≤ q j) (ht : ∑ j, q j = 1) (hu : ∀ j, ‖u j‖ = 1)
+    (hsmall : ‖∑ j, q j • u j‖ ≤ 2*ε) (j : Fin 3) :
+    q j ≤ 1/2+ε := by
+  classical
+  let s := (univ : Finset (Fin 3)).erase j
+  have hj : j ∈ (univ : Finset (Fin 3)) := mem_univ j
+  have hpart : (∑ i ∈ s, q i • u i) + q j • u j = ∑ i, q i • u i :=
+    sum_erase_add _ _ hj
+  have hcut : q j • u j = (∑ i, q i • u i) - ∑ i ∈ s, q i • u i := by
+    rw [← hpart, add_comm, add_sub_cancel_right]
+  have hnorm : ‖∑ i ∈ s, q i • u i‖ ≤ ∑ i ∈ s, q i := by
+    have h := norm_sum_le s (fun i => q i • u i)
+    simpa only [norm_smul, Real.norm_of_nonneg (hq _), hu, mul_one] using h
+  have hbound : q j ≤ 2*ε + ∑ i ∈ s, q i := by
+    calc
+      q j = ‖q j • u j‖ := by rw [norm_smul, Real.norm_of_nonneg (hq j), hu, mul_one]
+      _ ≤ _ := by
+        rw [hcut]
+        exact (norm_sub_le _ _).trans (add_le_add hsmall hnorm)
+  have hsum : (∑ i ∈ s, q i) + q j = 1 := (sum_erase_add _ _ hj).trans ht
+  linarith
 
 end AME113Results.LogicalLine

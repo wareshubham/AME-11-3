@@ -29,25 +29,27 @@ argument bounds the number of symbols used on every selected site.
 | --- | --- |
 | `groupedBranchRelaxation_exists` | The recorded rational coefficients satisfy the weight-grouped Gram relaxation and all 891 complementary contractions. A changed trace coefficient fails. |
 | `elevenQutritSwapProbabilities`, `ThreeCopy.groupedCuts_have_verified_minors` | Exact two-copy swap probabilities and inverse minors for all required smaller cuts of the five recorded three-copy graphs. |
-| `RankEight.certificate_valid`, `RankEight.no_solution` | The real linear dephasing systems for the eleven recorded graph subcodes are inconsistent. For each nonzero dual column the kernel checks an explicit low-weight physical representative. A changed representative fails. |
+| `RankEight.certificate_valid`, `RankEight.no_logical_state` | No normalized pure three-qutrit state can obey the vanishing expectations required by any of the eleven recorded dephasing certificates. The kernel checks the physical representative weights and the connection to the logical equations. A changed representative fails. |
 | `missing_syndrome_has_weight_five_annihilator` | The one-site symplectic extension argument, using the exact length-eleven distance classification as a premise. |
 | `conditional_pair_weight_bound` | Pair-weight bound from the two basis-level observations and the distance classification. |
 | `six_le_support_of_pair_bound`, `nine_le_support_of_third_bound`, `seven_le_support_of_orthogonal_shifts` | Consequences for the support of a rank-three projection, with the required basis-level hypotheses explicit. |
 | `primePower_phaseSum_nonzero`, `odd_coefficient_aeval_nonzero` | The two cyclotomic nonvanishing arguments used by the affine phase exclusions. |
 | `LogicalLine.purity_le`, `LogicalLine.purity_attained` | The sharp 5/24 purity cap for a real 3×3 table with uniform rows and non-row affine line masses at most one half. The kernel checks that 233 representative certificates under 108 affine symmetries cover all 18,564 choices of six active boundaries. |
-| `LogicalLine.nonRowWeight_le`, `ternaryFourier_outcome_deviation` | The near-uniform table rescaling bound and the three-outcome Fourier estimate that yields the row-mass deviation hypothesis. |
-| `RankNine.ten_le_hitting_set`, `RankNine.purity_contradiction_of_hitting` | The two-qutrit commuting-subgroup incidence argument and numerical contradiction, with logical dephasing and the subgroup caps as premises. |
+| `LogicalLine.nonRowWeight_le`, `LogicalLine.nonRowWeight_eq_fourier`, `ternaryFourier_outcome_deviation` | The near-uniform table rescaling bound, its interpretation as three Fourier weights, and the estimate that yields the row-mass deviation hypothesis. |
+| `weyl_cross_parseval`, `weyl_commuting_expectation_sum` | Operator Parseval and dephasing for normalized pure qutrit states, with every physical label counted. |
+| `RankNine.ten_le_hitting_set`, `RankNine.no_logical_state` | The commuting-subgroup incidence argument and contradiction for a pure two-qutrit state, given a small direction and the stated cap in each subgroup. |
 | `limit_mem_range_of_bounded_below` | Operator-norm convergence preserves membership of limiting vectors in the limiting flattening range when the limiting map is bounded below and its range is closed. |
 
-The rank-eight theorem checks the linear obstruction. Applying it to
-arbitrary physical states in the stated eigenspaces also requires the
-logical-purity and dephasing derivation. The grouped witness certifies its
+The rank-eight theorem derives the dephasing equations in the normalized
+logical state. Applying it to arbitrary physical states in the recorded
+eigenspaces requires identifying their expectations with those of the
+logical representatives. The grouped witness certifies its
 stated relaxation. It supplies no eleven-qutrit state.
 
 ## Items still open or pending formalization
 
 - `ExistsAMEWithSupport761` and `LabeledConditionalBranchesFeasible` are open propositions in the package.
-- Rank nine still needs the logical Pauli derivation, including the physical sector overlap theorem. The sharper count of surviving directions based on maximizing vertices is also pending.
+- Rank nine still needs the construction of the logical measurement tables in physical Pauli sectors and the proof of the physical sector overlap theorem. The sharper count of surviving directions based on maximizing vertices is also pending.
 - The full physical applications of the conditional stabilizer bounds, the common-basis six-term bound, the two-stabilizer overlap bound, and the phase-family exclusions still need their remaining proof steps.
 - The unrestricted complex border-rank bound of 244 still needs the application of the flattening-range limit lemma and the product tangent argument in Lean.
 - The three-copy inverse minors need the graph-state-to-swap-moment derivation in Lean.

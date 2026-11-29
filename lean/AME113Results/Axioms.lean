@@ -51,3 +51,17 @@ import AME113Results
 #print axioms AME113Results.ternaryFourier_norm_sq
 #print axioms AME113Results.ternaryFourier_normalized_weight
 #print axioms AME113Results.ternaryFourier_outcome_deviation
+#print axioms AME113Results.LogicalLine.nonRowWeight_eq_fourier
+#print axioms AME113Results.LogicalLine.conditional_mass_le_of_norm_bound
+#print axioms AME113Results.weyl_mul
+#print axioms AME113Results.weyl_trace_orthogonal
+#print axioms AME113Results.weyl_cross_parseval
+#print axioms AME113Results.weyl_expectation_parseval
+#print axioms AME113Results.weyl_commuting_expectation_sum
+#print axioms AME113Results.weyl_projective_dephasing
+#print axioms AME113Results.RankEight.satisfies_dephasing
+#print axioms AME113Results.RankEight.no_logical_state
+#print axioms AME113Results.RankEight.physicalLabel_weight
+#print axioms AME113Results.RankNine.joint_incidence_degree
+#print axioms AME113Results.RankNine.weight_dephasing
+#print axioms AME113Results.RankNine.no_logical_state

@@ -1,4 +1,5 @@
 import AME113Results.RankNineBound
+import Mathlib.Tactic.Ring
 
 /-! The finite incidence geometry used by the two-logical-qutrit argument. -/
 
@@ -119,5 +120,36 @@ theorem purity_contradiction_of_hitting (p : Direction → ℝ) (ε : ℝ)
     have h := sum_le_sum (s := (univ : Finset Group).filter fun g => incident g v = true)
       (g := fun _ => rankNineSubgroupBound ε) (fun g _ => hcap g)
     simpa only [sum_const, incidence_degree, nsmul_eq_mul, Nat.cast_ofNat] using h
+
+/-- Two distinct commuting directions are in exactly one maximal subgroup. -/
+theorem joint_incidence_degree : ∀ v w : Direction,
+    ((univ : Finset Group).filter fun g => incident g v = true ∧ incident g w = true).card =
+      if v = w then 4 else if commutes v w = true then 1 else 0 := by
+  decide +kernel
+
+theorem sum_subgroups_through (p : Direction → ℝ) (v : Direction) :
+    (∑ g with incident g v = true, ∑ w with incident g w = true, p w) =
+      (∑ w with commutes v w = true, p w) + 3*p v := by
+  have h : (∑ g with incident g v = true, ∑ w with incident g w = true, p w) =
+      ∑ g : Group, ∑ w : Direction, if incident g v = true ∧ incident g w = true then p w else 0 := by
+    rw [sum_filter]
+    apply sum_congr rfl
+    intro g _
+    by_cases hh : incident g v = true
+    · simp [hh, sum_filter]
+    · simp [hh]
+  rw [h, sum_comm, sum_filter]
+  have hdecomp : 3*p v = ∑ w : Direction, if v = w then 3*p v else 0 := by
+    simp
+  rw [hdecomp, ← sum_add_distrib]
+  apply sum_congr rfl
+  intro w _
+  rw [← sum_filter, sum_const, joint_incidence_degree]
+  by_cases he : v = w
+  · subst w
+    have hself : ∀ u : Direction, commutes u u = true := by decide +kernel
+    simp [hself, nsmul_eq_mul]
+    ring
+  · by_cases hc : commutes v w = true <;> simp [he, hc]
 
 end AME113Results.RankNine

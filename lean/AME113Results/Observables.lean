@@ -1,5 +1,7 @@
 import AME113.Marginals
 import AME113Results.Pauli
+import Mathlib.Algebra.Star.BigOperators
+import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
@@ -226,5 +228,223 @@ theorem not_all_commuting_expectations_nonzero
   intro hall
   obtain ⟨v, hvL, hv, hw⟩ := hD L hdim hL
   exact (hall v hvL hv) (ame_weyl_expectation_zero hψ hζ hv hw)
+
+/-- The ternary additive character defined by a chosen complex cube root. -/
+noncomputable def ternaryCharacter (ζ : ℂ) (t : Trit) : ℂ := ζ^t.val
+
+theorem ternaryCharacter_add {ζ : ℂ} (hζ : ζ^3 = 1) (a b : Trit) :
+    ternaryCharacter ζ (a+b) = ternaryCharacter ζ a * ternaryCharacter ζ b := by
+  unfold ternaryCharacter
+  rw [ZMod.val_add, ← pow_eq_pow_mod _ hζ, pow_add]
+
+@[simp] theorem ternaryCharacter_zero (ζ : ℂ) : ternaryCharacter ζ 0 = 1 := by
+  simp [ternaryCharacter]
+
+private theorem ternaryCharacter_sum {ι : Type*} {ζ : ℂ} (hζ : ζ^3 = 1)
+    (s : Finset ι) (f : ι → Trit) :
+    ternaryCharacter ζ (∑ i ∈ s, f i) = ∏ i ∈ s, ternaryCharacter ζ (f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert i s hi ih =>
+    rw [sum_insert hi, prod_insert hi, ternaryCharacter_add hζ, ih]
+
+private theorem tritOf_surjective : Function.Surjective tritOf := by
+  decide
+
+private theorem localWeyl_mul {ζ : ℂ} (hζ : ζ^3 = 1) (u v : Trit × Trit) (a b : Fin 3) :
+    ∑ k : Fin 3, localWeyl ζ u a k * localWeyl ζ v k b =
+      ternaryCharacter ζ (u.2 * v.1) * localWeyl ζ (u + v) a b := by
+  classical
+  obtain ⟨k, hk⟩ := tritOf_surjective (tritOf b + v.1)
+  rw [sum_eq_single k]
+  · have hshift : tritOf k + u.1 = tritOf b + (u+v).1 := by
+      rw [hk]
+      simp only [Prod.fst_add]
+      ring
+    have hexp : u.2 * tritOf k + v.2 * tritOf b =
+        u.2 * v.1 + (u+v).2 * tritOf b := by
+      rw [hk]
+      simp only [Prod.snd_add]
+      ring
+    unfold localWeyl
+    rw [hshift, if_pos hk]
+    split_ifs with h
+    · change ternaryCharacter ζ _ * ternaryCharacter ζ _ =
+        ternaryCharacter ζ _ * ternaryCharacter ζ _
+      rw [← ternaryCharacter_add hζ, ← ternaryCharacter_add hζ, hexp]
+    · rw [zero_mul, mul_zero]
+  · intro l _ hne
+    have hne' : tritOf l ≠ tritOf b + v.1 := fun h =>
+      hne (tritOf_injective (h.trans hk.symm))
+    simp [localWeyl, hne']
+  · simp
+
+/-- The phase in the product of two Weyl operators in the shift-then-phase convention. -/
+def weylProductPhase {n : ℕ} (u v : PauliLabel n) : Trit := ∑ i, (u i).2 * (v i).1
+
+theorem weyl_mul {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1) (u v : PauliLabel n) :
+    weylMatrix ζ u * weylMatrix ζ v =
+      ternaryCharacter ζ (weylProductPhase u v) • weylMatrix ζ (u+v) := by
+  classical
+  ext a b
+  change (∑ k : Config n 3, (∏ i, localWeyl ζ (u i) (a i) (k i)) *
+    (∏ i, localWeyl ζ (v i) (k i) (b i))) =
+    ternaryCharacter ζ (weylProductPhase u v) *
+      ∏ i, localWeyl ζ (u i + v i) (a i) (b i)
+  simp_rw [← prod_mul_distrib]
+  rw [← Fintype.prod_sum (fun i (t : Fin 3) =>
+    localWeyl ζ (u i) (a i) t * localWeyl ζ (v i) t (b i))]
+  simp_rw [localWeyl_mul hζ, prod_mul_distrib, weylProductPhase, ternaryCharacter_sum hζ]
+
+theorem weyl_commutation {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1) (u v : PauliLabel n) :
+    weylMatrix ζ u * weylMatrix ζ v =
+      ternaryCharacter ζ (-commutation u v) • (weylMatrix ζ v * weylMatrix ζ u) := by
+  rw [weyl_mul hζ, weyl_mul hζ, ← mul_smul, ← ternaryCharacter_add hζ, add_comm v u]
+  congr 2
+  simp only [commutation, weylProductPhase, sum_sub_distrib, neg_sub]
+  have hp : (∑ i, (v i).2 * (u i).1) = ∑ i, (u i).1 * (v i).2 := by
+    exact sum_congr rfl fun _ _ => mul_comm _ _
+  rw [hp, sub_add_cancel]
+
+/-- The identity label acts as the identity matrix. -/
+theorem weyl_identity {n : ℕ} (ζ : ℂ) : weylMatrix ζ (0 : PauliLabel n) = 1 := by
+  classical
+  ext a b
+  rw [weyl_zero, Matrix.one_apply]
+
+theorem ternaryCharacter_star {ζ : ℂ} (hζ : ζ^3 = 1) (t : Trit) :
+    star (ternaryCharacter ζ t) = ternaryCharacter ζ (-t) := by
+  have hn : ‖ternaryCharacter ζ t‖ = 1 := by
+    rw [ternaryCharacter, norm_pow, Complex.norm_eq_one_of_pow_eq_one hζ (by decide), one_pow]
+  have hl : ternaryCharacter ζ t * star (ternaryCharacter ζ t) = 1 := by
+    rw [Complex.star_def, Complex.mul_conj', hn]
+    norm_num
+  have hr : ternaryCharacter ζ t * ternaryCharacter ζ (-t) = 1 := by
+    rw [← ternaryCharacter_add hζ, add_neg_cancel, ternaryCharacter_zero]
+  exact mul_left_cancel₀ (fun h => by simp [h] at hl) (hl.trans hr.symm)
+
+private theorem localWeyl_star {ζ : ℂ} (hζ : ζ^3 = 1) (u : Trit × Trit) (a b : Fin 3) :
+    star (localWeyl ζ u b a) = ternaryCharacter ζ (u.2*u.1) * localWeyl ζ (-u) a b := by
+  unfold localWeyl
+  have hshift : tritOf b = tritOf a + u.1 ↔ tritOf a = tritOf b + (-u).1 := by
+    rw [Prod.fst_neg, ← sub_eq_add_neg, eq_sub_iff_add_eq, eq_comm]
+  by_cases h : tritOf a = tritOf b + (-u).1
+  · rw [if_pos (hshift.mpr h), if_pos h]
+    change star (ternaryCharacter ζ _) = ternaryCharacter ζ _ * ternaryCharacter ζ _
+    rw [ternaryCharacter_star hζ, ← ternaryCharacter_add hζ]
+    congr 1
+    rw [h]
+    simp only [Prod.fst_neg, Prod.snd_neg]
+    ring
+  · rw [if_neg (h ∘ hshift.mp), if_neg h, star_zero, mul_zero]
+
+/-- The adjoint of a Weyl operator is the opposite label with its conventional phase. -/
+theorem weyl_conjTranspose {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1) (u : PauliLabel n) :
+    (weylMatrix ζ u).conjTranspose =
+      ternaryCharacter ζ (weylProductPhase u u) • weylMatrix ζ (-u) := by
+  ext a b
+  change star (∏ i, localWeyl ζ (u i) (b i) (a i)) =
+    ternaryCharacter ζ (weylProductPhase u u) * ∏ i, localWeyl ζ (-(u i)) (a i) (b i)
+  rw [star_prod]
+  simp only [localWeyl_star hζ, prod_mul_distrib, weylProductPhase, ternaryCharacter_sum hζ]
+
+/-- The Weyl operators are orthogonal for the Hilbert-Schmidt pairing. -/
+theorem weyl_trace_orthogonal {n : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3)
+    (u v : PauliLabel n) :
+    Matrix.trace ((weylMatrix ζ u).conjTranspose * weylMatrix ζ v) =
+      if u = v then (Fintype.card (Config n 3) : ℂ) else 0 := by
+  classical
+  rw [weyl_conjTranspose hζ.pow_eq_one, smul_mul_assoc, weyl_mul hζ.pow_eq_one,
+    ← mul_smul, ← ternaryCharacter_add hζ.pow_eq_one]
+  by_cases h : u = v
+  · subst v
+    have hphase : weylProductPhase u u + weylProductPhase (-u) u = 0 := by
+      simp [weylProductPhase, Pi.neg_apply, Prod.snd_neg, neg_mul, sum_neg_distrib]
+    simp [hphase, weyl_identity]
+  · have hneg : -u + v ≠ 0 := by
+      intro he
+      have ht := congrArg (fun w : PauliLabel n => u + w) he
+      apply h
+      simpa [← add_assoc] using ht.symm
+    rw [if_neg h, Matrix.trace_smul, weyl_trace_zero hζ hneg, smul_zero]
+
+theorem ternaryCharacter_re {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3) (t : Trit) :
+    (ternaryCharacter ζ t).re = if t = 0 then 1 else -1/2 := by
+  by_cases h : t = 0
+  · simp [h]
+  · have hcases : ∀ t : Trit, t = 0 ∨ t = 1 ∨ t = 2 := by decide
+    have hs : ternaryCharacter ζ t + ternaryCharacter ζ (-t) = -1 := by
+      have hcycle := cube_cycle hζ
+      rcases hcases t with ht | ht | ht
+      · exact (h ht).elim
+      · subst t
+        change ζ^1 + ζ^2 = -1
+        linear_combination hcycle
+      · subst t
+        change ζ^2 + ζ^1 = -1
+        linear_combination hcycle
+    rw [← ternaryCharacter_star hζ.pow_eq_one] at hs
+    have hr := congrArg Complex.re hs
+    simp only [Complex.add_re, Complex.star_def, Complex.conj_re, Complex.neg_re,
+      Complex.one_re] at hr
+    rw [if_neg h]
+    linarith
+
+theorem weyl_conjTranspose_mul_self {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1)
+    (u : PauliLabel n) : (weylMatrix ζ u).conjTranspose * weylMatrix ζ u = 1 := by
+  rw [weyl_conjTranspose hζ, smul_mul_assoc, weyl_mul hζ,
+    ← mul_smul, ← ternaryCharacter_add hζ, neg_add_cancel, weyl_identity]
+  have hp : weylProductPhase u u + weylProductPhase (-u) u = 0 := by
+    simp [weylProductPhase, Pi.neg_apply, Prod.snd_neg, neg_mul, sum_neg_distrib]
+  simp [hp]
+
+theorem weyl_adjoint_commutation {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1)
+    (u v : PauliLabel n) :
+    (weylMatrix ζ u).conjTranspose * weylMatrix ζ v =
+      ternaryCharacter ζ (commutation u v) • (weylMatrix ζ v * (weylMatrix ζ u).conjTranspose) := by
+  have hneg : -commutation (-u) v = commutation u v := by
+    unfold commutation
+    rw [← sum_neg_distrib]
+    apply sum_congr rfl
+    intro i _
+    simp only [Pi.neg_apply, Prod.fst_neg, Prod.snd_neg]
+    ring
+  rw [weyl_conjTranspose hζ, smul_mul_assoc, weyl_commutation hζ (-u) v, hneg,
+    mul_smul_comm, ← mul_smul, ← mul_smul, mul_comm (ternaryCharacter ζ (weylProductPhase u u))]
+
+theorem ternaryCharacter_norm {ζ : ℂ} (hζ : ζ^3 = 1) (t : Trit) :
+    ‖ternaryCharacter ζ t‖ = 1 := by
+  rw [ternaryCharacter, norm_pow, Complex.norm_eq_one_of_pow_eq_one hζ (by decide), one_pow]
+
+theorem expectation_adjoint {n : ℕ} (ψ : StateVector n 3)
+    (A : Matrix (Config n 3) (Config n 3) ℂ) :
+    expectation ψ A.conjTranspose = star (expectation ψ A) := by
+  simp only [expectation, Matrix.conjTranspose_apply, star_sum, star_mul, star_star]
+  rw [sum_comm]
+  refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
+  ring
+
+theorem expectation_smul {n : ℕ} (ψ : StateVector n 3) (c : ℂ)
+    (A : Matrix (Config n 3) (Config n 3) ℂ) :
+    expectation ψ (c • A) = c * expectation ψ A := by
+  simp only [expectation, Matrix.smul_apply, smul_eq_mul, mul_sum]
+  refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
+  ring
+
+theorem weyl_expectation_norm_neg {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1)
+    (ψ : StateVector n 3) (u : PauliLabel n) :
+    ‖expectation ψ (weylMatrix ζ (-u))‖ = ‖expectation ψ (weylMatrix ζ u)‖ := by
+  have h := congrArg norm (expectation_adjoint ψ (weylMatrix ζ u))
+  simpa only [weyl_conjTranspose hζ, expectation_smul, norm_mul, ternaryCharacter_norm hζ,
+    one_mul, norm_star] using h
+
+theorem weyl_expectation_identity {n : ℕ} (ζ : ℂ) (ψ : StateVector n 3) :
+    expectation ψ (weylMatrix ζ 0) = (∑ i : Config n 3, ‖ψ i‖^2 : ℝ) := by
+  classical
+  simp only [weyl_identity, expectation, Matrix.one_apply, mul_ite, mul_one, mul_zero,
+    ite_mul, zero_mul, sum_ite_eq, mem_univ, if_true, Complex.ofReal_sum, Complex.ofReal_pow]
+  refine sum_congr rfl fun i _ => ?_
+  rw [mul_comm, Complex.star_def, Complex.mul_conj']
 
 end AME113Results
