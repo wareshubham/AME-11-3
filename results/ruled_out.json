@@ -67,5 +67,13 @@
     "proof": "https://github.com/wareshubham/AME-11-3/blob/3e4157a24a1f362e438ed362d8c1882e04ce9655/proofs/golay-short-shifts.md",
     "certificate": "https://github.com/wareshubham/AME-11-3/blob/3e4157a24a1f362e438ed362d8c1882e04ce9655/experiments/golay-short-shifts.output.json",
     "status": "review_pending"
+  },
+  {
+    "id": "R06-golay-flag",
+    "family": "States supported in an affine translate of a one-site ternary Golay line extension in a product basis",
+    "assumptions": "Eleven qutrits, arbitrary complex amplitudes, and a weight-one representative of the collinear coset direction. The last step uses the 729-term exclusion.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/13295360b633955c22f72bfb3f2a396cd059a9be/proofs/golay-flag.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/13295360b633955c22f72bfb3f2a396cd059a9be/experiments/golay-flag-characters.output.json",
+    "status": "review_pending"
   }
 ]
