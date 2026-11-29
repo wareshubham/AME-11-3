@@ -1,0 +1,28 @@
+{
+  "id": "R05d-logical-ternary-phase-orbits",
+  "branch": "research/ame-logical-ternary-phase-orbits",
+  "base_commit": "6b73df9f0d627a64b1eb7cebf3f09e341532adc0",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "Every full-support, equal-magnitude three-qutrit input with ternary relative phases has a Lagrangian with all nonidentity Weyl expectations nonzero.",
+  "scope": "Exact enumeration of 3^17 phase functions modulo quadratics via affine orbits. Check all 729 transverse Lagrangians whenever needed. General complex logical inputs are outside the experiment.",
+  "parameters": {
+    "seed": null,
+    "cxx": "g++ -O3 -std=c++20",
+    "quadratic_gauge_dimension": 10,
+    "affine_generators": 4,
+    "graph_candidates": 729
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 1024
+  },
+  "command": "ulimit -v 1048576 && g++ -O3 -std=c++20 -Wall -Wextra -Werror experiments/three_logical_ternary_phases.cpp -o /tmp/ame-ternary-phase-orbits && timeout 285s /tmp/ame-ternary-phase-orbits experiments/r05d-logical-ternary-phase-orbits.output.jsonl",
+  "sha256": {
+    "experiments/three_logical_ternary_phases.cpp": "3f70d33fc522478d68810771523b27bf068fdf7dc4ef8f3d8be5aa267dc2cae2"
+  },
+  "artifacts": [
+    "experiments/r05d-logical-ternary-phase-orbits.output.jsonl",
+    "proofs/three_logical_ternary_phases.md",
+    "results/experiments.jsonl"
+  ]
+}
