@@ -148,7 +148,7 @@ def main():
     rows = tightened_moments(shapes)
     high_column = moment_columns(rows)
     previous = json.loads(args.previous_law.read_text())["certificate"]
-    weights, values = recover(previous, data, rows, high_column)
+    weights, values = recover(previous, data, prior_rows, high_column)
     if violation_report(prior_rows, values)["total"]:
         raise ValueError("The previous law fails its original intervals")
     augmented = augment(data)
