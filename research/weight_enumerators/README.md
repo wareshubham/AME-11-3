@@ -60,9 +60,18 @@ that marginal. Finally, expand each local swap projector as
 Each coefficient is the expectation of a positive operator against
 a positive tensor product and must be nonnegative.
 
-### Next hypothesis
+### Follow-up hypothesis
 
 Test constraints on products of three distinct lifted six-site projectors.
 Begin with `Tr(Q_i Q_j Q_k)` and the Gram matrix of ordered products
 `Q_i Q_j`. Use exact ranks, pair overlaps, and the common subprojector
 to identify which trace moments are forced and which remain variables.
+
+## Exact projector product moments
+
+Three explicit block constructions satisfy the seven-projector tracial
+relaxation, including the shared rank-81 projector, all pair overlaps,
+and positivity of the ordered-product Gram. The distinct triple trace
+and the alternating fourth moment vary between the constructions.
+The next test should retain labeled partial traces of the residual
+projectors. [Proof and exact witnesses](../../proofs/projector-product-moments.md)
