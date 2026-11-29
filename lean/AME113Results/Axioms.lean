@@ -96,3 +96,16 @@ import AME113Results
 #print axioms AME113Results.stabilizer_support_flat_and_ternary
 #print axioms AME113Results.no_primePower_stabilizer_mask
 #print axioms AME113Results.no_antipodal_stabilizer_mask
+#print axioms AME113Results.exists_two_qutrit_symplectic_coordinates
+#print axioms AME113Results.two_qutrit_sector_coordinates
+#print axioms AME113Results.ame_weylSector_expectation_le_leakage
+#print axioms AME113Results.RankNine.physical_weight_identities
+#print axioms AME113Results.RankNine.physical_small_direction_in_each_group
+#print axioms AME113Results.RankNine.large_sector_exceeds_some_subgroup_cap
+#print axioms AME113Results.symmetricWeyl_mul
+#print axioms AME113Results.expectation_commuting_masses
+#print axioms AME113Results.LogicalLine.lineDistribution_of_commutingOutcomeMass
+#print axioms AME113Results.RankNine.outcome_mass_le_of_small_directions
+#print axioms AME113Results.RankNine.physical_subgroup_weight_le
+#print axioms AME113Results.RankNine.ame_rankNine_sector_mass_lt
+#print axioms AME113Results.RankNine.ame_not_mem_rankNine_sector

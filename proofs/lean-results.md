@@ -18,6 +18,7 @@ CS-02 is an analytical proof. [PR #2](https://github.com/wareshubham/AME-11-3/pu
 | `no_three_diagonal_reductions` | The three specified extensions of a common five-site base cannot all have diagonal six-site reductions in a compatible product basis. The cuts are supplied by permutations. |
 | `ame_complex_border_rank_ge_244` | A hypothetical AME(11,3) has unrestricted complex border rank at least 244. The approximating factors and coefficients can be arbitrary. |
 | `RankEight.no_graph_sector_ame` | The eleven recorded rank-eight graph subcodes exclude an eleven-qutrit AME state from every joint eigenspace. The theorem allows arbitrary eigenvalues for the graph subcode labels. |
+| `RankNine.ame_rankNine_sector_mass_lt`, `RankNine.ame_not_mem_rankNine_sector` | Every rank-nine physical Pauli sector receives strictly less than 425/426 of a hypothetical AME state's mass. Danielsen's classification is explicit. The proof builds the logical coordinates, conditions the physical state, and uses the sharp bound for the joint probability table. |
 | `ame_weyl_expectation_zero` | Every nonidentity physical Pauli of weight at most five has zero expectation in an AME(11,3). |
 | `ame_stabilizer_overlap_le_third` | The squared overlap of a hypothetical AME(11,3) with any unit stabilizer state is at most one third, using Danielsen's classification as an explicit premise. |
 | `ame_rankTen_sector_mass_le_two_thirds` | Any rank-ten common eigenspace receives at most two thirds of the probability of a hypothetical AME(11,3), using Danielsen's classification as a premise. |
@@ -66,7 +67,7 @@ the stated relaxation. It supplies no eleven-qutrit state.
 ## Items still open or pending formalization
 
 - `ExistsAMEWithSupport761` and `LabeledConditionalBranchesFeasible` are open propositions in the package.
-- Rank nine still needs the construction of the logical measurement tables in physical Pauli sectors and the proof of the physical sector overlap theorem. The sharper count of surviving directions based on maximizing vertices is also pending.
+- The sharper rank-nine count of surviving directions based on maximizing vertices is still pending as a separate theorem.
 - The full physical applications of the conditional stabilizer bounds, the common-basis six-term bound, and the two-stabilizer overlap bound still need their remaining proof steps.
 - For the phase families, the affine-quadratic reference construction and the cyclotomic-integer deformation cases remain to be connected to the physical exclusions.
 - The three-copy inverse minors need the graph-state-to-swap-moment derivation in Lean.

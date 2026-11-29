@@ -16,7 +16,7 @@ private theorem commutation_neg_zero {n : ℕ} (a b : PauliLabel n) :
     ring
   rw [h, neg_eq_zero]
 
-private theorem sum_over_inverse_pairs {D : Type*} [Fintype D] {n : ℕ}
+theorem sum_over_inverse_pairs {D : Type*} [Fintype D] {n : ℕ}
     (e : Option (D × Bool) ≃ PauliLabel n) (h0 : e none = 0)
     (hneg : ∀ v, e (some (v, true)) = -e (some (v, false)))
     (f : PauliLabel n → ℝ) (hf : ∀ u, f (-u) = f u) :

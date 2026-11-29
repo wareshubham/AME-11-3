@@ -126,4 +126,28 @@ theorem weylSector_normalized_projection {n : ℕ} {ζ : ℂ}
     exact inv_mul_cancel₀ hr.ne'
   · rw [smul_smul, ← Complex.ofReal_mul, mul_inv_cancel₀ hr.ne', Complex.ofReal_one, one_smul]
 
+/-- A low-weight operator that commutes with the sector has expectation
+bounded by the leakage-to-mass ratio in the normalized projection. -/
+theorem ame_weylSector_expectation_le_leakage
+    {ψ : StateVector 11 3} (hψ : IsAME ψ) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3)
+    {L : Submodule Trit (PauliLabel 11)} (c : L → ℂ) (φ : StateVector 11 3)
+    (hP : 0 < ‖(weylSector ζ L c).starProjection ψ‖^2)
+    (hscale : (‖(weylSector ζ L c).starProjection ψ‖ : ℂ) • φ =
+      (weylSector ζ L c).starProjection ψ)
+    {u : PauliLabel 11} (hu : u ∈ pauliCentralizer L) (hu0 : u ≠ 0) (hw : pauliWeight u ≤ 5) :
+    ‖expectation φ (weylMatrix ζ u)‖ ≤
+      ‖ψ - (weylSector ζ L c).starProjection ψ‖^2 / ‖(weylSector ζ L c).starProjection ψ‖^2 := by
+  let P := (weylSector ζ L c).starProjection ψ
+  have he := expectation_starProjection_add hζ.pow_eq_one c ψ hu
+  change expectation ψ (weylMatrix ζ u) = expectation P (weylMatrix ζ u) +
+    expectation (ψ-P) (weylMatrix ζ u) at he
+  rw [ame_weyl_expectation_zero hψ hζ hu0 hw, eq_comm, add_eq_zero_iff_eq_neg] at he
+  have hn : ‖expectation P (weylMatrix ζ u)‖ ≤ ‖ψ-P‖^2 := by
+    rw [he, norm_neg]
+    exact weyl_expectation_norm_le hζ.pow_eq_one u _
+  have hrescale := expectation_real_smul ‖P‖ φ (weylMatrix ζ u)
+  rw [hscale] at hrescale
+  rw [hrescale, norm_mul, norm_pow, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg _)] at hn
+  exact (le_div_iff₀ hP).mpr (by rwa [mul_comm])
+
 end AME113Results

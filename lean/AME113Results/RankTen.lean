@@ -101,16 +101,8 @@ theorem ame_rankTen_sector_mass_le_two_thirds (hD : DanielsenDistanceBound)
     let w := v + a • u
     have hwc : w ∈ pauliCentralizer L :=
       (pauliCentralizer L).add_mem (le_pauliCentralizer hL hv) ((pauliCentralizer L).smul_mem a hu)
-    have he := expectation_starProjection_add hζ.pow_eq_one c ψ hwc
-    change expectation ψ (weylMatrix ζ w) = expectation P (weylMatrix ζ w) +
-      expectation (ψ-P) (weylMatrix ζ w) at he
-    rw [ame_weyl_expectation_zero hψ hζ hw0 hw5, eq_comm, add_eq_zero_iff_eq_neg] at he
-    have hn : ‖expectation P (weylMatrix ζ w)‖ ≤ ‖ψ-P‖^2 := by
-      rw [he, norm_neg]
-      exact weyl_expectation_norm_le hζ.pow_eq_one w _
-    have hrescale := expectation_real_smul ‖P‖ φ (weylMatrix ζ w)
-    rw [hscale] at hrescale
-    rw [hrescale, norm_mul, norm_pow, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg _)] at hn
+    have hn : ‖expectation φ (weylMatrix ζ w)‖ ≤ b :=
+      ame_weylSector_expectation_le_leakage hψ hζ c φ hpn hscale hwc hw0 hw5
     have hnormsum : (∑ x : Config 11 3, ‖φ x‖^2) = 1 := by
       rw [← PiLp.norm_sq_eq_of_L2 (fun _ : Config 11 3 => ℂ), hφ, one_pow]
     have hw : ‖expectation φ (weylMatrix ζ w)‖ = ‖expectation φ (weylMatrix ζ (a • u))‖ := by
@@ -120,10 +112,8 @@ theorem ame_rankTen_sector_mass_le_two_thirds (hD : DanielsenDistanceBound)
     rw [hw] at hn
     have ha' : a = 1 ∨ a = -1 := (show ∀ a : Trit, a ≠ 0 → a = 1 ∨ a = -1 by decide) a ha
     rcases ha' with rfl | rfl
-    · rw [one_smul] at hn
-      exact (le_div_iff₀ hpn).mpr (by rwa [mul_comm])
-    · rw [neg_smul, one_smul, weyl_expectation_norm_neg hζ.pow_eq_one] at hn
-      exact (le_div_iff₀ hpn).mpr (by rwa [mul_comm])
+    · simpa only [one_smul] using hn
+    · simpa only [neg_smul, one_smul, weyl_expectation_norm_neg hζ.pow_eq_one] using hn
   have hl := rankTen_parseval_bound hζ hL hd φ hφ hm hb hbound
   have hl' := (le_div_iff₀ hpn).mp hl
   linarith

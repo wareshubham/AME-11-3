@@ -8,7 +8,7 @@ open Finset
 
 private def rowOf (j : Cell) : Row := ⟨j.val / 3, by omega⟩
 
-private def otherLine (b : Fin 9) : Boundary := ⟨9 + b.val, by omega⟩
+def otherLine (b : Fin 9) : Boundary := ⟨9 + b.val, by omega⟩
 
 private theorem row_totals (a : Table) : ∑ r, rowSum a r = ∑ j, a j := by
   norm_num [rowSum, inRow, Fin.sum_univ_succ]
@@ -130,29 +130,32 @@ theorem nonRowWeight_eq_fourier (a : Table) (ht : ∑ j, a j = 1)
   ring
 
 /-- The converse triangle inequality for conditioned single-qutrit data. -/
+theorem conditional_mass_le_of_sum_norm {I E : Type*} [Fintype I] [NormedAddCommGroup E]
+    (w : I → E) (ε : ℝ) (ht : ∑ j, ‖w j‖ = 1)
+    (hsmall : ‖∑ j, w j‖ ≤ 2*ε) (j : I) : ‖w j‖ ≤ 1/2+ε := by
+  classical
+  let s := (univ : Finset I).erase j
+  have hj : j ∈ (univ : Finset I) := mem_univ j
+  have hpart : (∑ i ∈ s, w i) + w j = ∑ i, w i := sum_erase_add _ _ hj
+  have hcut : w j = (∑ i, w i) - ∑ i ∈ s, w i := by
+    rw [← hpart, add_comm, add_sub_cancel_right]
+  have hnorm : ‖∑ i ∈ s, w i‖ ≤ ∑ i ∈ s, ‖w i‖ := norm_sum_le s w
+  have hbound : ‖w j‖ ≤ 2*ε + ∑ i ∈ s, ‖w i‖ := by
+    rw [hcut]
+    exact (norm_sub_le _ _).trans (add_le_add hsmall hnorm)
+  have hsum : (∑ i ∈ s, ‖w i‖) + ‖w j‖ = 1 := (sum_erase_add _ _ hj).trans ht
+  linarith
+
 theorem conditional_mass_le_of_norm_bound {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (u : Fin 3 → E)
     (q : Fin 3 → ℝ) (ε : ℝ)
     (hq : ∀ j, 0 ≤ q j) (ht : ∑ j, q j = 1) (hu : ∀ j, ‖u j‖ = 1)
     (hsmall : ‖∑ j, q j • u j‖ ≤ 2*ε) (j : Fin 3) :
     q j ≤ 1/2+ε := by
-  classical
-  let s := (univ : Finset (Fin 3)).erase j
-  have hj : j ∈ (univ : Finset (Fin 3)) := mem_univ j
-  have hpart : (∑ i ∈ s, q i • u i) + q j • u j = ∑ i, q i • u i :=
-    sum_erase_add _ _ hj
-  have hcut : q j • u j = (∑ i, q i • u i) - ∑ i ∈ s, q i • u i := by
-    rw [← hpart, add_comm, add_sub_cancel_right]
-  have hnorm : ‖∑ i ∈ s, q i • u i‖ ≤ ∑ i ∈ s, q i := by
-    have h := norm_sum_le s (fun i => q i • u i)
-    simpa only [norm_smul, Real.norm_of_nonneg (hq _), hu, mul_one] using h
-  have hbound : q j ≤ 2*ε + ∑ i ∈ s, q i := by
-    calc
-      q j = ‖q j • u j‖ := by rw [norm_smul, Real.norm_of_nonneg (hq j), hu, mul_one]
-      _ ≤ _ := by
-        rw [hcut]
-        exact (norm_sub_le _ _).trans (add_le_add hsmall hnorm)
-  have hsum : (∑ i ∈ s, q i) + q j = 1 := (sum_erase_add _ _ hj).trans ht
-  linarith
+  have hnorm (i : Fin 3) : ‖q i • u i‖ = q i := by
+    rw [norm_smul, Real.norm_of_nonneg (hq i), hu, mul_one]
+  have h := conditional_mass_le_of_sum_norm (fun i => q i • u i) ε
+    (by simpa only [hnorm] using ht) hsmall j
+  simpa only [hnorm] using h
 
 end AME113Results.LogicalLine

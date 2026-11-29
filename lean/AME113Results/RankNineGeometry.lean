@@ -76,6 +76,10 @@ theorem incidence_degree : ∀ v : Direction,
     ((univ : Finset Group).filter fun g => incident g v = true).card = 4 := by
   decide +kernel
 
+theorem subgroup_degree : ∀ g : Group,
+    ((univ : Finset Direction).filter fun v => incident g v = true).card = 4 := by
+  decide +kernel
+
 /-- Meeting every maximal commuting logical subgroup requires at least ten labels. -/
 theorem ten_le_hitting_set (s : Finset Direction)
     (hs : ∀ g : Group, ∃ v ∈ s, incident g v = true) : 10 ≤ s.card := by

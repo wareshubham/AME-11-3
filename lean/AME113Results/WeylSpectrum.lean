@@ -46,7 +46,7 @@ private theorem pauli_double_weight {n : ℕ} (u : PauliLabel n) :
 noncomputable def cyclicAverage {ι : Type*} [Fintype ι] [DecidableEq ι]
     (U : Matrix ι ι ℂ) : Matrix ι ι ℂ := (1/3 : ℂ) • (1 + U + U^2)
 
-private theorem cyclicAverage_fixed {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem cyclicAverage_fixed {ι : Type*} [Fintype ι] [DecidableEq ι]
     (U : Matrix ι ι ℂ) (hU : U^3 = 1) :
     U * cyclicAverage U = cyclicAverage U := by
   unfold cyclicAverage
@@ -84,7 +84,7 @@ theorem cyclicAverage_selfAdjoint {ι : Type*} [Fintype ι] [DecidableEq ι]
   congr 1
   abel
 
-private theorem expectation_add {n : ℕ} (ψ : StateVector n 3)
+theorem expectation_add {n : ℕ} (ψ : StateVector n 3)
     (A B : Matrix (Config n 3) (Config n 3) ℂ) :
     expectation ψ (A+B) = expectation ψ A + expectation ψ B := by
   simp only [expectation, Matrix.add_apply, mul_add, add_mul, sum_add_distrib]
@@ -122,6 +122,11 @@ theorem matrixAct_smul {n : ℕ} (A : Matrix (Config n 3) (Config n 3) ℂ)
   apply PiLp.ext
   intro i
   exact congrFun (Matrix.mulVec_smul A z (φ : Config n 3 → ℂ)) i
+
+theorem matrixAct_matrix_smul {n : ℕ} (A : Matrix (Config n 3) (Config n 3) ℂ)
+    (z : ℂ) (φ : StateVector n 3) : matrixAct (z • A) φ = z • matrixAct A φ := by
+  apply PiLp.ext
+  exact congrFun (Matrix.smul_mulVec z A (φ : Config n 3 → ℂ))
 
 theorem matrixAct_one {n : ℕ} (φ : StateVector n 3) : matrixAct 1 φ = φ := by
   apply PiLp.ext
