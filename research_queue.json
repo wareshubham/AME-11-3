@@ -92,6 +92,14 @@
     "progress": "An exact probability budget certifies the coarse three-label relaxation for the archived witness."
   },
   {
+    "id": "R04j",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_realignment.md",
+    "hypothesis": "Test whether a joint ket/bra swap-shape budget can support all swap-refined realignment demands.",
+    "progress": "An exact adaptive coupling certifies feasibility with all 91 swap-shape masses, fixed trivial weights, and all 56 coarse mixed moments. The nine-label mixed-moment extension remains open."
+  },
+  {
     "id": "R05a",
     "priority": 5,
     "status": "review_pending",

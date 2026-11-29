@@ -41,3 +41,25 @@ The [saved report](../experiments/r04i-realignment.output.json) records the rati
     OPENBLAS_NUM_THREADS=1 python -B experiments/three_copy_realignment.py \
       certificates/three_copy_factorized_ppt_extension.json \
       experiments/r04i-realignment.output.json --verify
+
+## Refinement by ket and bra swap patterns
+
+The two-copy output operators have a local block for each pair of symmetric or antisymmetric swap labels, denoted \(SS,AA,SA,AS\). Within these blocks the multiplicities of the trivial and adjoint representations are \((1,1),(1,1),(0,1),(0,1)\), respectively. The two-copy output therefore has six orthogonal multiplicity coordinates with potentially nonzero realignment demand. Each coordinate is obtained by multiplying the contracted operator on the left and right by the corresponding swap projectors. The per-word \(\alpha\) from the same exact polynomial substitution then gives a demand \(8^{2s}\alpha/q_s\) on that refined label word, by the sector inequality with the selected output projection.
+
+In the hypothetical operator vector \(Y\), the ket swap labels are measured on \(\psi^{\otimes2}\), while the bra labels are measured independently on \(\bar\psi^{\otimes2}\). A fixed labeled pair of swap patterns with antisymmetric weights \(u,v\) thus has exact probability \(p_u p_v\). Here \(p_w\) is the probability of a labeled weight-\(w\) swap pattern, obtained from the known two-copy purities by the local sum/difference transform. All odd \(p_w\) vanish. For a fixed pair with shape \((n_{SS},n_{AA},n_{SA},n_{AS})\), the sum of refined demands over all allocations within that shape must fit its available probability. When every local label is trivial and the two swap patterns coincide, the probability is fixed to \(p_u^2/(6^{n_{SS}}3^{n_{AA}})\). This follows by projecting onto local invariant operators, since the corresponding block of \(X_2\) is \(p_u\) times the normalized identity of that block.
+
+The [exact swap screen](../experiments/r04j-swap-realignment.output.json) recovered all 12 coarse sector norms and all six fixed trivial blocks from the refined contractions. The 860 nonzero refined patterns fit within their 91 exact swap-shape capacities. Sampling the fine labels independently by their conditional dimensions within each given swap pair fails 335 individual demands, including the prescribed trivial blocks. This rejects that specific probability assignment. The fixed trivial weights require a different coupling.
+
+    OPENBLAS_NUM_THREADS=1 python -B experiments/three_copy_swap_realignment.py \
+      certificates/three_copy_factorized_ppt_extension.json \
+      experiments/r04i-realignment.output.json \
+      experiments/r04j-swap-realignment.output.json --verify
+
+An adaptive coupling succeeds. For each swap shape, tabulate all compatible coarse label counts. The rank decomposition in each swap block determines compatibility: \(SS\) allows all three coarse labels, \(AA\) allows trivial and adjoint, and \(SA\) and \(AS\) allow adjoint and other. Sum all refined lower bounds over words with each given coarse count and swap shape. Impose this sum as the cell lower bound, fix the all-trivial cells, and impose the exact swap-shape law and all coarse five-wise mixed moments. A feasible cell budget can be distributed over its fine shapes by assigning each demand and allocating the remaining mass among compatible fine labels.
+
+The [joint budget certificate](../experiments/r04k-swap-budget.output.json) was recovered over the rationals and checked directly for 91 positive swap shapes, 4,431 allowed joint cells, and all 56 coarse mixed moments. Thus the archived witness survives this combined refinement. Mixed moments among all nine refined labels remain available as further constraints.
+
+    OPENBLAS_NUM_THREADS=1 python -B experiments/three_copy_swap_realignment.py \
+      certificates/three_copy_factorized_ppt_extension.json \
+      experiments/r04i-realignment.output.json \
+      experiments/r04k-swap-budget.output.json --joint-budget --verify
