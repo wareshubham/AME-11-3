@@ -3,6 +3,7 @@ import AME113Results.AntipodalMasks
 import AME113Results.BorderRankAME
 import AME113Results.BorderRankLimits
 import AME113Results.ConditionalProjectors
+import AME113Results.ConditionalStabilizer
 import AME113Results.ConditionalWeights
 import AME113Results.GolayCorollary
 import AME113Results.GroupedBranches

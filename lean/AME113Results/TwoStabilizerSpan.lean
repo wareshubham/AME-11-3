@@ -102,29 +102,6 @@ private theorem norm_projection_mono {n : ℕ} {S T : Submodule ℂ (StateVector
   rw [← hv]
   exact S.norm_starProjection_apply_le _
 
-private theorem phased_weyl_data {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1)
-    (u : PauliLabel n) {A : StateVector n 3} (hA : ‖A‖ = 1) {z : ℂ}
-    (he : weylMatrix ζ u *ᵥ (A : Config n 3 → ℂ) = z • (A : Config n 3 → ℂ)) :
-    let U := z⁻¹ • weylMatrix ζ u
-    U^3 = 1 ∧ Uᴴ*U = 1 ∧ matrixAct U A = A := by
-  dsimp only
-  let U := z⁻¹ • weylMatrix ζ u
-  have hz := weyl_eigenvalue_cube_one hζ u A hA he
-  have hzn : z ≠ 0 := by intro h; simp [h] at hz
-  have hi : (z⁻¹)^3 = 1 := by rw [inv_pow, hz, inv_one]
-  have hn := Complex.norm_eq_one_of_pow_eq_one hi (by decide)
-  have hunit : star (z⁻¹) * z⁻¹ = 1 := by
-    rw [mul_comm, Complex.star_def, Complex.mul_conj', hn]
-    norm_num
-  refine ⟨?_,?_,?_⟩
-  · rw [smul_pow, hi, weyl_pow_three hζ, one_smul]
-  · rw [Matrix.conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hunit,
-      weyl_conjTranspose_mul_self hζ, one_smul]
-  · apply PiLp.ext
-    intro i
-    change ((z⁻¹ • weylMatrix ζ u) *ᵥ (A : Config n 3 → ℂ)) i = A i
-    rw [Matrix.smul_mulVec, he, smul_smul, inv_mul_cancel₀ hzn, one_smul]
-
 private theorem cyclicAverage_expectation_re {n : ℕ} (U : Matrix (Config n 3) (Config n 3) ℂ)
     (hU : U^3 = 1) (hUU : Uᴴ*U = 1) (φ : StateVector n 3) (hφ : ‖φ‖ = 1) :
     (expectation φ (cyclicAverage U)).re = (1 + 2*(expectation φ U).re)/3 := by

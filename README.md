@@ -52,7 +52,7 @@ For eleven ternary coordinates with five-wise uniformity, the separate atom boun
 |:---|:---|:---|
 | Fractional-support gap | [Lean source](formal/AME/FractionalSupport.lean) | General finite-weight theorem |
 | 729-or-761 support dichotomy | [Lean source](formal/AME/FractionalSupport.lean), [atom bound](proofs/product-overlap.md) | Scaled assumptions explicit |
-| Conditional stabilizer exclusion | [Proof](proofs/conditional-stabilizer.md) | Every one-site Schmidt space |
+| Conditional stabilizer exclusion | [Proof](proofs/conditional-stabilizer.md), [Lean](lean/AME113Results/ConditionalStabilizer.lean) | Every one-site Schmidt space, assuming Danielsen's classification |
 | Rank-nine Pauli exclusion | [Proof](proofs/rank-nine-cosets.md), [Lean](lean/AME113Results/RankNineJoint.lean) | Physical sector mass strictly below 425/426, assuming Danielsen's classification |
 | Rank-eight exclusion | [Proof](proofs/rank-eight-cosets.md), [Lean](lean/AME113Results/RankEightGraph.lean) | Every joint eigenspace of eleven specified graph subcodes |
 | Tensor border rank at least 244 | [Proof](proofs/product-border-rank.md), [Lean](lean/AME113Results/BorderRankAME.lean) | Unrestricted complex product decompositions |
@@ -72,8 +72,9 @@ The main Lean theorem identifiers are `AME.fractional_support_gap` and `AME.tern
 - [Formalization instructions](formal/README.md)
 
 The Lean 4.33.1 package checks the physical rank-nine and rank-eight
-results, the border-rank bound, the support-761 equality conditions, and
-the stabilizer phase-mask exclusions. [Build instructions](lean/README.md) ·
+results, the border-rank bound, the support-761 equality conditions, the
+conditional stabilizer exclusion, and the affine quadratic phase-mask
+exclusions. [Build instructions](lean/README.md) ·
 [Results and open items](proofs/lean-results.md) · [Priority audit](literature/lean-results-priority.md)
 
 ~~~sh

@@ -26,7 +26,7 @@ theorem weyl_pow_three {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1) (u : PauliLabel n) 
     simp only [Pi.add_apply, Prod.snd_add, ← add_mul, ← add_assoc, trit_add_three, zero_mul]
   rw [hp, hz, ternaryCharacter_zero, one_smul, weyl_identity]
 
-private theorem pauli_double_nonzero {n : ℕ} {u : PauliLabel n} (hu : u ≠ 0) : u+u ≠ 0 := by
+theorem pauli_double_nonzero {n : ℕ} {u : PauliLabel n} (hu : u ≠ 0) : u+u ≠ 0 := by
   intro h
   apply hu
   funext i
@@ -34,7 +34,7 @@ private theorem pauli_double_nonzero {n : ℕ} {u : PauliLabel n} (hu : u ≠ 0)
   have he : ∀ a : Trit × Trit, a+a = 0 → a = 0 := by decide
   exact he _ hpair
 
-private theorem pauli_double_weight {n : ℕ} (u : PauliLabel n) :
+theorem pauli_double_weight {n : ℕ} (u : PauliLabel n) :
     pauliWeight (u+u) = pauliWeight u := by
   unfold pauliWeight
   apply sum_congr rfl
@@ -178,7 +178,7 @@ theorem weyl_expectation_norm_le {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1)
   simpa only [matrixAct_norm_of_unitary _ (weyl_conjTranspose_mul_self hζ u)] using
     norm_inner_le_norm (𝕜 := ℂ) φ (matrixAct (weylMatrix ζ u) φ)
 
-private theorem cyclicAverage_preserves_fixed {n : ℕ} (U : Matrix (Config n 3) (Config n 3) ℂ)
+theorem cyclicAverage_preserves_fixed {n : ℕ} (U : Matrix (Config n 3) (Config n 3) ℂ)
     (φ : StateVector n 3) (h : U *ᵥ (φ : Config n 3 → ℂ) = φ) : matrixAct (cyclicAverage U) φ = φ := by
   classical
   apply PiLp.ext
@@ -212,6 +212,29 @@ theorem weyl_eigenvalue_cube_one {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1)
   change φ i = z^3 * φ i at h
   exact mul_right_cancel₀ hi (h.symm.trans (one_mul _).symm)
 
+theorem phased_weyl_data {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1)
+    (u : PauliLabel n) {A : StateVector n 3} (hA : ‖A‖ = 1) {z : ℂ}
+    (he : weylMatrix ζ u *ᵥ (A : Config n 3 → ℂ) = z • (A : Config n 3 → ℂ)) :
+    let U := z⁻¹ • weylMatrix ζ u
+    U^3 = 1 ∧ Uᴴ*U = 1 ∧ matrixAct U A = A := by
+  dsimp only
+  let U := z⁻¹ • weylMatrix ζ u
+  have hz := weyl_eigenvalue_cube_one hζ u A hA he
+  have hzn : z ≠ 0 := by intro h; simp [h] at hz
+  have hi : (z⁻¹)^3 = 1 := by rw [inv_pow, hz, inv_one]
+  have hn := Complex.norm_eq_one_of_pow_eq_one hi (by decide)
+  have hunit : star (z⁻¹) * z⁻¹ = 1 := by
+    rw [mul_comm, Complex.star_def, Complex.mul_conj', hn]
+    norm_num
+  refine ⟨?_,?_,?_⟩
+  · rw [smul_pow, hi, weyl_pow_three hζ, one_smul]
+  · rw [Matrix.conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hunit,
+      weyl_conjTranspose_mul_self hζ, one_smul]
+  · apply PiLp.ext
+    intro i
+    change ((z⁻¹ • weylMatrix ζ u) *ᵥ (A : Config n 3 → ℂ)) i = A i
+    rw [Matrix.smul_mulVec, he, smul_smul, inv_mul_cancel₀ hzn, one_smul]
+
 private theorem weyl_eigenvector_overlap_le_outcome {n : ℕ} (ψ φ : StateVector n 3)
     (hφ : ‖φ‖ = 1) {ζ : ℂ} (hζ : ζ^3 = 1) (u : PauliLabel n) {z : ℂ}
     (he : weylMatrix ζ u *ᵥ (φ : Config n 3 → ℂ) = z • (φ : Config n 3 → ℂ)) :
@@ -219,25 +242,11 @@ private theorem weyl_eigenvector_overlap_le_outcome {n : ℕ} (ψ φ : StateVect
   classical
   let a := z⁻¹
   let U := a • weylMatrix ζ u
-  have hz3 := weyl_eigenvalue_cube_one hζ u φ hφ he
-  have ha3 : a^3 = 1 := by dsimp [a]; rw [inv_pow, hz3, inv_one]
-  have hzn : z ≠ 0 := by intro h; simp [h] at hz3
-  have hU3 : U^3 = 1 := by
-    dsimp [U]
-    rw [smul_pow, ha3, weyl_pow_three hζ, one_smul]
-  have han : ‖a‖ = 1 := Complex.norm_eq_one_of_pow_eq_one ha3 (by decide)
-  have haunit : star a*a = 1 := by
-    rw [mul_comm, Complex.star_def, Complex.mul_conj', han]
-    norm_num
-  have hUunit : Uᴴ * U = 1 := by
-    dsimp [U]
-    rw [Matrix.conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, haunit,
-      weyl_conjTranspose_mul_self hζ, one_smul]
-  have hUfix : U *ᵥ (φ : Config n 3 → ℂ) = φ := by
-    change (z⁻¹ • weylMatrix ζ u) *ᵥ (φ : Config n 3 → ℂ) = _
-    rw [Matrix.smul_mulVec, he, smul_smul, inv_mul_cancel₀ hzn, one_smul]
+  obtain ⟨hU3,hUunit,hUfix⟩ := phased_weyl_data hζ u hφ he
+  have hUfix' : U *ᵥ (φ : Config n 3 → ℂ) = φ :=
+    congrArg (fun x : StateVector n 3 => (x : Config n 3 → ℂ)) hUfix
   let P := cyclicAverage U
-  have hPfix : matrixAct P φ = φ := cyclicAverage_preserves_fixed U φ hUfix
+  have hPfix : matrixAct P φ = φ := cyclicAverage_preserves_fixed U φ hUfix'
   have hPstar : Pᴴ = P := cyclicAverage_selfAdjoint U hU3 hUunit
   have hPP : P*P = P := cyclicAverage_idempotent U hU3
   have hn : ‖matrixAct P ψ‖^2 = (expectation ψ P).re := by

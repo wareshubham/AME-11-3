@@ -1,6 +1,7 @@
 import AME113Results.Observables
 import AME113Results.ConditionalProjectors
 import AME113Results.ProductBases
+import AME113Results.WeylMeasurements
 
 /-! The AME marginal identities imply the flagged branch erasure equations. -/
 
@@ -238,5 +239,48 @@ theorem conditionalSchmidtProjector_weyl_zero {ψ : StateVector 11 3} (hψ : IsA
   have he : K*Kᴴ*W*(K*Kᴴ) = K*(Kᴴ*W*K)*Kᴴ := by simp [Matrix.mul_assoc]
   rw [he, hK]
   simp
+
+/-- The weight-five Pauli trace identity for the conditional projector. -/
+theorem conditionalSchmidtProjector_weyl_trace_zero {ψ : StateVector 11 3} (hψ : IsAME ψ)
+    {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3) {v : PauliLabel 10} (hv : v ≠ 0)
+    (hw : pauliWeight v ≤ 5) : Matrix.trace (conditionalSchmidtProjector ψ * weylMatrix ζ v) = 0 := by
+  classical
+  let K := branchMatrix ψ
+  let O : Fin 10 → QutritMatrix := fun i => localWeyl ζ (v i)
+  let V := productMatrix O
+  let w : PauliLabel 11 := Fin.cons 0 v
+  have hw0 : w ≠ 0 := by
+    intro h
+    apply hv
+    funext i
+    exact congrFun h i.succ
+  have hwt : pauliWeight w ≤ 5 := by simpa [pauliWeight, w, Fin.sum_univ_succ] using hw
+  have hn := ame_weyl_expectation_zero hψ hζ hw0 hwt
+  have hmat : (∑ i : Fin 3, productMatrix (flagMatrices (flagUnit i i) O)) = weylMatrix ζ w := by
+    ext x y
+    obtain ⟨⟨a,u⟩,rfl⟩ := flagEquiv.surjective x
+    obtain ⟨⟨b,t⟩,rfl⟩ := flagEquiv.surjective y
+    have hs (i : Fin 3) : productMatrix (flagMatrices (flagUnit i i) O) (Fin.cons a u) (Fin.cons b t) =
+        flagUnit i i a b * V u t := by simp [productMatrix, V, Fin.prod_univ_succ]
+    have ht' : weylMatrix ζ w (Fin.cons a u) (Fin.cons b t) = localWeyl ζ 0 a b * V u t := by
+      unfold weylMatrix
+      rw [Fin.prod_univ_succ]
+      rfl
+    change (∑ i : Fin 3, productMatrix (flagMatrices (flagUnit i i) O)) (Fin.cons a u) (Fin.cons b t) =
+      weylMatrix ζ w (Fin.cons a u) (Fin.cons b t)
+    simp only [Matrix.sum_apply, hs, ht']
+    rw [← sum_mul, localWeyl_zero]
+    congr 1
+    rw [sum_eq_single a]
+    · simp [flagUnit, eq_comm]
+    · intro i _ hi
+      simp [flagUnit, hi.symm]
+    · simp
+  have htr : Matrix.trace (Kᴴ*V*K) = expectation ψ (weylMatrix ζ w) := by
+    rw [← hmat, expectation_sum]
+    change (∑ i : Fin 3, (Kᴴ*V*K) i i) = _
+    exact sum_congr rfl fun i _ => (branch_entry ψ O i i).symm
+  change Matrix.trace (((3 : ℂ) • (K*Kᴴ))*V) = 0
+  rw [Matrix.smul_mul, Matrix.trace_smul, Matrix.mul_assoc, Matrix.trace_mul_comm, htr, hn, smul_zero]
 
 end AME113Results

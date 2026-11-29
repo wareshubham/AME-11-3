@@ -117,3 +117,7 @@ import AME113Results
 #print axioms AME113Results.bilinearForm_extends_from_submodule
 #print axioms AME113Results.no_primePower_affine_quadratic_mask
 #print axioms AME113Results.no_antipodal_affine_quadratic_mask
+#print axioms AME113Results.conditionalSchmidtProjector_weyl_trace_zero
+#print axioms AME113Results.exists_nonzero_weyl_transition
+#print axioms AME113Results.no_stabilizer_in_conditionalSchmidt
+#print axioms AME113Results.no_stabilizer_in_relabelled_conditionalSchmidt

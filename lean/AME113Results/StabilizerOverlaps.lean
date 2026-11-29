@@ -45,6 +45,34 @@ theorem weyl_expectation_zero_outside_maximal {n : ℕ} {ζ : ℂ} (hζ : IsPrim
     rw [← PiLp.norm_sq_eq_of_L2 (fun _ : Config n 3 => ℂ), hφ, one_pow]
   exact weyl_noncommuting_expectation_zero hζ φ hnorm u w (weylSector_eigenvector hsec ⟨w,hw⟩) hcomm
 
+/-- Weyl operators span the transitions between any two nonzero state vectors. -/
+theorem exists_nonzero_weyl_transition {n : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3)
+    (φ ψ : StateVector n 3) (hφ : φ ≠ 0) (hψ : ψ ≠ 0) :
+    ∃ u : PauliLabel n, ⟪φ,matrixAct (weylMatrix ζ u) ψ⟫_ℂ ≠ 0 := by
+  let A : Matrix (Config n 3) (Config n 3) ℂ := Matrix.vecMulVec (φ : Config n 3 → ℂ) (star ψ)
+  have ha (u : PauliLabel n) : Matrix.trace ((weylMatrix ζ u)ᴴ * A) =
+      ⟪matrixAct (weylMatrix ζ u) ψ, φ⟫_ℂ := by
+    dsimp only [A]
+    rw [Matrix.mul_vecMulVec, Matrix.trace_vecMulVec, dotProduct_comm]
+    change (star (ψ : Config n 3 → ℂ)) ⬝ᵥ ((matrixAct (weylMatrix ζ u)ᴴ φ) : Config n 3 → ℂ) = _
+    rw [star_dotProduct_eq_state_inner]
+    exact (matrixAct_inner_adjoint _ _ _).symm
+  by_contra h
+  push Not at h
+  have hz (u : PauliLabel n) : Matrix.trace ((weylMatrix ζ u)ᴴ * A) = 0 := by
+    rw [ha]
+    exact inner_eq_zero_symm.mp (h u)
+  have hpa := weyl_parseval hζ A
+  simp only [hz, norm_zero, zero_pow (by decide : 2 ≠ 0), sum_const_zero] at hpa
+  have hs : (∑ i, ∑ j, ‖A i j‖^2) = ‖φ‖^2*‖ψ‖^2 := by
+    simp only [A, Matrix.vecMulVec_apply, Pi.star_apply, norm_mul, norm_star, mul_pow, ← mul_sum]
+    rw [← sum_mul, ← PiLp.norm_sq_eq_of_L2 (fun _ : Config n 3 => ℂ),
+      ← PiLp.norm_sq_eq_of_L2 (fun _ : Config n 3 => ℂ)]
+  rw [hs] at hpa
+  have hcard : (0 : ℝ) < Fintype.card (Config n 3) := by exact_mod_cast Fintype.card_pos
+  exact (mul_pos hcard (mul_pos (pow_pos (norm_pos_iff.mpr hφ) _) (pow_pos (norm_pos_iff.mpr hψ) _))).ne'
+    hpa.symm
+
 /-- The squared overlap of nonorthogonal stabilizer states is the size of
 their common stabilizer divided by the Hilbert-space dimension. -/
 theorem stabilizer_overlap_cardinality {n : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3)

@@ -5,10 +5,11 @@ namespace AME113Results
 open Finset OpenQuantumProblem35
 open scoped BigOperators Matrix InnerProductSpace
 
-private noncomputable def density {n : ℕ} (ψ : StateVector n 3) :
+/-- Coefficient matrix of the outer product of a pure state. -/
+noncomputable def density {n : ℕ} (ψ : StateVector n 3) :
     Matrix (Config n 3) (Config n 3) ℂ := Matrix.vecMulVec (ψ : Config n 3 → ℂ) (star ψ)
 
-private theorem density_adjoint {n : ℕ} (ψ : StateVector n 3) :
+theorem density_adjoint {n : ℕ} (ψ : StateVector n 3) :
     (density ψ).conjTranspose = density ψ := by
   ext i j
   change star (ψ j * star (ψ i)) = ψ i * star (ψ j)
@@ -74,6 +75,11 @@ private theorem trace_density_coefficient {n : ℕ} (ψ : StateVector n 3)
   change star (U i j) * ψ i * star (ψ j) = _
   ring
 
+theorem star_dotProduct_eq_state_inner {n : ℕ} (a b : StateVector n 3) :
+    (star (a : Config n 3 → ℂ)) ⬝ᵥ (b : Config n 3 → ℂ) = ⟪a,b⟫_ℂ := by
+  simp only [PiLp.inner_apply, dotProduct, Pi.star_apply, RCLike.inner_apply']
+  rfl
+
 /-- Hilbert–Schmidt Parseval for the cross term between two pure states. -/
 theorem weyl_cross_expectation_parseval {n : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3)
     (φ ψ : StateVector n 3) :
@@ -84,14 +90,10 @@ theorem weyl_cross_expectation_parseval {n : ℕ} {ζ : ℂ} (hζ : IsPrimitiveR
   rw [h]
   congr 1
   rw [density, density, Matrix.vecMulVec_mul_vecMulVec, Matrix.trace_vecMulVec, dotProduct_smul]
-  have he (a b : StateVector n 3) :
-      (star (a : Config n 3 → ℂ)) ⬝ᵥ (b : Config n 3 → ℂ) = ⟪a,b⟫_ℂ := by
-    simp only [PiLp.inner_apply, dotProduct, Pi.star_apply, RCLike.inner_apply']
-    rfl
-  rw [he]
+  rw [star_dotProduct_eq_state_inner]
   have hs : (φ : Config n 3 → ℂ) ⬝ᵥ (star (ψ : Config n 3 → ℂ)) = star ⟪φ,ψ⟫_ℂ := by
     change _ = (starRingEnd ℂ) ⟪φ,ψ⟫_ℂ
-    rw [inner_conj_symm, ← he]
+    rw [inner_conj_symm, ← star_dotProduct_eq_state_inner]
     exact dotProduct_comm _ _
   rw [hs, smul_eq_mul, Complex.star_def, Complex.mul_conj']
 
