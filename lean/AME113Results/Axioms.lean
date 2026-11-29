@@ -37,3 +37,12 @@ import AME113Results
 #print axioms AME113Results.elevenQutritSwap_normalized
 #print axioms AME113Results.fourQubitSwap_negative_control
 #print axioms AME113Results.ThreeCopy.groupedCuts_have_verified_minors
+#print axioms AME113Results.LogicalLine.actions_valid
+#print axioms AME113Results.LogicalLine.certificates_valid
+#print axioms AME113Results.LogicalLine.images_cover
+#print axioms AME113Results.LogicalLine.purity_le
+#print axioms AME113Results.LogicalLine.purity_attained
+#print axioms AME113Results.RankNine.distinct_commuting_directions_incident
+#print axioms AME113Results.RankNine.ten_le_hitting_set
+#print axioms AME113Results.RankNine.purity_contradiction_of_hitting
+#print axioms AME113Results.limit_mem_range_of_bounded_below

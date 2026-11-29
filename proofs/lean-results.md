@@ -34,7 +34,9 @@ argument bounds the number of symbols used on every selected site.
 | `conditional_pair_weight_bound` | Pair-weight bound from the two basis-level observations and the distance classification. |
 | `six_le_support_of_pair_bound`, `nine_le_support_of_third_bound`, `seven_le_support_of_orthogonal_shifts` | Consequences for the support of a rank-three projection, with the required basis-level hypotheses explicit. |
 | `primePower_phaseSum_nonzero`, `odd_coefficient_aeval_nonzero` | The two cyclotomic nonvanishing arguments used by the affine phase exclusions. |
-| `rankNine_purity_contradiction` | The final numerical contradiction with logical purity, conditional on the subgroup bound and ten small directions. |
+| `LogicalLine.purity_le`, `LogicalLine.purity_attained` | The sharp 5/24 purity cap for a real 3×3 table with uniform rows and non-row affine line masses at most one half. The kernel checks that 233 representative certificates under 108 affine symmetries cover all 18,564 choices of six active boundaries. |
+| `RankNine.ten_le_hitting_set`, `RankNine.purity_contradiction_of_hitting` | The two-qutrit commuting-subgroup incidence argument and numerical contradiction, with logical dephasing and the subgroup caps as premises. |
+| `limit_mem_range_of_bounded_below` | Operator-norm convergence preserves membership of limiting vectors in the limiting flattening range when the limiting map is bounded below and its range is closed. |
 
 The rank-eight theorem checks the linear obstruction. Applying it to
 arbitrary physical states in the stated eigenspaces also requires the
@@ -45,9 +47,9 @@ stated relaxation. It supplies no eleven-qutrit state.
 
 - `ExistsAMEWithSupport761` and `LabeledConditionalBranchesFeasible` are open propositions in the package.
 - The 761 equality result checks the full binary box and each line total. A single Lean formula for the alternating parity description remains to be assembled.
-- Rank nine still needs the kernel-checked 198-vertex enumeration and its completeness proof, the logical Pauli derivation, and the physical sector overlap theorem.
+- Rank nine still needs the logical Pauli derivation, including the physical sector overlap theorem. The sharper count of surviving directions based on maximizing vertices is also pending.
 - The full physical applications of the conditional stabilizer bounds, the common-basis six-term bound, the two-stabilizer overlap bound, and the phase-family exclusions still need their remaining proof steps.
-- The unrestricted complex border-rank bound of 244 still needs the limit and tangent argument in Lean.
+- The unrestricted complex border-rank bound of 244 still needs the application of the flattening-range limit lemma and the product tangent argument in Lean.
 - The three-copy inverse minors need the graph-state-to-swap-moment derivation in Lean.
 
 The unchanged Python checks reproduced the atom bound, grouped rational
