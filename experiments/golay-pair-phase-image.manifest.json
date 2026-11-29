@@ -1,0 +1,14 @@
+{
+  "id": "golay-pair-nonsplit-exact-phase-image",
+  "branch": "research/ame-golay-pair",
+  "base_commit": "d474360a83a6e0c7c4c142536d0c034b8580bed2",
+  "hypothesis": "The exact order-three mixed-difference image has no vector nonzero on all retained nonsplitting cuts even if it exceeds the quadratic image.",
+  "scope": "Exact follow-up verification of the nonsplitting screen. Verify site automorphisms cover all 55 unordered pairs, derive the full mod-three kernel from the registered rows, and enumerate its mixed-difference image for a representative pair.",
+  "parameters": {"seed": 113, "sample_rows": 4096, "python": "3.12.14", "numpy": "2.3.5", "blas_threads": 1},
+  "budget": {"seconds": 90, "memory_mib": 1024},
+  "command": "ulimit -v 1048576 && OPENBLAS_NUM_THREADS=1 timeout 90s python -B experiments/golay_pair_phase_image.py experiments/golay-pair-screen.output.json --output experiments/golay-pair-phase-image.output.json",
+  "script_sha256": "365658b69dfc52fd3bf721734b475052c1283375d61c6b805c4fd510ba817901",
+  "phase_screen_source_sha256": "95c915ddd6f4fa68c0cce19266b5ac0ec1c7132b4dd9214af071ed5bf806c8b2",
+  "input_sha256": "77e58889c83831bc491397e3fc3d1b2fbc5ded31f7a403c99bb57c8bc6fe6fcf",
+  "artifacts": ["experiments/golay-pair-phase-image.output.json", "proofs/golay-pair.md", "results/experiments.jsonl"]
+}
