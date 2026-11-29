@@ -30,6 +30,13 @@ DAHBI_BAD_CUTS = (
     (1, 2, 9, 10, 11),
 )
 OMEGA = ((1, 0), (0, 1), (-1, -1))
+DIAGONAL_FIELDS = (
+    "nonzero_coefficients",
+    "convolution_mismatches",
+    "nonidentity_squared_norm",
+    "low_weight_compression_failures",
+    "full_weight_trace_failures",
+)
 
 
 def require(condition, message):
@@ -245,7 +252,7 @@ def run_control(graph, reference, pairs, expected_bad):
         if complement not in bad:
             require(stats["nonidentity_squared_norm"] == 3 * (conditional.scale(local) - 1),
                     f"Unexpected coefficient norm for reference {reference}, cut {cut}")
-        profiles[tuple(stats.values())] += 1
+        profiles[tuple(stats[name] for name in DIAGONAL_FIELDS)] += 1
     cross = []
     for left, middle in pairs:
         stats = cross_statistics(conditional, conditional.lift(left), conditional.lift(middle))
@@ -257,7 +264,8 @@ def run_control(graph, reference, pairs, expected_bad):
         "reference": reference,
         "cuts_checked": len(cuts),
         "diagonal_profiles": [
-            {**dict(zip(stats, values)), "cuts": count} for values, count in sorted(profiles.items())
+            {**dict(zip(DIAGONAL_FIELDS, values, strict=True)), "cuts": count}
+            for values, count in sorted(profiles.items())
         ],
         "failure_cuts": failures,
         "adjacent_frames": cross,
