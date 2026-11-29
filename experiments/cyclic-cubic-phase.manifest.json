@@ -1,0 +1,32 @@
+{
+  "id": "R06-cyclic-cubic-one-orbit",
+  "branch": "research/ame-cubic-phase",
+  "source_commit": "ef18d5e38b2bea0a040181c447d4bd7abfd91ccf",
+  "source_sha256": "a9e033517df68dfa1c84700769724bd4a24662a1b576114f0109f881b6c9ee11",
+  "hypothesis": "The exact Gauss-image criterion agrees with direct Gram entries and the repository's cubic exclusion across the full one-orbit cyclic family.",
+  "scope": "Uniform magnitudes on F3^11 with one nonzero cyclic orbit of degree-three monomials, arbitrary cyclic quadratic coefficients, and local diagonal terms suppressed.",
+  "parameters": {
+    "orbits": 25,
+    "coefficients_per_orbit": 2,
+    "quadratic_baselines": 243,
+    "total_candidates": 12150,
+    "cut_orbits": 42,
+    "projective_row_shifts_per_cut": 121,
+    "seed": null,
+    "arithmetic": "F3 Gaussian elimination and Eisenstein integers",
+    "compiler": "g++ 14.2.0",
+    "positive_control": "An exact ten-qutrit cyclic graph obtained by full cut-rank checks and verified with direct character sums.",
+    "near_miss_control": "The Danielsen alpha=0 eleven-qutrit graph, with the Dahbi 456-good/six-rank-four histogram and direct character sums on its failed cuts."
+  },
+  "budget": {
+    "wall_seconds": 300,
+    "virtual_memory_kib": 524288
+  },
+  "command": "timeout 300s bash -c 'ulimit -v 524288 && g++ -std=c++17 -O3 -Wall -Wextra -pedantic experiments/cyclic_ternary_phases.cpp -o /tmp/ame-cyclic-ternary-phases && /tmp/ame-cyclic-ternary-phases cubic experiments/cyclic-cubic-phase.checkpoint.jsonl 0 25 > experiments/cyclic-cubic-phase.output.jsonl'",
+  "artifacts": [
+    "experiments/cyclic_ternary_phases.cpp",
+    "experiments/cyclic-cubic-phase.checkpoint.jsonl",
+    "experiments/cyclic-cubic-phase.output.jsonl",
+    "proofs/cyclic-ternary-phases.md"
+  ]
+}
