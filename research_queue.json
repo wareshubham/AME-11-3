@@ -2,30 +2,107 @@
   {
     "id": "R01",
     "priority": 1,
-    "status": "open",
+    "status": "review_pending",
     "path": "literature",
     "hypothesis": "Audit known existence bounds and classification theorems."
   },
   {
     "id": "R02",
     "priority": 2,
-    "status": "open",
+    "status": "review_pending",
     "path": "research/stabilizer",
     "hypothesis": "Verify maximum distance of self-dual additive GF(9) codes at length 11."
   },
   {
     "id": "R03",
     "priority": 3,
-    "status": "open",
+    "status": "review_pending",
     "path": "research/minimal_support",
     "hypothesis": "Test orthogonal array constraints for OA(243,11,3,5)."
   },
   {
+    "id": "R03b",
+    "priority": 3,
+    "status": "review_pending",
+    "path": "proofs/golay_phases.md",
+    "hypothesis": "Determine whether any complex phase function on the ternary Golay code satisfies the exact five-cut constraints."
+  },
+  {
     "id": "R04",
     "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_relaxation.md",
+    "hypothesis": "Test exact joint-projector probabilities and a restricted three-copy symmetric extension."
+  },
+  {
+    "id": "R04b",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_coherences.md",
+    "hypothesis": "Test whether more general three-copy coherences can satisfy the five-site marginals in the globally symmetric subspace."
+  },
+  {
+    "id": "R04c",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_ppt_screen.md",
+    "hypothesis": "Test product expectations of the full-copy partial transpose on the one- and two-orbit extension cone."
+  },
+  {
+    "id": "R04d",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_ppt_pricing.md",
+    "hypothesis": "Test the partial-transpose product inequalities on general positive three-copy extensions by pricing superpositions in each global invariant charge block."
+  },
+  {
+    "id": "R04e",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_ppt_blocks.md",
+    "hypothesis": "Derive the local partial-transpose block matrices and test full positive semidefiniteness of the three-copy witness that passes the product tests."
+  },
+  {
+    "id": "R04f",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_ppt_sdp.md",
+    "hypothesis": "Test general three-copy PPT feasibility using the local block transform and permutation-invariant semidefinite constraints."
+  },
+  {
+    "id": "R04g",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_factorization.md",
+    "hypothesis": "Derive and check exact copy-factorization constraints stronger than the existing three-copy SDP marginal equations."
+  },
+  {
+    "id": "R04h",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_factorized_sdp.md",
+    "hypothesis": "Test full three-copy PPT feasibility on the 24-dimensional affine space satisfying the exact copy-factorization equations."
+  },
+  {
+    "id": "R05a",
+    "priority": 5,
+    "status": "review_pending",
+    "path": "proofs/codeword_stabilized_purification.md",
+    "hypothesis": "Exclude purifications of ten-qutrit rank-three projectors diagonal in a Pauli stabilizer eigenbasis."
+  },
+  {
+    "id": "R05b",
+    "priority": 5,
+    "status": "review_pending",
+    "path": "proofs/two_logical_qutrits_joint_caps.md",
+    "hypothesis": "Exclude all two-logical-qutrit Clifford encodings using joint Weyl probability bounds and an exact branch certificate."
+  },
+  {
+    "id": "R05c",
+    "priority": 5,
     "status": "open",
-    "path": "research/weight_enumerators",
-    "hypothesis": "Determine feasibility of exact sector lengths and stronger inequalities."
+    "path": "research/non_stabilizer",
+    "hypothesis": "Investigate the Weyl support of pure three-qutrit inputs for eleven-qutrit Clifford encoders with eight stabilizer ancillas."
   },
   {
     "id": "R05",

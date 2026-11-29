@@ -1,0 +1,14 @@
+{
+  "golay_phase_impossibility_certificate": true,
+  "golay_words": 729,
+  "paired_directions": 66,
+  "quadratic_image_covers_all_complex_phases": true,
+  "quadratic_image_rank": 10,
+  "quadratic_patterns_checked": 59049,
+  "quadratic_patterns_surviving": 0,
+  "rational_rank": 704,
+  "rows_sampled": 4096,
+  "sample_smith_valuation_one": 10,
+  "sample_smith_valuation_zero": 694,
+  "seed": 113
+}

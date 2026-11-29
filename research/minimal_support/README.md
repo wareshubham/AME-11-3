@@ -1,2 +1,2 @@
 # Minimal support
-A support of exactly 243 requires uniform magnitudes and an index-one orthogonal array OA(243,11,3,5). Investigate coding bounds and projection constraints; distinguish larger support.
+The [support proof](../../proofs/support.md) rules out support below 729 and support sizes 730 through 734. It identifies the only possible support of size 729 up to equivalence and gives exact phase equations on the ternary Golay code. The [Golay phase proof](../../proofs/golay_phases.md) rules out that support using exact integer ranks and phase-pattern enumeration. Any solution must therefore have at least 735 nonzero entries in every local product basis. Independent review of the phase exclusion is pending.
