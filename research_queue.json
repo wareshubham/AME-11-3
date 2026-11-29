@@ -123,6 +123,14 @@
     "progress": "Five exact dual inequalities reject the previous law in the full Gram cone. A replacement satisfies all earlier rows and independently decomposes into positive Gram rays for all 75 triples."
   },
   {
+    "id": "R04q-fourier-choi",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_fourier_choi.md",
+    "hypothesis": "Test Choi rank, eigenvalue and overlap bounds on cumulative Fourier energies.",
+    "progress": "The preceding rational law violates 18 bounds. A replacement law passes all 24 spectral intervals and the cumulative exact count and Fourier-Gram conditions."
+  },
+  {
     "id": "R04i",
     "priority": 4,
     "status": "review_pending",
