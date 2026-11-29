@@ -1,0 +1,31 @@
+{
+  "id": "R06-cyclic-quartic-one-orbit",
+  "branch": "research/ame-cubic-phase",
+  "source_commit": "76a8ffb4e54f408fb99300005ce529eac4ccd332",
+  "source_sha256": "23dbb90c9f62d5584331cb89e3b7bda213f22629c16c642c7c31f0888c336637",
+  "hypothesis": "A bounded set of exact Gram-entry tests excludes the one-orbit cyclic quartic family or leaves explicit exact survivors for a follow-up.",
+  "scope": "Uniform magnitudes on F3^11 with one nonzero cyclic orbit of degree-four monomials, arbitrary cyclic quadratic coefficients, no cubic component, and local diagonal terms suppressed.",
+  "parameters": {
+    "orbits": 80,
+    "coefficients_per_orbit": 2,
+    "quadratic_baselines": 243,
+    "total_candidates": 38880,
+    "maximum_gram_settings_per_orbit_coefficient": 256,
+    "setting_order": "Ternary base row, then first-nonzero-one unoriented row shift, then lowest-mask cyclic cut representative.",
+    "seed": null,
+    "arithmetic": "Exact ternary Fourier transform and direct summation in the Eisenstein integers",
+    "compiler": "g++ 14.2.0",
+    "verification": "Re-evaluate the full polynomial by direct summation on an actual failing five-cut Gram entry for every rejected candidate."
+  },
+  "budget": {
+    "wall_seconds": 300,
+    "virtual_memory_kib": 524288
+  },
+  "command": "timeout 300s bash -c 'ulimit -v 524288 && g++ -std=c++17 -O3 -Wall -Wextra -pedantic experiments/cyclic_ternary_phases.cpp -o /tmp/ame-cyclic-ternary-phases-quartic && /tmp/ame-cyclic-ternary-phases-quartic quartic experiments/cyclic-quartic-phase.checkpoint.jsonl 0 80 256 > experiments/cyclic-quartic-phase.output.jsonl'",
+  "artifacts": [
+    "experiments/cyclic_ternary_phases.cpp",
+    "experiments/cyclic-quartic-phase.checkpoint.jsonl",
+    "experiments/cyclic-quartic-phase.output.jsonl",
+    "proofs/cyclic-ternary-phases.md"
+  ]
+}
