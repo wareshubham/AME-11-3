@@ -1,8 +1,10 @@
 # Fractional-support gap (Lean 4)
 
-Status: **uncompiled proof draft**, not a verified theorem. The Lean executable
-was not available in the authoring environment. CI must successfully compile
-the file before any verification claim is made.
+Status: **Lean-verified** at commit `f2459d5c0acff8b554b4399e83e53856f60fcbdb`.
+[CI run 46244984838](https://github.com/wareshubham/AME-11-3/actions/runs/46244984838)
+compiled both theorems successfully. The axiom reports contain only
+`propext`, `Classical.choice`, and `Quot.sound`, with no `sorryAx`.
+See the [public technical note](../publications/fractional-support-gap.md).
 
 The theorem uses real weights scaled by m q^t: each is in [0,1],
 each fibre on t coordinates has mass m, and fibres on at most t coordinates
@@ -21,7 +23,7 @@ Build: install elan, then run from formal/:
   lake exe cache get
   lake env lean AME/FractionalSupport.lean
 
-No user-defined axioms or admitted proof placeholders are intended. Check the
-compiler output of the two axiom reports at the bottom of the file. Do not
-merge until the proof builds without admissions and the hypotheses have been
-independently checked.
+No user-defined axioms or admitted proof placeholders were reported by CI.
+Check the two axiom reports at the bottom of the file when rebuilding.
+The verification does not by itself establish novelty, peer review, or the
+separate quantum equality-case exclusion.

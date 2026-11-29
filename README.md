@@ -3,6 +3,10 @@
 
 Find a pure eleven-qutrit state whose every five-site marginal equals I/243, or prove that no such state exists. There are 462 cuts and 177147 amplitudes.
 
+## Public technical notes
+
+- [FS-01: A fractional-support gap for finite t-wise uniform distributions](publications/fractional-support-gap.md), v1.0 (29 November 2026). The main dichotomy and ternary specialization are Lean-verified; novelty and peer review remain pending. [Successful verification](https://github.com/wareshubham/AME-11-3/actions/runs/46244984838).
+
 ## Run
 ```sh
 python -m pip install -r requirements.txt
