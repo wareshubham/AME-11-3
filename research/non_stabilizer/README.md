@@ -9,3 +9,5 @@ The [two-logical-qutrit obstruction](../../proofs/two_logical_qutrits.md) proves
 The [zero-pattern follow-up](../../proofs/weyl_zero_patterns.md) checks an exact witness for the basic linear identities and proves that a pure input with a covering zero set must have squared Weyl expectations at most one quarter.
 
 The [joint probability proof](../../proofs/two_logical_qutrits_joint_caps.md) closes the two-logical-qutrit Clifford case. Every AME(11,3) candidate therefore has at most eight independent Pauli stabilizer labels.
+
+The [three-logical-qutrit constraints](../../proofs/three_logical_qutrits.md) give a 36-ray lower bound on the required zeros, exclude Clifford-equivalent product inputs and inputs with at most four logical amplitudes, and state a conditional test for physical encoders. A rational witness satisfies the basic linear identities and all virtual one-qutrit purity bounds.

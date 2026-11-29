@@ -35,5 +35,12 @@
     "proof": "proofs/two_logical_qutrits_joint_caps.md",
     "status": "review_pending",
     "certificate": "certificates/weyl_joint_cap_infeasible.json.gz"
+  },
+  {
+    "id": "R05c-partial",
+    "family": "Three-logical-qutrit Clifford encodings with logical input factoring across a Clifford-equivalent one-qutrit versus two-qutrit split, or with at most four nonzero computational amplitudes, including physical local-unitary equivalents",
+    "assumptions": "Eleven qutrits, eight fixed stabilizer ancillas, and the published distance exclusion for Pauli stabilizer AME(11,3) states.",
+    "proof": "proofs/three_logical_qutrits.md",
+    "status": "review_pending"
   }
 ]
