@@ -118,5 +118,13 @@
     "status": "open",
     "path": "research/non_stabilizer",
     "hypothesis": "Explore nonquadratic phases and non-stabilizer tensor constructions."
+  },
+  {
+    "id": "R07-anchor-ppt",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/product-anchor-ppt-sdp.md",
+    "hypothesis": "Test exact feasibility of the maximizing-product cap endpoint with full-copy partial-transpose positivity.",
+    "progress": "An exact rational point satisfies the 3,258 affine equations and the 389 original and 543 transposed PSD blocks. The original and PPT relaxations are feasible at the cap."
   }
 ]

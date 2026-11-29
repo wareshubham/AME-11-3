@@ -69,4 +69,4 @@ on a vector with 48 nonzero terms. The vector is a multiplicity singlet on two s
 
     python -S experiments/product_anchor_ppt.py experiments/product-anchor-endpoint.output.json --output /tmp/product-anchor-ppt-check.json
 
-This rejects the recorded relaxation witness under the full-copy PPT strengthening. Feasibility of that stronger model and attainment of the cap by a pure AME state remain open.
+This rejects the recorded relaxation witness under the full-copy PPT strengthening. A separate solve found an exact rational witness for the full strengthened endpoint model. Attainment of the cap by a pure AME state remains open. [Full-copy PPT feasibility](product-anchor-ppt-sdp.md)
