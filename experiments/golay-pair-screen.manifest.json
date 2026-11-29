@@ -1,0 +1,14 @@
+{
+  "id": "golay-pair-nonsplit-phase-screen",
+  "branch": "research/ame-golay-pair",
+  "base_commit": "13295360b633955c22f72bfb3f2a396cd059a9be",
+  "hypothesis": "A weight-two Golay line extension reduces to a phased Golay state under a unitary on the affected sites. The nonsplitting five-site cuts could already exclude these phases.",
+  "scope": "All 55 unordered physical pairs and both nonzero slopes of the short shift. Tests the character reduction, then the 30 interacting nonsplitting cuts per pair. Checks arbitrary phases by a Smith bound when the quadratic screen has no survivors.",
+  "parameters": {"seed": 113, "sample_rows": 4096, "python": "3.12.14", "numpy": "2.3.5", "blas_threads": 1},
+  "budget": {"seconds": 300, "memory_mib": 1024},
+  "command": "ulimit -v 1048576 && OPENBLAS_NUM_THREADS=1 timeout 300s python -B experiments/golay_pair_screen.py --seed 113 --rows 4096 --output experiments/golay-pair-screen.output.json",
+  "script_sha256": "95c915ddd6f4fa68c0cce19266b5ac0ec1c7132b4dd9214af071ed5bf806c8b2",
+  "phase_source_sha256": "c6fa406f9fe87615282b83a77e442535f78c6b8d6d66705d9b94bf9ba1b24236",
+  "character_source_sha256": "326e5611dbcc865c3e92861e08475b3b3572d87cc5e4eb5ffe462a052e4f0dc2",
+  "artifacts": ["experiments/golay-pair-screen.output.json", "proofs/golay-pair.md", "results/experiments.jsonl"]
+}
