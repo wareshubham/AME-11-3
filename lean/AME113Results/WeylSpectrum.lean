@@ -160,6 +160,11 @@ theorem matrixAct_mul {n : ℕ} (A B : Matrix (Config n 3) (Config n 3) ℂ)
   unfold matrixAct
   rw [← Matrix.mulVec_mulVec]
 
+theorem matrixAct_inner_of_unitary {n : ℕ} (A : Matrix (Config n 3) (Config n 3) ℂ)
+    (hA : Aᴴ*A = 1) (φ ψ : StateVector n 3) :
+    ⟪matrixAct A φ, matrixAct A ψ⟫_ℂ = ⟪φ,ψ⟫_ℂ := by
+  rw [matrixAct_inner_adjoint, matrixAct_mul, hA, matrixAct_one]
+
 theorem matrixAct_norm_of_unitary {n : ℕ} (A : Matrix (Config n 3) (Config n 3) ℂ)
     (hA : Aᴴ * A = 1) (φ : StateVector n 3) : ‖matrixAct A φ‖ = ‖φ‖ := by
   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp

@@ -109,3 +109,7 @@ import AME113Results
 #print axioms AME113Results.RankNine.physical_subgroup_weight_le
 #print axioms AME113Results.RankNine.ame_rankNine_sector_mass_lt
 #print axioms AME113Results.RankNine.ame_not_mem_rankNine_sector
+#print axioms AME113Results.weyl_cross_expectation_parseval
+#print axioms AME113Results.stabilizer_overlap_cardinality
+#print axioms AME113Results.projector_probability_diff_sq_le
+#print axioms AME113Results.ame_two_stabilizer_span_mass_le

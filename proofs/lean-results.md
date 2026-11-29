@@ -22,6 +22,7 @@ CS-02 is an analytical proof. [PR #2](https://github.com/wareshubham/AME-11-3/pu
 | `ame_weyl_expectation_zero` | Every nonidentity physical Pauli of weight at most five has zero expectation in an AME(11,3). |
 | `ame_stabilizer_overlap_le_third` | The squared overlap of a hypothetical AME(11,3) with any unit stabilizer state is at most one third, using Danielsen's classification as an explicit premise. |
 | `ame_rankTen_sector_mass_le_two_thirds` | Any rank-ten common eigenspace receives at most two thirds of the probability of a hypothetical AME(11,3), using Danielsen's classification as a premise. |
+| `ame_two_stabilizer_span_mass_le` | The span of any two unit eleven-qutrit stabilizer states receives at most 35/36 of the probability of a hypothetical AME(11,3), using Danielsen's classification as a premise. The two states can come from different stabilizer bases. |
 | `no_primePower_stabilizer_mask`, `no_antipodal_stabilizer_mask` | Danielsen's classification excludes arbitrary prime-power masks of prime other than three and antipodal root-of-unity masks on an eleven-qutrit stabilizer reference. The kernel verifies the Weyl expectation formula and the flat affine support property. |
 | `branch_isometry`, `conditionalSchmidtProjector_weyl_zero` | The one-site conditional projector has trace three and satisfies the four-site Pauli erasure identity. |
 
@@ -68,7 +69,7 @@ the stated relaxation. It supplies no eleven-qutrit state.
 
 - `ExistsAMEWithSupport761` and `LabeledConditionalBranchesFeasible` are open propositions in the package.
 - The sharper rank-nine count of surviving directions based on maximizing vertices is still pending as a separate theorem.
-- The full physical applications of the conditional stabilizer bounds, the common-basis six-term bound, and the two-stabilizer overlap bound still need their remaining proof steps.
+- The full physical applications of the conditional stabilizer bounds and the common-basis six-term bound still need their remaining proof steps.
 - For the phase families, the affine-quadratic reference construction and the cyclotomic-integer deformation cases remain to be connected to the physical exclusions.
 - The three-copy inverse minors need the graph-state-to-swap-moment derivation in Lean.
 

@@ -3,7 +3,7 @@ import AME113Results.WeylParseval
 namespace AME113Results
 
 open Finset OpenQuantumProblem35
-open scoped BigOperators Matrix
+open scoped BigOperators Matrix InnerProductSpace
 
 private noncomputable def density {n : ℕ} (ψ : StateVector n 3) :
     Matrix (Config n 3) (Config n 3) ℂ := Matrix.vecMulVec (ψ : Config n 3 → ℂ) (star ψ)
@@ -73,6 +73,27 @@ private theorem trace_density_coefficient {n : ℕ} (ψ : StateVector n 3)
   intro j _
   change star (U i j) * ψ i * star (ψ j) = _
   ring
+
+/-- Hilbert–Schmidt Parseval for the cross term between two pure states. -/
+theorem weyl_cross_expectation_parseval {n : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3)
+    (φ ψ : StateVector n 3) :
+    (∑ u : PauliLabel n, expectation φ (weylMatrix ζ u) * star (expectation ψ (weylMatrix ζ u))) =
+      (Fintype.card (Config n 3) : ℂ) * (‖⟪φ,ψ⟫_ℂ‖ : ℂ)^2 := by
+  have h := weyl_cross_parseval hζ (density φ) (density ψ)
+  simp only [trace_density_coefficient, star_star, density_adjoint] at h
+  rw [h]
+  congr 1
+  rw [density, density, Matrix.vecMulVec_mul_vecMulVec, Matrix.trace_vecMulVec, dotProduct_smul]
+  have he (a b : StateVector n 3) :
+      (star (a : Config n 3 → ℂ)) ⬝ᵥ (b : Config n 3 → ℂ) = ⟪a,b⟫_ℂ := by
+    simp only [PiLp.inner_apply, dotProduct, Pi.star_apply, RCLike.inner_apply']
+    rfl
+  rw [he]
+  have hs : (φ : Config n 3 → ℂ) ⬝ᵥ (star (ψ : Config n 3 → ℂ)) = star ⟪φ,ψ⟫_ℂ := by
+    change _ = (starRingEnd ℂ) ⟪φ,ψ⟫_ℂ
+    rw [inner_conj_symm, ← he]
+    exact dotProduct_comm _ _
+  rw [hs, smul_eq_mul, Complex.star_def, Complex.mul_conj']
 
 /-- Dephasing identity for a normalized pure qutrit state. The sum counts
 every commuting label, including the identity and both signs of each direction. -/

@@ -10,6 +10,7 @@ import AME113Results.LogicalJointTable
 import AME113Results.LogicalLine
 import AME113Results.LogicalLineRescaling
 import AME113Results.Observables
+import AME113Results.OrthogonalEffects
 import AME113Results.PhaseMasks
 import AME113Results.PhaseSums
 import AME113Results.ProductFibres
@@ -36,9 +37,11 @@ import AME113Results.SectorDephasing
 import AME113Results.SchmidtErasure
 import AME113Results.ShadowData
 import AME113Results.StabilizerSupport
+import AME113Results.StabilizerOverlaps
 import AME113Results.SymmetricWeyl
 import AME113Results.SymplecticCoordinates
 import AME113Results.ThreeCopyData
+import AME113Results.TwoStabilizerSpan
 import AME113Results.WeylDephasing
 import AME113Results.WeylEigenvectors
 import AME113Results.WeylMeasurements
