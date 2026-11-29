@@ -126,5 +126,13 @@
     "path": "proofs/golay-short-shifts.md",
     "hypothesis": "Check whether short physical Weyl shifts give a complete Fourier screen on the Golay code.",
     "progress": "All 66 short-shift supports cover all 729 Golay characters. This excludes three noncollinear Golay cosets and support equal to four whole cosets. Collinear line extensions have 12 or 18 uncovered frequencies."
+  },
+  {
+    "id": "R06-golay-flag",
+    "priority": 6,
+    "status": "review_pending",
+    "path": "proofs/golay-flag.md",
+    "hypothesis": "Determine whether rank-one conditional projectors can satisfy AME on a one-site Golay line extension.",
+    "progress": "The two missing Fourier character pairs yield an additive two-index family. Rank-one rigidity and one-site uniformity reduce it by a local unitary to the excluded 729-term case."
   }
 ]
