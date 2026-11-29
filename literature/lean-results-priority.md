@@ -31,6 +31,13 @@ private manuscripts could not be checked.
 - Huber et al., *Bounds on absolutely maximally entangled states from shadow inequalities, and the quantum MacWilliams identity*. The two-copy transform is established and serves as background for the repository's exact data. [arXiv:1708.06298](https://arxiv.org/abs/1708.06298)
 - *Tensor network decompositions for absolutely maximally entangled states*. Tensor-network decompositions are distinct from membership in the closure of sums of 243 product tensors. [Quantum 8, 1339](https://doi.org/10.22331/q-2024-05-08-1339)
 
+The repository's generalized fractional-support proof was merged in
+PR #2 on November 29. Its Lean 4.19 workflow passed. This is repository
+prior work for the 729-or-761 implication, and the Lean 4.33 package
+also checks the eigenspace and equality results described above.
+[PR #2](https://github.com/wareshubham/AME-11-3/pull/2) ·
+[Successful Lean workflow](https://github.com/wareshubham/AME-11-3/actions/runs/46244984838)
+
 The broad searches also checked the AME survey, the open-problem listing,
 the Error Correction Zoo's perfect-tensor entry, the Formal Conjectures
 statements, and recent preprints

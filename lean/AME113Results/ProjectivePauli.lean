@@ -47,8 +47,35 @@ theorem weyl_projective_total {D : Type*} [Fintype D] {n : ℕ} {ζ : ℂ}
   change (∑ u : D, f (e (some (u, false)))) = _
   linarith
 
-/-- Dephasing with the identity removed and only one representative per
-inverse pair. A concrete finite labeling can instantiate the equivalence. -/
+/-- Descend the full label equation to one label from each inverse pair. -/
+theorem projective_dephasing_of_label_sums {D : Type*} [Fintype D] {n : ℕ}
+    (e : Option (D × Bool) ≃ PauliLabel n) (h0 : e none = 0)
+    (hneg : ∀ v, e (some (v, true)) = -e (some (v, false)))
+    (p : PauliLabel n → ℝ) (hp0 : p 0 = 1) (hpneg : ∀ u, p (-u) = p u) (d : ℝ)
+    (h : ∀ v, 3 * (∑ u : PauliLabel n with commutation u v = 0, p u) =
+      d * (1 + 2*p v)) (v : D) :
+    let r (w : D) := e (some (w, false))
+    (∑ u : D with commutation (r u) (r v) = 0, p (r u)) = (d - 3)/6 + d/3 * p (r v) := by
+  classical
+  dsimp
+  let r (w : D) := e (some (w, false))
+  let f (u : PauliLabel n) := if commutation u (r v) = 0 then p u else 0
+  have hf0 : f 0 = 1 := by
+    have hz : commutation 0 (r v) = 0 := by simp [commutation]
+    simp [f, hz, hp0]
+  have hfneg (u : PauliLabel n) : f (-u) = f u := by
+    simp only [f, commutation_neg_zero, hpneg]
+  have hall : ∑ u : PauliLabel n, f u = 1 + 2 * ∑ u : D, f (r u) := by
+    rw [sum_over_inverse_pairs e h0 hneg f hfneg, hf0]
+  have H := h (r v)
+  rw [Finset.sum_filter] at H
+  change 3 * (∑ u : PauliLabel n, f u) = d * (1 + 2*p (r v)) at H
+  rw [hall] at H
+  simp only [sum_filter]
+  change (∑ u : D, f (r u)) = _
+  linarith
+
+/-- Pure-state dephasing with the identity removed and one label per inverse pair. -/
 theorem weyl_projective_dephasing {D : Type*} [Fintype D] {n : ℕ} {ζ : ℂ}
     (hζ : IsPrimitiveRoot ζ 3) (ψ : StateVector n 3)
     (hψ : ∑ x : Config n 3, ‖ψ x‖^2 = 1)
@@ -59,29 +86,14 @@ theorem weyl_projective_dephasing {D : Type*} [Fintype D] {n : ℕ} {ζ : ℂ}
     (∑ u : D with commutation (r u) (r v) = 0, ‖expectation ψ (weylMatrix ζ (r u))‖^2) =
       ((Fintype.card (Config n 3) : ℝ) - 3)/6 +
         (Fintype.card (Config n 3) : ℝ)/3 * ‖expectation ψ (weylMatrix ζ (r v))‖^2 := by
-  classical
-  dsimp
-  let r (w : D) := e (some (w, false))
   let p (u : PauliLabel n) := ‖expectation ψ (weylMatrix ζ u)‖^2
-  let f (u : PauliLabel n) := if commutation u (r v) = 0 then p u else 0
   have hp0 : p 0 = 1 := by
     dsimp [p]
     rw [weyl_expectation_identity, hψ]
     norm_num
-  have hf0 : f 0 = 1 := by
-    have h : commutation 0 (r v) = 0 := by simp [commutation]
-    simp [f, h, hp0]
-  have hpneg (u : PauliLabel n) : f (-u) = f u := by
-    simp only [f, commutation_neg_zero, p, weyl_expectation_norm_neg hζ.pow_eq_one]
-  have hall : ∑ u : PauliLabel n, f u = 1 + 2 * ∑ u : D, f (r u) := by
-    rw [sum_over_inverse_pairs e h0 hneg f hpneg, hf0]
-  have H := weyl_commuting_expectation_sum hζ ψ hψ (r v)
-  rw [Finset.sum_filter] at H
-  change 3 * (∑ u : PauliLabel n, f u) =
-    (Fintype.card (Config n 3) : ℝ) * (1 + 2*p (r v)) at H
-  rw [hall] at H
-  simp only [sum_filter]
-  change (∑ u : D, f (r u)) = _
-  linarith
+  have hpneg (u : PauliLabel n) : p (-u) = p u := by
+    simp only [p, weyl_expectation_norm_neg hζ.pow_eq_one]
+  exact projective_dephasing_of_label_sums e h0 hneg p hp0 hpneg _
+    (weyl_commuting_expectation_sum hζ ψ hψ) v
 
 end AME113Results

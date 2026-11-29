@@ -52,6 +52,11 @@ private theorem direction_equiv_false (u : Direction) :
 private theorem direction_equiv_neg (u : Direction) :
     directionEquiv (some (u, true)) = -directionEquiv (some (u, false)) := rfl
 
+theorem logicalLabel_ne_zero (u : Direction) : logicalLabel u ≠ 0 := by
+  intro h
+  have he : directionEquiv (some (u, false)) = directionEquiv none := h
+  exact Option.some_ne_none _ (directionEquiv.injective he)
+
 private theorem commute_of_code (v u : Direction) :
     symplecticZero v u = true ↔ commutation (logicalLabel u) (logicalLabel v) = 0 := by
   let s :=
@@ -69,27 +74,44 @@ private theorem commute_of_code (v u : Direction) :
   change (s % 3 == 0) = true ↔ _
   rw [beq_iff_eq, ← neg_eq_zero, ← hs, ← ZMod.val_eq_zero (s : Trit), ZMod.val_natCast]
 
-/-- A pure logical three-qutrit state satisfies the rank-eight dephasing equations. -/
-theorem satisfies_dephasing {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3) (ψ : StateVector 3 3)
-    (hψ : ∑ x : Config 3 3, ‖ψ x‖^2 = 1) :
-    SatisfiesDephasing (fun u => ‖expectation ψ (weylMatrix ζ (logicalLabel u))‖^2) := by
+/-- The three-qutrit full label equation yields the recorded rank-eight equations. -/
+theorem satisfies_dephasing_of_label_sums (p : PauliLabel 3 → ℝ) (h0 : p 0 = 1)
+    (hneg : ∀ u, p (-u) = p u)
+    (hdephase : ∀ v, 3 * (∑ u : PauliLabel 3 with commutation u v = 0, p u) =
+      27 * (1 + 2*p v)) :
+    SatisfiesDephasing (p ∘ logicalLabel) := by
   classical
-  let p := fun u => ‖expectation ψ (weylMatrix ζ (logicalLabel u))‖^2
   intro v
-  change ∑ u : Direction, (dephasingEntry v u : ℝ) * p u = 4
-  have h := weyl_projective_dephasing hζ ψ hψ directionEquiv rfl direction_equiv_neg v
-  simp only [direction_equiv_false, Fintype.card_fun, Fintype.card_fin] at h
+  change ∑ u : Direction, (dephasingEntry v u : ℝ) * p (logicalLabel u) = 4
+  have h := projective_dephasing_of_label_sums directionEquiv rfl direction_equiv_neg
+    p h0 hneg 27 hdephase v
+  simp only [direction_equiv_false] at h
   norm_num at h
-  change (∑ u : Direction with commutation (logicalLabel u) (logicalLabel v) = 0, p u) =
-    4 + 9*p v at h
-  have hsum : (∑ u : Direction, (dephasingEntry v u : ℝ) * p u) =
-      (∑ u : Direction with commutation (logicalLabel u) (logicalLabel v) = 0, p u) -
-        9 * p v := by
+  have hsum : (∑ u : Direction, (dephasingEntry v u : ℝ) * p (logicalLabel u)) =
+      (∑ u : Direction with commutation (logicalLabel u) (logicalLabel v) = 0, p (logicalLabel u)) -
+        9 * p (logicalLabel v) := by
     simp only [dephasingEntry, Int.cast_sub, Int.cast_ite, Int.cast_one, Int.cast_zero,
       Int.cast_ofNat, sub_mul, sum_sub_distrib, sum_filter, ite_mul, one_mul, zero_mul,
       commute_of_code, sum_ite_eq, mem_univ, if_true]
   rw [hsum]
-  linarith
+  exact (congrArg (fun z : ℝ => z - 9 * p (logicalLabel v)) h).trans (add_sub_cancel_right _ _)
+
+/-- A pure logical three-qutrit state satisfies the rank-eight dephasing equations. -/
+theorem satisfies_dephasing {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3) (ψ : StateVector 3 3)
+    (hψ : ∑ x : Config 3 3, ‖ψ x‖^2 = 1) :
+    SatisfiesDephasing (fun u => ‖expectation ψ (weylMatrix ζ (logicalLabel u))‖^2) := by
+  let p (u : PauliLabel 3) := ‖expectation ψ (weylMatrix ζ u)‖^2
+  have hp0 : p 0 = 1 := by
+    dsimp [p]
+    rw [weyl_expectation_identity, hψ]
+    norm_num
+  have hpneg (u : PauliLabel 3) : p (-u) = p u := by
+    simp only [p, weyl_expectation_norm_neg hζ.pow_eq_one]
+  apply satisfies_dephasing_of_label_sums p hp0 hpneg
+  intro v
+  have h := weyl_commuting_expectation_sum hζ ψ hψ v
+  norm_num [Fintype.card_fun] at h
+  exact h
 
 /-- No pure logical state has all the vanishing expectations specified by
 any one of the eleven rank-eight certificates. -/

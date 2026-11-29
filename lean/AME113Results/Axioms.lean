@@ -65,3 +65,8 @@ import AME113Results
 #print axioms AME113Results.RankNine.joint_incidence_degree
 #print axioms AME113Results.RankNine.weight_dephasing
 #print axioms AME113Results.RankNine.no_logical_state
+#print axioms AME113Results.projective_dephasing_of_label_sums
+#print axioms AME113Results.weyl_noncommuting_expectation_zero
+#print axioms AME113Results.weyl_expectation_norm_add_eigenlabel
+#print axioms AME113Results.sector_commuting_expectation_sum
+#print axioms AME113Results.RankEight.no_graph_sector_ame

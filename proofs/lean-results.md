@@ -2,7 +2,9 @@
 
 The eleven-qutrit existence question remains open. This note records the
 mathematical scope of the local Lean package and the research items still
-under formalization. The combined public release is pending.
+under formalization. The combined public release is pending. The branch includes the existing
+Lean 4.19 fractional-support package merged in PR #2, whose GitHub
+workflow passed. [PR #2](https://github.com/wareshubham/AME-11-3/pull/2)
 
 ## End-to-end statements
 
@@ -12,6 +14,7 @@ under formalization. The combined public release is pending.
 | `ame_11_3_support_eq_761_binary`, `ame_11_3_support_eq_761_parity` | Equality at 761 gives a six-site binary box for the intermediate probabilities. The six-site deficit alternates between two complementary values on the box. The five-site line totals are zero or one. |
 | `ame_11_3_product_basis_support_ge_761` | At least 761 amplitudes in every product basis, with the unrestricted ternary Golay uniqueness theorem as an explicit premise. The prior Golay phase exclusion is imported and rechecked. |
 | `no_three_diagonal_reductions` | The three specified extensions of a common five-site base cannot all have diagonal six-site reductions in a compatible product basis. The cuts are supplied by permutations. |
+| `RankEight.no_graph_sector_ame` | The eleven recorded rank-eight graph subcodes exclude an eleven-qutrit AME state from every joint eigenspace. The theorem allows arbitrary eigenvalues for the graph subcode labels. |
 | `ame_weyl_expectation_zero` | Every nonidentity physical Pauli of weight at most five has zero expectation in an AME(11,3). |
 | `branch_isometry`, `conditionalSchmidtProjector_weyl_zero` | The one-site conditional projector has trace three and satisfies the four-site Pauli erasure identity. |
 
@@ -40,11 +43,11 @@ argument bounds the number of symbols used on every selected site.
 | `RankNine.ten_le_hitting_set`, `RankNine.no_logical_state` | The commuting-subgroup incidence argument and contradiction for a pure two-qutrit state, given a small direction and the stated cap in each subgroup. |
 | `limit_mem_range_of_bounded_below` | Operator-norm convergence preserves membership of limiting vectors in the limiting flattening range when the limiting map is bounded below and its range is closed. |
 
-The rank-eight theorem derives the dephasing equations in the normalized
-logical state. Applying it to arbitrary physical states in the recorded
-eigenspaces requires identifying their expectations with those of the
-logical representatives. The grouped witness certifies its
-stated relaxation. It supplies no eleven-qutrit state.
+The rank-eight proof descends the physical dephasing identity to the
+centralizing cosets. The syndrome matrices have explicit right inverses
+over the ternary field, and Lean checks the weight and coset of each
+certificate representative. The grouped witness certifies feasibility of
+the stated relaxation. It supplies no eleven-qutrit state.
 
 ## Items still open or pending formalization
 
