@@ -101,8 +101,9 @@
     "id": "R05c",
     "priority": 5,
     "status": "open",
-    "path": "research/non_stabilizer",
-    "hypothesis": "Investigate the Weyl support of pure three-qutrit inputs for eleven-qutrit Clifford encoders with eight stabilizer ancillas."
+    "path": "proofs/three-logical-weyl.md",
+    "hypothesis": "Investigate the Weyl support of pure three-qutrit inputs for eleven-qutrit Clifford encoders with eight stabilizer ancillas.",
+    "progress": "Proved a 29-zero necessary condition and strict subsystem purity. A capped purity-equation witness covers all Lagrangians. Eight of its 728 transvection averages retain the cover, and all eight retain a pure subsystem."
   },
   {
     "id": "R05",
