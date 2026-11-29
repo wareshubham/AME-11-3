@@ -11,3 +11,5 @@ The [zero-pattern follow-up](../../proofs/weyl_zero_patterns.md) checks an exact
 The [joint probability proof](../../proofs/two_logical_qutrits_joint_caps.md) closes the two-logical-qutrit Clifford case. Every AME(11,3) candidate therefore has at most eight independent Pauli stabilizer labels.
 
 The [three-logical-qutrit follow-up](../../proofs/three-logical-weyl.md) proves that a rank-eight candidate needs at least 29 logical Weyl zeros and strictly mixed one-qutrit marginals in every logical Clifford frame. An exact witness satisfies the capped linear equations and Lagrangian zero cover. It violates strict subsystem purity. The unrestricted rank-eight case remains open.
+
+The [cyclic ternary phase study](../../proofs/cyclic-ternary-phases.md) validates the cubic Gauss-sum criterion on 12,150 candidates and excludes 38,880 one-orbit quartic candidates by exact five-cut Gram witnesses. A separate argument rules out full-support phases formed by multiplying a quadratic phase by a function of coordinate squares, even with unequal magnitudes.
