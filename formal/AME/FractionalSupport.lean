@@ -11,6 +11,8 @@ No new axioms or admitted proofs. Compilation must be checked.
 -/
 
 open scoped BigOperators
+noncomputable section
+attribute [local instance] Classical.propDecidable
 namespace AME
 
 section Integrality
@@ -28,14 +30,13 @@ private theorem integral_sum {X : Type*} (A : Finset X) (f : X → ℝ)
     obtain ⟨b, hb⟩ := ih (fun y hy => h y (Finset.mem_insert_of_mem hy))
     refine ⟨a + b, ?_⟩
     rw [Finset.sum_insert hx, ha, hb]
-    push_cast
-    ring
+    push_cast <;> ring
 
 private theorem integral_sub {a b : ℝ}
     (ha : IntegralMass a) (hb : IntegralMass b) : IntegralMass (a - b) := by
   obtain ⟨x, hx⟩ := ha
   obtain ⟨y, hy⟩ := hb
-  exact ⟨x - y, by rw [hx, hy]; push_cast; ring⟩
+  exact ⟨x - y, by rw [hx, hy]; push_cast <;> ring⟩
 
 private theorem integral_one_of_pos {a : ℝ}
     (h : IntegralMass a) (hp : 0 < a) (hb : a ≤ 1) : a = 1 := by
@@ -76,7 +77,7 @@ private theorem mem_keys (S : Finset ι) (x : ι → α) :
 private theorem key_fixed {S : Finset ι} {x : ι → α} (h : x ∈ keys S) :
     mask S x = x := by
   obtain ⟨y, _, rfl⟩ := Finset.mem_image.mp h
-  exact mask_comp (Finset.Subset.rfl) y
+  exact mask_comp (show S ⊆ S from fun _ h => h) y
 
 private theorem keys_card (S : Finset ι) :
     (keys (α := α) S).card = Fintype.card α ^ S.card := by
@@ -262,7 +263,9 @@ private theorem fractional_projection (w : (ι → α) → ℝ) (t : ℕ)
           ∑ z ∈ B, mass w S z := Finset.sum_erase_add _ _ hxB
       have heq : mass w S x =
           (∑ z ∈ B, mass w S z) - ∑ z ∈ B.erase x, mass w S z := by linarith
-      exact hxF (heq ▸ integral_sub htotal hrest)
+      apply hxF
+      rw [heq]
+      exact integral_sub htotal hrest
     obtain ⟨z, hz, hzF⟩ := hexz
     have hzB := (Finset.mem_erase.mp hz).2
     have hzx := (Finset.mem_erase.mp hz).1
@@ -397,8 +400,8 @@ theorem fractional_support_gap (w : (ι → α) → ℝ) (m t : ℕ)
           (Finset.mem_filter.mp (Finset.mem_filter.mp hx).1).2 (hb x)
       rw [Finset.sum_congr rfl hone] at hm
       exact_mod_cast (show (C.card : ℝ) = (m : ℝ) by simpa using hm)
-    rw [hcount T, Finset.sum_congr rfl hcard, Finset.sum_const, nsmul_eq_mul, keys_card, hTc]
-    exact Nat.mul_comm _ _
+    rw [hcount T, Finset.sum_congr rfl hcard]
+    simp [keys_card, hTc, Nat.mul_comm]
 
 /-- The AME(11,3) numerical instance, conditional on the scaled marginal and
 point-mass bounds. The separate exclusion of equality at 729 is not proved here. -/
