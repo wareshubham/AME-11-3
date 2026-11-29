@@ -66,8 +66,14 @@ Theorem 1 with $m=3,q=3,t=5$ gives
 \end{equation}
 The squared coefficients of an AME(11,3) state in any product orthonormal basis are five-wise uniform. Thus the dichotomy applies in every product basis. Excluding exactly 729 amplitudes needs additional quantum phase constraints and is not proved here; the unrestricted AME existence problem remains open.
 
+\newpage
 \section{Formal verification and related work}
-The scaled-weight theorem \texttt{AME.fractional\_support\_gap} and the specialization \texttt{AME.ternary\_support\_gap} compiled using Lean 4.19.0 and mathlib v4.19.0, without \texttt{sorryAx} or custom axioms. The standard axioms reported are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. See the \href{https://github.com/wareshubham/AME-11-3/blob/f2459d5c0acff8b554b4399e83e53856f60fcbdb/formal/AME/FractionalSupport.lean}{pinned Lean source} and \href{https://github.com/wareshubham/AME-11-3/actions/runs/46244984838}{successful CI run}. The probability reduction, sharpness example and atom-bound calculation above are analytical and outside that Lean check.
+The following Lean declarations compiled using Lean 4.19.0 and mathlib v4.19.0, without \texttt{sorryAx} or custom axioms:
+\begin{quote}
+\small\ttfamily
+AME.fractional\_support\_gap\\
+AME.ternary\_support\_gap
+\end{quote} The standard axioms reported are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. See the \href{https://github.com/wareshubham/AME-11-3/blob/f2459d5c0acff8b554b4399e83e53856f60fcbdb/formal/AME/FractionalSupport.lean}{pinned Lean source} and \href{https://github.com/wareshubham/AME-11-3/actions/runs/46244984838}{successful CI run}. The probability reduction, sharpness example and atom-bound calculation above are analytical and outside that Lean check.
 
 Limited-independence atom bounds have a substantial literature \cite{peled}; the minimum volume of nonempty combinatorial trades also exhibits the familiar $2^t$ scale \cite{trades}. We do not claim originality for the underlying branching principle. Novelty of the fractional-weight support dichotomy and independent review remain pending.
 
