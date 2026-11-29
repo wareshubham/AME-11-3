@@ -26,6 +26,6 @@ A source build with `lake build` is also possible when the mathlib cache is unav
 
 - `Ame11_3.JointWeylCaps` verifies the joint probability bounds, a witness for the individual cap, and the nonnegative row-combination argument for a certificate leaf. The [full exclusion](../proofs/two_logical_qutrits_joint_caps.md) uses a separately verified exact branch certificate.
 
-- `Ame11_3.ThreeLogicalWeyl` verifies the weighted counting and three-point Fourier inversion steps for the [three-logical-qutrit constraints](../proofs/three_logical_qutrits.md). The exact witness for the linear relaxation is checked by a standalone integer verifier.
+- `Ame11_3.ThreeLogicalWeyl` verifies the weighted counting and three-point Fourier inversion steps for the [three-logical-qutrit constraints](../proofs/three_logical_qutrits.md). It also verifies the perpendicular count and conditional quotient implications used in the [anchored graph sweep](../proofs/physical_three_logical_encoders.md). The linear witness and graph sweep are checked by standalone exact verifiers.
 
 The classical Golay uniqueness and stabilizer classification are external results. The [Golay phase exclusion](../proofs/golay_phases.md) uses an exact integer certificate and an argument about the component group that remain outside the Lean project. The unrestricted AME(11,3) existence question remains open.

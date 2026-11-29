@@ -80,4 +80,35 @@ theorem three_point_fourier_zero {K : Type*} [Field K] [CharZero K]
     exact (mul_eq_zero.mp hthree).resolve_left (by norm_num)
   exact ⟨hab.trans hb, hb, hbc.symm.trans hb⟩
 
+/-- The perpendicular weight of a logical ray cannot reach four if fewer
+than four distinct allowed rays can contribute to it. -/
+theorem at_least_four_perpendicular_allowed {Ray : Type*} [DecidableEq Ray]
+    (neighbors allowed : Finset Ray) (t : Ray → ℝ)
+    (hcap : ∀ r, t r ≤ 1) (hzero : ∀ r ∉ allowed, t r = 0)
+    (hweight : 4 ≤ ∑ r ∈ neighbors, t r) :
+    4 ≤ (neighbors ∩ allowed).card := by
+  classical
+  have hs : (∑ r ∈ neighbors ∩ allowed, t r) = ∑ r ∈ neighbors, t r := by
+    refine Finset.sum_subset Finset.inter_subset_left ?_
+    intro r hr hout
+    exact hzero r (fun ha => hout (Finset.mem_inter.mpr ⟨hr, ha⟩))
+  have hbound := Finset.sum_le_sum (s := neighbors ∩ allowed) fun r _ => hcap r
+  rw [hs, Finset.sum_const, nsmul_eq_mul, mul_one] at hbound
+  exact_mod_cast hweight.trans hbound
+
+/-- If every quotient plane contains a wholly vanishing fiber, no
+measurement sector can have a plane with four nonzero expectations. -/
+theorem conditional_cover_contradiction {Ray K : Type*} [Field K] [CharZero K]
+    (planes : Set (Set Ray)) (ω : K) (hω : ω^2 + ω + 1 = 0)
+    (a b c : Ray → K) (lifts : Ray → Fin 3 → K)
+    (h0 : ∀ r, lifts r 0 = a r + b r + c r)
+    (h1 : ∀ r, lifts r 1 = a r + ω * b r + ω^2 * c r)
+    (h2 : ∀ r, lifts r 2 = a r + ω^2 * b r + ω * c r)
+    (hcover : ∀ p ∈ planes, ∃ r ∈ p, ∀ i, lifts r i = 0)
+    (hp : ∃ p ∈ planes, ∀ r ∈ p, a r ≠ 0) : False := by
+  obtain ⟨p, hp, hn⟩ := hp
+  obtain ⟨r, hr, hz⟩ := hcover p hp
+  exact hn r hr (three_point_fourier_zero ω (a r) (b r) (c r) hω
+    ((h0 r).symm.trans (hz 0)) ((h1 r).symm.trans (hz 1)) ((h2 r).symm.trans (hz 2))).1
+
 end Ame11_3.ThreeLogicalWeyl

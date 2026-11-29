@@ -102,7 +102,7 @@
     "priority": 5,
     "status": "open",
     "path": "proofs/three_logical_qutrits.md",
-    "hypothesis": "Test physical eight-generator stabilizer encoders against the three-logical-qutrit constraints. Check the five- and six-site forced zero spaces and whether complete zero fibers cover every plane of a logical symplectic quotient."
+    "hypothesis": "Extend the three-logical-qutrit physical encoder exclusion beyond the verified anchored graph family, using the perpendicular-weight and conditional quotient tests."
   },
   {
     "id": "R05",

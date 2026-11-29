@@ -42,5 +42,13 @@
     "assumptions": "Eleven qutrits, eight fixed stabilizer ancillas, and the published distance exclusion for Pauli stabilizer AME(11,3) states.",
     "proof": "proofs/three_logical_qutrits.md",
     "status": "review_pending"
+  },
+  {
+    "id": "R05c-anchored-graph",
+    "family": "Three-dimensional ternary syndrome spaces containing span(11200101100, 11200110121) for Danielsen graph W_{11,0}, including affine translates and physical local-unitary equivalents",
+    "assumptions": "Arbitrary normalized pure logical input in each of the 9,841 graph-basis spans and all five-site marginals maximally mixed.",
+    "proof": "proofs/physical_three_logical_encoders.md",
+    "certificate": "certificates/physical_three_logical_encoders.json",
+    "status": "review_pending"
   }
 ]

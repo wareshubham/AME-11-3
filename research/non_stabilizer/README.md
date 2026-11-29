@@ -11,3 +11,5 @@ The [zero-pattern follow-up](../../proofs/weyl_zero_patterns.md) checks an exact
 The [joint probability proof](../../proofs/two_logical_qutrits_joint_caps.md) closes the two-logical-qutrit Clifford case. Every AME(11,3) candidate therefore has at most eight independent Pauli stabilizer labels.
 
 The [three-logical-qutrit constraints](../../proofs/three_logical_qutrits.md) give a 36-ray lower bound on the required zeros, exclude Clifford-equivalent product inputs and inputs with at most four logical amplitudes, and state a conditional test for physical encoders. A rational witness satisfies the basic linear identities and all virtual one-qutrit purity bounds.
+
+The [physical encoder sweep](../../proofs/physical_three_logical_encoders.md) excludes every three-dimensional syndrome space containing one specified plane in Danielsen’s eleven-qutrit graph. Two independent cut calculations agree on the forced zeros.

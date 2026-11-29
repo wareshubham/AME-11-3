@@ -1,0 +1,28 @@
+{
+  "allowed_masks_sha256": "4d3d24e4ef69405a8411bfbd64fe865b0663512a38fac0b0d3e8722d9f5745ea",
+  "graph_rows": [
+    "01021021000",
+    "10102210000",
+    "01012100010",
+    "20102202022",
+    "12220220001",
+    "02122022210",
+    "21002200201",
+    "10020200222",
+    "00000222011",
+    "00120102100",
+    "00021012100"
+  ],
+  "anchor_syndromes": [
+    "11200101100",
+    "11200110121"
+  ],
+  "syndrome_spaces": 9841,
+  "low_weight_stabilizer": 0,
+  "six_site_stabilizer_rank": 0,
+  "too_few_allowed_rays": 0,
+  "perpendicular_weight_obstruction": 8974,
+  "conditional_quotient_obstruction": 867,
+  "max_allowed_rays_after_stabilizer_screen": 86,
+  "surviving_extension_vectors": []
+}
