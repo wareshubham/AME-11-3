@@ -180,13 +180,13 @@ theorem physical_small_direction_in_each_group (hD : DanielsenDistanceBound)
   · rw [map_neg, Submodule.coe_neg, weyl_expectation_norm_neg hζ.pow_eq_one] at h
     exact pow_le_pow_left₀ (norm_nonneg _) h 2
 
-/-- In a rank-nine sector of mass at least `425 / 426`, physical dephasing
+/-- In a rank-nine sector of mass at least `274 / 275`, physical dephasing
 and the forced small directions require a subgroup exceeding the proposed
 quantum cap. The measurement argument must rule out this excess. -/
-theorem large_sector_exceeds_some_subgroup_cap (hD : DanielsenDistanceBound)
+theorem large_sector_exceeds_some_subgroup_cap_at_sharper_threshold (hD : DanielsenDistanceBound)
     {ψ : StateVector 11 3} (hψ : IsAME ψ) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3)
     {L : Submodule Trit (PauliLabel 11)} (hL : IsIsotropic L) (hd : Module.finrank Trit L = 9)
-    (c : L → ℂ) (hmass : 425/426 ≤ ‖(weylSector ζ L c).starProjection ψ‖^2) :
+    (c : L → ℂ) (hmass : 274/275 ≤ ‖(weylSector ζ L c).starProjection ψ‖^2) :
     let P := (weylSector ζ L c).starProjection ψ
     let ε := ‖ψ-P‖^2 / ‖P‖^2
     ∃ (rep : PauliLabel 2 →ₗ[Trit] pauliCentralizer L) (E : (L × PauliLabel 2) ≃ pauliCentralizer L)
@@ -200,7 +200,7 @@ theorem large_sector_exceeds_some_subgroup_cap (hD : DanielsenDistanceBound)
   dsimp only
   let P := (weylSector ζ L c).starProjection ψ
   let ε := ‖ψ-P‖^2 / ‖P‖^2
-  change 425/426 ≤ ‖P‖^2 at hmass
+  change 274/275 ≤ ‖P‖^2 at hmass
   have hP : 0 < ‖P‖^2 := lt_of_lt_of_le (by norm_num) hmass
   have hPn : P ≠ 0 := fun h => by simp [h] at hP
   obtain ⟨φ, hm, hφ, hscale⟩ := weylSector_normalized_projection c ψ hPn
@@ -213,7 +213,7 @@ theorem large_sector_exceeds_some_subgroup_cap (hD : DanielsenDistanceBound)
     linarith
   push Not at hlow
   have hε₀ : 0 ≤ ε := div_nonneg (sq_nonneg _) hP.le
-  have hε : ε ≤ 1/425 := by
+  have hε : ε ≤ 1/274 := by
     apply (div_le_iff₀ hP).mpr
     have h := weylSector_projection_norm_split (ζ := ζ) c ψ
     change ‖P‖^2 + ‖ψ-P‖^2 = ‖ψ‖^2 at h
@@ -231,8 +231,24 @@ theorem large_sector_exceeds_some_subgroup_cap (hD : DanielsenDistanceBound)
   have hex : ∃ g : Group, rankNineSubgroupBound ε < ∑ v with incident g v = true, physicalWeight ζ rep φ v := by
     by_contra h
     push Not at h
-    exact purity_contradiction_of_hitting _ ε hε₀ hε htotal hsmall h hdephase
+    exact purity_contradiction_of_hitting_at_sharper_threshold _ ε hε₀ hε htotal hsmall h hdephase
   obtain ⟨g, hg⟩ := hex
   exact ⟨rep, E, φ, g, hφ, hm, hE, hc, hsmall, hg⟩
+
+theorem large_sector_exceeds_some_subgroup_cap (hD : DanielsenDistanceBound)
+    {ψ : StateVector 11 3} (hψ : IsAME ψ) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3)
+    {L : Submodule Trit (PauliLabel 11)} (hL : IsIsotropic L) (hd : Module.finrank Trit L = 9)
+    (c : L → ℂ) (hmass : 425/426 ≤ ‖(weylSector ζ L c).starProjection ψ‖^2) :
+    let P := (weylSector ζ L c).starProjection ψ
+    let ε := ‖ψ-P‖^2 / ‖P‖^2
+    ∃ (rep : PauliLabel 2 →ₗ[Trit] pauliCentralizer L) (E : (L × PauliLabel 2) ≃ pauliCentralizer L)
+      (φ : StateVector 11 3) (g : Group),
+      ‖φ‖ = 1 ∧ φ ∈ weylSector ζ L c ∧
+      (∀ a u, (E (a,u)).val = (rep u).val + a.val) ∧
+      (∀ u v, commutation (rep u).val (rep v).val = commutation u v) ∧
+      (∀ g' : Group, ∃ v, incident g' v = true ∧ physicalWeight ζ rep φ v ≤ ε^2) ∧
+      rankNineSubgroupBound ε < ∑ v with incident g v = true, physicalWeight ζ rep φ v :=
+  large_sector_exceeds_some_subgroup_cap_at_sharper_threshold hD hψ hζ hL hd c
+    (le_trans (by norm_num) hmass)
 
 end AME113Results.RankNine

@@ -121,3 +121,8 @@ import AME113Results
 #print axioms AME113Results.exists_nonzero_weyl_transition
 #print axioms AME113Results.no_stabilizer_in_conditionalSchmidt
 #print axioms AME113Results.no_stabilizer_in_relabelled_conditionalSchmidt
+#print axioms AME113Results.RankNine.eleven_le_hitting_set
+#print axioms AME113Results.RankNine.eleven_directions_can_hit_all
+#print axioms AME113Results.rankNine_purity_contradiction_of_eleven
+#print axioms AME113Results.RankNine.purity_contradiction_of_hitting_at_sharper_threshold
+#print axioms AME113Results.RankNine.ame_rankNine_sector_mass_lt_sharper
