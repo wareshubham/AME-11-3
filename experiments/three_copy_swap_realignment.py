@@ -69,7 +69,7 @@ def capacities(counts, swap_probabilities):
     return swaps, paired, paired * conditional, multiplicity
 
 
-def refine(source, masses, coarse_alphas):
+def refine(source, masses, coarse_alphas, joint_output=False, joint_rows=None):
     n = len(masses) - 1
     swap_probabilities = per_swap_word(n)
     if (sum(comb(n, i) * p for i, p in enumerate(swap_probabilities)) != 1
@@ -78,6 +78,7 @@ def refine(source, masses, coarse_alphas):
     coordinates, norms = split_coordinates()
     collapsed = [Fraction(0)] * (n + 1)
     by_swaps = defaultdict(Fraction)
+    by_label_count = defaultdict(Fraction)
     swap_cap = {}
     violations = []
     largest_ratio = Fraction(0)
@@ -91,6 +92,7 @@ def refine(source, masses, coarse_alphas):
         requirement = 8**(2 * s) * norm / masses[s]
         swaps, cap, simple_budget, multiplicity = capacities(counts, swap_probabilities)
         by_swaps[swaps] += requirement * multiplicity
+        by_label_count[swaps, n - s, s] += requirement * multiplicity
         swap_cap[swaps] = cap
         if not s:
             ss, aa, _, _ = swaps
@@ -107,7 +109,7 @@ def refine(source, masses, coarse_alphas):
         {"swap_counts": counts, "required": str(value), "budget": str(swap_cap[counts])}
         for counts, value in sorted(by_swaps.items()) if value > swap_cap[counts]
     ]
-    return {
+    report = {
         "explicit_law_status": "exact_feasible" if not violations else "rejected",
         "necessary_swap_caps_status": "satisfied" if not necessary_violations else "exact_violation",
         "explicit_law_violations": violations,
@@ -119,6 +121,11 @@ def refine(source, masses, coarse_alphas):
         "coarse_sector_checks": len(collapsed),
         "per_swap_word_probabilities": list(map(str, swap_probabilities)),
     }
+    if joint_output:
+        from three_copy_swap_budget import joint_budget
+
+        report["joint_budget"] = joint_budget(n, swap_probabilities, by_label_count, joint_rows)
+    return report
 
 
 def main():
@@ -127,6 +134,7 @@ def main():
     parser.add_argument("coarse_report", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--joint-budget", action="store_true")
     args = parser.parse_args()
     saved = json.loads(args.witness.read_text())
     alphas = list(map(Fraction, json.loads(args.coarse_report.read_text())["alphas"]))
@@ -136,17 +144,22 @@ def main():
     if len(weights) != len(reps) or len(alphas) != n + 1:
         raise ValueError("Incorrect input artifact dimensions")
     source = {counts: sign * weights[i] for counts, (i, sign) in lookup.items() if sign}
-    report = refine(source, sector_masses(n), alphas)
+    previous = json.loads(args.output.read_text()) if args.verify else None
+    joint_rows = previous["joint_budget"]["probabilities"] if args.verify and args.joint_budget else None
+    report = refine(source, sector_masses(n), alphas, args.joint_budget, joint_rows)
     report = json.loads(json.dumps(report))
     if args.verify:
-        if report != json.loads(args.output.read_text()):
+        if report != previous:
             raise ValueError("The saved swap report disagrees with exact recomputation")
     else:
         args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({
+    summary = {
         key: len(value) if key.endswith("_violations") else value
-        for key, value in report.items() if key != "per_swap_word_probabilities"
-    }, sort_keys=True))
+        for key, value in report.items() if key not in ("per_swap_word_probabilities", "joint_budget")
+    }
+    if args.joint_budget:
+        summary["joint_budget"] = {k: v for k, v in report["joint_budget"].items() if k != "probabilities"}
+    print(json.dumps(summary, sort_keys=True))
 
 
 if __name__ == "__main__":
