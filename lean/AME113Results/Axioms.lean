@@ -70,3 +70,12 @@ import AME113Results
 #print axioms AME113Results.weyl_expectation_norm_add_eigenlabel
 #print axioms AME113Results.sector_commuting_expectation_sum
 #print axioms AME113Results.RankEight.no_graph_sector_ame
+#print axioms AME113Results.normalized_secants_tendsto
+#print axioms AME113Results.productSlice_productTangent
+#print axioms AME113Results.product_rays_two_zero_overlaps
+#print axioms AME113Results.no_coalescing_product_chart
+#print axioms AME113Results.ameFlattening_fibre_trace
+#print axioms AME113Results.ameFlattening_radial
+#print axioms AME113Results.ame_productState_overlap_le
+#print axioms AME113Results.hasComplexBorderRankAtMost_iff_mem_closure
+#print axioms AME113Results.ame_complex_border_rank_ge_244

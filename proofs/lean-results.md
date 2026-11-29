@@ -14,6 +14,7 @@ workflow passed. [PR #2](https://github.com/wareshubham/AME-11-3/pull/2)
 | `ame_11_3_support_eq_761_binary`, `ame_11_3_support_eq_761_parity` | Equality at 761 gives a six-site binary box for the intermediate probabilities. The six-site deficit alternates between two complementary values on the box. The five-site line totals are zero or one. |
 | `ame_11_3_product_basis_support_ge_761` | At least 761 amplitudes in every product basis, with the unrestricted ternary Golay uniqueness theorem as an explicit premise. The prior Golay phase exclusion is imported and rechecked. |
 | `no_three_diagonal_reductions` | The three specified extensions of a common five-site base cannot all have diagonal six-site reductions in a compatible product basis. The cuts are supplied by permutations. |
+| `ame_complex_border_rank_ge_244` | A hypothetical AME(11,3) has unrestricted complex border rank at least 244. The approximating factors and coefficients can be arbitrary. |
 | `RankEight.no_graph_sector_ame` | The eleven recorded rank-eight graph subcodes exclude an eleven-qutrit AME state from every joint eigenspace. The theorem allows arbitrary eigenvalues for the graph subcode labels. |
 | `ame_weyl_expectation_zero` | Every nonidentity physical Pauli of weight at most five has zero expectation in an AME(11,3). |
 | `branch_isometry`, `conditionalSchmidtProjector_weyl_zero` | The one-site conditional projector has trace three and satisfies the four-site Pauli erasure identity. |
@@ -43,6 +44,13 @@ argument bounds the number of symbols used on every selected site.
 | `RankNine.ten_le_hitting_set`, `RankNine.no_logical_state` | The commuting-subgroup incidence argument and contradiction for a pure two-qutrit state, given a small direction and the stated cap in each subgroup. |
 | `limit_mem_range_of_bounded_below` | Operator-norm convergence preserves membership of limiting vectors in the limiting flattening range when the limiting map is bounded below and its range is closed. |
 
+The border-rank proof checks the one-site contraction identity in a
+six-site flattening image. A single five-versus-six cut separates all
+limiting product rays, because a collision would give a transverse
+tangent in that image. The limit products are orthonormal. The arbitrary
+product overlap cap rules out a 243-term limit.
+[Border-rank derivation](product-border-rank.md)
+
 The rank-eight proof descends the physical dephasing identity to the
 centralizing cosets. The syndrome matrices have explicit right inverses
 over the ternary field, and Lean checks the weight and coset of each
@@ -54,7 +62,6 @@ the stated relaxation. It supplies no eleven-qutrit state.
 - `ExistsAMEWithSupport761` and `LabeledConditionalBranchesFeasible` are open propositions in the package.
 - Rank nine still needs the construction of the logical measurement tables in physical Pauli sectors and the proof of the physical sector overlap theorem. The sharper count of surviving directions based on maximizing vertices is also pending.
 - The full physical applications of the conditional stabilizer bounds, the common-basis six-term bound, the two-stabilizer overlap bound, and the phase-family exclusions still need their remaining proof steps.
-- The unrestricted complex border-rank bound of 244 still needs the application of the flattening-range limit lemma and the product tangent argument in Lean.
 - The three-copy inverse minors need the graph-state-to-swap-moment derivation in Lean.
 
 The unchanged Python checks reproduced the atom bound, grouped rational
