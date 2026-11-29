@@ -1,0 +1,12 @@
+{
+  "id": "product-anchor-endpoint-facial-retry",
+  "branch": "research/ame-product-anchor",
+  "commit": "91fac18a81948c4af3221e8340d070b9053225c6",
+  "script_sha256": "16dd3db3c38ddef3f59160260e1fa58fc9e21800325aa7ed08f28565b092fce0",
+  "hypothesis": "Exact zero-diagonal propagation and common-kernel elimination permit a verified answer to the registered product-anchor endpoint test.",
+  "scope": "The same original PSD and copy-factorization model after deterministic exact facial reduction. The numerical margin is exploratory.",
+  "parameters": {"seed": null, "solver": "Clarabel 0.11.1", "solver_seconds": 150, "blas_threads": 1},
+  "budget": {"seconds": 300, "memory_mib": 3072},
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-product-anchor-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python experiments/product_anchor.py --seconds 150 --output experiments/product-anchor-endpoint.output.json",
+  "artifacts": ["experiments/product-anchor-endpoint.output.json"]
+}
