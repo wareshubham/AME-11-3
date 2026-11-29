@@ -1,0 +1,19 @@
+{
+  "id": "R04j-swap-refined-realignment",
+  "base_commit": "db18540",
+  "branch": "research/ame-realignment",
+  "hypothesis": "The archived three-copy PPT witness admits a refined realignment budget from independent exact ket and bra swap patterns and dimension-proportional conditional isotypic labels.",
+  "scope": "Universal necessary realignment bounds projected into the four ket/bra swap blocks, using their exact joint swap law. The candidate budget is one explicit completion of the refined five-wise moments.",
+  "parameters": {"parties": 11, "local_dimension": 3, "input_sector_dimensions": [1, 8], "swap_blocks": ["SS", "AA", "SA", "AS"]},
+  "seed": null,
+  "timeout_seconds": 300,
+  "address_space_bytes": 2147483648,
+  "command": ["env", "OPENBLAS_NUM_THREADS=1", "OMP_NUM_THREADS=1", "timeout", "300s", "prlimit", "--as=2147483648:2147483648", "--", "python", "-B", "experiments/three_copy_swap_realignment.py", "certificates/three_copy_factorized_ppt_extension.json", "experiments/r04i-realignment.output.json", "experiments/r04j-swap-realignment.output.json"],
+  "sha256": {
+    "experiments/three_copy_realignment.py": "0f3ee21ac9c748fcb0c12a87778de37bcf637267647855cc14e8c3524cd35e33",
+    "experiments/three_copy_swap_realignment.py": "8f72bd4b0c11212896081907b51c77d17f5c4999372df624bc01b79a229cbd1c",
+    "experiments/r04i-realignment.output.json": "7b7e4aebc23d746b77013adf7e34a2e001637864ca685ee61e38488daaf92506",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a"
+  },
+  "artifacts": ["experiments/r04j-swap-realignment.output.json", "proofs/three_copy_realignment.md", "results/experiments.jsonl"]
+}

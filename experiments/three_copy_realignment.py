@@ -137,6 +137,15 @@ def local_data():
 
 def sector_norms(source, n, coordinates, norms):
     """Squared norms of R(A) for one normalized input of each support size."""
+    answer = [Fraction(0)] * (n + 1)
+    for counts, norm in word_norms(source, n, coordinates, norms).items():
+        weight = sum(counts[2:])
+        answer[weight] += multinomial(counts[:2]) * multinomial(counts[2:]) * norm
+    return answer
+
+
+def word_norms(source, n, coordinates, norms):
+    """Squared norms of the orthogonal output words for fixed input support."""
     denominator = lcm(*(Fraction(x).denominator for row in coordinates for pair in row for x in pair))
     source_denominator = lcm(*(value.denominator for value in source.values()))
     transfer = [[(i, tuple(int(denominator * x) for x in value))
@@ -165,14 +174,15 @@ def sector_norms(source, n, coordinates, norms):
     substitute.cache_clear()
 
     global_denominator = 4 * source_denominator * denominator**n
-    answer = [Fraction(0)] * (n + 1)
+    answer = {}
     for counts, coefficient in polynomial.items():
+        if coefficient == ZERO:
+            continue
         weight = sum(counts[2:])
-        words = multinomial(counts[:2]) * multinomial(counts[2:])
         norm = prod(d**k for d, k in zip(norms, counts))
         word_denominator = global_denominator * multinomial(counts)
-        answer[weight] += (absolute_square(coefficient) * words * norm
-                           / (word_denominator**2 * 3**(n - weight) * 2**weight))
+        answer[counts] = (absolute_square(coefficient) * norm
+                          / (word_denominator**2 * 3**(n - weight) * 2**weight))
     return answer
 
 
