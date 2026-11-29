@@ -103,7 +103,7 @@
     "status": "open",
     "path": "proofs/three-logical-weyl.md",
     "hypothesis": "Investigate the Weyl support of pure three-qutrit inputs for eleven-qutrit Clifford encoders with eight stabilizer ancillas.",
-    "progress": "Proved a 29-zero necessary condition and strict subsystem purity. A capped purity-equation witness covers all Lagrangians. Eight of its 728 transvection averages retain the cover, and all eight retain a pure subsystem."
+    "progress": "Proved a 32-zero necessary condition and a rational subsystem purity gap. An exact signed Fourier certificate excludes the tensor lift's fixed zero pattern. General Lagrangian zero covers remain open."
   },
   {
     "id": "R05",

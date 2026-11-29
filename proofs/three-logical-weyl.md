@@ -2,6 +2,8 @@
 
 Consider an eleven-qutrit Clifford encoder acting on a pure three-qutrit input and eight fixed stabilizer ancillas. Equivalently, consider a pure state in a joint eigenspace of eight independent commuting physical Pauli labels. The results also apply after physical local unitaries. This note gives necessary conditions and an exact witness for part of the resulting relaxation. Independent review is pending.
 
+The [fixed-mask follow-up](weyl-fixed-mask.md) strengthens the zero count to 32, quantifies the subsystem purity bound, and excludes pure inputs with all the zeros of the lift below.
+
 ## Necessary logical constraints
 
 Write \(V=\mathbb F_3^6\) for the logical symplectic label space and \(t_r=|\langle W_v\rangle|^2\) for a ray \(r=[v]\). The two nonzero labels of a ray have the same squared expectation. A Lagrangian is a three-dimensional maximal isotropic subspace of \(V\). If the physical output is AME, every logical Lagrangian must contain an exact zero ray. Indeed, it extends the eight physical stabilizers to an eleven-dimensional isotropic label space. [Danielsen's classification](stabilizer.md) forces a nonzero physical label of weight at most five in that extension. Its expectation must vanish, and the logical identity has expectation of modulus one. This is the same encoding argument as for [two logical qutrits](two_logical_qutrits.md).

@@ -1,5 +1,9 @@
 # A hypothetical AME(11,3) has complex border rank at least 244
 
+The [nested-span projector argument](product-border-rank-261.md) strengthens
+this bound to 261. The product-vector argument below gives an independent
+exclusion of equality in the elementary flattening bound.
+
 Here a product term is a tensor of eleven arbitrary single-qutrit vectors.
 Border rank at most r means being a norm limit of sums of at most r such
 terms. Neither mutual orthogonality nor bounded coefficients is assumed.
