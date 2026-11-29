@@ -139,6 +139,14 @@
     "progress": "The unchanged archived rational law satisfies all 36 new inequalities. Exact small-state tensor controls verify the cross-order identities."
   },
   {
+    "id": "R04s-tripartition-energy",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_tripartition_energy.md",
+    "hypothesis": "Test full tripartition symmetry and joint Choi inequalities on cumulative Fourier energies.",
+    "progress": "The archived law passes the exact relation across orders six through ten and all twelve shared intervals. Each of the four inferred energies saturates its universal cap."
+  },
+  {
     "id": "R04i",
     "priority": 4,
     "status": "review_pending",
