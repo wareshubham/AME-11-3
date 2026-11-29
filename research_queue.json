@@ -131,6 +131,14 @@
     "progress": "The preceding rational law violates 18 bounds. A replacement law passes all 24 spectral intervals and the cumulative exact count and Fourier-Gram conditions."
   },
   {
+    "id": "R04r-bell-compression",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_bell_compression.md",
+    "hypothesis": "Test local Bell-sector Choi bounds and exact compression inequalities coupling consecutive Fourier moment orders.",
+    "progress": "The unchanged archived rational law satisfies all 36 new inequalities. Exact small-state tensor controls verify the cross-order identities."
+  },
+  {
     "id": "R04i",
     "priority": 4,
     "status": "review_pending",
