@@ -23,6 +23,13 @@ class Moment:
     upper: Fraction
 
 
+@dataclass(frozen=True)
+class LinearUpper:
+    category: str
+    label: tuple
+    upper = Fraction(0)
+
+
 def capped_squares(trace, cap):
     whole = trace // cap
     return whole * cap**2 + (trace - whole * cap)**2
@@ -90,6 +97,10 @@ def moment_values(weights, rows, column):
 def violation_report(rows, values):
     failures = {}
     for i, (row, value) in enumerate(zip(rows, values, strict=True)):
+        if isinstance(row, LinearUpper):
+            if value > 0:
+                failures.setdefault(row.category, []).append({"row": i, "label": row.label, "value": str(value)})
+            continue
         if value < row.lower or value > row.upper:
             bound = "lower" if value < row.lower else "upper"
             key = f"{'unconditional' if row.swap_shape is None else 'conditioned'}_{bound}"
@@ -110,7 +121,8 @@ def recover(certificate, data, rows, high_column):
     augmented_rhs = residual.copy()
     row_map = {}
     for i, side in selected_bounds:
-        if type(i) is not int or not 0 <= i < len(rows) or side not in ("lower", "upper"):
+        if (type(i) is not int or not 0 <= i < len(rows) or side not in ("lower", "upper")
+                or not hasattr(rows[i], side)):
             raise ValueError("Invalid selected moment bound")
         row_map[i] = len(augmented_rhs)
         augmented_rhs.append(getattr(rows[i], side) - fixed[i])
@@ -167,15 +179,26 @@ def search(data, rows, high_column, seconds, *, condition_columns=False, solver_
     eq_inverse = np.asarray([float(1 / target) for target in targets])
     eq = diags(eq_inverse) @ raw[:base] @ masses
     rhs = np.asarray(residual, dtype=float) * eq_inverse
-    bounds = [(i, side) for i, row in enumerate(rows) if row.ss + row.aa < N
+    linear_rows = [i for i, row in enumerate(rows) if isinstance(row, LinearUpper)]
+    bounds = [(i, side) for i, row in enumerate(rows)
+              if not isinstance(row, LinearUpper) and row.ss + row.aa < N
               for side in ("upper", "lower") if getattr(row, side)]
+    bounds.extend((i, "upper") for i in linear_rows)
     if condition_columns:
         nonzero = raw[base:].getnnz(axis=1)
         bounds = [(i, side) for i, side in bounds if nonzero[i]]
-    scales = [Fraction(1 if side == "upper" else -1, rows[i].upper if condition_columns else getattr(rows[i], side))
-              for i, side in bounds]
-    inequalities = diags(np.asarray(scales, dtype=float)) @ raw[[base + i for i, _ in bounds]] @ masses
-    inequality_rhs = [float((getattr(rows[i], side) - fixed[i]) * scale)
+    scaled_rows = (raw[[base + i for i, _ in bounds]] @ masses).tocsr()
+    scales = []
+    for j, (i, side) in enumerate(bounds):
+        if isinstance(rows[i], LinearUpper):
+            # Exact rows stay integral. Scale their floating copy by the largest term.
+            maximum = max(map(abs, scaled_rows.data[scaled_rows.indptr[j]:scaled_rows.indptr[j + 1]]), default=1.0)
+            scales.append(1 / maximum)
+        else:
+            scales.append(float(Fraction(1 if side == "upper" else -1,
+                                         rows[i].upper if condition_columns else getattr(rows[i], side))))
+    inequalities = diags(scales) @ scaled_rows
+    inequality_rhs = [float(getattr(rows[i], side) - fixed[i]) * scale
                       for (i, side), scale in zip(bounds, scales, strict=True)]
     options = {"time_limit": seconds, "primal_feasibility_tolerance": solver_tolerance,
                "dual_feasibility_tolerance": solver_tolerance}
