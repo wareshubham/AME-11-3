@@ -1,0 +1,1182 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "Independent reproduction of the existing pinned Lean package; formal statements retain their explicit mathematical hypotheses.",
+  "repository_snapshot": "ba5c319203a77aa8b0c17f4978da9ec5b09563ab",
+  "toolchain": {
+    "version": "4.33.1",
+    "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "platform": "x86_64-unknown-linux-gnu",
+    "official_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "dependencies": {
+    "all_9_git_revisions_match_manifest": true,
+    "official_mathlib_cache_used": true,
+    "cache_files": 8690
+  },
+  "check": {
+    "script": "lean/check.sh",
+    "script_sha256": "ff2762483d13c6cba07936512e7c1ac8b9888209e34284045985dd38ae54baec",
+    "exact_script_unchanged": true,
+    "build_options": [
+      "--wfail"
+    ],
+    "build_jobs_reported": 3019,
+    "final_exit_code": 0,
+    "final_completed_utc": "2026-11-29T20:03:53.515027+00:00"
+  },
+  "source_integrity": {
+    "project_lean_files_checked": 75,
+    "control_files_checked": 5,
+    "changed_files": [],
+    "lean_git_status_clean": true,
+    "checked_utc": "2026-11-29T20:04:33.794842+00:00"
+  },
+  "forbidden_source_scan": {
+    "status": "PASS",
+    "roots": {
+      "AME113": 12,
+      "AME113Results": 62
+    },
+    "total_files": 74,
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "axiom",
+      "implemented_by",
+      "extern",
+      "unsafe",
+      "opaque"
+    ]
+  },
+  "axiom_audit": {
+    "status": "PASS",
+    "expected_declarations": 134,
+    "verified_declarations": 134,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unexpected_axioms": [],
+    "declarations": [
+      {
+        "declaration": "OpenQuantumProblem35.ame_11_3_normSq_le",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "OpenQuantumProblem35.ame_11_3_eq_zero_of_normSq_eq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "OpenQuantumProblem35.ame_11_3_ncard_support_eq_or_ge",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "OpenQuantumProblem35.ame_11_3_five_le_hammingDist",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "OpenQuantumProblem35.ame_11_3_not_supported_on_ternaryGolayCode",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "OpenQuantumProblem35.AME113.lattice",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "OpenQuantumProblem35.AME113.no_mod3",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "OpenQuantumProblem35.AME113.le_ncard_support",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.integral_marginal_deficit_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.deficit_eq_thirtyTwo_box",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.deficit_eq_thirtyTwo_binary",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_11_3_support_gap",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_11_3_support_eq_761_box",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_11_3_support_eq_761_binary",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_11_3_support_eq_761_parity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.isAME_productRelabel",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.isAME_productBasisTransform",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_11_3_product_basis_support_gap",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_11_3_support_ge_761",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_11_3_product_basis_support_ge_761",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.no_pairwise_uniform_nine_rows",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.no_three_deterministic_extensions",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.no_three_diagonal_reductions",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.expectation_embedFive",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_weyl_expectation_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.missing_syndrome_has_weight_five_annihilator",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.conditional_pair_weight_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.six_le_support_of_pair_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.nine_le_support_of_third_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.seven_le_support_of_orthogonal_shifts",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.primePower_phaseSum_nonzero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.odd_coefficient_aeval_nonzero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.groupedBranchRelaxation_exists",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.groupedBranchRelaxation_rejects_changed_trace",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankEight.certificate_valid",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankEight.rejects_changed_word",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankEight.no_solution",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.rankNine_purity_contradiction",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.branch_isometry",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.branch_weyl_compression_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.conditionalSchmidtProjector_orthogonal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.conditionalSchmidtProjector_weyl_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.elevenQutritSwapProbabilities",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.elevenQutritSwap_normalized",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.fourQubitSwap_negative_control",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ThreeCopy.groupedCuts_have_verified_minors",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.LogicalLine.actions_valid",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.LogicalLine.certificates_valid",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.LogicalLine.images_cover",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "declaration": "AME113Results.LogicalLine.purity_le",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.LogicalLine.purity_attained",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.LogicalLine.nonRowWeight_le",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.distinct_commuting_directions_incident",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.ten_le_hitting_set",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.purity_contradiction_of_hitting",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.limit_mem_range_of_bounded_below",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ternaryFourier_norm_sq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ternaryFourier_normalized_weight",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ternaryFourier_outcome_deviation",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.LogicalLine.nonRowWeight_eq_fourier",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.LogicalLine.conditional_mass_le_of_norm_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.weyl_mul",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.weyl_trace_orthogonal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.weyl_cross_parseval",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.weyl_expectation_parseval",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.weyl_commuting_expectation_sum",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.weyl_projective_dephasing",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankEight.satisfies_dephasing",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankEight.no_logical_state",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankEight.physicalLabel_weight",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.joint_incidence_degree",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.weight_dephasing",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.no_logical_state",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.projective_dephasing_of_label_sums",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.weyl_noncommuting_expectation_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.weyl_expectation_norm_add_eigenlabel",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.sector_commuting_expectation_sum",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankEight.no_graph_sector_ame",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.normalized_secants_tendsto",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.productSlice_productTangent",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.product_rays_two_zero_overlaps",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.no_coalescing_product_chart",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ameFlattening_fibre_trace",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ameFlattening_radial",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_productState_overlap_le",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.hasComplexBorderRankAtMost_iff_mem_closure",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_complex_border_rank_ge_244",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.dephasing_witness_exact",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.dephasing_relaxation_feasible",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.weyl_pow_three",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_cyclicAverage_expectation",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_low_weight_eigenvector_overlap_le",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_stabilizer_overlap_le_third",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.pauliForm_nondegenerate",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.finrank_pauliCentralizer",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.isotropic_extend",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.expectation_starProjection_add",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_rankTen_sector_mass_le_two_thirds",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.expectation_weyl_masked_flat",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.phaseSum_nonzero_of_involution",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.stabilizer_support_coset",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.stabilizer_support_flat_and_ternary",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.no_primePower_stabilizer_mask",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.no_antipodal_stabilizer_mask",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.exists_two_qutrit_symplectic_coordinates",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.two_qutrit_sector_coordinates",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_weylSector_expectation_le_leakage",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.physical_weight_identities",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.physical_small_direction_in_each_group",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.large_sector_exceeds_some_subgroup_cap",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.symmetricWeyl_mul",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.expectation_commuting_masses",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.LogicalLine.lineDistribution_of_commutingOutcomeMass",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.outcome_mass_le_of_small_directions",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.physical_subgroup_weight_le",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.ame_rankNine_sector_mass_lt",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.ame_not_mem_rankNine_sector",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.weyl_cross_expectation_parseval",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.stabilizer_overlap_cardinality",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.projector_probability_diff_sq_le",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ame_two_stabilizer_span_mass_le",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.quadraticReference_has_stabilizer",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.bilinearForm_extends_from_submodule",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.no_primePower_affine_quadratic_mask",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.no_antipodal_affine_quadratic_mask",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.conditionalSchmidtProjector_weyl_trace_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.exists_nonzero_weyl_transition",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.no_stabilizer_in_conditionalSchmidt",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.no_stabilizer_in_relabelled_conditionalSchmidt",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.eleven_le_hitting_set",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.eleven_directions_can_hit_all",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.rankNine_purity_contradiction_of_eleven",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.purity_contradiction_of_hitting_at_sharper_threshold",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.RankNine.ame_rankNine_sector_mass_lt_sharper",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "description": "Initial full check stopped after the LogicalLineCertificates compiler process was killed with exit code 137. The underlying cause was not established.",
+      "command": [
+        "bash",
+        "check.sh"
+      ],
+      "LEAN_NUM_THREADS": null,
+      "started_utc": "2026-11-29T19:53:13.437291+00:00",
+      "finished_utc": "2026-11-29T20:00:45.269194+00:00",
+      "duration_seconds": 451.83207246200004,
+      "exit_code": 1,
+      "timed_out": false
+    },
+    {
+      "description": "Unchanged LogicalLineCertificates target succeeded in isolation with LEAN_NUM_THREADS=1.",
+      "command": [
+        "lake",
+        "--wfail",
+        "build",
+        "AME113Results.LogicalLineCertificates"
+      ],
+      "LEAN_NUM_THREADS": 1,
+      "started_utc": "2026-11-29T20:00:48.753771+00:00",
+      "finished_utc": "2026-11-29T20:02:10.760299+00:00",
+      "duration_seconds": 82.00666801800003,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "description": "Exact unchanged check.sh succeeded using the completed build cache with LEAN_NUM_THREADS=1.",
+      "command": [
+        "bash",
+        "check.sh"
+      ],
+      "LEAN_NUM_THREADS": 1,
+      "started_utc": "2026-11-29T20:03:00.688162+00:00",
+      "finished_utc": "2026-11-29T20:03:53.515027+00:00",
+      "duration_seconds": 52.826872343000105,
+      "exit_code": 0,
+      "timed_out": false
+    }
+  ],
+  "total_build_and_retry_seconds": 586.6656128230002,
+  "final_log_sha256": "1aa249bd03687d182c6e802f4dccea33ad16fad2ce2f581ffec4e2f0e3e7bcd5",
+  "sanitization": "Contains repository-relative source identifiers, public commit hashes, public compiler metadata, timings, declaration names and axiom lists. Excludes absolute workspace paths, account data, credentials and general environment dumps."
+}

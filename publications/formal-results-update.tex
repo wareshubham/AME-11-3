@@ -1,0 +1,344 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{3em}
+\author{Shubham Ware \and ChatGPT 6.2 (AI contributor)}
+\title{Formal Structural Constraints for AME(11,3)}
+\date{Technical Report FR-03, v1.0\\29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We document a Lean formalization of structural restrictions on a
+hypothetical absolutely maximally entangled state of eleven qutrits. The
+package connects the AME marginal conditions to a product-basis support
+dichotomy, necessary conditions at its 761-term boundary, an
+unrestricted complex border-rank bound, quantitative restrictions on
+Pauli sectors and stabilizer spans, a conditional Schmidt-space
+obstruction, and specified phase-family exclusions. It also verifies
+finite certificates and feasible relaxations. Two classification results
+enter through explicit hypotheses, and prior amplitude and Golay
+theorems are imported with attribution. This report records the scope
+and reproducibility of the release; it does not establish priority, peer
+review, or a solution of the unrestricted AME(11,3) problem.
+\end{abstract}
+\noindent\textbf{Keywords:} absolute maximal entanglement; qutrits; Lean; support bounds; stabilizer
+states; tensor border rank.
+\par\smallskip
+\noindent\textbf{Source snapshot:} \href{https://github.com/wareshubham/AME-11-3/tree/ba5c319203a77aa8b0c17f4978da9ec5b09563ab}{\texttt{ba5c3192}}, 29 November 2026.
+
+\section{1. Setting and verification
+boundary}\label{setting-and-verification-boundary}
+
+A normalized state \(\psi\in(\mathbb C^3)^{\otimes11}\) is AME when
+every five-site reduced density matrix is \(I_{243}/243\). The
+formalization uses the state and marginal definitions of Open Quantum
+Problem 35. All conclusions below assume this AME condition; none
+asserts that such a state exists.
+
+\textbf{Independent verification.} On 29 November 2026, the unchanged
+Lean 4.33.1 package passed \texttt{bash\ check.sh}: full build, 74-file
+source scan, and all 134 declaration audits, using only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+\href{https://github.com/wareshubham/AME-11-3/blob/main/publications/verification-2026-11-29.txt}{Verification
+record}. This is a local reproduction; the separate Lean 4.19
+fractional-support package has its own
+\href{https://github.com/wareshubham/AME-11-3/actions/runs/46261256665}{CI
+evidence}.
+
+Two external premises must remain visible:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{DanielsenDistanceBound}: every eleven-dimensional isotropic
+  ternary Pauli-label space on eleven sites contains a nonzero label of
+  weight at most five. The relevant theorems prove consequences of this
+  classification statement; the classification itself is not proved in
+  this package.
+\item
+  \texttt{DelsarteGoethalsUniqueness}: every unrestricted 729-word
+  ternary length-eleven code of minimum distance at least five is
+  equivalent to the ternary Golay code under the stated Hamming
+  relabeling. This premise is used only where explicitly indicated.
+\end{itemize}
+
+Both are ordinary theorem arguments, rather than added Lean axioms.
+Their mathematical validity is a separate dependency from the kernel's
+verification of each implication.
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/proofs/lean-results.md}{Definitions
+and scope}
+
+\section{2. Support gap and the 761-term
+boundary}\label{support-gap-and-the-761-term-boundary}
+
+\textbf{Theorem 1 (direct AME support dichotomy).} In every orthonormal
+product basis, the number \(N\) of nonzero coefficients of an AME(11,3)
+satisfies
+
+\[
+N=729\qquad\text{or}\qquad N\ge761.
+\]
+
+\texttt{ame\_11\_3\_support\_gap} and
+\texttt{ame\_11\_3\_product\_basis\_support\_gap} derive this directly
+from the AME condition. They do not require either classification
+premise. This advances the formal connection beyond the separately
+verified, general scaled-weight theorem in
+\href{https://github.com/wareshubham/AME-11-3/blob/main/publications/fractional-support-gap.md}{FS-01}.
+
+The proof uses the formal atom bound \(|\psi_x|^2\le1/729\). On positive
+coefficients define the deficit \(d_x=1-729|\psi_x|^2\), and set it to
+zero elsewhere. Its total is \(N-729\), and its small-coordinate
+marginals are integral. A minimal nonintegral marginal has at least two
+occupied points along each relevant coordinate line. Repeated projection
+forces at least 32 units of total deficit whenever any deficit is
+positive.
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/SupportGap.lean}{SupportGap}
+·
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/ProductBases.lean}{ProductBases}
+
+\textbf{Theorem 2 (necessary equality structure).} If \(N=761\), six
+selected sites each have two allowed symbols containing every
+coefficient with intermediate probability \(0<|\psi_x|^2<1/729\). On
+this binary box, the \textbf{six-site deficit marginal} alternates
+between \(t\) and \(1-t\), with \(0<t<1\), according to the parity of
+the chosen vertex. The corresponding five-site deficit marginals are
+zero or one.
+
+These are \texttt{ame\_11\_3\_support\_eq\_761\_binary} and
+\texttt{ame\_11\_3\_support\_eq\_761\_parity}. They constrain
+intermediate probabilities and deficit marginals; they do not place the
+entire 761-point support in a six-dimensional binary cube. Attainability
+of 761 remains open.
+
+\textbf{Corollary 2.1 (classification-dependent lower bound).} Under the
+Golay-uniqueness premise defined in Section 1, the 729 case is excluded
+and \(N\ge761\) in every product basis. The proof combines the
+equality-case code structure with Ansh Mishra's imported arbitrary-phase
+Golay exclusion.
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/GolayCorollary.lean}{GolayCorollary}
+
+\section{3. Quantitative Pauli-sector and stabilizer
+restrictions}\label{quantitative-pauli-sector-and-stabilizer-restrictions}
+
+Here a rank-\(k\) Pauli sector means a common eigenspace of \(k\)
+independent commuting Pauli labels; it does not mean a projector of
+matrix rank \(k\).
+
+\textbf{Theorem 3 (strict rank-nine mass gap).} Assume
+\texttt{DanielsenDistanceBound}. For every rank-nine sector with
+orthogonal projector \(\Pi\),
+
+\[
+\|\Pi\psi\|^2<\frac{274}{275},\qquad
+\|(I-\Pi)\psi\|^2>\frac1{275}.
+\]
+
+No Pauli symmetry of \(\psi\) is assumed. The theorem strengthens the
+earlier \(425/426\) sector bound and, in particular, excludes exact
+membership in any such sector.
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/RankNineJoint.lean}{RankNineJoint}
+
+For the proof, normalize the projection to a logical two-qutrit state
+and let \(\varepsilon=(1-t)/t\), where \(t=\|\Pi\psi\|^2\). The
+classification and low-weight AME identities force small expectations in
+every logical commuting subgroup. The incidence calculation forces at
+least eleven small directions. Combining dephasing with the sharp
+joint-table bound gives
+
+\[
+4\le\frac{29}{8}+\frac{203}{2}\varepsilon+
+\frac{2009}{6}\varepsilon^2.
+\]
+
+At \(\varepsilon=1/274\), the right side is \(4-23/225228\), yielding
+the strict contradiction. The auxiliary probability-table theorem has
+sharp purity cap \(5/24\); finite certificates cover all 18,564 choices
+of six active boundaries using 233 representatives and 108 affine
+symmetries.
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/proofs/rank-nine-overlap.md}{Derivation}
+·
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/LogicalLine.lean}{LogicalLine}
+
+Under the same classification premise, the package also proves:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Object tested against an AME state
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Probability bound
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Formal source
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Any unit eleven-qutrit stabilizer state \(G\) &
+\(\lvert\langle G,\psi\rangle\rvert^2\le1/3\) &
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/WeylSpectrum.lean}{WeylSpectrum} \\
+Any rank-ten Pauli sector & Sector mass \(\le2/3\) &
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/RankTen.lean}{RankTen} \\
+Span of any two unit stabilizer states & Projection mass \(\le35/36\) &
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/TwoStabilizerSpan.lean}{TwoStabilizerSpan} \\
+\end{longtable}
+
+The two stabilizer states in the last row may belong to different
+stabilizer bases. The proofs combine low-weight vanishing, exact Weyl
+spectral identities, and stabilizer-overlap geometry.
+
+\section{4. Conditional Schmidt spaces and phase
+families}\label{conditional-schmidt-spaces-and-phase-families}
+
+\textbf{Theorem 4 (eleven-qutrit conditional obstruction).} With
+Danielsen's classification premise, the ten-site Schmidt space opposite
+any single qutrit contains no unit stabilizer state.
+\texttt{SchmidtErasure} constructs its rank-three orthogonal projector
+and proves the four-site Pauli erasure identity.
+\texttt{ConditionalStabilizer} then combines a nonzero Weyl transition
+with the one-site symplectic extension argument.
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/SchmidtErasure.lean}{SchmidtErasure}
+·
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/ConditionalStabilizer.lean}{ConditionalStabilizer}
+
+This formal theorem concerns eleven qutrits. The general
+odd-number-of-qutrits reduction in
+\href{https://github.com/wareshubham/AME-11-3/blob/main/publications/conditional-stabilizer.md}{CS-02}
+remains an analytical manuscript statement. Separate six-, seven-, and
+nine-ray support lemmas retain their basis-level hypotheses; their
+remaining physical applications are not asserted here as completed
+theorems.
+
+\textbf{Theorem 5 (specified phase masks).} Under the Danielsen premise,
+neither of the following masks turns a normalized eleven-qutrit
+stabilizer reference into an AME state:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Arbitrary coordinate phases \(\eta^{a(x)}\), where \(\eta\) is a
+  primitive \(p^k\)-th root, \(p\ne3\) is prime, and \(k\ge1\).
+\item
+  A root-of-unity mask satisfying \(f(2o-x)=\overline{f(x)}\) on the
+  support, for a supported origin \(o\).
+\end{enumerate}
+
+Both results also apply to the explicit normalized affine-support
+quadratic references in the package. Lean proves flat affine stabilizer
+support, the masked Weyl expectation formula, and the required
+cyclotomic nonvanishing. These statements preserve reference magnitudes
+and do not cover arbitrary amplitude deformations.
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/StabilizerSupport.lean}{StabilizerSupport}
+·
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/AntipodalMasks.lean}{AntipodalMasks}
+
+\section{5. Tensor geometry and finite-family
+exclusions}\label{tensor-geometry-and-finite-family-exclusions}
+
+\textbf{Theorem 6 (complex border rank).} Every hypothetical AME(11,3)
+has complex tensor border rank at least \textbf{244}. Arbitrary complex
+product factors and coefficients are allowed, including limits of
+decompositions. The proof establishes persistence of flattening-range
+membership, excludes coalescing product rays through tangent
+constraints, and applies the product-overlap bound to rule out a
+243-term limit.
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/BorderRankAME.lean}{BorderRankAME}
+·
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/ProductLimits.lean}{ProductLimits}
+
+\texttt{no\_three\_diagonal\_reductions} excludes the three specified
+six-site extensions of a common five-site base from being simultaneously
+diagonal in the compatible product-basis arrangement encoded by its cut
+permutations. Its proof reduces to a nine-row orthogonal-array dimension
+obstruction.
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/DiagonalReductions.lean}{DiagonalReductions}
+
+\texttt{RankEight.no\_graph\_sector\_ame} excludes \textbf{eleven
+recorded rank-eight graph subcodes}, in every joint eigenspace and with
+arbitrary eigenvalues. Exact physical representative weights, syndrome
+right inverses, and dephasing certificates connect the finite logical
+contradiction to those physical sectors. This is not an exclusion of all
+rank-eight Pauli sectors.
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/RankEightGraph.lean}{RankEightGraph}
+
+\section{6. Certificates, feasible relaxations, and remaining
+work}\label{certificates-feasible-relaxations-and-remaining-work}
+
+The release also includes exact Weyl Parseval and dephasing identities,
+two-copy swap probabilities, selected three-copy graph minors, and a
+rational witness satisfying the grouped-branch relaxation with all
+\textbf{891} complementary contractions. The rank-nine dephasing
+relaxation has a separate exact twelve-direction feasible witness. These
+feasibility results identify limitations of the relaxations; they supply
+no AME state. The graph-state derivation connecting the recorded
+three-copy minors to swap moments remains pending.
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/GroupedBranches.lean}{GroupedBranches}
+·
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/RankNineRelaxation.lean}{RankNineRelaxation}
+·
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/proofs/lean-results.md}{Full
+inventory}
+
+The separately merged Python certificates address a two-logical-qutrit
+joint-cap exclusion and a feasible factorized three-copy PPT relaxation.
+Their verification records should be reported separately from the Lean
+audit; the latter is not a proof that every computational artifact is
+formalized.
+
+\section{7. Reproduction, attribution, and publication
+status}\label{reproduction-attribution-and-publication-status}
+
+Three packages coexist: \texttt{formal/} and \texttt{formalization/} use
+Lean 4.19, while this release's \texttt{lean/} uses \textbf{Lean
+4.33.1}, with Mathlib pinned to
+\texttt{0df444a360eaa60ab8c11dca51a86af692955474}. A successful build of
+one package does not verify another. From \texttt{lean/}, run:
+
+\begin{verbatim}
+lake exe cache get
+bash check.sh
+\end{verbatim}
+
+The checker builds with warnings treated as errors, scans proof sources,
+and audits \textbf{134 selected declarations: eight imported
+declarations and 126 \texttt{AME113Results} declarations}. This is an
+audit count, not a claim of 134 new theorems. Its allowed axiom
+dependencies are \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}.
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/README.md}{Build
+instructions} ·
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean/AME113Results/Axioms.lean}{Audit
+inventory} ·
+\href{https://github.com/wareshubham/AME-11-3/blob/main/publications/axiom-audit-2026-11-29.json}{Reproduced
+axiom report}
+
+Ansh Mishra's prior \texttt{AME113} project supplies the max-atom bound,
+the earlier 729-or-at-least-735 support result, and the arbitrary-phase
+Golay exclusion. Its source is pinned to
+\href{https://github.com/anshM123/AME-11-3/tree/ae6b47252c971a08b00f907541316b7dc4959622/lean}{ae6b472};
+license notices are retained. The imported problem definitions originate
+in Formal Conjectures. Danielsen's classification and Delsarte--Goethals
+uniqueness remain the explicit external premises described above.
+\href{https://github.com/wareshubham/AME-11-3/blob/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/literature/lean-results-priority.md}{Sources
+and priority limitations}
+
+This public technical report credits Shubham Ware as human author and
+ChatGPT 6.2 as an AI contributor. It is not a peer-reviewed article. The
+unrestricted existence of AME(11,3), including attainability of the
+761-term boundary, remains open.
+
+\end{document}

@@ -1,0 +1,147 @@
+AME(11,3) publication verification record — 29 November 2026
+==========================================================
+
+Purpose: reproduce existing proof-package and finite-certificate checks.
+No new search hypothesis, random seed, or claim that AME(11,3) is solved.
+Human author: Shubham Ware. AI contribution credit: ChatGPT 6.2.
+
+A. Lean 4.33.1 package on main
+-----------------------------
+Source snapshot: ba5c319203a77aa8b0c17f4978da9ec5b09563ab
+https://github.com/wareshubham/AME-11-3/tree/ba5c319203a77aa8b0c17f4978da9ec5b09563ab/lean
+Compiler: Lean 4.33.1; official release commit
+819816b2e0a3bf405af45ae5c7af2491d8f5bee6.
+Mathlib pin: 0df444a360eaa60ab8c11dca51a86af692955474.
+Prior AME113 source: anshM123/AME-11-3,
+ae6b47252c971a08b00f907541316b7dc4959622.
+All nine dependency commits matched lake-manifest.json.
+Compiler archive SHA-256 matched the official release metadata.
+https://github.com/leanprover/lean4/releases/tag/v4.33.1
+The setup downloaded 8,690 Mathlib cache files.
+Commands, from lean/: lake exe cache get; bash check.sh.
+Outcome: PASS. Exact bash check.sh exited 0 at 2026-11-29 20:03:53 UTC.
+The final run completed the 3,019-job build successfully, passed the source
+scans for all 74 Lean files (12 imported + 62 results), and passed the
+134-declaration axiom audit. Every audited axiom set was contained in
+{propext, Classical.choice, Quot.sound}. No sorryAx or unexpected axiom.
+The final run used LEAN_NUM_THREADS=1 and took 52.83 seconds.
+
+Attempt history (retained, not treated as a proof error): the initial
+concurrent build finished after 452 seconds with LogicalLineCertificates
+killed with exit 137; the underlying cause was not established. All other
+required independent chains compiled.
+The unchanged certificate module was then built in isolation with
+LEAN_NUM_THREADS=1 and a 300-second limit: PASS, 77 seconds compiler time,
+82 seconds wall time. The exact check.sh was then rerun successfully.
+A before/after integrity comparison of 80 source/configuration files found
+no changes; lean/ git status remained clean.
+These are independent local reproduction results, not GitHub CI results.
+
+The audit selects 134 declarations: 126 AME113Results declarations and
+eight imported AME113 declarations. This count is not a count of new theorems.
+Allowed axiom dependencies: propext, Classical.choice, Quot.sound.
+Full per-declaration axiom lists: axiom-audit-2026-11-29.json (same directory).
+https://github.com/wareshubham/AME-11-3/blob/main/publications/axiom-audit-2026-11-29.json
+DanielsenDistanceBound and DelsarteGoethalsUniqueness remain explicit theorem
+premises where used. A standard-axiom audit does not establish either
+classification statement.
+
+This record concerns lean/, not the separate formal/ or formalization/
+packages. Earlier formal/ CI: 
+https://github.com/wareshubham/AME-11-3/actions/runs/46261256665
+No successful CI run for the new lean/ package is asserted by this record.
+
+B. Four Golay cosets: exact certificate replay PASSED
+---------------------------------------------------
+Source snapshot: 4451948d0fdb1a1096334d1db033c25449e84740
+Branch: research/ame-four-golay.
+https://github.com/wareshubham/AME-11-3/tree/4451948d0fdb1a1096334d1db033c25449e84740
+Commands, from an unchanged archive of that snapshot:
+  g++ -std=c++20 -O3 -Wall -Wextra -pedantic experiments/golay_four_cosets.cpp -o /tmp/ame-four-golay-screen
+  /tmp/ame-four-golay-screen
+  python -B -S experiments/golay_four_overlap.py experiments/golay-four-cosets.output.json --certify-masses --verify experiments/golay-four-masses.output.json
+Budget: 512 MiB address-space limit per process; compile 60 s, screen 290 s,
+residual-mass verification 60 s. Deterministic, no random seed.
+Observed durations: compile 4.092 s, screen 0.311 s, residual verification
+2.541 s. All three commands exited 0; compiler produced no warnings.
+Screen: 2,332,880 normalized supports, 5,368 orbit representatives.
+Forced-flat endpoint exclusions: 2,327,600 normalized supports.
+Residual: 5,280 supports in 24 orbits.
+Residual verifier: 23 mass-certificate exclusions plus one positive-overlap
+exclusion; all 24 closed. Screen JSON matched the committed artifact after
+parsing. All archived source files remained unchanged.
+
+SHA-256 of committed screen artifact:
+2241681cd53e7421ffd313e0ed5f657796085b19c4bf53fbdb8818246c7cc6c9
+SHA-256 of committed residual-mass certificate:
+c99e94e4748ea6107cc379712606670bb0d15ffbe99f0279be456600ed7649a8
+
+Scope: support contained in at most four cosets of the specified ternary
+[11,6,5] Golay code, arbitrary complex amplitudes and holes. The finite
+replay checks certificate computations. The analytical bridge, including
+the earlier at-most-three-coset result, is set out in the branch proof.
+No end-to-end Lean verification is claimed for this branch result.
+
+C. Anchored three-logical-qutrit encoders: exact replay PASSED
+------------------------------------------------------------
+Source snapshot: 7fbaefc2531493c1a2569661148d88233805a5e4
+Branch: ame-11-3-three-logical-qutrits.
+https://github.com/wareshubham/AME-11-3/tree/7fbaefc2531493c1a2569661148d88233805a5e4
+Command, from an unchanged archive of that snapshot:
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B experiments/physical_three_logical_encoders.py certificates/physical_three_logical_encoders.json --verify
+Budget: 140 s, 2 GiB address-space limit. Deterministic, no random seed.
+Observed duration: 22.863 s; exit 0.
+Both GF(3) row-reduction and direct physical-cut enumeration recomputed the
+masks and agreed bit for bit, including agreement with the certificate.
+9,841 extensions = 8,974 perpendicular-weight obstructions + 867 conditional-
+quotient obstructions. Zero survivors. All archived source files unchanged.
+
+SHA-256 of certificate:
+6d7e8dad1dce71e8ce58fb0ff18cc3a9f6765fe758b8139d68dbb70332cbc90b
+SHA-256 of verifier:
+e35e0c4b990f40093aecac208cd223bea26c601e5ce4e0b625eeef27e2d657e4
+SHA-256 of allowed masks:
+4d3d24e4ef69405a8411bfbd64fe865b0663512a38fac0b0d3e8722d9f5745ea
+
+Scope: the recorded W11,0 graph and the fixed syndrome plane spanned by
+11200101100 and 11200110121, all 9,841 three-dimensional extensions,
+arbitrary complex logical states, affine syndrome translates, and physical
+local-unitary images. This does not cover all three-logical-qutrit encoders.
+The analytical bridge uses the separate two-qutrit commuting-plane theorem.
+The full physical result and sweep are not claimed Lean-verified here.
+
+D. Complex border-rank 261: exact arithmetic replay PASSED
+--------------------------------------------------------
+Source snapshot: 6b73df9f0d627a64b1eb7cebf3f09e341532adc0
+Source: proofs/product-border-rank-261.md.
+Method: exact rational arithmetic (Python fractions.Fraction), all integer
+r from 243 through 260. No numerical optimization or search seed.
+Trace(B)=0, Trace(B^2)=20412/13. Every asserted interval inequality checked.
+At r=260, x=179, the positive lower bound is 6636/13 and the squared-bound
+margin is 574938/169 = 3402 > 0.
+Minimal reproduction of the interval arithmetic:
+  from fractions import Fraction as F
+  D = 2106
+  for r in range(243, 261):
+      x = r - 81
+      lower = 7 * (F(9*x, 13) - 3*(r-243))
+      upper_squared = F(x*(D-x), D) * F(20412, 13)
+      assert lower > 0 and lower*lower > upper_squared
+  assert lower*lower - upper_squared == 3402
+This verifies the arithmetic, not the analytical limiting-subspace bridge.
+The report reproduces that argument for review. Bound 261 is analytical;
+the independently specified Lean package proves the separate bound 244.
+
+E. Other source-only results
+----------------------------
+The direct classical five-wise-uniform support theorem at
+50b3b4101d806af817a4ca1c5dca2ffe8a58758d targets Lean 4.19. Its repository
+reports a local check, but no independent rebuild of that branch was
+performed for this publication. Earlier formal/ CI is not evidence for
+this newer branch theorem.
+The narrower phase-family and logical-input results indexed in BR-04 have
+the evidence grades stated there; their earlier numerical or finite
+certificate runs were not replayed in this publication sweep.
+
+Publication is a public technical report, not a peer-reviewed journal
+acceptance or an unrestricted solution of Open Quantum Problem 35.

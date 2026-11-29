@@ -2,9 +2,9 @@
 
 **Shubham Ware · ChatGPT 6.2 (AI contributor)**
 
-*AME(11,3) Research Project — Technical Note CS-02, v1.0 — 29 November 2026*
+*AME(11,3) Research Project — Technical Note CS-02, v1.1 — 29 November 2026*
 
-Public technical manuscript; analytical proof, not Lean-verified or peer reviewed. [LaTeX manuscript](conditional-stabilizer.tex) · [PDF manuscript](conditional-stabilizer.pdf).
+Public technical manuscript; general reduction analytical; eleven-qutrit corollary formalized with an explicit classification premise; independent peer review pending. [LaTeX manuscript](conditional-stabilizer.tex) · [PDF manuscript](conditional-stabilizer.pdf).
 
 ## Abstract
 
@@ -75,7 +75,7 @@ On a cut of $r$ sites not containing $R$, test any nonidentity Pauli $P$ support
 
 The reduction is independent of any ansatz for the other conditional vectors and does not assume global Pauli symmetry. The codeword-stabilized framework [2] supplies standard syndrome machinery; the result isolates the implication from a single stabilizer ray in an otherwise arbitrary Schmidt space. The relationship between highly entangled subspaces and quantum error correction is developed in [4]. Novelty of this precise implication has not been established by an exhaustive literature review.
 
-The proof is analytical and depends on the external classification [3] for its numerical eleven-qutrit application. It has not yet been checked in Lean 4 or independently peer reviewed. No nonexistence conclusion for arbitrary AME(11,3) states follows: a hypothetical state could have conditional Schmidt spaces containing no stabilizer rays. The original research argument is preserved in [proofs/conditional-stabilizer.md](../proofs/conditional-stabilizer.md).
+The general odd-qutrit reduction and covering argument are analytical. The eleven-qutrit Schmidt-space exclusion is now formalized in the Lean 4.33.1 package, with Danielsen's classification [3] retained as the explicit `DanielsenDistanceBound` premise. The declaration is `no_stabilizer_in_relabelled_conditionalSchmidt` in [ConditionalStabilizer.lean](../lean/AME113Results/ConditionalStabilizer.lean). This does not formalize the general odd-qutrit reduction or its product-local-unitary extension. [FR-03](formal-results-update.md) records the package's verification status and scope. Independent mathematical review remains pending. No nonexistence conclusion for arbitrary AME(11,3) states follows: a hypothetical state could have conditional Schmidt spaces containing no stabilizer rays. The original research argument is preserved in [proofs/conditional-stabilizer.md](../proofs/conditional-stabilizer.md).
 
 ## References
 
@@ -86,4 +86,4 @@ The proof is analytical and depends on the external classification [3] for its n
 
 **Contribution disclosure.** Shubham Ware is credited as the human project author; ChatGPT 6.2 is credited as an AI contributor to mathematical development, proof drafting and presentation. This public repository note is not a journal publication; no institutional affiliation is asserted. Human review, accountability and the target venue's AI disclosure rules must be addressed before external submission.
 
-**Suggested citation:** S. Ware, *A conditional stabilizer obstruction for absolutely maximally entangled qutrit states*, AME(11,3) Research Project, Technical Note CS-02, v1.0 (2026), with ChatGPT 6.2 (AI contributor).
+**Suggested citation:** S. Ware, *A conditional stabilizer obstruction for absolutely maximally entangled qutrit states*, AME(11,3) Research Project, Technical Note CS-02, v1.1 (2026), with ChatGPT 6.2 (AI contributor).
