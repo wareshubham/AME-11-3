@@ -1,0 +1,40 @@
+{
+  "id": "R04n-swap-compression-basis-recovery",
+  "branch": "research/ame-swap-compression",
+  "base_commit": "440c8700274a2e912f3c630ae5bfaba0dbb2639b",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "The fixed three-copy witness admits an exact nine-label law respecting swap-cylinder spectral caps and the one-qutrit compression identities.",
+  "scope": "Audit the previous exact law. Run a single bounded re-fit for the same witness and require exact arithmetic for a mathematical decision.",
+  "parameters": {
+    "seed": null,
+    "scipy": "1.17.0",
+    "python_flint": "0.8.0",
+    "blas_threads": 1,
+    "solver": "HiGHS interior point",
+    "primal_seconds": 155,
+    "conditioning": "per-cell scale from high-moment capacities",
+    "solver_tolerance": 1e-08
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 3072
+  },
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python -B experiments/three_copy_swap_compression.py certificates/three_copy_factorized_ppt_extension.json experiments/r04m-high-trivial.output.json --seconds 155 --condition-columns --solver-tolerance 1e-8 --output experiments/r04n-swap-compression-basis.output.json",
+  "sha256": {
+    "experiments/three_copy_swap_compression.py": "fce3832b050a27170776846e909409475790c4c7ae61128864c915cfefb293d2",
+    "experiments/three_copy_high_trivial.py": "5610029aaa940a16f8245205cbd9d0b72f9cde19bb86cca498fdcb6e9e987990",
+    "experiments/three_copy_fine_budget.py": "f321ea57d98ce00987502be0f775c4860c76a861bbf9fe726f10fd2a62d2bce2",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+    "experiments/r04m-high-trivial.output.json": "a899817522c26ea65aecbd624901fe01f1cb4a537aa287f5eef98ba7b8473176",
+    "experiments/r04n-swap-compression.output.json": "92dfd2fb67c4be0e8f633a166e01c03cd39ce6de4c054337a12eb901024c3384",
+    "experiments/r04n-swap-compression-conditioned.output.json": "92ca386eb72472041bd1f659fbabacf48ba8f9a7d04454338e2cbbf434ce9a07"
+  },
+  "artifacts": [
+    "experiments/r04n-swap-compression.output.json",
+    "proofs/three_copy_swap_compression.md",
+    "results/experiments.jsonl",
+    "experiments/r04n-swap-compression-conditioned.output.json",
+    "experiments/r04n-swap-compression-basis.output.json"
+  ],
+  "preregistered_change": "The conditioned run found an optimal crossover basis but cleanup reported a 1.02909e-9 residual and returned no basis at 1e-9. Return the candidate at 1e-8 and keep every exact check unchanged."
+}

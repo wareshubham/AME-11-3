@@ -138,7 +138,7 @@ def recover(certificate, data, rows, high_column):
     return weights, values
 
 
-def search(data, rows, high_column, seconds, *, condition_columns=False):
+def search(data, rows, high_column, seconds, *, condition_columns=False, solver_tolerance=1e-9):
     import numpy as np
     from scipy.linalg import qr
     from scipy.optimize import linprog
@@ -177,8 +177,8 @@ def search(data, rows, high_column, seconds, *, condition_columns=False):
     inequalities = diags(np.asarray(scales, dtype=float)) @ raw[[base + i for i, _ in bounds]] @ masses
     inequality_rhs = [float((getattr(rows[i], side) - fixed[i]) * scale)
                       for (i, side), scale in zip(bounds, scales, strict=True)]
-    options = {"time_limit": seconds, "primal_feasibility_tolerance": 1e-9,
-               "dual_feasibility_tolerance": 1e-9}
+    options = {"time_limit": seconds, "primal_feasibility_tolerance": solver_tolerance,
+               "dual_feasibility_tolerance": solver_tolerance}
     if condition_columns:
         options.update(small_matrix_value=1e-12, disp=True)
     result = linprog(

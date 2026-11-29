@@ -139,9 +139,10 @@ def main():
     action.add_argument("--verify", type=Path)
     parser.add_argument("--seconds", type=float, default=155)
     parser.add_argument("--condition-columns", action="store_true")
+    parser.add_argument("--solver-tolerance", type=float, default=1e-9)
     args = parser.parse_args()
-    if args.seconds <= 0:
-        parser.error("--seconds must be positive")
+    if args.seconds <= 0 or args.solver_tolerance <= 0:
+        parser.error("--seconds and --solver-tolerance must be positive")
 
     data = model(args.witness)
     _, lower, shapes, _, _, _ = data
@@ -185,7 +186,7 @@ def main():
         report = {"status": "exact_infeasible_for_archived_witness"}
     else:
         certificate, report = search(augmented, rows, high_column, args.seconds,
-                                     condition_columns=args.condition_columns)
+                                     condition_columns=args.condition_columns, solver_tolerance=args.solver_tolerance)
         if certificate is not None:
             checked_fit(certificate, augmented, rows, high_column)
     result = {**summary, "status": "inconclusive", **report, "certificate": certificate}
