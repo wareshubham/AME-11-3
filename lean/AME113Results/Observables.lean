@@ -252,6 +252,38 @@ private theorem ternaryCharacter_sum {ι : Type*} {ζ : ℂ} (hζ : ζ^3 = 1)
 private theorem tritOf_surjective : Function.Surjective tritOf := by
   decide
 
+/-- Identify computational labels with the ternary affine space. -/
+noncomputable def configurationTrits (n : ℕ) : Config n 3 ≃ (Fin n → Trit) :=
+  Equiv.piCongrRight fun _ => Equiv.ofBijective tritOf ⟨tritOf_injective, tritOf_surjective⟩
+
+/-- The permutation of computational labels induced by a Weyl translation. -/
+noncomputable def weylShift {n : ℕ} (u : PauliLabel n) : Equiv.Perm (Config n 3) :=
+  (configurationTrits n).trans ((Equiv.addRight (fun i => (u i).1)).trans
+    (configurationTrits n).symm)
+
+theorem configurationTrits_weylShift {n : ℕ} (u : PauliLabel n) (x : Config n 3) :
+    configurationTrits n (weylShift u x) = configurationTrits n x + fun i => (u i).1 := by
+  simp [weylShift]
+
+theorem weylMatrix_eq_monomial {n : ℕ} {ζ : ℂ} (hζ : ζ^3 = 1)
+    (u : PauliLabel n) (x y : Config n 3) :
+    weylMatrix ζ u x y = if x = weylShift u y then
+      ternaryCharacter ζ (∑ i, (u i).2 * configurationTrits n y i) else 0 := by
+  classical
+  have hcoord (i : Fin n) : tritOf (weylShift u y i) = tritOf (y i) + (u i).1 :=
+    congrFun (configurationTrits_weylShift u y) i
+  by_cases h : x = weylShift u y
+  · subst x
+    simp only [weylMatrix, localWeyl, hcoord, if_true, ternaryCharacter_sum hζ]
+    rfl
+  · rw [if_neg h]
+    obtain ⟨i, hi⟩ := Function.ne_iff.mp h
+    apply Finset.prod_eq_zero (mem_univ i)
+    have hn : tritOf (x i) ≠ tritOf (y i) + (u i).1 := by
+      rw [← hcoord]
+      exact fun h => hi (tritOf_injective h)
+    simp [localWeyl, hn]
+
 private theorem localWeyl_mul {ζ : ℂ} (hζ : ζ^3 = 1) (u v : Trit × Trit) (a b : Fin 3) :
     ∑ k : Fin 3, localWeyl ζ u a k * localWeyl ζ v k b =
       ternaryCharacter ζ (u.2 * v.1) * localWeyl ζ (u + v) a b := by

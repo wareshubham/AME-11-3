@@ -90,3 +90,9 @@ import AME113Results
 #print axioms AME113Results.isotropic_extend
 #print axioms AME113Results.expectation_starProjection_add
 #print axioms AME113Results.ame_rankTen_sector_mass_le_two_thirds
+#print axioms AME113Results.expectation_weyl_masked_flat
+#print axioms AME113Results.phaseSum_nonzero_of_involution
+#print axioms AME113Results.stabilizer_support_coset
+#print axioms AME113Results.stabilizer_support_flat_and_ternary
+#print axioms AME113Results.no_primePower_stabilizer_mask
+#print axioms AME113Results.no_antipodal_stabilizer_mask

@@ -90,6 +90,9 @@ def pauliForm (n : ℕ) : LinearMap.BilinForm Trit (PauliLabel n) :=
 theorem pauliForm_apply {n : ℕ} (u v : PauliLabel n) :
     pauliForm n u v = commutation u v := rfl
 
+theorem pauliForm_isAlt (n : ℕ) : (pauliForm n).IsAlt :=
+  commutation_self
+
 theorem pauliForm_isRefl (n : ℕ) : (pauliForm n).IsRefl := by
   intro u v h
   change commutation v u = 0
@@ -125,9 +128,20 @@ theorem finrank_pauliCentralizer {n : ℕ} (L : Submodule Trit (PauliLabel n)) :
   rw [pauliCentralizer, (pauliForm n).finrank_orthogonal (pauliForm_nondegenerate n),
     finrank_pauliLabel]
 
+theorem pauliCentralizer_twice {n : ℕ} (L : Submodule Trit (PauliLabel n)) :
+    pauliCentralizer (pauliCentralizer L) = L :=
+  (pauliForm n).orthogonal_orthogonal (pauliForm_nondegenerate n) (pauliForm_isRefl n) L
+
 theorem le_pauliCentralizer {n : ℕ} {L : Submodule Trit (PauliLabel n)}
     (hL : IsIsotropic L) : L ≤ pauliCentralizer L :=
   fun u hu => mem_pauliCentralizer.mpr (hL u hu)
+
+theorem pauliCentralizer_eq_of_maximal {n : ℕ} {L : Submodule Trit (PauliLabel n)}
+    (hL : IsIsotropic L) (hd : Module.finrank Trit L = n) : pauliCentralizer L = L := by
+  symm
+  apply Submodule.eq_of_le_of_finrank_le (le_pauliCentralizer hL)
+  rw [finrank_pauliCentralizer, hd]
+  omega
 
 /-- A centralizing direction outside an isotropic code increases the rank by one. -/
 theorem isotropic_extend {n : ℕ} {L : Submodule Trit (PauliLabel n)}

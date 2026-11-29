@@ -71,4 +71,53 @@ theorem odd_coefficient_aeval_nonzero {K : Type*} [Field K] [CharZero K]
     rw [hG]
     simp
 
+/-- A root-of-unity sum invariant under an involution with exactly one
+fixed point is nonzero. -/
+theorem phaseSum_nonzero_of_involution {K : Type*} [Field K] [CharZero K]
+    {α : Type*} [DecidableEq α] (s : Finset α) {a : α} (ha : a ∈ s)
+    (J : α → α) (hJ : Function.Involutive J) (hmem : ∀ x ∈ s, J x ∈ s)
+    (hfixed : ∀ x ∈ s, J x = x ↔ x = a)
+    {ζ : K} {n : ℕ} (hζ : IsPrimitiveRoot ζ n) (hn : 0 < n) (e : α → ℕ)
+    (he : ∀ x ∈ s, ζ^e (J x) = ζ^e x) : ∑ x ∈ s, ζ^e x ≠ 0 := by
+  classical
+  let b (x : α) : ℕ := e x % n
+  have hpow (x : α) : ζ^e x = ζ^b x := pow_eq_pow_mod _ hζ.pow_eq_one
+  have hb (x : α) (hx : x ∈ s) : b (J x) = b x :=
+    hζ.pow_inj (Nat.mod_lt _ hn) (Nat.mod_lt _ hn) (by rw [← hpow, ← hpow, he x hx])
+  let red : ℤ →+* ZMod 2 := Int.castRingHom (ZMod 2)
+  let F : ℤ[X] := ∑ x ∈ s.erase a, X^b x
+  have hmap : F.map red = 0 := by
+    have hX : (Polynomial.mapRingHom red) X = X := map_X red
+    change (Polynomial.mapRingHom red) F = 0
+    simp only [F, map_sum, map_pow, hX]
+    apply Finset.sum_involution (fun x _ => J x)
+    · intro x hx
+      rw [hb x (Finset.mem_of_mem_erase hx), ← two_mul]
+      have htwo : (2 : (ZMod 2)[X]) = 0 := by
+        change C (2 : ZMod 2) = 0
+        rw [show (2 : ZMod 2) = 0 by decide, map_zero]
+      rw [htwo, zero_mul]
+    · intro x hx _ h
+      exact (Finset.ne_of_mem_erase hx) ((hfixed x (Finset.mem_of_mem_erase hx)).mp h)
+    · intro x hx
+      refine Finset.mem_erase.mpr ⟨?_, hmem x (Finset.mem_of_mem_erase hx)⟩
+      intro h
+      have hJa := (hfixed a ha).mpr rfl
+      exact (Finset.ne_of_mem_erase hx) (hJ.injective (h.trans hJa.symm))
+    · intro x _
+      exact hJ x
+  have hdiv : C (2 : ℤ) ∣ F := by
+    rw [C_dvd_iff_dvd_coeff]
+    intro i
+    have h := congrArg (fun A : (ZMod 2)[X] => A.coeff i) hmap
+    rw [coeff_map, coeff_zero] at h
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).mp h
+  obtain ⟨Q, hQ⟩ := hdiv
+  have hsum := Finset.sum_erase_add s (fun x => ζ^b x) ha
+  have hz : (∑ x ∈ s, ζ^b x) = aeval ζ (X^b a + C 2 * Q) := by
+    rw [← hsum, ← hQ, add_comm, map_add]
+    simp [F]
+  simp_rw [hpow, hz]
+  exact odd_coefficient_aeval_nonzero hζ hn (b a) Q
+
 end AME113Results

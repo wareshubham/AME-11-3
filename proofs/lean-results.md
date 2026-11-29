@@ -4,7 +4,9 @@ The eleven-qutrit existence question remains open. This note records the
 mathematical scope of the local Lean package and the research items still
 under formalization. The combined public release is pending. The branch includes the existing
 Lean 4.19 fractional-support package merged in PR #2, whose GitHub
-workflow passed. [PR #2](https://github.com/wareshubham/AME-11-3/pull/2)
+workflow passed, and the FS-01 and CS-02 manuscripts on main.
+CS-02 is an analytical proof. [PR #2](https://github.com/wareshubham/AME-11-3/pull/2) ·
+[Manuscripts](https://github.com/wareshubham/AME-11-3/tree/44fe21359c53948aa945528d04fe0624763106eb/publications)
 
 ## End-to-end statements
 
@@ -19,6 +21,7 @@ workflow passed. [PR #2](https://github.com/wareshubham/AME-11-3/pull/2)
 | `ame_weyl_expectation_zero` | Every nonidentity physical Pauli of weight at most five has zero expectation in an AME(11,3). |
 | `ame_stabilizer_overlap_le_third` | The squared overlap of a hypothetical AME(11,3) with any unit stabilizer state is at most one third, using Danielsen's classification as an explicit premise. |
 | `ame_rankTen_sector_mass_le_two_thirds` | Any rank-ten common eigenspace receives at most two thirds of the probability of a hypothetical AME(11,3), using Danielsen's classification as a premise. |
+| `no_primePower_stabilizer_mask`, `no_antipodal_stabilizer_mask` | Danielsen's classification excludes arbitrary prime-power masks of prime other than three and antipodal root-of-unity masks on an eleven-qutrit stabilizer reference. The kernel verifies the Weyl expectation formula and the flat affine support property. |
 | `branch_isometry`, `conditionalSchmidtProjector_weyl_zero` | The one-site conditional projector has trace three and satisfies the four-site Pauli erasure identity. |
 
 The 761 proofs use the nonnegative deficit obtained by scaling the probabilities
@@ -64,7 +67,8 @@ the stated relaxation. It supplies no eleven-qutrit state.
 
 - `ExistsAMEWithSupport761` and `LabeledConditionalBranchesFeasible` are open propositions in the package.
 - Rank nine still needs the construction of the logical measurement tables in physical Pauli sectors and the proof of the physical sector overlap theorem. The sharper count of surviving directions based on maximizing vertices is also pending.
-- The full physical applications of the conditional stabilizer bounds, the common-basis six-term bound, the two-stabilizer overlap bound, and the phase-family exclusions still need their remaining proof steps.
+- The full physical applications of the conditional stabilizer bounds, the common-basis six-term bound, and the two-stabilizer overlap bound still need their remaining proof steps.
+- For the phase families, the affine-quadratic reference construction and the cyclotomic-integer deformation cases remain to be connected to the physical exclusions.
 - The three-copy inverse minors need the graph-state-to-swap-moment derivation in Lean.
 
 The unchanged Python checks reproduced the atom bound, grouped rational
