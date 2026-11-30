@@ -9,10 +9,12 @@ import json
 from math import comb, prod
 from pathlib import Path
 
+from four_copy_pair_exchange import collect_masses, exchanged, quotient, split_masses
+from four_copy_paired_swaps import multinomial, per_swap_word, verify_weights
 from four_copy_postselection import (
     Row, audit, build_model, collapse, controls, covariance_cut, evaluate, exact_dual,
     features, find_law, initial_cuts, make_bounds, negative_direction, postselection_terms,
-    recover, rows,
+    recover, rows, sign_shapes,
 )
 
 
@@ -41,6 +43,12 @@ def terms(count):
         yield (k, h, shape), coefficient
 
 
+def orbit_terms(count):
+    combined = Counter(dict(terms(count)))
+    combined.update(dict(terms(exchanged(count))))
+    yield from combined.items()
+
+
 def lift(row, h, family):
     k = row.label[0]
     return Row(family, (k, h, *row.label[1:]),
@@ -63,10 +71,31 @@ def harmonic_rows(equalities, blocks):
     return linear, cones
 
 
-def test_model(n, order, overlap):
+def test_model(n, order, overlap, *, pair_exchange=False, flat=False):
     eq, ub, blocks = rows(n, order, overlap)
     extra, harmonic = harmonic_rows(eq, blocks)
-    return eq + extra, ub, blocks + harmonic
+    eq += extra
+    blocks += harmonic
+    if flat:
+        swap = per_swap_word(n)
+        for shape in sign_shapes(n, swap):
+            if not shape[0]:
+                continue
+            eq.append(Row("first_harmonic_zero", (shape,), {(1, 0, shape): Q(1)}, Q(0)))
+            entry_scale = Q(1, multinomial(shape)*shape[0])
+            weight = swap[shape[1]+shape[3]] * swap[shape[2]+shape[3]]
+            ub.append(Row("flat_lower", (shape,), {(1, shape): -entry_scale}, -Q(7, 18)*weight))
+            ub.append(Row("flat_upper", (shape,), {(1, shape): entry_scale}, Q(5, 9)*weight))
+    if pair_exchange:
+        # Integer orbit features include both representatives. Each contributes
+        # half the total orbit mass, even when the two representatives agree.
+        def half(row):
+            return row._replace(coefficients={key: value/2 for key, value in row.coefficients.items()})
+
+        eq = [half(row) for row in eq if row.family not in ("transpose", "harmonic_transpose")]
+        ub = [half(row) for row in ub]
+        blocks = [(label, [[half(row) for row in line] for line in block]) for label, block in blocks]
+    return eq, ub, blocks
 
 
 def control():
@@ -101,6 +130,13 @@ def control():
         row = harmonic[(2, 0, h)][0][0]
         if evaluate(row, values) != expected:
             raise ValueError("Bell harmonic norm differs from the direct local operator trace")
+    combined = collect_masses(masses)
+    if split_masses(combined) != masses:
+        raise ValueError("Bell exchange projection changed the count probabilities")
+    verify_weights(quotient(model), combined)
+    eq, ub, cones = test_model(2, 1, Q(1, 3), pair_exchange=True, flat=True)
+    if audit(combined, eq, ub, cones, terms=orbit_terms) != {"linear": {}, "covariance": []}:
+        raise ValueError("Bell orbit or flat-marginal audit failed")
     return model
 
 
@@ -149,27 +185,33 @@ def save(path, report):
     temporary.replace(path)
 
 
-def run(model, equalities, bounds, blocks, prior, output, seconds, rounds):
-    law, inherited_cuts = old_law(model, prior)
+def run(model, equalities, bounds, blocks, prior, output, seconds, rounds, *, base, feature_terms,
+        flat):
+    law, inherited_cuts = old_law(base, prior)
+    if base is not model:
+        law = collect_masses(law)
     report = {
         "status": "inconclusive",
         "equalities": dict(Counter(row.family for row in equalities)),
         "scalar_bounds": len(bounds),
         "subset_blocks": sum(len(label) == 2 for label, _ in blocks),
         "haar_harmonic_blocks": sum(len(label) == 3 for label, _ in blocks),
-        "prior_audit": audit(law, equalities, bounds, blocks, terms=terms),
+        "prior_audit": audit(law, equalities, bounds, blocks, terms=feature_terms),
+        "probability_columns": len(model.cells),
+        "pair_exchange": base is not model,
+        "flat_marginals": flat,
         "rounds": [],
     }
     save(output, report)
     print(json.dumps(report), flush=True)
     cuts = list(dict.fromkeys([(tuple(label), tuple(direction)) for label, direction in inherited_cuts]
                               + initial_cuts(blocks)))
-    add_cuts(cuts, blocks, features(law, terms=terms))
+    add_cuts(cuts, blocks, features(law, terms=feature_terms))
     for _ in range(rounds):
         # Preserve the last successful exact certificate if the next solve is interrupted.
         used_cuts = cuts.copy()
         linear_bounds = make_bounds(bounds, blocks, used_cuts)
-        certificate, weights, info = find_law(model, equalities, linear_bounds, seconds, terms=terms)
+        certificate, weights, info = find_law(model, equalities, linear_bounds, seconds, terms=feature_terms)
         report["rounds"].append(info)
         if weights is None:
             if "dual_target" in info:
@@ -178,9 +220,11 @@ def run(model, equalities, bounds, blocks, prior, output, seconds, rounds):
             elif "attempted_basis" in info:
                 info["attempted_cuts"] = used_cuts
             break
-        check = audit(weights, equalities, linear_bounds, blocks, terms=terms)
+        if base is not model:
+            verify_weights(base, split_masses(weights))
+        check = audit(weights, equalities, linear_bounds, blocks, terms=feature_terms)
         if check["linear"]:
-            values = features(weights, terms=terms)
+            values = features(weights, terms=feature_terms)
             errors = [(row.label, evaluate(row, values)-row.rhs) for row in equalities]
             info.update(exact_linear_failures=check["linear"], attempted_cuts=used_cuts,
                         failed_equality_examples=[label for label, error in errors if error][:10],
@@ -193,24 +237,26 @@ def run(model, equalities, bounds, blocks, prior, output, seconds, rounds):
         print(json.dumps({"round_audit": check, "basis": len(weights)}), flush=True)
         if not check["covariance"]:
             break
-        add_cuts(cuts, blocks, features(weights, terms=terms))
+        add_cuts(cuts, blocks, features(weights, terms=feature_terms))
         if cuts == used_cuts:
             break
     save(output, report)
     print(json.dumps({"status": report["status"], "rounds": len(report["rounds"])}), flush=True)
 
 
-def verify(model, equalities, bounds, blocks, saved):
+def verify(model, equalities, bounds, blocks, saved, *, base, feature_terms):
     if saved["status"] == "inconclusive":
         raise ValueError("The run has no final certificate")
     linear_bounds = make_bounds(bounds, blocks, saved["cuts"])
     if saved["status"] == "exact_infeasible":
-        value = exact_dual(model, equalities, linear_bounds, saved["certificate"], terms=terms)
+        value = exact_dual(model, equalities, linear_bounds, saved["certificate"], terms=feature_terms)
         if value != saved["dual_target"]:
             raise ValueError("Exact dual target mismatch")
         return
-    law = recover(model, saved["certificate"], equalities, linear_bounds, terms=terms)
-    result = audit(law, equalities, linear_bounds, blocks, terms=terms)
+    law = recover(model, saved["certificate"], equalities, linear_bounds, terms=feature_terms)
+    if base is not model:
+        verify_weights(base, split_masses(law))
+    result = audit(law, equalities, linear_bounds, blocks, terms=feature_terms)
     if json.loads(json.dumps(result)) != saved["final_audit"] or result["linear"]:
         raise ValueError("Exact witness audit mismatch")
     if bool(result["covariance"]) != (saved["status"] == "exact_linear_feasible"):
@@ -226,21 +272,34 @@ def main():
     parser.add_argument("--prior", type=Path)
     parser.add_argument("--seconds", type=float, default=120)
     parser.add_argument("--rounds", type=int, default=2)
+    parser.add_argument("--pair-exchange", action="store_true")
+    parser.add_argument("--flat-marginals", action="store_true")
     args = parser.parse_args()
     control()
     if args.control:
-        print("Exact Bell law, harmonic traces, and assignment controls passed")
+        print("Exact Bell law, harmonic traces, labeled assignments, and pair exchange controls passed")
         return
-    model = build_model(11)
-    eq, ub, blocks = test_model(11, 5, Q(1, 729))
-    if args.verify:
-        saved = json.loads(args.verify.read_text())
-        verify(model, eq, ub, blocks, saved)
+    saved = json.loads(args.verify.read_text()) if args.verify else None
+    if saved is not None:
+        if args.pair_exchange and not saved.get("pair_exchange", False):
+            parser.error("The certificate did not use --pair-exchange")
+        if args.flat_marginals and not saved.get("flat_marginals", False):
+            parser.error("The certificate did not use --flat-marginals")
+        args.pair_exchange = saved.get("pair_exchange", False)
+        args.flat_marginals = saved.get("flat_marginals", False)
+    base = build_model(11)
+    model = quotient(base) if args.pair_exchange else base
+    feature_terms = orbit_terms if args.pair_exchange else terms
+    eq, ub, blocks = test_model(11, 5, Q(1, 729),
+                                pair_exchange=args.pair_exchange, flat=args.flat_marginals)
+    if saved is not None:
+        verify(model, eq, ub, blocks, saved, base=base, feature_terms=feature_terms)
         print(json.dumps({"verified": saved["status"]}))
         return
     if not args.prior or args.seconds <= 0 or args.rounds <= 0:
         parser.error("--prior and positive solver budgets are required")
-    run(model, eq, ub, blocks, args.prior, args.output, args.seconds, args.rounds)
+    run(model, eq, ub, blocks, args.prior, args.output, args.seconds, args.rounds,
+        base=base, feature_terms=feature_terms, flat=args.flat_marginals)
 
 
 if __name__ == "__main__":
