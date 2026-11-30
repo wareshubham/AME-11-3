@@ -41,6 +41,27 @@ M_{AB}(S)=\frac{1}{\binom{11}{r'}}
 \]
 The multinomial coefficient counts sign words with counts \(r'\). Conditional on a fixed sign word, the \(m_0\) fully symmetric irrep labels are uniformly placed among its \(r_0+k\) sites with sign \(++\). This gives the binomial ratio. For a fixed \(A\) of size \(a\), there are \(\binom a{r_3}\binom{11-k-a}{r_2}\) choices of \(B\) for each row shape, giving the row sums using rational coefficients without enumerating the full matrix.
 
+## Testing the whole covariance matrix
+
+Let \(r=11-k\). Odd antisymmetric counts vanish, and the averaged covariance matrix is invariant under \(S_r\) on the complement sites. On the slice of subsets \(A\) with \(|A|=a\), define, for \(j\le\min(a,r-a)\),
+\[
+v_j^{(a)}(A)=\prod_{\ell=1}^{j}
+\bigl(\mathbf 1_{2\ell-1\in A}-\mathbf 1_{2\ell\in A}\bigr).
+\]
+The orbit spans of these vectors give the inequivalent irreducible components of that slice. To see this, use the adjacency operator that replaces one element of \(A\) by an element outside \(A\). On \(v_j^{(a)}\) its eigenvalue is \((a-j)(r-a-j)-j\). When \(A\) includes one site from each of the \(j\) pairs, an exchange inside one pair negates the value and an exchange on unpaired sites preserves it. All other exchanges give zero. When \(A\) has an empty or full pair, the values cancel in pairs by that transposition. The eigenvalues are distinct, giving at least \(\min(a,r-a)+1\) nonzero invariant subspaces. The commutant has exactly that dimension, because ordered pairs of \(a\)-subsets are classified by their intersection size. Thus the orbit spans exhaust the slice, have scalar endomorphisms, and are pairwise inequivalent.
+
+The incidence map \(f\mapsto[A\mapsto\sum_{D\subseteq A,\ |D|=j}f(D)]\) intertwines the permutation action and sends \(v_j^{(j)}\) to \(v_j^{(a)}\). Consequently the degree-\(j\) subspaces in different slices are copies of the same irreducible representation. As \(j\) varies these representations are inequivalent, since any two degrees present occur together in the slice of size \(\lfloor r/2\rfloor\). For any invariant symmetric real covariance matrix \(C\), positivity is therefore equivalent to positivity of the small matrices
+\[
+\bigl((v_j^{(a)})^{\mathsf T} C v_j^{(b)}\bigr)_{a,b},
+\]
+one per \(j\), with \(a,b\) ranging over the allowed even sizes. Dividing each basis vector by any positive rational factor leaves the test equivalent. If a matrix fails positivity, a rational direction of negative quadratic form gives a linear inequality in the original probabilities.
+
+For computing each entry, suppose the selected sides of \(c\) of the paired positions agree between \(A\) and \(B\). There are \(2^j\binom jc\) ordered choices with sign \((-1)^{j-c}\). If their unpaired parts intersect at \(d\) sites, the total intersection has size \(c+d\). The number of unpaired choices is
+\[
+\binom{r-2j}{a-j}\binom{a-j}{d}\binom{r-j-a}{b-j-d}.
+\]
+These multiplicities evaluate the compressed matrices using the count coefficients above. The rank-one covariance offset contributes only for \(j=0\), since for \(j>0\) the vector sums to zero.
+
 ## Scalar fourth-moment bounds
 
 The probability \(F_k\) of the fully symmetric irrep on \(S\) is
