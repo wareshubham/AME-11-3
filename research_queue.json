@@ -179,6 +179,14 @@
     "progress": "An exact adaptive coupling certifies feasibility with all 91 swap-shape masses, fixed trivial weights, and all 56 coarse mixed moments. The nine-label mixed-moment extension remains open."
   },
   {
+    "id": "R04v-two-site-half-trace",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_half_trace.md",
+    "hypothesis": "The archived R04u rational law violates at least one exact two-qutrit partial-trace equality.",
+    "progress": "R04u violated 22 of 40 single-copy partial-trace equations. A 1,363-column rational replacement for the same witness passes the cumulative model and both word and Johnson-basis replays."
+  },
+  {
     "id": "R05a",
     "priority": 5,
     "status": "review_pending",
