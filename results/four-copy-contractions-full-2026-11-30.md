@@ -1,0 +1,7 @@
+# Full four-copy antisymmetrizer search reached its wall limit
+
+The 30-minute search ended without a final result JSON. Its last checkpoint recorded 5,647,000 generated backgrounds, 160,009 distinct background orbits, and 46,355 pivots. The independent enumeration gives 165,690 orbits for the complete scope. The checkpoint covers about 96.6% of that count. No contradiction was emitted and the full rational consistency question remains unresolved. [Scope and orbit count](../proofs/four-copy-contraction-equations.md) · [Compressed progress log](../experiments/four-copy-contractions-full-2026-11-30/search.log.gz)
+
+The process ran for 1,800.118 seconds and peaked at 1,277,408 KiB RSS under the registered 12 GiB address-space cap. The measured wall time matches the configured 1,800-second GNU timeout. The launch wrapper wrote an empty child exit-code record, so the exact numeric exit status is unavailable. The run used input commit `51c37da170431b3d34def8d78c88305760832ad1`. [Registration](../experiments/four-copy-contractions-full-2026-11-30.manifest.json) · [Resource record](../experiments/four-copy-contractions-full-2026-11-30/resources.txt)
+
+The checkpoint contains counts. It does not serialize the pivot rows, so the old search cannot resume from those counts alone. The completed support-four run remains the independently replayed result for its stated scope. [Support-four result](four-copy-contractions-local-2026-11-30.md)
