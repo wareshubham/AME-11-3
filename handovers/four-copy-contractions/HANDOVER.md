@@ -1,6 +1,8 @@
 # Local assignment — four-copy contraction identities for AME(11,3)
 
-**READY for the local agent.** The previous amplitude search returned `unknown` from memory exhaustion. This job seeks a short rational contradiction valid for every eleven-qutrit pure state. It uses standard-library Python. Its 12 GiB cap fits below the previous WSL address-space budget. Claim the job by recording the commit, host budget and run directory before starting. Check main for a newer claim or return first.
+**Completed for backgrounds with up to four distinct permutations.** The local run returned `consistent_in_tested_system` with 2,042 distinct backgrounds and rank 201. [Local result and verification](../../results/four-copy-contractions-local-2026-11-30.md)
+
+The previous amplitude search returned `unknown` from memory exhaustion. This job seeks a short rational contradiction valid for every eleven-qutrit pure state. It uses standard-library Python. Its 12 GiB cap fits below the previous WSL address-space budget. For a new run, check main for a newer claim or return, then record the commit, host budget and run directory before starting.
 
 ## Mathematical basis
 
