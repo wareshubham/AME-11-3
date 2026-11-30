@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo=$(git rev-parse --show-toplevel)
-registration="$repo/experiments/four-copy-harmonic-lift-2026-11-30.manifest.json"
+registration="$repo/${1:-experiments/four-copy-harmonic-lift-2026-11-30.manifest.json}"
 input=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["input_commit"])' "$registration")
 out=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["artifacts"]["wsl_run_directory"])' "$registration")
 root=$(dirname "$out")
@@ -21,8 +21,13 @@ git clone --quiet --shared --no-checkout "$repo" "$root/checkout"
 cd "$root/checkout"
 git -c core.autocrlf=false switch --quiet --detach "$input"
 test "$(git rev-parse HEAD)" = "$input"
-export PYTHONPATH=/home/shubhubuntu/ame113-paired-swaps-20261130/deps
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+mapfile -t environment < <(python3 -B - "$registration" <<'PY'
+import json, sys
+config = json.load(open(sys.argv[1]))["linux_environment"]
+print(config["dependency_prefix"], config["blas_threads"], config["omp_threads"], sep="\n")
+PY
+)
+export PYTHONPATH="${environment[0]}" OPENBLAS_NUM_THREADS="${environment[1]}" OMP_NUM_THREADS="${environment[2]}"
 python3 -B - "$registration" <<'PY' > "$out/manifest.txt"
 import hashlib, json, pathlib, platform, sys
 import flint, numpy, scipy
@@ -38,22 +43,41 @@ print(json.dumps({"input_commit": registration["input_commit"], **versions}, ind
 PY
 
 exe=experiments/four_copy_harmonic_lift.py
+mapfile -t limits < <(python3 -B - "$registration" <<'PY'
+import json, sys
+budget = json.load(open(sys.argv[1]))["budget"]
+print(*(budget[key] for key in ("kill_grace_seconds", "search_wall_seconds", "control_wall_seconds",
+                                 "replay_wall_seconds", "address_space_bytes")), sep="\n")
+PY
+)
+mapfile -t options < <(python3 -B - "$registration" <<'PY'
+import json, sys
+registration = json.load(open(sys.argv[1]))
+parameters, budget = registration["parameters"], registration["budget"]
+options = ["--seconds", budget["solver_seconds_per_primal_or_dual"], "--rounds", budget["rounds"],
+           "--solver", parameters["method"], "--solver-tolerance", parameters["tolerance"]]
+seed = "resume" if "resume" in parameters else "prior"
+options += ["--" + seed, parameters[seed]]
+if parameters.get("reference_spectral"):
+    options.append("--reference-spectral")
+print(*options, sep="\n")
+PY
+)
 control=0
-timeout -k 15s 300s prlimit --as=8589934592 python3 -uB "$exe" --control \
+timeout -k "${limits[0]}s" "${limits[2]}s" prlimit --as="${limits[4]}" python3 -uB "$exe" --control \
     > "$out/control.log" 2>&1 || control=$?
 printf '%s\n' "$control" > "$out/control-exit-code.txt"
 if ((control)); then exit "$control"; fi
 
 rc=0
-python3 -B handovers/ame113-local/measure.py "$out/resources.txt" timeout -k 15s 1800s \
-    prlimit --as=8589934592 python3 -uB "$exe" --seconds 125 --rounds 3 --solver highs-ds \
-    --prior experiments/four-copy-postselection-scaled-2026-11-30/result.json \
+python3 -B handovers/ame113-local/measure.py "$out/resources.txt" timeout -k "${limits[0]}s" "${limits[1]}s" \
+    prlimit --as="${limits[4]}" python3 -uB "$exe" "${options[@]}" \
     --output "$out/result.json" > "$out/search.log" 2>&1 || rc=$?
 printf '%s\n' "$rc" > "$out/exit-code.txt"
 
 if test -s "$out/result.json"; then
     replay=0
-    timeout -k 15s 300s prlimit --as=8589934592 python3 -B "$exe" --verify "$out/result.json" \
+    timeout -k "${limits[0]}s" "${limits[3]}s" prlimit --as="${limits[4]}" python3 -B "$exe" --verify "$out/result.json" \
         > "$out/replay.log" 2>&1 || replay=$?
     printf '%s\n' "$replay" > "$out/replay-exit-code.txt"
 fi
