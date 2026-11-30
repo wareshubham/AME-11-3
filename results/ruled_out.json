@@ -169,5 +169,14 @@
     "proof": "https://github.com/wareshubham/AME-11-3/blob/5eb1a8852ff2ced73a5e832bea08b15d6ba6a323/proofs/three_logical_twelfth_root_orbits.md",
     "certificate": "https://github.com/wareshubham/AME-11-3/blob/5eb1a8852ff2ced73a5e832bea08b15d6ba6a323/experiments/r05j-logical-twelfth-root-orbits.output.jsonl.gz",
     "status": "review_pending"
+  },
+  {
+    "id": "R05k-logical-twelfth-root-final",
+    "family": "All equal-magnitude full-support three-logical-qutrit inputs with relative twelfth-root phases to eleven-qutrit Clifford encoders with eight fixed stabilizer ancillas, including physical local-unitary equivalents",
+    "assumptions": "Pure logical input and the published length-eleven distance exclusion for trace-Hermitian self-dual additive GF(9) codes.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/512c36bc1044e2440ac6db132e1faf1ec1b59003/proofs/three_logical_twelfth_root_complete.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/512c36bc1044e2440ac6db132e1faf1ec1b59003/experiments/r05k-logical-twelfth-root-final.output.json",
+    "audit": "https://github.com/wareshubham/AME-11-3/blob/512c36bc1044e2440ac6db132e1faf1ec1b59003/experiments/r05k-logical-twelfth-root-final.audit.json",
+    "status": "review_pending"
   }
 ]
