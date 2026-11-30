@@ -1,0 +1,29 @@
+{
+  "id": "r05k-logical-twelfth-root-final",
+  "branch": "research/ame-logical-twelfth-final",
+  "base_commit": "5eb1a8852ff2ced73a5e832bea08b15d6ba6a323",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "No anchored sign pattern on ternary representative 112 with low mask 64444254 blocks all symmetric Weyl graphs; conjugation resolves representative 224.",
+  "scope": "Cover all signs that zero at least one eligible ray in a mandatory graph. For each eligible ray enumerate all 4^9 relative line words and all 2^8 anchored lifts of every zero derivative. Record exact blocker witnesses if present.",
+  "parameters": {
+    "seed": null,
+    "cxx": "g++ -O3 -std=c++20 -Wall -Wextra -Werror -mpopcnt",
+    "mandatory_graph_rule": "first graph with the minimum number of eligible rays"
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 1024
+  },
+  "command": "ulimit -v 1048576 && timeout 20s g++ -O3 -std=c++20 -Wall -Wextra -Werror -mpopcnt experiments/logical_twelfth_root_final.cpp -o /tmp/ame-twelfth-line-final && timeout 280s python -B -S experiments/logical_twelfth_root_final.py experiments/r05j-logical-twelfth-root-orbits.output.jsonl.gz /tmp/ame-twelfth-line-final --output experiments/r05k-logical-twelfth-root-final.output.json",
+  "sha256": {
+    "experiments/logical_twelfth_root_final.py": "4376939b558e1c6e52ec06ddf9236f5db36cbf3066b0607216ce4db2a164868a",
+    "experiments/logical_twelfth_root_final.cpp": "892714e77e43663b6eb3ad9e5b2c8b6647105e8e09423a4faba9263c806c26b7",
+    "experiments/logical_prime_power_phases.py": "1171b692c43bebb1b2b6a8f7b28a99c1b32eaac6cc1eef3a5d6b9c6196821f24",
+    "experiments/verify_logical_ternary_phase_orbits.py": "c03a4f10ed9369ff4609bccb24979b03efca499fabdb584636b0f3a768360fe9",
+    "experiments/r05j-logical-twelfth-root-orbits.output.jsonl.gz": "2f4f4b90e2d0c79647b5ed23abce4d952f6cc2c9b47a8f4195b3865042099f73"
+  },
+  "artifacts": [
+    "experiments/r05k-logical-twelfth-root-final.output.json",
+    "results/experiments.jsonl"
+  ]
+}
