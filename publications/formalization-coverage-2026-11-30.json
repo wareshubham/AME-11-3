@@ -45,24 +45,36 @@
     },
     "NC-06": {
       "files": [
-        "lean/AME113Results/FourierRobustDensity.lean"
+        "lean/AME113Results/FourierRobustDensity.lean",
+        "lean/AME113Results/TernaryHammingBound.lean",
+        "lean/AME113Results/PauliShortening.lean",
+        "lean/AME113Results/PauliCoordinateRank.lean",
+        "lean/AME113Results/PauliSupportCount.lean",
+        "lean/AME113Results/PauliSupportBasic.lean",
+        "lean/AME113Results/PauliRankOneCap.lean",
+        "lean/AME113Results/PauliAdmissibleOnes.lean",
+        "lean/AME113Results/PauliSupportRecurrence.lean",
+        "lean/AME113Results/PauliCutCount.lean"
       ],
       "verified": [
         "monotone recurrence and inductive domination",
         "kernel-computed eleven-site rank table [0,1,4,12,30,66,87,114,159]",
         "303-edge incidence double count from two-endpoint and low-degree hypotheses",
-        "14 exact rounding comparisons and strict commutator threshold conversion"
+        "14 exact rounding comparisons and strict commutator threshold conversion",
+        "actual ternary shortened subspaces, coordinate rank-nullity and support double count",
+        "projective word bound and refined rank-one-coordinate cap from proved ternary Hamming sphere packing",
+        "actual rank-capped subspace has\u2264159 weight-six supports; direct six-cut family wrapper"
       ],
       "outside_lean": [
-        "shared-qutrit Gram and commutator operator identity",
-        "Cartan dephasing, parity labeling and local Pauli rounding",
-        "construction of shortened code and proof it satisfies recurrence",
-        "physical bound on vertices of selected degree below two"
+        "physical common local Weyl rounding and approximate stabilizer construction",
+        "physical rank\u22648 and all shortened rank caps for that constructed label space",
+        "complete final connection from physical deficits to the303-edge count"
       ],
       "external_classification": [
         "Danielsen length-eleven distance bound via rank-nine fidelity theorem"
       ],
-      "full_physical_theorem_formalized": false
+      "full_physical_theorem_formalized": false,
+      "actual_subspace_count_audit": "publications/noncommutation-count-audit-2026-11-30.json"
     },
     "PG-07": {
       "files": [
@@ -150,9 +162,9 @@
   "freshly_audited_declarations": 187,
   "previously_audited_declarations": 134,
   "full_historical_gate_status": "PASS on GitHub run 46477392581; unsuccessful local attempts preserved separately",
-  "verification_status": "AS-05 and PG-07 complete physical theorems: targeted strict builds and ten final declaration audits PASS. NC-06 and TP-08 full physical extensions remain in progress. Historical187-declaration full gate passed; extended full gate pending.",
+  "verification_status": "AS-05 and PG-07 complete physical theorems: targeted strict builds and ten final physical declaration audits PASS. NC-06 actual subspace support count additionally passes strict build and four declaration audits. NC-06 physical rounding and TP-08 full finite coverage remain in progress. AS extension full gate193declarations PASS; latest extended gate pending.",
   "locally_audited_new_declarations": 53,
   "hosted_full_package_audit": "publications/hosted-axiom-audit-2026-11-30.json",
-  "physical_extension_selected_declarations": 10,
-  "selected_declarations_for_extended_full_gate": 197
+  "physical_extension_selected_declarations": 14,
+  "selected_declarations_for_extended_full_gate": 201
 }

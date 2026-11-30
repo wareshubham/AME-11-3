@@ -91,7 +91,7 @@ The 30 November reports add four quantified results:
 | Report | Main result | Verified mathematical core |
 |:---|:---|:---|
 | [AS-05](publications/conditional-antisymmetric.md) | Average conditional five-cut purity defect in $[3/7,4/7]$, Haar mean $1/2$ | Physical interval and Haar mean proved from `IsAME`, for every site and product basis |
-| [NC-06](publications/robust-noncommutation.md) | At least 303 of 1,386 parent-projector pairs exceed commutator square $2/125423842527$ | Shortening recurrence, table and incidence count; quantum construction and Danielsen dependency explicit |
+| [NC-06](publications/robust-noncommutation.md) | At least 303 of 1,386 parent-projector pairs exceed commutator square $2/125423842527$ | Actual ternary subspace support bound159 and303-edge count; physical rounding and Danielsen dependency explicit |
 | [PG-07](publications/parent-positive-gap.md) | Positive parent-Hamiltonian gap **upper bound** $\Delta<245/526$, for any ground-space dimension | Complete physical gap theorem from `IsAME`: ground sectors, shadow ranks, Weyl trials and actual positive spectrum |
 | [TP-08](publications/twelfth-root-exclusion.md) | Specified full-support equal-magnitude twelfth-root Clifford family has a cut defect at least $2/531441$ | Exact cyclotomic norm separation; final 67,108,864-assignment sweep independently replayed outside Lean |
 

@@ -1,0 +1,87 @@
+{
+  "scope": "NC-06 actual ternary subspace support count; physical common-Weyl/rank-cap construction remains in progress",
+  "date": "2026-11-30",
+  "targeted_strict_build": "PASS",
+  "command": "lake --wfail build AME113Results.PauliCutCount",
+  "axiom_audit": "PASS",
+  "assumptions": [
+    "RankCapped L: actual shortened subspaces have finrank\u2264min8(2|S|\u221211)",
+    "For the cut-family wrapper: every cut in F is the exact support of a word in L"
+  ],
+  "conclusion": "The actual label space has at most159 distinct weight-six supports; consequently F.card\u2264159.",
+  "declarations": [
+    {
+      "name": "AME113Results.TernaryHammingBound.no_two_redundancy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.PauliShortening.actual_shortening_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.PauliShortening.actual_eleven_support_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.PauliShortening.cut_family_card_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "source_files": [
+    {
+      "path": "lean/AME113Results/TernaryHammingBound.lean",
+      "sha256": "75de7895abe24cea095486071b784d74b3a5e5141a0f94a5ff30614a9df3a670"
+    },
+    {
+      "path": "lean/AME113Results/PauliShortening.lean",
+      "sha256": "3e54e00f9b8c3805f38d08366e42f1ef0ed0811ad2b476582d61217fe04f3dec"
+    },
+    {
+      "path": "lean/AME113Results/PauliCoordinateRank.lean",
+      "sha256": "2d23ffc3568f806908faf5818b94d83df87672ea673ca8317ed4ea75a83c5662"
+    },
+    {
+      "path": "lean/AME113Results/PauliSupportCount.lean",
+      "sha256": "7be21f84f5df285090f626567d63fa363b9e9a49bcf4a61ade4c23af056bdca9"
+    },
+    {
+      "path": "lean/AME113Results/PauliSupportBasic.lean",
+      "sha256": "1cd74364c4c3f1d02b7712378c0a3b6f01404e1f202aeda0651929af2f91e6fd"
+    },
+    {
+      "path": "lean/AME113Results/PauliRankOneCap.lean",
+      "sha256": "fba839efaaabd5b6f7ccfd7253110eefbbe9ac408f06bd1f1e3e08922a0f1e46"
+    },
+    {
+      "path": "lean/AME113Results/PauliAdmissibleOnes.lean",
+      "sha256": "8629f18bbdc68baaf2bda44650dc1f9843410c94949181c018fbc04da405f1e3"
+    },
+    {
+      "path": "lean/AME113Results/PauliSupportRecurrence.lean",
+      "sha256": "47fac69659aa3024d1e7b46e3e52c7072d1bba4a95d035a328da1de3c9ccffc4"
+    },
+    {
+      "path": "lean/AME113Results/PauliCutCount.lean",
+      "sha256": "1a19334aa687809fbbeee484687fa1d857a75d450f3d0852c9b1f7cc47f2a292"
+    }
+  ],
+  "new_axioms": [],
+  "proof_shortcuts": false,
+  "refined_rank_one_argument": "Proved ternary radius-one sphere packing, then applied it to actual rank-one coordinate projections."
+}

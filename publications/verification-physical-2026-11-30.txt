@@ -43,3 +43,13 @@ No external classification premise enters PG-07.
 PG-07 PDF: four pages, version1.1; two offline pdfLaTeX passes.
 All four rendered pages inspected; no overfull/underfull box warnings.
 AS-05 hosted PDF workflow46513822297 passed; typeset PDF commit a6ae016.
+
+AS-05 extended full-package workflow46513822207 PASSED:193 selected declarations.
+PG-07 hosted PDF workflow46516494081 PASSED; PDF commit0cefd3b.
+
+NC-06 actual subspace counting extension: PASS.
+  lake --wfail build AME113Results.PauliCutCount
+Four final counting declarations audited with only the three standard axioms.
+The count derives the159 support bound from actual shortened-rank caps.
+The physical proof that the rounded label space has these caps remains in progress.
+Source hashes and assumptions: noncommutation-count-audit-2026-11-30.json.

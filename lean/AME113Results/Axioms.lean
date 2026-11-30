@@ -193,3 +193,8 @@ import AME113Results
 #print axioms AME113Results.ParentPositiveGapPhysical.physicalParentGap_spec
 #print axioms AME113Results.ParentPositiveGapPhysical.physicalParentGap_pos
 #print axioms AME113Results.ParentPositiveGapPhysical.physical_parent_gap_strict
+
+#print axioms AME113Results.TernaryHammingBound.no_two_redundancy
+#print axioms AME113Results.PauliShortening.actual_shortening_bound
+#print axioms AME113Results.PauliShortening.actual_eleven_support_bound
+#print axioms AME113Results.PauliShortening.cut_family_card_le
