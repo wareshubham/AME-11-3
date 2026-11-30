@@ -122,6 +122,14 @@
     "progress": "Every orbit passes modulo 5 and every prime at least 11. The modulo-two test certifies 714 orbits and the modulo-seven test certifies 828. The remaining orbits require other arguments."
   },
   {
+    "id": "R05f-logical-sixth-root",
+    "priority": 5,
+    "status": "review_pending",
+    "path": "proofs/three_logical_sixth_root.md",
+    "hypothesis": "Resolve all arbitrary signs in the 119 residual ternary phase orbits using mod-four constraints and exact signed Weyl checks.",
+    "progress": "All 119 residual orbits are excluded. This covers the entire full-support equal-magnitude sixth-root family, with normalized five-site defect at least 2/729."
+  },
+  {
     "id": "R05",
     "priority": 5,
     "status": "open",
