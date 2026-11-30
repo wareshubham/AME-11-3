@@ -1,0 +1,26 @@
+{
+  "id": "r04l-fourier-cartan-gap",
+  "branch": "research/ame-fourier-cartan-gap",
+  "base_commit": "b867652a3dcd135b8668edf8c4764d9731116d2d",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "Direct Choi-Cartan dephasing and normalized projective commutator rounding exclude an average Fourier deficit at most 2 times 10^-16.",
+  "scope": "Independently check the rational constants used in the analytic proof and enumerate all ternary two-coordinate permutation slices.",
+  "parameters": {
+    "seed": null,
+    "arithmetic": "exact Fraction",
+    "target_average_energy_gap": "2/10^16"
+  },
+  "budget": {
+    "seconds": 30,
+    "memory_mib": 256
+  },
+  "command": "ulimit -v 262144 && timeout 30s python -B -S experiments/fourier_cartan_gap.py experiments/r04l-fourier-cartan-gap.output.json",
+  "sha256": {
+    "experiments/fourier_cartan_gap.py": "24b6c0eb49658693e3f21cca11145eb933a8d9bc959073861313cc70f1781e2b"
+  },
+  "artifacts": [
+    "experiments/r04l-fourier-cartan-gap.output.json",
+    "results/experiments.jsonl"
+  ],
+  "supersedes_registration": "7d9d6b3 (previous target superseded before execution after independent refinement of local rounding)"
+}

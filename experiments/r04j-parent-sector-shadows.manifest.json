@@ -1,0 +1,25 @@
+{
+  "id": "r04j-parent-sector-shadows",
+  "branch": "research/ame-parent-sector-shadows",
+  "base_commit": "557be0465cdfba258eced4d3824519c145d9a6f7",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "Averaged self/cross shadow and Weyl inequalities bound the inverse rank of every two-way split of parent ground-space labels.",
+  "scope": "Five real variables for sector purities and inverse rank, e in [1/121,1/2]. Find exact matching primal and dual witnesses for the averaged linear relaxation. Separately check two rational rank-five benchmark profiles against both self shadows and Weyl Gram constraints.",
+  "parameters": {
+    "seed": null,
+    "solver": "SciPy 1.15.3 HiGHS for discovery, exact Fraction for acceptance"
+  },
+  "budget": {
+    "seconds": 60,
+    "memory_mib": 1024
+  },
+  "command": "ulimit -v 1048576 && OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 60s /usr/bin/python3 -B experiments/parent_sector_shadows.py experiments/r04j-parent-sector-shadows.output.json",
+  "sha256": {
+    "experiments/parent_sector_shadows.py": "c9c212645152218ffebd0450f4b8a4f74c094729e8c6f6840a2e0b3290409e37",
+    "experiments/parent_ground_gap.py": "f1d5347692646111325d48aba48e0c65571dde4235ca2c75db6956ce723bb8f4"
+  },
+  "artifacts": [
+    "experiments/r04j-parent-sector-shadows.output.json",
+    "results/experiments.jsonl"
+  ]
+}
