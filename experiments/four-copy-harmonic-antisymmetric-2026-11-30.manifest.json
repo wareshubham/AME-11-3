@@ -1,0 +1,48 @@
+{
+  "id": "four-copy-harmonic-antisymmetric-2026-11-30",
+  "status": "registered",
+  "input_commit": "4089a73e7a1d272d1dd64a355730367e305d1ff9",
+  "hypothesis": "No probability law on the nine paired-swap outcomes meets the cumulative four-copy conditions after imposing exact antisymmetric-reference dimensions.",
+  "scope": "Original swap, postselection, and harmonic constraints, invariant under exchange of the copy pairs, with the flat-marginal bounds and all 114 orbit equations for the antisymmetric reference. Full harmonic block audit with rational separating inequalities on valid directions.",
+  "parameters": {
+    "n": 11,
+    "d": 3,
+    "seed": null,
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "scipy": "1.17.1",
+    "python_flint": "0.8.0",
+    "method": "HiGHS dual simplex on the exact linked aggregate formulation with numerical feasibility tolerance 1e-8; reconstruct and replay primal or dual certificates using the unchanged rational coefficients."
+  },
+  "budget": {
+    "outer_seconds": 690,
+    "solver_seconds_per_primal_or_dual": 260,
+    "rounds": 2,
+    "address_space_bytes": 8589934592,
+    "kill_grace_seconds": 15
+  },
+  "command": "env PYTHONPATH=/home/shubhubuntu/ame113-paired-swaps-20261130/deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B handovers/ame113-local/measure.py /home/shubhubuntu/ame113-harmonic-antisymmetric-20261130/run/resources.txt timeout -k 15s 690s prlimit --as=8589934592 python3 -uB experiments/four_copy_harmonic.py --pair-exchange --flat-marginals --aggregate-features --antisymmetric-reference --solver highs-ds --solver-tolerance 1e-8 --seconds 260 --rounds 2 --prior experiments/four-copy-postselection-scaled-2026-11-30/result.json --output /home/shubhubuntu/ame113-harmonic-antisymmetric-20261130/run/result.json",
+  "input_sha256": {
+    "experiments/four_copy_harmonic.py": "b7f00e5030a2a34b4587cfb2eb1185ec1cf15c65fb687c58b1144ee51a2d63c0",
+    "experiments/four_copy_postselection.py": "d68602508b9d2fa49e5b0a1bf0de8698f271f362022934792266b7510c7943bf",
+    "experiments/four_copy_pair_exchange.py": "4f2df0ba53df0e4f4aad0403df97d28c39c4ba5015aacad7b235779b25a380f7",
+    "experiments/four_copy_paired_swaps.py": "5f2cd3cb48c017d2f61dc5b8a882b790ef05441e9ae0a137b088b898143243f6",
+    "experiments/four-copy-postselection-scaled-2026-11-30/result.json": "0e4592012615698053545c5edf6da111e6c49f223cf10ed389ce2520998c2e48",
+    "handovers/ame113-local/measure.py": "ccd2ca2302f378b72e6772c9c8065731ac7d3dba687117fb087d2b0560fb6c46"
+  },
+  "controls": "Exact Bell law including both compressed and expanded antisymmetric-reference rows, exchange basis, and aggregate matrix check. Prior verification exercised the dual-simplex Bell solve and the lift from all 114 compressed rows to the 210 expanded rows.",
+  "acceptance": "Only an exactly replayed rational dual coupled with an audited derivation excludes AME. A replacement law certifies feasibility of the corresponding relaxation only after exact replay. Preserve failed bases and solver termination evidence.",
+  "artifacts": {
+    "wsl_run_directory": "/home/shubhubuntu/ame113-harmonic-antisymmetric-20261130/run",
+    "repository_archive_directory": "experiments/four-copy-harmonic-antisymmetric-2026-11-30/",
+    "repository_summary": "results/four-copy-harmonic-antisymmetric-2026-11-30.md",
+    "files": [
+      "started-utc.txt",
+      "finished-utc.txt",
+      "search.log",
+      "resources.txt",
+      "exit-code.txt",
+      "result.json"
+    ]
+  }
+}
