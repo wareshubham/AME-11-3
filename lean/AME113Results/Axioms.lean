@@ -188,3 +188,8 @@ import AME113Results
 #print axioms AME113Results.AS.conditional_five_purity_haar_mean
 #print axioms AME113Results.AS.conditional_purity_haar_mean_of_ame
 #print axioms AME113Results.AS.conditional_purity_haar_mean_at_every_site_and_basis
+
+#print axioms AME113Results.ParentPositiveGapPhysical.physical_parent_positive_gap_bound
+#print axioms AME113Results.ParentPositiveGapPhysical.physicalParentGap_spec
+#print axioms AME113Results.ParentPositiveGapPhysical.physicalParentGap_pos
+#print axioms AME113Results.ParentPositiveGapPhysical.physical_parent_gap_strict

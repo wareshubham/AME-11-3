@@ -92,7 +92,7 @@ The 30 November reports add four quantified results:
 |:---|:---|:---|
 | [AS-05](publications/conditional-antisymmetric.md) | Average conditional five-cut purity defect in $[3/7,4/7]$, Haar mean $1/2$ | Physical interval and Haar mean proved from `IsAME`, for every site and product basis |
 | [NC-06](publications/robust-noncommutation.md) | At least 303 of 1,386 parent-projector pairs exceed commutator square $2/125423842527$ | Shortening recurrence, table and incidence count; quantum construction and Danielsen dependency explicit |
-| [PG-07](publications/parent-positive-gap.md) | Positive parent-Hamiltonian gap **upper bound** $\Delta<245/526$, for any ground-space dimension | Strict eleven-rate optimization, equality obstruction and weighted variational implication |
+| [PG-07](publications/parent-positive-gap.md) | Positive parent-Hamiltonian gap **upper bound** $\Delta<245/526$, for any ground-space dimension | Complete physical gap theorem from `IsAME`: ground sectors, shadow ranks, Weyl trials and actual positive spectrum |
 | [TP-08](publications/twelfth-root-exclusion.md) | Specified full-support equal-magnitude twelfth-root Clifford family has a cut defect at least $2/531441$ | Exact cyclotomic norm separation; final 67,108,864-assignment sweep independently replayed outside Lean |
 
 The report also indexes narrower phase-family and logical-input results. Feasible moment, PPT, or Weyl relaxations are recorded as limitations of those tests, not as constructions or universal impossibility proofs.
@@ -116,6 +116,8 @@ Its 29 November audit selected **134 declarations: 126 in `AME113Results` and ei
 The 30 November additions introduce five Lean modules and audit all **53 new public declarations**, bringing the selected audit to **187 declarations**. These are supporting results and interface theorems, not 53 new physical AME theorems. The unchanged `check.sh` gate builds the package, scans all 79 project Lean source files, and checks the declared axiom dependencies. [30 November verification](publications/verification-2026-11-30.txt) · [Automatic main-branch Lean check](https://github.com/wareshubham/AME-11-3/actions/workflows/lean-research.yml).
 
 The [hosted full-package run](https://github.com/wareshubham/AME-11-3/actions/runs/46477392581) **passed**, including all **187 selected declaration audits** and the **79-file source scan**. All 53 new declarations also passed separate local strict builds and axiom checks. The [hosted declaration audit](publications/hosted-axiom-audit-2026-11-30.json) records the complete list and source hashes. Earlier local attempts terminated with exit 137 in an unchanged older certificate; those attempts remain in the verification record. The [publication receipt](publications/publication-record-2026-11-30.json) records the successful Lean and PDF workflows and exact source commits.
+
+The physical extensions now prove **AS-05 and PG-07 completely from `IsAME`**. Their targeted strict builds and ten final declaration audits passed with only standard Lean axioms. AS-05 includes every conditioned site, product basis and the Haar mean; PG-07 includes the actual ground space, sector bounds, Weyl trials and least positive eigenvalue. NC-06 and TP-08 still have physical or finite-coverage work in progress. [Physical verification](publications/verification-physical-2026-11-30.txt) · [Exact theorem and source audit](publications/physical-axiom-audit-2026-11-30.json).
 
 ~~~sh
 cd formal

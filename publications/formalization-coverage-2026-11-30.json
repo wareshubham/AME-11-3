@@ -66,23 +66,59 @@
     },
     "PG-07": {
       "files": [
-        "lean/AME113Results/ParentPositiveGap.lean"
+        "lean/AME113Results/ParentPositiveGap.lean",
+        "lean/AME113Results/FiveSitePurity.lean",
+        "lean/AME113Results/ParentBornMeasurement.lean",
+        "lean/AME113Results/ParentCardinalAverages.lean",
+        "lean/AME113Results/ParentClassicalMisses.lean",
+        "lean/AME113Results/ParentDensitySpectrum.lean",
+        "lean/AME113Results/ParentFiniteSectors.lean",
+        "lean/AME113Results/ParentGroundAlgebra.lean",
+        "lean/AME113Results/ParentGroundProjection.lean",
+        "lean/AME113Results/ParentHamiltonianPhysical.lean",
+        "lean/AME113Results/ParentLocalTwirl.lean",
+        "lean/AME113Results/ParentMarginalCoordinates.lean",
+        "lean/AME113Results/ParentOneSiteSpectrum.lean",
+        "lean/AME113Results/ParentPartialTrace.lean",
+        "lean/AME113Results/ParentPhysicalImpurity.lean",
+        "lean/AME113Results/ParentPositiveGapPhysical.lean",
+        "lean/AME113Results/ParentProductMarginals.lean",
+        "lean/AME113Results/ParentProjectedNorm.lean",
+        "lean/AME113Results/ParentProjectorTwirl.lean",
+        "lean/AME113Results/ParentRayleighGap.lean",
+        "lean/AME113Results/ParentSectorAlgebra.lean",
+        "lean/AME113Results/ParentSectorCoherences.lean",
+        "lean/AME113Results/ParentSectorImpurity.lean",
+        "lean/AME113Results/ParentSectorLocalExpectations.lean",
+        "lean/AME113Results/ParentSectorMarginals.lean",
+        "lean/AME113Results/ParentSectorPurities.lean",
+        "lean/AME113Results/ParentSectorRank.lean",
+        "lean/AME113Results/ParentSectorShadowWords.lean",
+        "lean/AME113Results/ParentShadowGrouping.lean",
+        "lean/AME113Results/ParentSortedImpurity.lean",
+        "lean/AME113Results/ParentWeylEnergy.lean",
+        "lean/AME113Results/ParentWeylPurity.lean",
+        "lean/AME113Results/ParentWeylSupport.lean",
+        "lean/AME113Results/ParentWeylTrials.lean",
+        "lean/AME113Results/SixSiteConnectivity.lean",
+        "lean/AME113Results/SixSiteCuts.lean"
       ],
       "verified": [
         "integer miss-count inequality and expectation lower bound 20/7",
         "strict eleven-rate impurity optimization U>922/245 including integer equality obstruction",
         "rank-six numerical implication and weighted sector averaging",
-        "variational implication Delta<245/526 from explicit trial inequality"
+        "variational implication Delta<245/526 from explicit trial inequality",
+        "actual parent support projections, finite commutative ground algebra, orthonormal sectors and physical kernel projection",
+        "actual five-site sector marginal ranks, rank>=6 and rank-six shadow impurity",
+        "density-matrix spectrum, product-basis Born law, five-hit bounds and physical strict sector impurity",
+        "actual99 local Weyl trial energies sum36 and perpendicular norms sum66+3U",
+        "actual least positive eigenvalue exists, is positive, and is strictly less than245/526"
       ],
-      "outside_lean": [
-        "quantum ground algebra and sector decomposition",
-        "sector ranks at least six and rank-six shadow bound",
-        "density-matrix miss probabilities and impurity identification",
-        "one-site Weyl trial energies and perpendicular norm identities",
-        "operator variational input"
-      ],
+      "outside_lean": [],
       "external_classification": [],
-      "full_physical_theorem_formalized": false
+      "full_physical_theorem_formalized": true,
+      "physical_axiom_audit": "publications/physical-axiom-audit-2026-11-30.json",
+      "version": "1.1"
     },
     "TP-08": {
       "files": [
@@ -114,9 +150,9 @@
   "freshly_audited_declarations": 187,
   "previously_audited_declarations": 134,
   "full_historical_gate_status": "PASS on GitHub run 46477392581; unsuccessful local attempts preserved separately",
-  "verification_status": "AS-05 physical theorem: targeted strict build and six final declaration audits PASS. NC-06, PG-07 and TP-08 full physical extensions are in progress. The historical core release full gate passed for187 declarations; extended full gate pending.",
+  "verification_status": "AS-05 and PG-07 complete physical theorems: targeted strict builds and ten final declaration audits PASS. NC-06 and TP-08 full physical extensions remain in progress. Historical187-declaration full gate passed; extended full gate pending.",
   "locally_audited_new_declarations": 53,
   "hosted_full_package_audit": "publications/hosted-axiom-audit-2026-11-30.json",
-  "physical_extension_selected_declarations": 6,
-  "selected_declarations_for_extended_full_gate": 193
+  "physical_extension_selected_declarations": 10,
+  "selected_declarations_for_extended_full_gate": 197
 }

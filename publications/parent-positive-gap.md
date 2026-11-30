@@ -1,13 +1,13 @@
 # A Strict Upper Bound on the Positive Gap of the AME(11,3) Parent Hamiltonian
 
 **Shubham Ware · ChatGPT 6.2 (AI contributor)**  
-Technical report **PG-07**, version **1.0** · **30 November 2026**
+Technical report **PG-07**, version **1.1** · **30 November 2026**
 
 [PDF document](parent-positive-gap.pdf) · [LaTeX source](parent-positive-gap.tex)
 
 ## Abstract
 
-We derive the strict upper bound $\Delta<245/526$ for the smallest positive eigenvalue of the normalized six-site parent Hamiltonian of any hypothetical pure AME(11,3). The conclusion allows arbitrary ground-space dimension. Its quantitative core is an eleven-variable impurity optimization under first-five and total-miss constraints. A sharp affine lower bound yields $922/245$; equality would require an integer count to equal $68/23$, proving strictness. Companion Lean code verifies the miss-count inequality, the real-variable optimization including its equality obstruction, the passage to weighted sectors, and the final variational implication. The quantum sector decomposition, rank-six shadow bounds, and one-site Weyl trial identities are analytical dependencies. The inequality is an upper bound on the first positive eigenvalue and does not establish a nonexistence theorem.
+We derive the strict upper bound $\Delta<245/526$ for the smallest positive eigenvalue of the normalized six-site parent Hamiltonian of any hypothetical pure AME(11,3). The conclusion allows arbitrary ground-space dimension. Its quantitative core is an eleven-variable impurity optimization under first-five and total-miss constraints. A sharp affine lower bound yields $922/245$; equality would require an integer count to equal $68/23$, proving strictness. The companion Lean development proves the complete physical theorem from the AME marginal equations: it constructs the parent projections and their common ground algebra, proves the sector rank and impurity bounds, derives the actual one-site Weyl trial identities, and applies the finite-spectrum Rayleigh inequality. No additional quantum bridge or external classification hypothesis is assumed. The inequality is an upper bound on the first positive eigenvalue and does not establish a nonexistence theorem.
 
 **Keywords:** parent Hamiltonian; spectral gap; sector impurity; variational bound; exact optimization; Lean.
 
@@ -41,7 +41,7 @@ If $s>1/2$, use the impurity bound $q_i$ on all sites. The first four rates sum 
 
 This proves $U>922/245$ at every sector rank, including rank six. For the normalized parent Hamiltonian, the [one-site Weyl trials](https://github.com/wareshubham/AME-11-3/blob/9c1af6dcecfdb765c78c0ba5b6423c1c0fb20c65/proofs/parent-ground-algebra.md#upper-bound-on-the-positive-gap) have summed energies 36 and summed squared norm perpendicular to the ground space $66+3\sum_j p_j U_j$, where the sector probabilities $p_j$ sum to one. The variational inequality gives $\Delta<36/(66+3(922/245))=245/526$. The bound allows any ground-space dimension.
 
-## Analytical sector and variational inputs
+## Physical sector and variational construction
 
 The ground-space algebra in [2] identifies an orthonormal basis of sectors $\psi_j$, with positive integer five-site ranks $r_j$ and weights $p_j=r_j/243$. Each five-site marginal of sector $j$ is a rank-$r_j$ projection divided by $r_j$. Its proof uses unique local matrix representatives on every five-set, connectivity and an odd cycle in the graph of disjoint five-sets, and simultaneous diagonalization of the resulting commutative star algebra.
 
@@ -55,17 +55,24 @@ The operator inequality $H\ge\Delta(I-\Pi_{\mathcal G})$ yields
 
 $$\Delta\left(66+3\sum_jp_jU_j\right)\le36.$$
 
-Because the sector weights are nonnegative and sum to one, strictness of every sector impurity survives averaging. This gives the strict upper bound without assuming a unique ground state. The paper's numerical threshold is formalized from this variational inequality; the construction proving that it holds for the physical Hamiltonian remains analytical.
+Because the sector weights are nonnegative and sum to one, strictness of every sector impurity survives averaging. This gives the strict upper bound without assuming a unique ground state. The Lean proof constructs the physical kernel projection, establishes both summed trial identities, and proves this variational inequality from the actual Hermitian spectrum. Including the identity Weyl operator at each site gives 99 trials; the extra eleven vectors have zero energy and zero perpendicular norm, so the same totals apply.
 
-## Formal verification and its boundary
+## Complete physical formalization
 
-The Lean companion includes `five_hit_affine_lower`, `expected_misses_lower`, `impurity_chord`, and `strict_impurity_bound`, together with weighted-sector and spectral consequences. The strict optimization is proved for four rates at most the separating fifth rate and seven rates at least that rate. It assumes the first-five sum bound, total-miss bound, and the two elementary lower bounds on each impurity. It then derives strictness, rather than assuming $U>922/245$.
+The entry point is `AME113Results.ParentPositiveGapPhysical.physical_parent_gap_strict`. Its only mathematical input is an eleven-qutrit vector satisfying `IsAME`. The quantity `physicalParentGap` is defined by selecting the smallest positive eigenvalue of the actual normalized parent Hamiltonian. The accompanying specification proves that this value is positive, belongs to the spectrum, and is no larger than every other positive eigenvalue. Existence follows from positivity and the exact trace $118098$, which proves that the Hamiltonian is nonzero.
 
-The finite miss-count inequality is checked for every integer from zero to eleven. The equality analysis uses the integrality obstruction that $23k=68$ has no integer solution. The quantum correspondence between miss probabilities, density-matrix eigenvalues and impurities, the ground-sector decomposition, the rank-six case, and the trial-vector energy identities remain analytical. Thus the release provides a **Lean-verified strict optimization and variational core**, with its physical input hypotheses visible.
+The proof includes the following physical constructions.
 
-**Lean source:** [ParentPositiveGap.lean](https://github.com/wareshubham/AME-11-3/blob/main/lean/AME113Results/ParentPositiveGap.lean).
+1. **Parent operators and ground space.** The six-site marginal equations give actual orthogonal support projections. Their common kernel is identified with the finite commutative ground algebra, and the sector vectors span that kernel. The ground-space projection used by the variational argument is constructed from these orthonormal sector vectors.
+2. **Sector ranks and impurities.** Actual reduced density matrices, Weyl Parseval identities and shadow positivity give $r_j\ge6$ and the rank-six inequality. For higher ranks, a product eigenbasis defines an actual Born probability law; its five-hit bounds imply the miss constraints used by the strict real-variable optimization. Hence every physical sector satisfies $U_j>922/245$.
+3. **Weyl trial identities.** The local Weyl twirl is proved entry by entry for the actual six-site projections. It gives total parent energy 36. Cross-sector partial-trace identities and Parseval give perpendicular squared norm $66+3\sum_jp_jU_j$.
+4. **Spectral conclusion.** The finite-dimensional spectral theorem gives the Rayleigh inequality on the orthogonal complement of the actual kernel. Combining it with the strict averaged impurity proves $\Delta<245/526$ without a ground-space dimension restriction.
 
-The release uses Lean 4.33.1 and Mathlib commit [`0df444a3`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). The verification record reports the actual build, source-scan and declaration-audit outcomes. Standard Lean axioms are distinguished from the explicit mathematical hypotheses of each theorem. A clean axiom audit does not discharge those hypotheses. [Verification record](https://github.com/wareshubham/AME-11-3/blob/main/publications/verification-2026-11-30.txt) · [Coverage manifest](https://github.com/wareshubham/AME-11-3/blob/main/publications/formalization-coverage-2026-11-30.json).
+The previously published `ParentPositiveGap.lean` remains the strict optimization component. The new physical entry module and its dependencies discharge its application hypotheses. The final theorem assumes neither a sector decomposition, a shadow bound, a trial-energy formula, nor the desired spectral inequality.
+
+**Lean source:** [ParentPositiveGapPhysical.lean](https://github.com/wareshubham/AME-11-3/blob/main/lean/AME113Results/ParentPositiveGapPhysical.lean). The final theorem, its general positive-gap formulation, and the positive-gap specification were audited; their only Lean axioms are `propext`, `Classical.choice`, and `Quot.sound`. There is no `sorry`, `admit`, `native_decide`, or new axiom, and no stabilizer-classification premise enters this result.
+
+The release pins Lean 4.33.1 and Mathlib commit [`0df444a3`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). [Physical verification record](https://github.com/wareshubham/AME-11-3/blob/main/publications/verification-physical-2026-11-30.txt) · [Physical axiom audit](https://github.com/wareshubham/AME-11-3/blob/main/publications/physical-axiom-audit-2026-11-30.json) · [Coverage manifest](https://github.com/wareshubham/AME-11-3/blob/main/publications/formalization-coverage-2026-11-30.json).
 
 ## Reproducibility
 
@@ -74,10 +81,11 @@ From the repository root, run the pinned Lean package:
 ```sh
 cd lean
 lake exe cache get
+lake --wfail build AME113Results.ParentPositiveGapPhysical
 bash check.sh
 ```
 
-The analytical source is pinned at commit [9c1af6dc](https://github.com/wareshubham/AME-11-3/blob/9c1af6dcecfdb765c78c0ba5b6423c1c0fb20c65/proofs/parent-positive-gap.md). The new formal files and publication artifacts are identified by their release commit and SHA-256 checksums in the publication record.
+The analytical source is pinned at commit [9c1af6dc](https://github.com/wareshubham/AME-11-3/blob/9c1af6dcecfdb765c78c0ba5b6423c1c0fb20c65/proofs/parent-positive-gap.md). The physical extension records its exact source and document SHA-256 checksums in the physical axiom audit. The targeted strict build and final declaration audits passed; the extended full-package workflow is recorded separately as it completes.
 
 ## Limitations and attribution
 

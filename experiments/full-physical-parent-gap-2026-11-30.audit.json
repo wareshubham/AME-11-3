@@ -1,0 +1,34 @@
+{
+  "id": "full-physical-parent-gap-2026-11-30",
+  "status": "kernel_checked_physical_theorem",
+  "checked_utc": "2026-11-30T21:19:00.438886+00:00",
+  "target": "PG-07",
+  "module": "AME113Results.ParentPositiveGapPhysical",
+  "theorem": "AME113Results.ParentPositiveGapPhysical.physical_parent_gap_strict",
+  "statement": "For every \u03c8 : StateVector 11 3 and h\u03c8 : IsAME \u03c8, physicalParentGap h\u03c8 < 245/526.",
+  "gap_definition": "Classically chosen smallest positive eigenvalue of the actual parentHamiltonian \u03c8, whose nonzero trace is118098; the positive-gap specification is proved.",
+  "additional_quantum_or_target_hypotheses": [],
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "new_axioms": [],
+  "uses_sorry_admit_native_decide": false,
+  "strict_build_command": "lake --wfail build AME113Results.ParentPositiveGapPhysical",
+  "strict_build_exit_code": 0,
+  "axioms_audit_exit_code": 0,
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "entry_file_sha256": "9c5d25ef217eaa0ecaa93aa6cb5d27e7c104831a371aa405124b97db994e8daa",
+  "physical_ingredients": [
+    "Actual six-site marginal support projectors and their normalized parent Hamiltonian.",
+    "Commutative physical ground algebra, finite minimal sectors, actual kernel projection and spanning.",
+    "Cross-reduction vanishing up to six sites and arbitrary-subsystem Weyl Parseval.",
+    "Actual shadow and Weyl positivity yielding sector ranks at least6.",
+    "Rank6 impurity at least110/23.",
+    "Actual product-eigenbasis Born law and five-hit bounds for rank at least7.",
+    "Strict actual sector and weighted impurity greater than922/245.",
+    "Total99-trial energy36 and perpendicular norm66+3U.",
+    "Actual finite-spectrum Rayleigh inequality and positive-gap existence."
+  ]
+}

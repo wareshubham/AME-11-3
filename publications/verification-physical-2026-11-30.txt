@@ -17,7 +17,7 @@ actual local unitaries for the every-site/product-basis corollaries.
 No assumed scalar Gram equation, swap identity, or Haar moment formula remains.
 No external classification hypothesis enters AS-05.
 
-NC-06, PG-07 and TP-08 physical extensions remain in progress. Their original
+NC-06 and TP-08 physical extensions remain in progress. Their original
 core verification is recorded separately in verification-2026-11-30.txt.
 The extended full historical package gate is pending. A targeted module build
 and final dependency audit above are distinct from that full historical gate.
@@ -26,3 +26,20 @@ AS-05 PDF: four pages, version1.1; built twice with local offline pdfLaTeX.
 All four rendered pages inspected; no overfull/underfull box warnings.
 The runtime Tectonic attempt was blocked by automatic approval review because
 it requested an external resource. No result from that attempt was used.
+
+PG-07: PASS, complete physical positive parent-Hamiltonian gap theorem.
+Targeted strict build:
+  lake --wfail build AME113Results.ParentPositiveGapPhysical
+The3581-job dependency build completed successfully; final entry module5.9s.
+The four final gap declarations were independently audited with warnings as errors.
+Only propext, Classical.choice and Quot.sound occur.
+The actual gap is constructed from the spectrum of the normalized physical H.
+Only the actual IsAME hypothesis remains; no quantum bridge is assumed.
+Complete physical ingredients include ground-space sectors and projection,
+rank/shadow bounds, actual density spectra and Born probabilities, strict
+sector impurity,99 Weyl trial energies/norms and the finite-spectrum Rayleigh bound.
+No external classification premise enters PG-07.
+
+PG-07 PDF: four pages, version1.1; two offline pdfLaTeX passes.
+All four rendered pages inspected; no overfull/underfull box warnings.
+AS-05 hosted PDF workflow46513822297 passed; typeset PDF commit a6ae016.

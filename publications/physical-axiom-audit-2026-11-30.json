@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "scope": "AS-05 physical conditional interval and Haar mean, including every site and product basis",
+  "scope": "AS-05 complete physical conditional interval and Haar mean; PG-07 complete physical positive parent-Hamiltonian gap bound",
   "toolchain": "leanprover/lean4:v4.33.1",
   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
   "targeted_strict_build": "PASS",
@@ -48,6 +48,38 @@
     },
     {
       "name": "AME113Results.AS.conditional_purity_haar_mean_at_every_site_and_basis",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.ParentPositiveGapPhysical.physical_parent_positive_gap_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.ParentPositiveGapPhysical.physicalParentGap_spec",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.ParentPositiveGapPhysical.physicalParentGap_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.ParentPositiveGapPhysical.physical_parent_gap_strict",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -107,6 +139,146 @@
     {
       "path": "lean/AME113Results/ConditionalAntisymmetricHaar.lean",
       "sha256": "9819fd699b38279ffb9fb4453fafa7324a2deddf38d6affb1e08ced47799fd92"
+    },
+    {
+      "path": "lean/AME113Results/FiveSitePurity.lean",
+      "sha256": "78b5ea09ed1928d0984d3e1d3ae8873bfce1830d9baa2e479ffed2d8721e2944"
+    },
+    {
+      "path": "lean/AME113Results/ParentBornMeasurement.lean",
+      "sha256": "8ca476a6a73dc5fa82cb5e5c0106e7ec27f26e2b8b1e50f0dc70584b40e5acf3"
+    },
+    {
+      "path": "lean/AME113Results/ParentCardinalAverages.lean",
+      "sha256": "fa56ce1cc2e4bad26fc5d66af7c996015278c5e99424df852ea9f2110af5b49a"
+    },
+    {
+      "path": "lean/AME113Results/ParentClassicalMisses.lean",
+      "sha256": "42e2f1875f5e31c8ce53a9973ce965bd2d5d9665079eda08671be4ac5254749f"
+    },
+    {
+      "path": "lean/AME113Results/ParentDensitySpectrum.lean",
+      "sha256": "44b23d797aa39b22bc60c9c58a2e54076b5abe37c4430420c4bcf7c015ecc4f3"
+    },
+    {
+      "path": "lean/AME113Results/ParentFiniteSectors.lean",
+      "sha256": "db3e107f184185db98d1a9f73feba1cd10628c784b513961150e4e18b19cf27b"
+    },
+    {
+      "path": "lean/AME113Results/ParentGroundAlgebra.lean",
+      "sha256": "7cbf274167578538c11c2ac82333b87cf0945f00da958fe20d1cafe2aee055e5"
+    },
+    {
+      "path": "lean/AME113Results/ParentGroundProjection.lean",
+      "sha256": "944a022fe64227705337e93addd094dbe0d533e105cff2c1cf741172a2963ddc"
+    },
+    {
+      "path": "lean/AME113Results/ParentHamiltonianPhysical.lean",
+      "sha256": "13762142ae4fdf77ddfe19a5fba70911c4db4ea5bd36f73089663a9635409e52"
+    },
+    {
+      "path": "lean/AME113Results/ParentLocalTwirl.lean",
+      "sha256": "72f2ad28f2967faabdddfa9f354188bcf5ef549b5caa566b6a70d439b2492ab4"
+    },
+    {
+      "path": "lean/AME113Results/ParentMarginalCoordinates.lean",
+      "sha256": "3550fb38abe78b1f0082dcd397bcce62f4346d232c9ff855683921657ac435ce"
+    },
+    {
+      "path": "lean/AME113Results/ParentOneSiteSpectrum.lean",
+      "sha256": "14e6bcdb1d8e03745674fc47d769daf5207d7c6460739fca25105f6972fa6c67"
+    },
+    {
+      "path": "lean/AME113Results/ParentPartialTrace.lean",
+      "sha256": "8203b9bb01378cc2c9a16ce147e498ddb6715c6844eef94d5c709335ab157b84"
+    },
+    {
+      "path": "lean/AME113Results/ParentPhysicalImpurity.lean",
+      "sha256": "d7941eb700c468f14a8fbb46e938abb83e643b62d00e4fa031559a52170e6c66"
+    },
+    {
+      "path": "lean/AME113Results/ParentPositiveGapPhysical.lean",
+      "sha256": "9c5d25ef217eaa0ecaa93aa6cb5d27e7c104831a371aa405124b97db994e8daa"
+    },
+    {
+      "path": "lean/AME113Results/ParentProductMarginals.lean",
+      "sha256": "70bebec55ebe4c1918c2d7f584fea4b5b8020f83809b8142511565617adcba0e"
+    },
+    {
+      "path": "lean/AME113Results/ParentProjectedNorm.lean",
+      "sha256": "7abfcd3614bc02ae61e72f39c78dd50c53864aa3e9a2b3eb56f589675ce1fe25"
+    },
+    {
+      "path": "lean/AME113Results/ParentProjectorTwirl.lean",
+      "sha256": "4f21c43ec77895ff86e808b9295c564f9e947dfc04e8acfa0c04c239d5eeb7ee"
+    },
+    {
+      "path": "lean/AME113Results/ParentRayleighGap.lean",
+      "sha256": "a127c23bec6e5ea3678477fb97b3198796c56109fe00258a658d878569fcdf15"
+    },
+    {
+      "path": "lean/AME113Results/ParentSectorAlgebra.lean",
+      "sha256": "1e8c987951d2da8052eb1826476da960371a8958b0419d02ce1dd9afd23a33dc"
+    },
+    {
+      "path": "lean/AME113Results/ParentSectorCoherences.lean",
+      "sha256": "5d8d63588dbef890931de9b0849991d25c0806d244876a92f49ff0558fb1a3d7"
+    },
+    {
+      "path": "lean/AME113Results/ParentSectorImpurity.lean",
+      "sha256": "3218b92616985163ea3bb39f29d4aa45f75246e3ea6a360745b5123c0184cc1a"
+    },
+    {
+      "path": "lean/AME113Results/ParentSectorLocalExpectations.lean",
+      "sha256": "e5cbf24c859a9d2c9ba5e32d4061c9b96570e96f4377ce22ec3977d56fd8ed58"
+    },
+    {
+      "path": "lean/AME113Results/ParentSectorMarginals.lean",
+      "sha256": "d9bf9c099c55a7a3567f6fd170e0f61b2e380f4e86119831b825aa7b301b8a9e"
+    },
+    {
+      "path": "lean/AME113Results/ParentSectorPurities.lean",
+      "sha256": "1cf361f015f14edf9dfebe49ec4e1e4986e9c50e4fc354b503b33b28c5fb1b0a"
+    },
+    {
+      "path": "lean/AME113Results/ParentSectorRank.lean",
+      "sha256": "8a4f7584d58fc72a35ded7e50b447146f1c79edea58d5f8abf160041caabd5c6"
+    },
+    {
+      "path": "lean/AME113Results/ParentSectorShadowWords.lean",
+      "sha256": "80bcf932555da91bbb1b2597f7a756fb699620883e9c0c62c90d4f5c79ec46c7"
+    },
+    {
+      "path": "lean/AME113Results/ParentShadowGrouping.lean",
+      "sha256": "1cfb88f135e10ea5dec9cebcb1c8832fef5952c9c3ee8399723f548368490ddd"
+    },
+    {
+      "path": "lean/AME113Results/ParentSortedImpurity.lean",
+      "sha256": "a2153507948c36403333a9d62160b1d8f3dad231b49e6f3133861f00cd3c689e"
+    },
+    {
+      "path": "lean/AME113Results/ParentWeylEnergy.lean",
+      "sha256": "774d108b4a33bedb9185f356c2b7f43c94ecaa988389aa92a6e4d6b45dbfb624"
+    },
+    {
+      "path": "lean/AME113Results/ParentWeylPurity.lean",
+      "sha256": "962444046f24265c9c164b3e01d8adc3e4e37aa29e636ef5ce78b1676c8dd45e"
+    },
+    {
+      "path": "lean/AME113Results/ParentWeylSupport.lean",
+      "sha256": "663fa9b5deb51a1ab4d4ddafe9a6743412f01fda1e5c2a9919991323d25e243e"
+    },
+    {
+      "path": "lean/AME113Results/ParentWeylTrials.lean",
+      "sha256": "770c0a19dac8c701fdd2afd15812310536ace758bb15a1adcd3e0462c687a438"
+    },
+    {
+      "path": "lean/AME113Results/SixSiteConnectivity.lean",
+      "sha256": "f34d06e11dd68b4e1158a4bcfb9fdc81aad9a4be4596f686b97d9f329bd875a1"
+    },
+    {
+      "path": "lean/AME113Results/SixSiteCuts.lean",
+      "sha256": "7257ac4cbe9dfa2442f9bf617f9cc71f40645d4e85a9d3256ac81337484fcfa6"
     }
   ],
   "full_historical_gate": "separate hosted baseline audit; extended full gate pending",
@@ -121,13 +293,35 @@
     },
     {
       "path": "publications/conditional-antisymmetric.pdf",
-      "sha256": "a382d73ae2f7fd9bb4a79095ed7a74551890fdb680bc826eb6e39d1c0ce130a6"
+      "sha256": "22ed802e7d0d03306ce32214dc5690f62459eb077b0970340da5b25b5e309f66",
+      "commit": "a6ae016",
+      "typesetting_workflow": "https://github.com/wareshubham/AME-11-3/actions/runs/46513822297"
+    },
+    {
+      "path": "publications/parent-positive-gap.md",
+      "sha256": "263a402da6f07cf95e8852d16960760a1ea6238e4086a45791b2c4a86badb422"
+    },
+    {
+      "path": "publications/parent-positive-gap.tex",
+      "sha256": "48507050fb15fe4568cb397cc59ef63213287c115ca7901b6224731bfff58194"
+    },
+    {
+      "path": "publications/parent-positive-gap.pdf",
+      "sha256": "327112c380e5f8a3828b4fb655706bb65bd00ce9c191a57ed0740ae59db51f46"
     }
   ],
-  "pdf_review": {
-    "pages": 4,
-    "local_offline_latex": "PASS",
-    "visual_review": "all four rendered pages inspected; no clipping or overlap",
-    "latex_box_warnings": 0
+  "pdf_reviews": {
+    "AS-05": {
+      "pages": 4,
+      "local_offline_latex": "PASS",
+      "visual_review": "all four rendered pages inspected; no clipping or overlap",
+      "latex_box_warnings": 0
+    },
+    "PG-07": {
+      "pages": 4,
+      "local_offline_latex": "PASS",
+      "visual_review": "all four rendered pages inspected; no clipping or overlap",
+      "latex_box_warnings": 0
+    }
   }
 }

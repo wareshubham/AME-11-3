@@ -55,3 +55,4 @@ import AME113Results.ParentPositiveGap
 import AME113Results.TwelfthRootNorm
 import AME113Results.TwelfthRootSums
 import AME113Results.ConditionalAntisymmetricHaar
+import AME113Results.ParentPositiveGapPhysical
