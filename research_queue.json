@@ -121,9 +121,16 @@
   {
     "id": "R07f",
     "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/four_copy_full_gram_sdp.md",
+    "hypothesis": "Test exact feasibility of the full 182-block Gram cone, centered bounds, and larger-marginal bounds."
+  },
+  {
+    "id": "R07g",
+    "priority": 4,
     "status": "open",
-    "path": "proofs/four_copy_gram_cuts.md",
-    "hypothesis": "Test feasibility of the full 182-block Gram cone and the centered degree-zero bounds. Use the exact linear witness and eliminate structural zero and fixed row directions before numerical recovery."
+    "path": "proofs/four_copy_full_gram_sdp.md",
+    "hypothesis": "Derive representation-profile compatibility equations and operator-norm bounds from the compressed sector effects. Test them with the full Gram model, starting with the exact four-standard equality."
   },
   {
     "id": "R05a",

@@ -39,4 +39,4 @@ The recovered rational point has 4,619 positive weights. It passes the 4,603 equ
 
 Ten more quadratic inequalities were generated from the failed blocks. Both a new interior-point solve and a dual-simplex restart from the exact witness's active face reached their time limits. Neither run supplied a certificate for the model with the additional ten inequalities.
 
-Feasibility of the full Gram and centered Gram constraints remains open. The feasibility result above concerns the finite set of imposed linear constraints. Unrestricted AME(11,3) remains open.
+The feasibility result above concerns the finite set of imposed linear constraints. The [direct conic follow-up](four_copy_full_gram_sdp.md) gives a rational witness for all full and centered Gram constraints. Unrestricted AME(11,3) remains open.

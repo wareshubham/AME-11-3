@@ -76,6 +76,29 @@ theorem quadratic_cut_linear {I J : Type*} [Fintype I] [Fintype J]
       exact Finset.sum_congr rfl fun _ _ =>
         Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 
+/-- Adding a kernel vector does not change a symmetric quadratic form.
+This is the step used to eliminate coordinates covered by a kernel basis. -/
+theorem quadratic_add_kernel {I : Type*} [Fintype I]
+    (a : I → I → ℝ) (x k : I → ℝ) (hsym : ∀ i j, a i j = a j i)
+    (hk : ∀ i, ∑ j, a i j * k j = 0) :
+    (∑ i, (x i + k i) * ∑ j, a i j * (x j + k j)) =
+      ∑ i, x i * ∑ j, a i j * x j := by
+  have hinner (i : I) :
+      (∑ j, a i j * (x j + k j)) = ∑ j, a i j * x j := by
+    simp_rw [mul_add, Finset.sum_add_distrib, hk, add_zero]
+  have hcross : (∑ i, k i * ∑ j, a i j * x j) = 0 := by
+    calc
+      (∑ i, k i * ∑ j, a i j * x j) = ∑ i, ∑ j, k i * (a i j * x j) := by
+        simp only [Finset.mul_sum]
+      _ = ∑ j, ∑ i, k i * (a i j * x j) := Finset.sum_comm
+      _ = ∑ j, x j * ∑ i, a j i * k i := by
+        simp only [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun j _ =>
+          Finset.sum_congr rfl fun i _ => by rw [hsym i j]; ring
+      _ = 0 := by simp [hk]
+  simp_rw [hinner, add_mul, Finset.sum_add_distrib]
+  rw [hcross, add_zero]
+
 /-- The Schur complement tests the quadratic form left after a positive pivot. -/
 theorem positive_pivot_nonnegative_iff (d u v : ℝ) (hd : 0 < d) :
     (∀ x : ℝ, 0 ≤ d * x^2 + 2 * u * x + v) ↔ 0 ≤ v - u^2 / d := by
@@ -102,5 +125,33 @@ theorem zero_pivot_forces_zero (u v : ℝ)
   have hh := h (-(v + 1) / (2 * u))
   rw [heq] at hh
   linarith
+
+/-- Equal squared norms and overlap force two vectors to agree. This
+identifies the two compressed sign outcomes in the four-standard profile. -/
+theorem equal_vectors_of_overlap {I : Type*} [Fintype I] (x y : I → ℝ) (c : ℝ)
+    (hx : ∑ i, (x i)^2 = c) (hy : ∑ i, (y i)^2 = c)
+    (hxy : ∑ i, x i * y i = c) : x = y := by
+  have hzero : (∑ i, (x i - y i)^2) = 0 := by
+    calc
+      (∑ i, (x i - y i)^2) = (∑ i, (x i)^2) + (∑ i, (y i)^2) -
+          2 * (∑ i, x i * y i) := by
+        simp only [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+        exact Finset.sum_congr rfl fun i _ => by ring
+      _ = 0 := by rw [hx, hy, hxy]; ring
+  have hpoint := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => sq_nonneg (x i - y i))).mp hzero
+  funext i
+  have hi := hpoint i (Finset.mem_univ i)
+  nlinarith [sq_nonneg (x i - y i)]
+
+/-- Diagonal and cross entries of the averaged fourfold rotation agree.
+The sine coordinate of the 120-degree rotation has square 3/4. -/
+theorem four_standard_projection_coefficients (s : ℝ) (hs : s^2 = 3/4) :
+    (1 + 2 * (-(1/2) : ℝ)^4) / 3 = (2 * s^4) / 3 ∧
+    (2 * s^4) / 3 = (3/8 : ℝ) := by
+  have h4 : s^4 = (3/4 : ℝ)^2 := by
+    calc s^4 = (s^2)^2 := by ring
+      _ = _ := by rw [hs]
+  rw [h4]
+  norm_num
 
 end Ame11_3.FourCopyPairOverlaps

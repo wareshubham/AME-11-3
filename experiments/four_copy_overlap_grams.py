@@ -50,7 +50,7 @@ def integral_inequality(overlaps, terms, bound=Fraction(0)):
     return {i: v // common for i, v in row.items() if v}, bound * denom / common
 
 
-def overlap_inequalities(overlaps):
+def overlap_inequalities(overlaps, distances=True):
     rows = []
     for (m, a, b), (row, denom) in sorted(overlaps.items()):
         pp, pm, mp, mm = m
@@ -61,6 +61,8 @@ def overlap_inequalities(overlaps):
             rows.append((row, denom / rank))
         else:
             rows.append((row, Fraction(0)))
+            if not distances:
+                continue
             first, second = mp + mm, pm + mm
             terms = defaultdict(int, {(m, a, b): -2})
             terms[(N - first, 0, 0, first), a, b] += 1
