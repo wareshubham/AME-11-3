@@ -1,0 +1,28 @@
+{
+  "id": "r04n-fourier-robust-density",
+  "branch": "research/ame-fourier-robust-density",
+  "base_commit": "420a483a343b8354172c9335cdcacaf65b732e10",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "At least 303 unordered shared-qutrit projector pairs have Gram deficit above an explicit positive threshold.",
+  "scope": "Exact rational comparison of stability constants for the five-to-six rounding lemma and rank-nine fidelity bound.",
+  "parameters": {
+    "seed": null,
+    "arithmetic": "Fraction",
+    "rank_nine_fidelity_cap": "274/275"
+  },
+  "budget": {
+    "seconds": 30,
+    "memory_mib": 256
+  },
+  "command": "ulimit -v 262144 && timeout 30s python -B -S experiments/fourier_robust_density.py experiments/r04n-fourier-robust-density.output.json",
+  "sha256": {
+    "experiments/fourier_robust_density.py": "da6bf91b175e2643118e4eec311d8b0eb3f5afdbeea4c590258c5957d136c183",
+    "proofs/rank-nine-overlap.md": "adec23c2c1233feba7bc40d645f3a7bdd6c63fe07990d64a82079f7065052283",
+    "proofs/three_copy_fourier_cartan_gap.md": "a6566133e5027b6f3739f7c66565b553a592308944502781cab378dd8808c359",
+    "proofs/fourier_endpoint_density.md": "2a1abaa5871863933dcd7539482a8691781d6f03011657105f19ca7261f97c81"
+  },
+  "artifacts": [
+    "experiments/r04n-fourier-robust-density.output.json",
+    "results/experiments.jsonl"
+  ]
+}
