@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{fancyvrb}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{2}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{3em}
+\author{Shubham Ware \and ChatGPT 6.2 (AI contributor)}
+\title{Antisymmetric Contractions and Conditional Purity Bounds for AME(11,3)}
+\date{Technical Report AS-05, v1.0\\30 November 2026}
+\hypersetup{pdftitle={Antisymmetric Contractions and Conditional Purity Bounds for AME(11,3)},pdfauthor={Shubham Ware and ChatGPT 6.2 (AI contributor)},pdfsubject={Technical Report AS-05, version 1.0},pdfkeywords={absolute maximal entanglement; qutrits; antisymmetric projection; conditional purity; Lean}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the ten-qutrit conditional Schmidt spaces of a hypothetical absolutely maximally entangled state of eleven qutrits. Compressing the product of ten local antisymmetric projections gives a positive Gram operator whose partial trace is exactly \(I_3/6912\). Every unit conditional vector therefore has average normalized five-site purity defect between \(3/7\) and \(4/7\), and the Haar mean is \(1/2\). The bound concerns the average over the 252 five-site cuts of the conditional vector. A companion Lean development verifies a general Hilbert-space Gram contraction theorem, the exact swap coefficients, and the deduction of the interval from explicitly stated operator and swap identities. The derivation of these identities from the physical AME condition and the Haar integration remain analytical. No stabilizer-classification premise is needed.
+\end{abstract}
+\noindent\textbf{Keywords:} absolute maximal entanglement; qutrits; antisymmetric projection; conditional purity; Lean.
+
+\section{Setting and scope}\label{setting-and-scope}
+
+A normalized vector \(\psi\in(\mathbb C^3)^{\otimes11}\) is AME(11,3) when every five-site reduction is \(I_{243}/243\). Fixing one physical site gives a three-dimensional Schmidt space on the other ten sites. The question addressed here is how entangled every vector in that space must remain after postselection.
+
+The two-copy swap method expresses subsystem purities as expectations of local permutation operators. This is part of the general weight-enumerator and shadow-inequality framework {[}2{]}. Here we use a mixed-input swap contraction to compute a scalar partial trace on the conditional space. The report records a necessary condition for a hypothetical AME state; it does not assert that such a state exists.
+
+\section{Main result and proof}\label{main-result-and-proof}
+
+\textbf{Theorem 1 (main statement).} For every hypothetical pure AME(11,3), every one-site postselection and every normalized conditional ten-qutrit vector \(v\) from that postselection satisfy \[
+ \frac37\le
+ \frac1{252}\sum_{|J|=5}\bigl(243\operatorname{Tr}[(\rho_J^v)^2]-1\bigr)
+ \le\frac47.
+\] The Haar mean over the three-dimensional conditional Schmidt space is exactly \(1/2\). This applies in every basis at the conditioned site. The result comes from an exact scalar partial trace of a compressed two-copy operator.
+
+\subsection{Antisymmetric contraction}\label{antisymmetric-contraction}
+
+Fix the conditioned site and write the AME vector as \(3^{-1/2}\sum_a|a\rangle V|a\rangle\), where \(V:\mathbb C^3\to(\mathbb C^3)^{\otimes10}\) is an isometry. Put \(\Pi=VV^\dagger\). Let \(F_i\) swap the two copies at physical site \(i\) and define \[
+ T=(V^\dagger\otimes V^\dagger)\prod_{i=1}^{10}\frac{I-F_i}{2}(V\otimes V).
+\] It is positive and supported on the symmetric logical two-copy subspace, because ten local antisymmetric signs multiply to one. Equivalently, using the local Levi-Civita contraction to identify \(\wedge^2\mathbb C^3\) with the dual qutrit, \(T\) is the Gram operator of the resulting bilinear contraction on the conditional space.
+
+For a unit logical vector \(x\), put \(v=Vx\). Expanding the swaps gives \[
+ \langle x|\operatorname{Tr}_2 T|x\rangle
+ =2^{-10}\sum_{S\subseteq[10]}(-1)^{|S|}
+       \operatorname{Tr}(\rho^v_S\Pi_S),
+ \qquad \Pi_S=\operatorname{Tr}_{S^c}\Pi .
+\] This uses the swap identity for the two inputs \(|v\rangle\langle v|\) and \(\Pi\). At \(|S|\le5\), maximal mixing gives \(\Pi_S=3^{1-|S|}I\). At \(|S|\ge6\), set \(t=10-|S|\le4\). In a basis on \(S^c\) one may write \[
+ V|a\rangle=3^{-t/2}\sum_u |u\rangle |f_{a,u}\rangle .
+\] The \(f_{a,u}\) are orthonormal over both labels, since the original marginal on the reference together with \(S^c\) is maximally mixed. Consequently \(\Pi_S\) is \(3^{-t}\) times a projector containing the support of \(\rho^v_S\), so the overlap equals \(3^{-t}\). Thus the partial trace is scalar and evaluates to \[
+ \operatorname{Tr}_2 T
+ =2^{-10}\left[
+    \sum_{s=0}^5(-1)^s\binom{10}{s}3^{1-s}
+    +\sum_{s=6}^{10}(-1)^s\binom{10}{s}3^{s-10}
+  \right]I_3
+ =\frac{I_3}{6912}.
+\] Positivity gives \(0\le\langle x\otimes x,T(x\otimes x)\rangle\le1/6912\), by bounding this one term with the sum over an orthonormal basis containing \(x\) on the second copy. Its Haar mean is \(\operatorname{Tr}(T)/6=1/13824\), since the average of \(|x\otimes x\rangle\langle x\otimes x|\) is the normalized projector onto the six-dimensional symmetric subspace.
+
+\subsection{Conditional five-site purities}\label{conditional-five-site-purities}
+
+Apply the swap expansion instead with both copies equal to \(v\). Each marginal on at most four sites is maximally mixed, from the corresponding marginal including the reference site. Purity matches complementary purities. Hence \[
+ 1024\langle x\otimes x,T(x\otimes x)\rangle
+ =2\sum_{s=0}^{4}(-1)^s\binom{10}{s}3^{-s}
+   -\sum_{|J|=5}\operatorname{Tr}[(\rho_J^v)^2]
+ =\frac{44}{27}-\sum_{|J|=5}\operatorname{Tr}[(\rho_J^v)^2].
+\] Substitution gives the claimed interval and mean. The partial-trace constraint fixes the marginal of the antisymmetric Gram operator. The remaining obstruction would require coupling that operator to contractions with other swap patterns or to the corresponding operators for other reference sites.
+
+\clearpage
+\section{The Hilbert-space theorem verified in Lean}\label{the-hilbert-space-theorem-verified-in-lean}
+
+The formal core is a general operator statement, independent of the AME application. Let \(E,F\) be complex Hilbert spaces, let \(A_i:E\to F\) be a finite family of continuous linear maps, and suppose
+\[\sum_i A_i^\dagger A_i=cI_E.\]
+
+For unit vectors \(x\in E\) and \(y\in F\), Lean proves
+\[0\le\sum_i|\langle y,A_i x\rangle|^2\le c.\]
+
+Indeed, taking the quadratic form of the operator identity gives \(\sum_i\|A_i x\|^2=c\|x\|^2\), and Cauchy--Schwarz bounds each summand by \(\|y\|^2\|A_i x\|^2\). A Gram decomposition of the compressed antisymmetric contraction supplies this interface in the analytical argument. Thus the formal theorem proves the operator inequality rather than taking the desired purity interval as a hypothesis.
+
+The module also defines the actual average of 252 real purity inputs. From the swap identity it proves
+\[\overline d=\frac47-\frac{6912}{7}q,\]
+
+and derives the claimed interval from the Gram theorem. The Haar statement uses the standard second moment \(\mathbb E|xx\rangle\langle xx|=P_{\rm sym}/6\). For completeness, this follows because the moment commutes with every \(U\otimes U\), is supported on the symmetric square, and has trace one. Irreducibility of \(\operatorname{Sym}^2(\mathbb C^3)\) and Schur's lemma make it scalar on that subspace, whose dimension is six. Its application to \(T\) gives the stated mean. This invariant-integration argument is analytical.
+
+\section{Formal verification and its boundary}\label{formal-verification-and-its-boundary}
+
+The checked statements include \texttt{row\_\allowbreak energy\_\allowbreak of\_\allowbreak scalar\_\allowbreak gram}, \texttt{contraction\_\allowbreak energy\_\allowbreak bounds}, \texttt{scalarSwapCoefficient\_\allowbreak eq}, \texttt{fixedPurityContribution\_\allowbreak eq}, \texttt{averageDefect\_\allowbreak of\_\allowbreak swap}, and \texttt{conditional\_\allowbreak purity\_\allowbreak interval}. They use general complex Hilbert spaces and exact rational constants.
+
+The operator equation \texttt{hgram} and the conditional-purity equation \texttt{hswap} are explicit hypotheses of the final interface theorem. Their AME tensor derivations, physical swap expansions, conditional marginal calculations, and Haar integration have not been connected to \texttt{IsAME} in Lean. The exact evaluation of the Haar-derived moment is checked, but the integration theorem itself is not. Accordingly, the status is \textbf{an analytical theorem with a Lean-verified Gram-operator core}, rather than an end-to-end formalization of the physical statement.
+
+\textbf{Lean source:} \href{https://github.com/wareshubham/AME-11-3/blob/main/lean/AME113Results/ConditionalAntisymmetric.lean}{ConditionalAntisymmetric.lean}.
+
+The release uses Lean 4.33.1 and Mathlib commit \href{https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474}{\texttt{0df444a3}}. The verification record reports the actual build, source-scan and declaration-audit outcomes. Standard Lean axioms are distinguished from the explicit mathematical hypotheses of each theorem. A clean axiom audit does not discharge those hypotheses. \href{https://github.com/wareshubham/AME-11-3/blob/main/publications/verification-2026-11-30.txt}{Verification record} · \href{https://github.com/wareshubham/AME-11-3/blob/main/publications/formalization-coverage-2026-11-30.json}{Coverage manifest}.
+
+\section{Reproducibility}\label{reproducibility}
+
+From the repository root, run the pinned Lean package:
+
+\begin{quote}\footnotesize\begin{verbatim}
+cd lean
+lake exe cache get
+bash check.sh
+\end{verbatim}\end{quote}
+
+The analytical source is pinned at commit \href{https://github.com/wareshubham/AME-11-3/blob/ecc0691b6ff7a00ee18ef227fb4c9d74fa40b130/proofs/conditional-antisymmetric-map.md}{ecc0691b}. The new formal files and publication artifacts are identified by their release commit and SHA-256 checksums in the publication record.
+
+\section{Limitations and attribution}\label{limitations-and-attribution}
+
+This repository technical report records a mathematical result and its current verification coverage. It has not undergone journal peer review, and no claim of academic priority is established by repository publication. Unrestricted AME(11,3) existence remains open. Shubham Ware is the human project author. ChatGPT 6.2 is credited as an AI contributor to mathematical development, formalization and writing; no institutional affiliation is asserted. Existing formal sources and their original licenses and author attributions remain intact.
+
+\section{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Source proof and derivation. \href{https://github.com/wareshubham/AME-11-3/blob/ecc0691b6ff7a00ee18ef227fb4c9d74fa40b130/proofs/conditional-antisymmetric-map.md}{Source}.
+\item
+  F. Huber, C. Eltschka, J. Siewert and O. Gühne, Bounds on absolutely maximally entangled states from shadow inequalities, and the quantum MacWilliams identity, J. Phys. A 51, 175301 (2018). \href{https://arxiv.org/abs/1708.06298}{Source}.
+\end{enumerate}
+
+\end{document}

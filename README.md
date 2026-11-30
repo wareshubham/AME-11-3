@@ -3,7 +3,7 @@
 ### The AME(11,3) research programme
 
 **Shubham Ware · ChatGPT 6.2 (AI contributor)**  
-Public research repository · 29 November 2026
+Public research repository · 30 November 2026
 
 [![Fractional-support CI](https://github.com/wareshubham/AME-11-3/actions/workflows/lean-formal.yml/badge.svg)](https://github.com/wareshubham/AME-11-3/actions/workflows/lean-formal.yml)
 
@@ -23,8 +23,14 @@ The existence of an absolutely maximally entangled pure state of eleven qutrits,
 | CS-02 | **A conditional stabilizer obstruction for absolutely maximally entangled qutrit states** (v1.1, 2026). [Read](publications/conditional-stabilizer.md) · [PDF](publications/conditional-stabilizer.pdf) · [LaTeX](publications/conditional-stabilizer.tex) | General analytical reduction; eleven-qutrit corollary formalized with an explicit Danielsen premise |
 | FR-03 | **Formal structural constraints for AME(11,3)** (v1.0, 2026). [Read](publications/formal-results-update.md) · [PDF](publications/formal-results-update.pdf) · [LaTeX](publications/formal-results-update.tex) | Independent Lean 4.33.1 rebuild and 134-declaration axiom audit; classification premises explicit |
 | BR-04 | **Additional structural obstructions for AME(11,3)** (v1.0, 2026). [Read](publications/research-branch-results.md) · [PDF](publications/research-branch-results.pdf) · [LaTeX](publications/research-branch-results.tex) | Analytical border rank ≥261; two freshly replayed finite certificates; other branch results graded separately |
+| AS-05 | **Antisymmetric contractions and conditional purity bounds for AME(11,3)** (v1.0, 2026). [Read](publications/conditional-antisymmetric.md) · [PDF](publications/conditional-antisymmetric.pdf) · [LaTeX](publications/conditional-antisymmetric.tex) | Analytical AME theorem; Lean-verified Hilbert-space Gram inequality, swap coefficients and conditional interval deduction |
+| NC-06 | **A quantitative density bound for noncommuting AME parent projectors** (v1.0, 2026). [Read](publications/robust-noncommutation.md) · [PDF](publications/robust-noncommutation.pdf) · [LaTeX](publications/robust-noncommutation.tex) | Analytical quantum construction; Lean-verified shortening recurrence, kernel count table, 303-edge double count and exact constants |
+| PG-07 | **A strict upper bound on the positive gap of the AME(11,3) parent Hamiltonian** (v1.0, 2026). [Read](publications/parent-positive-gap.md) · [PDF](publications/parent-positive-gap.pdf) · [LaTeX](publications/parent-positive-gap.tex) | Analytical sector/trial construction; Lean-verified strict impurity optimization and variational consequence |
+| TP-08 | **Complete exclusion of twelfth-root logical phases in eleven-qutrit Clifford encoders** (v1.0, 2026). [Read](publications/twelfth-root-exclusion.md) · [PDF](publications/twelfth-root-exclusion.pdf) · [LaTeX](publications/twelfth-root-exclusion.tex) | Analytical and exact computational exclusion; Lean-verified norm bound for arbitrary sums of 27 twelfth roots; final exhaustive sign check freshly replayed |
 
 The notes give theorem statements, proofs, limitations, references and reproducibility information. The named contribution credit includes ChatGPT 6.2 as an AI contributor, not an accountable academic author. The [29 November verification record](publications/verification-2026-11-29.txt) records source snapshots, commands, outcomes, and certificate checksums.
+
+**30 November release.** The four new papers include substantive Lean proofs of their mathematical cores. Their full physical statements are **not yet formalized end to end**. The AME tensor identities, quantum rounding and sector constructions, and phase-orbit/sign coverage have the exact boundaries listed in the [formalization coverage manifest](publications/formalization-coverage-2026-11-30.json). The [new verification record](publications/verification-2026-11-30.txt) and [declaration audit](publications/axiom-audit-2026-11-30.json) accompany the source and PDF documents.
 
 ## 2. Problem statement
 
@@ -68,9 +74,9 @@ The Weyl zero-pattern research is also on `main`. Its exact joint-cap
 certificate independently excludes two-logical-qutrit Clifford encodings.
 [Derivation and verifier](proofs/two_logical_qutrits_joint_caps.md)
 
-### Results on research branches
+### Integrated research results
 
-[BR-04](publications/research-branch-results.md) publishes immutable source links and proof details for the newer branch results. The report is on `main`; the research implementations remain at their cited branch commits.
+[BR-04](publications/research-branch-results.md) preserves the 29 November source snapshots and verification status. On 30 November, all 52 non-main branch heads were integrated into `main`, preserving their histories and all 359 branch-tip experiment records. The integration resolved the independent Weyl-checker name collision by retaining both implementations. [Integration audit](results/branch-integration-2026-11-30.json) · [Merge commit](https://github.com/wareshubham/AME-11-3/commit/7c230449a028a8cc69ddcb5553f74c2995be58ed).
 
 | Result | Evidence in this release | Boundary |
 |:---|:---|:---|
@@ -78,6 +84,15 @@ certificate independently excludes two-logical-qutrit Clifford encodings.
 | Support contained in at most four ternary Golay cosets excluded | Exact finite screen and residual-mass certificates replayed | Arbitrary complex amplitudes and holes within that specified coset family |
 | 9,841 anchored three-logical-qutrit encoder spaces excluded | Exact GF(3) verifier replayed; zero survivors | One recorded graph and fixed two-dimensional anchor; affine translates and physical local-unitary images included |
 | Direct five-wise-uniform classical support dichotomy | Lean 4.19 branch source and reported local audit | That branch build was not independently repeated in this release |
+
+The 30 November reports add four quantified results:
+
+| Report | Main result | Verified mathematical core |
+|:---|:---|:---|
+| [AS-05](publications/conditional-antisymmetric.md) | Average conditional five-cut purity defect in $[3/7,4/7]$, Haar mean $1/2$ | General Gram contraction bound and exact coefficient calculation; physical tensor bridge and Haar integration analytical |
+| [NC-06](publications/robust-noncommutation.md) | At least 303 of 1,386 parent-projector pairs exceed commutator square $2/125423842527$ | Shortening recurrence, table and incidence count; quantum construction and Danielsen dependency explicit |
+| [PG-07](publications/parent-positive-gap.md) | Positive parent-Hamiltonian gap **upper bound** $\Delta<245/526$, for any ground-space dimension | Strict eleven-rate optimization, equality obstruction and weighted variational implication |
+| [TP-08](publications/twelfth-root-exclusion.md) | Specified full-support equal-magnitude twelfth-root Clifford family has a cut defect at least $2/531441$ | Exact cyclotomic norm separation; final 67,108,864-assignment sweep independently replayed outside Lean |
 
 The report also indexes narrower phase-family and logical-input results. Feasible moment, PPT, or Weyl relaxations are recorded as limitations of those tests, not as constructions or universal impossibility proofs.
 
@@ -95,7 +110,11 @@ conditional stabilizer exclusion, and the affine quadratic phase-mask
 exclusions. [Build instructions](lean/README.md) ·
 [Results and open items](proofs/lean-results.md) · [Priority audit](literature/lean-results-priority.md)
 
-Its audit selects **134 declarations: 126 in `AME113Results` and eight imported declarations**. This is not a count of 134 new theorems. The [release verification record](publications/verification-2026-11-29.txt) records the successful independent rebuild and all 134 axiom checks on unchanged sources. `DanielsenDistanceBound` and `DelsarteGoethalsUniqueness` remain explicit mathematical hypotheses wherever used; a standard-axiom audit does not prove those classifications. The third package, `formalization/`, also pins Lean 4.19 and has its own scope.
+Its 29 November audit selected **134 declarations: 126 in `AME113Results` and eight imported declarations**. This is not a count of 134 new theorems. The [release verification record](publications/verification-2026-11-29.txt) records the successful independent rebuild and all 134 axiom checks on unchanged sources. `DanielsenDistanceBound` and `DelsarteGoethalsUniqueness` remain explicit mathematical hypotheses wherever used; a standard-axiom audit does not prove those classifications. The third package, `formalization/`, also pins Lean 4.19 and has its own scope.
+
+The 30 November additions introduce five Lean modules and audit all **53 new public declarations**, bringing the selected audit to **187 declarations**. These are supporting results and interface theorems, not 53 new physical AME theorems. The unchanged `check.sh` gate builds the package, scans all 79 project Lean source files, and checks the declared axiom dependencies. [30 November verification](publications/verification-2026-11-30.txt) · [Automatic main-branch Lean check](https://github.com/wareshubham/AME-11-3/actions/workflows/lean-research.yml).
+
+All 53 new declarations passed fresh strict builds and axiom checks, and the independent 79-file source scan passed. The full local rebuild was terminated with exit 137 in the pre-existing `LogicalLineCertificates` module; its cause was not established. The earlier 134-declaration audit remains historical evidence. The [hosted full-package run](https://github.com/wareshubham/AME-11-3/actions/runs/46477392581) is recorded separately from these successful new-core checks.
 
 ~~~sh
 cd formal
@@ -139,3 +158,7 @@ The research framework is inspired by [Auto-research-agent](https://github.com/r
 ---
 
 **Open question:** Does AME(11,3) exist?
+
+## Research workflow
+
+[AGENTS.md](AGENTS.md) directs future research, formalization and publication work to synchronize with, commit on, and push to `main`. Concurrent changes must be reconciled and other workers' results retained; force-pushing `main` is prohibited.

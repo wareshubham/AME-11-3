@@ -1,0 +1,103 @@
+{
+  "release_date": "2026-11-30",
+  "repository": "wareshubham/AME-11-3",
+  "authors": [
+    "Shubham Ware",
+    "ChatGPT 6.2 (AI contributor)"
+  ],
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "new_public_declarations": 53,
+  "proof_shortcuts_allowed": false,
+  "verification_record": "publications/verification-2026-11-30.txt",
+  "papers": {
+    "AS-05": {
+      "files": [
+        "lean/AME113Results/ConditionalAntisymmetric.lean"
+      ],
+      "verified": [
+        "complex Hilbert-space Gram contraction theorem from scalar adjoint-product identity",
+        "exact mixed swap coefficient 1/6912 and pure swap contribution 44/27",
+        "252-cut average defect interval from explicit Gram and swap identities"
+      ],
+      "outside_lean": [
+        "derivation of scalar Gram and swap identities from IsAME",
+        "physical tensor, marginal and complementary-purity constructions",
+        "Haar measure second-moment integration"
+      ],
+      "external_classification": [],
+      "full_physical_theorem_formalized": false
+    },
+    "NC-06": {
+      "files": [
+        "lean/AME113Results/FourierRobustDensity.lean"
+      ],
+      "verified": [
+        "monotone recurrence and inductive domination",
+        "kernel-computed eleven-site rank table [0,1,4,12,30,66,87,114,159]",
+        "303-edge incidence double count from two-endpoint and low-degree hypotheses",
+        "14 exact rounding comparisons and strict commutator threshold conversion"
+      ],
+      "outside_lean": [
+        "shared-qutrit Gram and commutator operator identity",
+        "Cartan dephasing, parity labeling and local Pauli rounding",
+        "construction of shortened code and proof it satisfies recurrence",
+        "physical bound on vertices of selected degree below two"
+      ],
+      "external_classification": [
+        "Danielsen length-eleven distance bound via rank-nine fidelity theorem"
+      ],
+      "full_physical_theorem_formalized": false
+    },
+    "PG-07": {
+      "files": [
+        "lean/AME113Results/ParentPositiveGap.lean"
+      ],
+      "verified": [
+        "integer miss-count inequality and expectation lower bound 20/7",
+        "strict eleven-rate impurity optimization U>922/245 including integer equality obstruction",
+        "rank-six numerical implication and weighted sector averaging",
+        "variational implication Delta<245/526 from explicit trial inequality"
+      ],
+      "outside_lean": [
+        "quantum ground algebra and sector decomposition",
+        "sector ranks at least six and rank-six shadow bound",
+        "density-matrix miss probabilities and impurity identification",
+        "one-site Weyl trial energies and perpendicular norm identities",
+        "operator variational input"
+      ],
+      "external_classification": [],
+      "full_physical_theorem_formalized": false
+    },
+    "TP-08": {
+      "files": [
+        "lean/AME113Results/TwelfthRootNorm.lean",
+        "lean/AME113Results/TwelfthRootSums.lean"
+      ],
+      "verified": [
+        "injective four-integer cyclotomic complex embedding",
+        "positive integral norm product and arithmetic separation",
+        "primitive twelfth-root table, completeness for arbitrary complex twelfth roots, and conjugate unit norms",
+        "nonzero sum of 27 arbitrary twelfth roots has normalized squared modulus >= 1/531441",
+        "two distinct Weyl-ray contribution finite-sum lower bound 2/531441"
+      ],
+      "outside_lean": [
+        "ternary-phase and affine low-mask orbit coverage",
+        "67,108,864-assignment exact sign exhaustion",
+        "Clifford encoding and physical label transport",
+        "Weyl marginal-purity identification"
+      ],
+      "external_classification": [
+        "Danielsen length-eleven distance bound"
+      ],
+      "full_physical_theorem_formalized": false
+    }
+  },
+  "unrestricted_ame_11_3_status": "open",
+  "novelty_or_peer_review_claimed": false,
+  "selected_declarations_for_full_gate": 187,
+  "freshly_audited_declarations": 53,
+  "previously_audited_declarations": 134,
+  "full_historical_gate_status": "Local run incomplete after compiler exit 137 in an older certificate; hosted CI pending",
+  "verification_status": "PASS for all 53 new mathematical-core declarations; all full physical theorem flags remain false"
+}

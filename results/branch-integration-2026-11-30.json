@@ -3,10 +3,6 @@
   "base_main": "794f34b806081fdf5d03eb0c992f07dd565485bc",
   "branch_heads": [
     {
-      "branch": "origin",
-      "sha": "794f34b806081fdf5d03eb0c992f07dd565485bc"
-    },
-    {
       "branch": "ame-11-3-three-logical-qutrits",
       "sha": "7fbaefc2531493c1a2569661148d88233805a5e4"
     },

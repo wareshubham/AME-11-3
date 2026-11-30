@@ -1,0 +1,447 @@
+{
+  "status": "PASS",
+  "scope": "53 newly selected declarations only; separate from the full unchanged historical gate.",
+  "started_utc": "2026-11-30T17:36:54.330389+00:00",
+  "finished_utc": "2026-11-30T17:37:22.806602+00:00",
+  "elapsed_seconds": 28.476242111000147,
+  "build_exit_status": 0,
+  "audit_exit_status": 0,
+  "expected_declarations": 53,
+  "verified_declarations": 53,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unexpected_axioms": [],
+  "declarations": [
+    {
+      "declaration": "AME113Results.ConditionalAntisymmetric.row_energy_of_scalar_gram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ConditionalAntisymmetric.contraction_energy_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ConditionalAntisymmetric.scalarSwapCoefficient_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ConditionalAntisymmetric.fixedPurityContribution_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ConditionalAntisymmetric.number_of_five_cuts",
+      "axioms": []
+    },
+    {
+      "declaration": "AME113Results.ConditionalAntisymmetric.averageDefect_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ConditionalAntisymmetric.averageDefect_of_swap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ConditionalAntisymmetric.conditional_purity_interval",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ConditionalAntisymmetric.mean_defect_at_second_moment",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ConditionalAntisymmetric.trace_and_symmetric_moment",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.FourierRobustDensity.shorteningStep_mono",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.FourierRobustDensity.shortening_recurrence_sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.FourierRobustDensity.eleven_shortening_table",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.FourierRobustDensity.eleven_support_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.FourierRobustDensity.selected_edge_density",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.FourierRobustDensity.exact_rounding_constants",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.FourierRobustDensity.threshold_conversion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.FourierRobustDensity.robust_density",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ParentPositiveGap.five_hit_affine_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ParentPositiveGap.expected_misses_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ParentPositiveGap.impurity_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ParentPositiveGap.strict_impurity_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ParentPositiveGap.rank_six_impurity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ParentPositiveGap.weighted_impurity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ParentPositiveGap.variational_gap_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.ParentPositiveGap.weighted_variational_gap_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootNorm.value_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootNorm.value_eq_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootNorm.otherValue_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootNorm.normSq_value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootNorm.norm_product",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootNorm.integerNorm_ge_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootNorm.numerator_normSq_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootNorm.normSq_sum_twenty_seven",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootNorm.normalized_expectation_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootNorm.two_ray_defect_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootNorm.exponent_factorization",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.root_normSq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.otherRoot_normSq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.root_norm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.otherRoot_norm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.root_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.root_mul_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.pow_eq_root",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.root_pow_twelve",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.root_eq_one_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.root_one_primitive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.root_is_twelfth_root",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.exists_table_root",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.value_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.otherValue_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.normalized_root_sum_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AME113Results.TwelfthRootSums.normalized_twelfth_root_sum_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "lean/AME113Results/ConditionalAntisymmetric.lean": "4ef4b99fe5d26163dde8d6868392d3b8d90e31f10152a2fae7bfeac504708f21",
+    "lean/AME113Results/FourierRobustDensity.lean": "f112c290010b83771c754196a18a20f80c6b78f4df0667b019d1b92f3f9e82ae",
+    "lean/AME113Results/ParentPositiveGap.lean": "eb739dfe0bb42ccc598eb80161eac3ee5acd25bb2b060823abc74d5090a1f232",
+    "lean/AME113Results/TwelfthRootNorm.lean": "edddf57615df8d19520bb66064659adfe714c8617ed9ac2a52c81bf662749690",
+    "lean/AME113Results/TwelfthRootSums.lean": "9e4b11d2c886c699aa7d9757ef990c2c6f8ca27c3a96975cad280cd83d7ef665"
+  },
+  "build_log_sha256": "915d04450aa0bfb452294067872282c37394132a18af1186d0615950cc85efef",
+  "audit_log_sha256": "5ad78dbb08a48e8575bf36a4f3aac19c31482ddc00fd53d9fee63c7e82ac9e09"
+}

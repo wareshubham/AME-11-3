@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-30T17:50:05.136879+00:00",
+  "repository": "wareshubham/AME-11-3",
+  "version": "1.0",
+  "authors": [
+    "Shubham Ware",
+    "ChatGPT 6.2 (AI contributor)"
+  ],
+  "base_commit": "5acb91d98c7605aa6fd54ef39da48aed99f7a12c",
+  "lean_source_commit": "5acb91d98c7605aa6fd54ef39da48aed99f7a12c",
+  "publication_status": "verified release candidate; Git commit receipt added after publication",
+  "verification": {
+    "status": "PASS_NEW_CORES_FULL_GATE_PENDING",
+    "record": "publications/verification-2026-11-30.txt",
+    "axiom_audit": "publications/axiom-audit-2026-11-30.json",
+    "freshly_audited_declarations": 53,
+    "full_project_selected_declarations": 187,
+    "hosted_workflow_run": "https://github.com/wareshubham/AME-11-3/actions/runs/46477392581",
+    "scope": "lean/ mathematical cores; complete physical formalizations remain incomplete"
+  },
+  "artifact_hash_basis": "Initial publication payload, before any automated PDF rebuild",
+  "papers": [
+    {
+      "code": "AS-05",
+      "title": "Antisymmetric Contractions and Conditional Purity Bounds for AME(11,3)",
+      "analytical_source_commit": "ecc0691b6ff7a00ee18ef227fb4c9d74fa40b130",
+      "pages": 4,
+      "full_physical_theorem_formalized": false,
+      "artifacts": [
+        {
+          "path": "publications/conditional-antisymmetric.md",
+          "sha256": "41a330d3a7654cf8c06af88a1b96a2163cdeefb1d7d5391024df9a2c10f54532"
+        },
+        {
+          "path": "publications/conditional-antisymmetric.tex",
+          "sha256": "ff6e0f3a701636c143f1d109a6fb62102cb8a252eb20a5632b2449923d07d109"
+        },
+        {
+          "path": "publications/conditional-antisymmetric.pdf",
+          "sha256": "d6cfd697b4a299ef1c3b1365bb372ed5775bd3dfb45185878285a7fddead236e"
+        },
+        {
+          "path": "lean/AME113Results/ConditionalAntisymmetric.lean",
+          "sha256": "4ef4b99fe5d26163dde8d6868392d3b8d90e31f10152a2fae7bfeac504708f21"
+        }
+      ]
+    },
+    {
+      "code": "NC-06",
+      "title": "A Quantitative Density Bound for Noncommuting AME Parent Projectors",
+      "analytical_source_commit": "4cf5f42f7efc61205dcf4cfd0b85697b72139810",
+      "pages": 5,
+      "full_physical_theorem_formalized": false,
+      "artifacts": [
+        {
+          "path": "publications/robust-noncommutation.md",
+          "sha256": "6ca4df4a3cd4d0f614c8e8c14b6f0ce1bb1785aa4b11ddb47715b33dd41b314f"
+        },
+        {
+          "path": "publications/robust-noncommutation.tex",
+          "sha256": "2789d80bc765f429ae0feeff40bfa478237096514863912f0278b083c453019b"
+        },
+        {
+          "path": "publications/robust-noncommutation.pdf",
+          "sha256": "b0a283b329f851996d75c6a5196c31212383c099066b7c69fba4b242a374a58c"
+        },
+        {
+          "path": "lean/AME113Results/FourierRobustDensity.lean",
+          "sha256": "f112c290010b83771c754196a18a20f80c6b78f4df0667b019d1b92f3f9e82ae"
+        }
+      ]
+    },
+    {
+      "code": "PG-07",
+      "title": "A Strict Upper Bound on the Positive Gap of the AME(11,3) Parent Hamiltonian",
+      "analytical_source_commit": "9c1af6dcecfdb765c78c0ba5b6423c1c0fb20c65",
+      "pages": 4,
+      "full_physical_theorem_formalized": false,
+      "artifacts": [
+        {
+          "path": "publications/parent-positive-gap.md",
+          "sha256": "61dd2ad7d32aeccf329cfe7d9495aede83b931795d43c4a55167360c367cff4c"
+        },
+        {
+          "path": "publications/parent-positive-gap.tex",
+          "sha256": "bdd98b04558b976182fdb4b63352ece1d4d0d8f7237020826389db446cff6b32"
+        },
+        {
+          "path": "publications/parent-positive-gap.pdf",
+          "sha256": "1e1b18524192787bc7b3197e725ab2239b3310aabcc74562bf6a89fd39d26d14"
+        },
+        {
+          "path": "lean/AME113Results/ParentPositiveGap.lean",
+          "sha256": "eb739dfe0bb42ccc598eb80161eac3ee5acd25bb2b060823abc74d5090a1f232"
+        }
+      ]
+    },
+    {
+      "code": "TP-08",
+      "title": "Complete Exclusion of Twelfth-Root Logical Phases in Eleven-Qutrit Clifford Encoders",
+      "analytical_source_commit": "512c36bc1044e2440ac6db132e1faf1ec1b59003",
+      "pages": 5,
+      "full_physical_theorem_formalized": false,
+      "artifacts": [
+        {
+          "path": "publications/twelfth-root-exclusion.md",
+          "sha256": "f7e15f8b4b1b867e3a5d117a6529000406f4be52716ecddbddb98acbc26a1cc8"
+        },
+        {
+          "path": "publications/twelfth-root-exclusion.tex",
+          "sha256": "88a01f64a7eeeaa48a2a91ea2f22a22de2b77dccb90980604c249572461d5abc"
+        },
+        {
+          "path": "publications/twelfth-root-exclusion.pdf",
+          "sha256": "73eab25146d4286669024e12333389ed1f140dabeb9eb467785ced690aeff4ec"
+        },
+        {
+          "path": "lean/AME113Results/TwelfthRootNorm.lean",
+          "sha256": "edddf57615df8d19520bb66064659adfe714c8617ed9ac2a52c81bf662749690"
+        },
+        {
+          "path": "lean/AME113Results/TwelfthRootSums.lean",
+          "sha256": "9e4b11d2c886c699aa7d9757ef990c2c6f8ca27c3a96975cad280cd83d7ef665"
+        }
+      ]
+    }
+  ],
+  "unrestricted_ame_11_3_status": "open",
+  "novelty_or_peer_review_claimed": false
+}

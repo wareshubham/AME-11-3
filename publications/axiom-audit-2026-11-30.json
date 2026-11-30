@@ -1,0 +1,752 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL",
+  "scope": "The 53 selected new declarations passed a fresh strict Lean build and axiom audit. The full historical 187-declaration local gate remains incomplete because a pre-existing compiler target exited 137. This is not a fresh pass of all 187 declarations, nor end-to-end formal verification of the four physical AME theorems.",
+  "generated_utc": "2026-11-30T17:48:07.985967+00:00",
+  "source_reference": {
+    "base_repository_commit": "977a09d22e2276d1dded5ffab00c91f063706e4b",
+    "description": "Publication candidate identified by repository-relative SHA-256 source hashes; the publication receipt supplies the source publication commit."
+  },
+  "toolchain": {
+    "version_output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "toolchain_file": "leanprover/lean4:v4.33.1"
+  },
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "dependencies": {
+    "all_git_revisions_match_manifest": true,
+    "packages": [
+      {
+        "name": "mathlib",
+        "expected_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "actual_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "matches": true
+      },
+      {
+        "name": "plausible",
+        "expected_revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "actual_revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "matches": true
+      },
+      {
+        "name": "LeanSearchClient",
+        "expected_revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "actual_revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "matches": true
+      },
+      {
+        "name": "importGraph",
+        "expected_revision": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "actual_revision": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "matches": true
+      },
+      {
+        "name": "proofwidgets",
+        "expected_revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "actual_revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "matches": true
+      },
+      {
+        "name": "aesop",
+        "expected_revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "actual_revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "matches": true
+      },
+      {
+        "name": "Qq",
+        "expected_revision": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "actual_revision": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "matches": true
+      },
+      {
+        "name": "batteries",
+        "expected_revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "actual_revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "matches": true
+      },
+      {
+        "name": "Cli",
+        "expected_revision": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "actual_revision": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "matches": true
+      }
+    ]
+  },
+  "new_core_verification": {
+    "status": "PASS",
+    "strict_build_exit_code": 0,
+    "axiom_audit_exit_code": 0,
+    "started_utc": "2026-11-30T17:36:54.330389+00:00",
+    "completed_utc": "2026-11-30T17:37:22.806602+00:00",
+    "elapsed_seconds": 28.476242111000147,
+    "expected_declarations": 53,
+    "verified_declarations": 53,
+    "build_jobs_reported": 3092,
+    "build_log_sha256": "915d04450aa0bfb452294067872282c37394132a18af1186d0615950cc85efef",
+    "audit_log_sha256": "5ad78dbb08a48e8575bf36a4f3aac19c31482ddc00fd53d9fee63c7e82ac9e09"
+  },
+  "full_historical_gate": {
+    "status": "INCOMPLETE",
+    "selected_declarations": 187,
+    "fresh_full_project_axiom_audit_completed": false,
+    "reason": "Pre-existing AME113Results.LogicalLineCertificates compiler process exited 137 in the full build and both isolated retries; the underlying cause was not established.",
+    "proof_or_trust_checks_weakened": false,
+    "check_script_unchanged": true,
+    "hosted_ci_status": "Pending"
+  },
+  "check": {
+    "script": "lean/check.sh",
+    "script_sha256": "ff2762483d13c6cba07936512e7c1ac8b9888209e34284045985dd38ae54baec",
+    "exact_script_unchanged": true,
+    "scanner_sha256": "a0a37aaa4eb420aedf29ab2688ee2994f474cf24488eaf12a15f30a7c7b06e72",
+    "build_options": [
+      "--wfail"
+    ],
+    "resource_configuration": {
+      "weakLeanArgs": [
+        "-j1",
+        "-DElab.async=false"
+      ],
+      "path": "lean/lakefile.toml",
+      "sha256": "9cea38c50254389d4a391dbb79132f8afea2548fe10f84dd7e4f297109c01849",
+      "reason": "Limit compiler concurrency without changing proof checking or the gate."
+    }
+  },
+  "source_integrity": {
+    "project_lean_files_in_scanned_roots": 79,
+    "aggregator_files_checked": 1,
+    "changed_proof_files_during_verification": [],
+    "new_core_source_hashes_match_verified_files": true,
+    "resource_configuration_change": "Only lakefile.toml execution settings changed between retries; check.sh, scanner, and proof sources were unchanged.",
+    "repository_relative_sha256": {
+      "lean/AME113/Axioms.lean": "9a80528541b7a6ffef2af76e56665b7fa680fdf8617e6891e789ca8bbc2a2c9d",
+      "lean/AME113/Certificates.lean": "1ebbab16674cdc05de978bddc8311fd33a2e7b4430e7dd02a76adb3aae26addf",
+      "lean/AME113/Defs.lean": "311b94878c30feeaa70d8c0d47bc7d069386a47fb41af23dc57fd3135515069e",
+      "lean/AME113/FormalTarget.lean": "349011d6ec24f4f40de3e6be03e52683125eb8b124bf9909bec880193001b54e",
+      "lean/AME113/GolayCode.lean": "345ef5a47d8c13db8aedddf1f757a7451fca532161fb75e0a96fbe2fcd3e891a",
+      "lean/AME113/GolayData.lean": "5fc7192968fafd79a78cb83fbf3b5ac66f1787e7d229c4a465667f4924ce3f63",
+      "lean/AME113/GolayLocal.lean": "d9f3dbb0993f0e2481032b4dd33f0ba0ee4881419c7691288875cdc607dc2330",
+      "lean/AME113/GolayMain.lean": "c246c69be3821a5d4c47635459ad7f38dbbeae853fec5ae96fb9d8e5916c5cce",
+      "lean/AME113/GolayPlanes.lean": "00915dfceffad3ed9762af423f58face01ac6151f1e47f635a75c4666b730d20",
+      "lean/AME113/Marginals.lean": "8676cef143ab655ca27a7ff0fb243a3554d90e5a1a63f8520cd56022b9ce95bb",
+      "lean/AME113/MaxModulus.lean": "a3c58c2b48602b1c1937b4c7584780fd40564b314505ee69aa8056af72c2092f",
+      "lean/AME113/Support.lean": "94252fc9ff9360aaee62c1adc169de812d432cd87c9de2c0e383c9126d77dc66",
+      "lean/AME113Results/AMEFlattening.lean": "a3a6687b0658e1ea1ab7eb5f5acad110f899e77593aa01abfde3589d9c859589",
+      "lean/AME113Results/AntipodalMasks.lean": "41f0985e911362d8afc5c2066a5e2b7446422799127796d3cf7f3e7ee9668da7",
+      "lean/AME113Results/Axioms.lean": "cdc2bbf28626a37af79835fa7a5c9a59afef10d809adc954c9b9f539fbafdb91",
+      "lean/AME113Results/BorderRankAME.lean": "3fba64766ce02f1a599dfe33eff53e5193227b07c4b3a747071f3683b27538c3",
+      "lean/AME113Results/BorderRankLimits.lean": "22a7fc7315c0a65b8aae201c5a17aa1fd7f79b19b8b3bb8c82cf147fd3e90259",
+      "lean/AME113Results/ConditionalAntisymmetric.lean": "4ef4b99fe5d26163dde8d6868392d3b8d90e31f10152a2fae7bfeac504708f21",
+      "lean/AME113Results/ConditionalProjectors.lean": "79b74a058d6ee1209a97ed79630660ee0d06cdefff38205eee6cfc4fa861e7c9",
+      "lean/AME113Results/ConditionalStabilizer.lean": "1771e3907b44ce8172d3eac2e1292c1c12e11ac4956008323171b2248641803c",
+      "lean/AME113Results/ConditionalWeights.lean": "8981f7df27419167c44671e1263f442f925e0c852a31046c68e6c822fbbcb86f",
+      "lean/AME113Results/DeterministicExtensions.lean": "9d7f1f5162dc86deaac55ef8623b837b9499e57891b9f94f449f30fb6aaa24e7",
+      "lean/AME113Results/DiagonalReductions.lean": "3bcdad156d957be271953c92691a1bd781b65ca5daa9563620f9d8ec64e4d92e",
+      "lean/AME113Results/FourierRobustDensity.lean": "f112c290010b83771c754196a18a20f80c6b78f4df0667b019d1b92f3f9e82ae",
+      "lean/AME113Results/GolayCorollary.lean": "9bcd54b7dd07cb07ae06c29c59c8c2baa4bd5a3dfc474b7ed06e46d53820a336",
+      "lean/AME113Results/GroupedBranches.lean": "7afdf6c1438eb13f4625da27a4bd87c32eaffe7154f0f99e40a6b017a394324f",
+      "lean/AME113Results/LogicalJointTable.lean": "45971bd9ce81834aea88abfa965dcebd979bdb2b9f312f177d38fd9722494e02",
+      "lean/AME113Results/LogicalLine.lean": "79a08bed53943406d9d175d9d3681e05903ac4706f21975d36b52aacf4ceaf1c",
+      "lean/AME113Results/LogicalLineCertificates.lean": "40d81403ee368b5265ec5c4d5d4a4e5800bc353830a143b4eb8871610a1a0792",
+      "lean/AME113Results/LogicalLineData.lean": "f1b16dfbec68927717700c9e26a76978b8cecd5e924f62c3093ceda286a45963",
+      "lean/AME113Results/LogicalLineRescaling.lean": "2156eb3517ef238a7e226cf037aba9911329423fb64f2d96611561e4f66ae0fe",
+      "lean/AME113Results/Observables.lean": "17b4a504343b0d26e5cd5603a1b8ca6394dc9d6aaa9154144fd660211448faef",
+      "lean/AME113Results/OrthogonalEffects.lean": "993bece6ff212028f64c717a2569da687e524e59a3472d4ff5de5a4589fd7836",
+      "lean/AME113Results/OverlappingProjectors.lean": "355408f1f95e3ff6eb906ec0d49ca83f4729b2692d7a360c5aa2d8a9b3b95a7e",
+      "lean/AME113Results/ParentPositiveGap.lean": "eb739dfe0bb42ccc598eb80161eac3ee5acd25bb2b060823abc74d5090a1f232",
+      "lean/AME113Results/Pauli.lean": "5110a33d970fd99c5e1c6a7fe13b11191da10e1630918233999a87d5b3a1c6ac",
+      "lean/AME113Results/PhaseMasks.lean": "787f7cac44f9b7d5a576ad985d01c4c624de381d11c5679419c8b8808776dca5",
+      "lean/AME113Results/PhaseSums.lean": "03f419f8c069c766dd30bf5b82aaf3d4a06ae272b594f3f60aa5dfc95d2b4bb6",
+      "lean/AME113Results/ProductBases.lean": "9174eefa487541bde3371724a27b85c8e2d92fa2cea4bfa3d257aaf73a18ef2c",
+      "lean/AME113Results/ProductFibres.lean": "ff739f47e3caad2d920a99e60b280b4636957c0b5258d9371ad69e4e40a95f01",
+      "lean/AME113Results/ProductLimits.lean": "4d841455178d30a7cd98af164830132b34d276a5e07d67e946d82818f74f23af",
+      "lean/AME113Results/ProductRank.lean": "24db4f335d194948610ef6872376fbbf0d695c583daff2ee0b0dddf4ffff334e",
+      "lean/AME113Results/ProductStateOverlap.lean": "0b07fdc990ab1889f3af8e487d31d01e958060240a3832fcaf520a93320ccf57",
+      "lean/AME113Results/ProductTangents.lean": "80efec8d7cce8c283834d76db0593e0924dc1c17d56e7fbb3854f355e42bc40c",
+      "lean/AME113Results/ProjectivePauli.lean": "8080ef4fdfb6304993649441990bf2d4fc0ec6d440d149a33881918aaab9c8ec",
+      "lean/AME113Results/QutritFourier.lean": "00e6e50e505f8a2411d59cfa52b9c5b7d40b121c7b417bac98aec83e3c013b85",
+      "lean/AME113Results/RadialProjection.lean": "799ac2923419d4ca65d69cfa8f44e6073deaa4353d82b01572bd61ae86472f37",
+      "lean/AME113Results/RankEight.lean": "1432451d39b5a99b1a502e185bdfc3bc0ac4cbbc7264324a9a5715fe382be225",
+      "lean/AME113Results/RankEightData.lean": "1c20f70e11d68e6a34dee9994254dd0a8f21c5882c0ceeab777b252daea4dbe9",
+      "lean/AME113Results/RankEightGraph.lean": "e2d92a79bc94c8a8453b3b5d831268c97bc564bf7fb99317a40fc8f54e7d6e20",
+      "lean/AME113Results/RankEightLogical.lean": "408a7086ee1b86bfbfb37858748132c782fdc713a482ac733bcb0802d4bbe33c",
+      "lean/AME113Results/RankNineBound.lean": "4e1b019b5b06b10232e18681a37056f02751f1aa22a6c092290f8c9abd2e59b5",
+      "lean/AME113Results/RankNineConditioning.lean": "43e089772e832a182b1ff5b520768f3136193383aa1554a97d7a53d5528e498e",
+      "lean/AME113Results/RankNineGeometry.lean": "c394efaf59b7f38f374b28177663cb84c077d714b92a4727d1cba76de031555c",
+      "lean/AME113Results/RankNineGroups.lean": "fb4b742671bba0471f0aaa65d8a34c0a9b0a9b5bd3c376755b40577eed5f188e",
+      "lean/AME113Results/RankNineJoint.lean": "4a9d65777c44803adcba3fe0a92d7bed1a3cac64acb88ddac6002b92b42082db",
+      "lean/AME113Results/RankNineLogical.lean": "4f216e2e83e4c255ac923f228cb47bb71301806c67c7d8e3c44b127832ee7244",
+      "lean/AME113Results/RankNineRelaxation.lean": "db016363ccac54c066a71d45cd597f8d95721d24fc02b4251df5334e9f3720ae",
+      "lean/AME113Results/RankTen.lean": "310c1f4534268ee0d581b1ea358c4ddd26973ff040843dfaf4f97eb6117d373d",
+      "lean/AME113Results/Relabel.lean": "01426bd5d60bb73d7da8124ec6a71515dc98f8d7a494ce5031ea207f717eb636",
+      "lean/AME113Results/SchmidtErasure.lean": "bfb71c8f8475c22dd76833933a240bce560d5da6df74a52e0b6631c02b9757f2",
+      "lean/AME113Results/SectorCoordinates.lean": "ebdbc48e24d434f2563834e763326a1026e15c5cd577766466f7c64cf4696eea",
+      "lean/AME113Results/SectorDephasing.lean": "b1ac12c0c7924c068decc4d9cb1ca31b57fde4c90769771544204e16b7c4f833",
+      "lean/AME113Results/ShadowData.lean": "bca3a2686dfe1e7e520b15d351d20787c20b2a6ff3900c513f936a0ef6a97392",
+      "lean/AME113Results/StabilizerOverlaps.lean": "578cb6448c0b289b6ec5915fe78cc361932594f8de28cc0ce228d5db226d98c5",
+      "lean/AME113Results/StabilizerSupport.lean": "3aa073945945716b96ab242a33ef8bd5a19a07b378fe33bef214a9e112ed98e4",
+      "lean/AME113Results/SupportGap.lean": "414dc4471977b92e24d3366765fd46e5438640419e0e760d1b118105d3501922",
+      "lean/AME113Results/SymmetricWeyl.lean": "ad30f399598137ecfd7e1a74f6fd4430e18150e0a0965c1ed6d79fc7f7676166",
+      "lean/AME113Results/SymplecticCoordinates.lean": "f4206f35b6954a395313a955dd033a36a13b17821abeca8aced41bd64ec8f9e9",
+      "lean/AME113Results/ThreeCopyData.lean": "c3aa2a5a615bc39224138c5156cb32a7fad6031eb62e44ebac9d7e2710f4cd30",
+      "lean/AME113Results/TwelfthRootNorm.lean": "edddf57615df8d19520bb66064659adfe714c8617ed9ac2a52c81bf662749690",
+      "lean/AME113Results/TwelfthRootSums.lean": "9e4b11d2c886c699aa7d9757ef990c2c6f8ca27c3a96975cad280cd83d7ef665",
+      "lean/AME113Results/TwoStabilizerSpan.lean": "4e17fa8af19351012a829a03774ccd50ac0a883db2d88a365ff0c354306cf83a",
+      "lean/AME113Results/WeylDephasing.lean": "bd65a395af0cce25b23a17cb850c6e30572ef1ad9b31b4852e94086d141112e3",
+      "lean/AME113Results/WeylEigenvectors.lean": "3de1313e7753409433c10ae8ee9390469d0181da23d301a8547eb63ced6f5d4e",
+      "lean/AME113Results/WeylMeasurements.lean": "268a03916ee6535e01703ddc6ad43429023f9c061dba1577cf07e24a821641ee",
+      "lean/AME113Results/WeylParseval.lean": "64be7866b7a4c79b5a9717df783ec37d16d6ad3398b3233219c47c83640e292d",
+      "lean/AME113Results/WeylSectors.lean": "bd3976ca7e1f0d9da37cc19ffb82702c1f79d4d19a584adf5b5c499b41bdce5d",
+      "lean/AME113Results/WeylSpectrum.lean": "2d204e91f90e64bd92cd80ee16169a892c0c3b9a96bc05f32c49b2f337fcdfa1",
+      "lean/AME113Results.lean": "d217c7f2c2f8f869ff1095b3b422b66670d2b89e9a632618f3d1ea3a3f1a6bd5",
+      "lean/check.sh": "ff2762483d13c6cba07936512e7c1ac8b9888209e34284045985dd38ae54baec",
+      "lean/scan_forbidden.py": "a0a37aaa4eb420aedf29ab2688ee2994f474cf24488eaf12a15f30a7c7b06e72",
+      "lean/lake-manifest.json": "8e734f39b03d18c1a48daee39af2c40c18ab371004324ca6905bc4db8fb1f428",
+      "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "lean/lakefile.toml": "9cea38c50254389d4a391dbb79132f8afea2548fe10f84dd7e4f297109c01849"
+    }
+  },
+  "forbidden_source_scan": {
+    "status": "PASS",
+    "performed_independently_after_failed_build": true,
+    "roots": {
+      "AME113": 12,
+      "AME113Results": 67
+    },
+    "total_files": 79,
+    "log_sha256": "756df99282808ab4f2ddd1c94377544e18a39874a9c9d68b4aa8eeeceae14868",
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "axiom",
+      "implemented_by",
+      "extern",
+      "unsafe",
+      "opaque"
+    ]
+  },
+  "axiom_audit": {
+    "status": "PASS",
+    "scope": "New selected declarations only",
+    "expected_declarations": 53,
+    "verified_declarations": 53,
+    "full_project_selected_declarations": 187,
+    "new_declarations_by_module": {
+      "AME113Results.ConditionalAntisymmetric": 10,
+      "AME113Results.FourierRobustDensity": 8,
+      "AME113Results.ParentPositiveGap": 8,
+      "AME113Results.TwelfthRootNorm": 11,
+      "AME113Results.TwelfthRootSums": 16
+    },
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unexpected_axioms": [],
+    "declarations": [
+      {
+        "declaration": "AME113Results.ConditionalAntisymmetric.row_energy_of_scalar_gram",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ConditionalAntisymmetric.contraction_energy_bounds",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ConditionalAntisymmetric.scalarSwapCoefficient_eq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ConditionalAntisymmetric.fixedPurityContribution_eq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ConditionalAntisymmetric.number_of_five_cuts",
+        "axioms": []
+      },
+      {
+        "declaration": "AME113Results.ConditionalAntisymmetric.averageDefect_eq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ConditionalAntisymmetric.averageDefect_of_swap",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ConditionalAntisymmetric.conditional_purity_interval",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ConditionalAntisymmetric.mean_defect_at_second_moment",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ConditionalAntisymmetric.trace_and_symmetric_moment",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.FourierRobustDensity.shorteningStep_mono",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.FourierRobustDensity.shortening_recurrence_sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.FourierRobustDensity.eleven_shortening_table",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.FourierRobustDensity.eleven_support_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.FourierRobustDensity.selected_edge_density",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.FourierRobustDensity.exact_rounding_constants",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.FourierRobustDensity.threshold_conversion",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.FourierRobustDensity.robust_density",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ParentPositiveGap.five_hit_affine_lower",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ParentPositiveGap.expected_misses_lower",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ParentPositiveGap.impurity_chord",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ParentPositiveGap.strict_impurity_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ParentPositiveGap.rank_six_impurity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ParentPositiveGap.weighted_impurity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ParentPositiveGap.variational_gap_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.ParentPositiveGap.weighted_variational_gap_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootNorm.value_eq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootNorm.value_eq_zero_iff",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootNorm.otherValue_ne_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootNorm.normSq_value",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootNorm.norm_product",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootNorm.integerNorm_ge_one",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootNorm.numerator_normSq_lower",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootNorm.normSq_sum_twenty_seven",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootNorm.normalized_expectation_lower",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootNorm.two_ray_defect_lower",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootNorm.exponent_factorization",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.root_normSq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.otherRoot_normSq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.root_norm",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.otherRoot_norm",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.root_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.root_mul_step",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.pow_eq_root",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.root_pow_twelve",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.root_eq_one_iff",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.root_one_primitive",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.root_is_twelfth_root",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.exists_table_root",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.value_sum",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.otherValue_sum",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.normalized_root_sum_lower",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AME113Results.TwelfthRootSums.normalized_twelfth_root_sum_lower",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "previous_audit": {
+    "status": "HISTORICAL_RECORD_ONLY",
+    "date": "2026-11-29",
+    "artifact": "publications/axiom-audit-2026-11-29.json",
+    "artifact_sha256": "cc6ccbab2827cee391cf88b14f9d75dde1ad5069a57bba223b6b6a6011e85842",
+    "repository_snapshot": "ba5c319203a77aa8b0c17f4978da9ec5b09563ab",
+    "verified_declarations": 134,
+    "not_represented_as_freshly_reverified": true
+  },
+  "attempts": [
+    {
+      "description": "Full unchanged historical gate",
+      "command": "LEAN_NUM_THREADS=1 timeout 1800 bash check.sh",
+      "LEAN_NUM_THREADS": 1,
+      "weakLeanArgs": [],
+      "started_utc": "2026-11-30T17:33:04.350658+00:00",
+      "finished_utc": "2026-11-30T17:44:03.591907+00:00",
+      "elapsed_seconds": 659.24149345,
+      "exit_status": 1,
+      "failed_module": "AME113Results.LogicalLineCertificates",
+      "compiler_exit_code": 137,
+      "termination_cause": "Not established",
+      "proof_sources_unchanged": true,
+      "log_name": "full-lean-check-attempt1.log",
+      "log_sha256": "c742451e4b3b60ed6a2ef9edec4ffe097aa1cdb819f8dad3b068c3684098b06d"
+    },
+    {
+      "description": "Isolated strict build of unchanged LogicalLineCertificates",
+      "command": [
+        "timeout",
+        "300",
+        "lake",
+        "--wfail",
+        "build",
+        "AME113Results.LogicalLineCertificates"
+      ],
+      "LEAN_NUM_THREADS": 1,
+      "weakLeanArgs": [],
+      "started_utc": "2026-11-30T17:44:10.848533+00:00",
+      "finished_utc": "2026-11-30T17:45:01.891325+00:00",
+      "elapsed_seconds": 51.04288889899999,
+      "exit_status": 1,
+      "failed_module": "AME113Results.LogicalLineCertificates",
+      "compiler_exit_code": 137,
+      "termination_cause": "Not established",
+      "proof_sources_unchanged": true,
+      "log_name": "isolated-logical-line-attempt1.log",
+      "log_sha256": "cf1e729c9a04ff0956658e481164c3a784c47797bb1b26e1658421aca58779a8"
+    },
+    {
+      "description": "Isolated strict build with compiler concurrency limited",
+      "command": [
+        "timeout",
+        "300",
+        "lake",
+        "--wfail",
+        "build",
+        "AME113Results.LogicalLineCertificates"
+      ],
+      "LEAN_NUM_THREADS": 1,
+      "weakLeanArgs": [
+        "-j1",
+        "-DElab.async=false"
+      ],
+      "started_utc": "2026-11-30T17:45:45.238622+00:00",
+      "finished_utc": "2026-11-30T17:46:33.045729+00:00",
+      "elapsed_seconds": 47.80719380900018,
+      "exit_status": 1,
+      "failed_module": "AME113Results.LogicalLineCertificates",
+      "compiler_exit_code": 137,
+      "termination_cause": "Not established",
+      "proof_sources_unchanged": true,
+      "log_name": "isolated-logical-line-attempt2.log",
+      "log_sha256": "f40ced1769f24326394698491a78292d69d52fa66c4945c934c1e5ba7d88b345"
+    }
+  ],
+  "total_failed_local_build_seconds": 758.0915761580002,
+  "sanitization": "Repository-relative identifiers, public revisions, compiler version, timestamps, checksums, declaration names and axiom lists only; no credentials, account identifiers or absolute workspace paths."
+}

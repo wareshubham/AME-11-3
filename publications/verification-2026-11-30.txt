@@ -1,0 +1,118 @@
+AME(11,3): four-paper publication verification
+Date: 30 November 2026
+Repository: https://github.com/wareshubham/AME-11-3
+Publication authors: Shubham Ware; ChatGPT 6.2 (AI contributor)
+Consolidation merge: 7c230449a028a8cc69ddcb5553f74c2995be58ed
+Lean publication source: 5acb91d98c7605aa6fd54ef39da48aed99f7a12c
+
+RESULT: PASS for all 53 new Lean mathematical-core declarations and the
+independent 79-file forbidden-source scan. The full historical local gate
+is INCOMPLETE; hosted verification is pending.
+This is not an end-to-end Lean formalization of the four physical theorems.
+The exact boundary is recorded in formalization-coverage-2026-11-30.json
+and in each paper's abstract and formal-verification section.
+
+1. Full pinned lean/ package gate: local run incomplete
+Command, from lean/: LEAN_NUM_THREADS=1 timeout 1800 bash check.sh
+The existing check.sh and scan_forbidden.py were unchanged.
+Toolchain: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib revision: 0df444a360eaa60ab8c11dca51a86af692955474
+All dependency revisions matched lake-manifest.json.
+Build command: lake --wfail build.
+All three local attempts terminated at the existing LogicalLineCertificates
+compiler process with exit 137. No fresh full-project axiom audit completed.
+There are 187 selected declarations: 134 previously audited on 29 November and
+53 new declarations verified separately in this release. The older 134 are
+historical evidence and are not represented as freshly reverified here.
+The independent source scan passed for all 79 files across AME113 and AME113Results.
+No sorry, admit, native_decide, added axioms or other prohibited shortcuts were found.
+The public audit JSON contains the 53 freshly checked declarations, dependencies,
+source/control hashes, compiler details, and every failed attempt.
+Hosted full gate: https://github.com/wareshubham/AME-11-3/actions/runs/46477392581
+Hosted status at preparation: pending. Consult the publication receipt for the
+observed hosted result; a queued or running workflow is not a successful check.
+This gate covers lean/ only. The separate older Lean 4.19 formal/ and
+formalization/ projects were not rebuilt as part of this release.
+
+Build attempt history (failures retained):
+Initial full gate: exit 1, 659.241 seconds; log SHA-256 c742451e4b3b60ed6a2ef9edec4ffe097aa1cdb819f8dad3b068c3684098b06d.
+First isolated LogicalLineCertificates build: exit 1, 51.043 seconds; log SHA-256 cf1e729c9a04ff0956658e481164c3a784c47797bb1b26e1658421aca58779a8.
+Compiler-resource-limited isolated build: exit 1, 47.807 seconds; log SHA-256 f40ced1769f24326394698491a78292d69d52fa66c4945c934c1e5ba7d88b345.
+The earlier failures reported compiler exit 137 for the unchanged existing
+LogicalLineCertificates module. The underlying termination cause was not
+established. The package now sets weakLeanArgs to ["-j1", "-DElab.async=false"]
+to limit compiler parallelism. This is a resource configuration change;
+proof source, check.sh, the source scanner and trust settings are unchanged.
+No successful full local gate is claimed. The release's new mathematical-core
+proofs have the separate successful verification recorded below.
+
+2. Separate audit of the new mathematical cores
+Five modules, 53 public declarations, strict target build and axiom audit: PASS.
+Strict target build: 3,092 jobs reported, exit 0, no warnings.
+Audit completed (UTC): 2026-11-30T17:37:22.806602+00:00
+Audit log SHA-256: 5ad78dbb08a48e8575bf36a4f3aac19c31482ddc00fd53d9fee63c7e82ac9e09
+Observed axioms only: propext, Classical.choice, Quot.sound.
+ConditionalAntisymmetric: 10 declarations.
+FourierRobustDensity: 8 declarations.
+ParentPositiveGap: 8 declarations.
+TwelfthRootNorm: 11 declarations.
+TwelfthRootSums: 16 declarations.
+These counts include lemmas and interface results, not 53 physical AME theorems.
+
+3. Fresh exact computational replays
+Twelfth-root final-stage command:
+g++ -O3 -std=c++20 -Wall -Wextra -Werror -mpopcnt experiments/verify_logical_twelfth_root_final.cpp -o /tmp/ame-twelfth-publication-check
+python3 -B -S experiments/verify_logical_twelfth_root_final.py experiments/r05j-logical-twelfth-root-orbits.output.jsonl.gz experiments/r05k-logical-twelfth-root-final.output.json /tmp/ame-twelfth-publication-check
+Result: verified=true; 67,108,864 anchored assignments; 3,172,608 mandatory
+signs; zero blockers; mandatory graph 111; conjugate representative 224.
+This replays the final sign stage and its archived conjugate link, not every
+earlier ternary-orbit, low-bit or sixth-root coverage certificate.
+Full result: twelfth-final-replay-2026-11-30.json.
+
+Fourier robust-density rational checker: PASS, 14 exact comparisons.
+Minimum selected pairs: 303; Gram threshold: 1/4645327501;
+commutator square threshold: 2/125423842527.
+Full result: fourier-robust-replay-2026-11-30.json.
+The shortening-table and parent-sector-shadow checkers also passed during
+independent review. The shadow checker's earlier bound 245/516 is distinct
+from the new strict optimization consequence 245/526.
+
+4. Mathematical coverage
+AS-05: Lean proves the general Gram contraction inequality, exact coefficients
+and conditional average-purity deduction. Physical tensor/marginal identities
+and Haar integration remain analytical.
+NC-06: Lean proves recurrence domination, the kernel-evaluated table, incidence
+counting and rational thresholds. Quantum rounding and the code construction
+remain analytical; the Danielsen distance premise is explicit.
+PG-07: Lean proves the strict eleven-rate optimization, integrality obstruction,
+weighted averaging and variational implication. Quantum sectors, rank-six
+shadow inputs and Weyl trial identities remain analytical.
+TP-08: Lean proves the cyclotomic norm bound for arbitrary sums of 27 complex
+twelfth roots, including completeness of the root table. Orbit/sign exhaustion,
+Clifford transport and marginal purity identification remain outside Lean;
+the Danielsen distance premise is explicit.
+
+5. Documents and independent review
+AS-05: conditional-antisymmetric, 4 pages.
+NC-06: robust-noncommutation, 5 pages.
+PG-07: parent-positive-gap, 4 pages.
+TP-08: twelfth-root-exclusion, 5 pages.
+Each has Markdown, LaTeX and PDF formats, theorem/proof sections, references,
+reproducibility instructions and an explicit formalization boundary.
+All four PDFs were compiled twice. No overfull boxes, missing glyphs or
+undefined-reference warnings remained. All 18 pages were rendered and visually
+reviewed; final section and bibliography page-break corrections passed review.
+Independent reviews checked the mathematical arguments and source references.
+This is repository technical-report publication, not journal peer review or
+an established claim of academic priority. Unrestricted AME(11,3) remains open.
+
+6. Repository integration
+All 52 actual non-main branch heads were merged into main, with histories and
+all 359 branch-tip experiment records preserved. AGENTS.md directs future
+research work and checked commits to main, with no force pushes.
+The integration audit excludes symbolic origin/HEAD from the branch count.
+The release adds one verification event to the preserved experiment history.
+The new lean-research workflow runs the unchanged lean/check.sh gate on main
+and pull requests affecting that package, after separate strict builds of the
+three large finite certificates. Local new-core verification above is complete;
+hosted workflow status is recorded separately after publication.
