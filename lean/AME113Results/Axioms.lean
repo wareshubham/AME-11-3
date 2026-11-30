@@ -181,3 +181,10 @@ import AME113Results
 #print axioms AME113Results.TwelfthRootSums.otherValue_sum
 #print axioms AME113Results.TwelfthRootSums.normalized_root_sum_lower
 #print axioms AME113Results.TwelfthRootSums.normalized_twelfth_root_sum_lower
+
+#print axioms AME113Results.AS.conditional_purity_interval_of_ame
+#print axioms AME113Results.AS.conditional_purity_interval_of_ame_norm
+#print axioms AME113Results.AS.conditional_purity_interval_at_every_site_and_basis
+#print axioms AME113Results.AS.conditional_five_purity_haar_mean
+#print axioms AME113Results.AS.conditional_purity_haar_mean_of_ame
+#print axioms AME113Results.AS.conditional_purity_haar_mean_at_every_site_and_basis

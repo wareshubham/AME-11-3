@@ -1,0 +1,133 @@
+{
+  "date": "2026-11-30",
+  "scope": "AS-05 physical conditional interval and Haar mean, including every site and product basis",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "targeted_strict_build": "PASS",
+  "axiom_audit": "PASS",
+  "declarations": [
+    {
+      "name": "AME113Results.AS.conditional_purity_interval_of_ame",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.AS.conditional_purity_interval_of_ame_norm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.AS.conditional_purity_interval_at_every_site_and_basis",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.AS.conditional_five_purity_haar_mean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.AS.conditional_purity_haar_mean_of_ame",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.AS.conditional_purity_haar_mean_at_every_site_and_basis",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "source_files": [
+    {
+      "path": "lean/AME113Results/ASPartialTrace.lean",
+      "sha256": "6484b50761cf1de52c456d0a12cfd694d2ce32b427c7c1bc050c058ab16a5018"
+    },
+    {
+      "path": "lean/AME113Results/ASMixedSwap.lean",
+      "sha256": "9deb216be8be3b5ea9599c08007481478bccfe5d9fc0bef3c9886691fcf89c4e"
+    },
+    {
+      "path": "lean/AME113Results/ASConditionalMarginals.lean",
+      "sha256": "d039faa4390def9262de639b77e0dedc72b2dadb1f9ba6943806da320c51c5dd"
+    },
+    {
+      "path": "lean/AME113Results/ASMixedCoefficient.lean",
+      "sha256": "ee19b3a1fc1b5e7a1bef429583fe316827eb35fc4192c6193dfdd895ca3127e3"
+    },
+    {
+      "path": "lean/AME113Results/ASProjectionBound.lean",
+      "sha256": "241df36c510aca561af5390233e68e0e0219b7ee52f9f3417ac7aa36c636589c"
+    },
+    {
+      "path": "lean/AME113Results/ASPureCoefficient.lean",
+      "sha256": "135188ba50b1321e0f3d746de7534199eca6b91e27c77bac81d3b6fbbd1a43f8"
+    },
+    {
+      "path": "lean/AME113Results/ASHaarMoments.lean",
+      "sha256": "2e995199ff1b7f9d1a5b2aeffee85dfa0eb640633da2729880d8e971f803cd4e"
+    },
+    {
+      "path": "lean/AME113Results/ASHaarLinearForms.lean",
+      "sha256": "0d87b0408b07fb84d7646d7d861f775c0ec63e7f7a61a22b85410b6b0050eeb7"
+    },
+    {
+      "path": "lean/AME113Results/ASHaarSwap.lean",
+      "sha256": "9f6c22d364ebe0ff43592950f294036b2a9356e7b9589b1e3ec930394a798472"
+    },
+    {
+      "path": "lean/AME113Results/ParentSwapPositivity.lean",
+      "sha256": "c89f24803ac9b89881db0ccbee302a016dce312a832fc7cc9b2c16335ef35a8e"
+    },
+    {
+      "path": "lean/AME113Results/ParentSwapPhysical.lean",
+      "sha256": "72ccf67f2e6a68ea5efa544b1a60cc17e6e03e0575948587bdaee84e2163a138"
+    },
+    {
+      "path": "lean/AME113Results/ConditionalAntisymmetricPhysical.lean",
+      "sha256": "1d6cbec648c61531ce8501149b6b1cb7d314dfcca2560bc1ee18e83369af0b23"
+    },
+    {
+      "path": "lean/AME113Results/ConditionalAntisymmetricHaar.lean",
+      "sha256": "9819fd699b38279ffb9fb4453fafa7324a2deddf38d6affb1e08ced47799fd92"
+    }
+  ],
+  "full_historical_gate": "separate hosted baseline audit; extended full gate pending",
+  "publication_artifacts": [
+    {
+      "path": "publications/conditional-antisymmetric.md",
+      "sha256": "2b4249576705173acc87577a3c65699ff3efdbb2a00b868f9dc9f800fe79a38e"
+    },
+    {
+      "path": "publications/conditional-antisymmetric.tex",
+      "sha256": "e41303704ffc991557404f0216616cf87078564cfe5873af209d4f9c42dfee3f"
+    },
+    {
+      "path": "publications/conditional-antisymmetric.pdf",
+      "sha256": "a382d73ae2f7fd9bb4a79095ed7a74551890fdb680bc826eb6e39d1c0ce130a6"
+    }
+  ],
+  "pdf_review": {
+    "pages": 4,
+    "local_offline_latex": "PASS",
+    "visual_review": "all four rendered pages inspected; no clipping or overlap",
+    "latex_box_warnings": 0
+  }
+}

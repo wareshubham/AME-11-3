@@ -1,13 +1,13 @@
 # Antisymmetric Contractions and Conditional Purity Bounds for AME(11,3)
 
 **Shubham Ware · ChatGPT 6.2 (AI contributor)**  
-Technical report **AS-05**, version **1.0** · **30 November 2026**
+Technical report **AS-05**, version **1.1** · **30 November 2026**
 
 [PDF document](conditional-antisymmetric.pdf) · [LaTeX source](conditional-antisymmetric.tex)
 
 ## Abstract
 
-We study the ten-qutrit conditional Schmidt spaces of a hypothetical absolutely maximally entangled state of eleven qutrits. Compressing the product of ten local antisymmetric projections gives a positive Gram operator whose partial trace is exactly $I_3/6912$. Every unit conditional vector therefore has average normalized five-site purity defect between $3/7$ and $4/7$, and the Haar mean is $1/2$. The bound concerns the average over the 252 five-site cuts of the conditional vector. A companion Lean development verifies a general Hilbert-space Gram contraction theorem, the exact swap coefficients, and the deduction of the interval from explicitly stated operator and swap identities. The derivation of these identities from the physical AME condition and the Haar integration remain analytical. No stabilizer-classification premise is needed.
+We study the ten-qutrit conditional Schmidt spaces of a hypothetical absolutely maximally entangled state of eleven qutrits. Compressing the product of ten local antisymmetric projections gives a positive Gram operator whose partial trace is exactly $I_3/6912$. Every unit conditional vector therefore has average normalized five-site purity defect between $3/7$ and $4/7$, and the Haar mean is $1/2$. The bound concerns the average over the 252 five-site cuts of the conditional vector. The companion Lean development proves the physical interval and Haar mean directly from the AME marginal equations. It constructs the actual conditional amplitudes, partial traces and swap operators, and derives the required fourth moments from unitary invariance of a probability measure on the logical unit sphere. No stabilizer-classification premise is needed.
 
 **Keywords:** absolute maximal entanglement; qutrits; antisymmetric projection; conditional purity; Lean.
 
@@ -68,33 +68,36 @@ $$
 $$
 Substitution gives the claimed interval and mean. The partial-trace constraint fixes the marginal of the antisymmetric Gram operator. The remaining obstruction would require coupling that operator to contractions with other swap patterns or to the corresponding operators for other reference sites.
 
-## The Hilbert-space theorem verified in Lean
+## Physical formalization in Lean
 
-The formal core is a general operator statement, independent of the AME application. Let $E,F$ be complex Hilbert spaces, let $A_i:E\to F$ be a finite family of continuous linear maps, and suppose
+The formal state is `psi : StateVector 11 3`, with the ordinary `IsAME psi` hypothesis. The conditional amplitude is defined from the actual tensor coefficients by
 
-$$\sum_i A_i^\dagger A_i=cI_E.$$
+$$v_x(z)=\sum_{a=0}^2x_a\psi(a,z).$$
 
-For unit vectors $x\in E$ and $y\in F$, Lean proves
+Normalization of this conditional vector implies $\sum_a|x_a|^2=3$. All reduced matrices in the formal conclusion are finite partial traces of $v_x$. The quantity `conditionalAverageDefect psi x` is exactly the average in Theorem 1 over the 252 five-element subsets.
 
-$$0\le\sum_i|\langle y,A_i x\rangle|^2\le c.$$
+The proof derives conditional marginal identities, complementary purities, mixed swap contractions, and the scalar coefficient $1/6912$ from `IsAME`. The product of ten actual antisymmetric swap projections is proved to be an orthogonal projection. Its nonnegative quadratic form and the mixed row-trace identity yield
 
-Indeed, taking the quadratic form of the operator identity gives $\sum_i\|A_i x\|^2=c\|x\|^2$, and Cauchy--Schwarz bounds each summand by $\|y\|^2\|A_i x\|^2$. A Gram decomposition of the compressed antisymmetric contraction supplies this interface in the analytical argument. Thus the formal theorem proves the operator inequality rather than taking the desired purity interval as a hypothesis.
+$$0\le q(v_x)\le\frac1{6912},\qquad
+\overline d(v_x)=\frac47-\frac{6912}{7}q(v_x).$$
 
-The module also defines the actual average of 252 real purity inputs. From the swap identity it proves
+Consequently, the final interval theorem takes only the AME hypothesis and normalization of the conditional vector. It does not require a scalar Gram equation or a swap identity as an additional premise.
 
-$$\overline d=\frac47-\frac{6912}{7}q,$$
+For the Haar assertion, `IsSphereHaar mu` means that the measure is supported almost surely on the unit sphere and is invariant under each actual unitary on $\mathbb C^3$; it is accompanied by `IsProbabilityMeasure mu`. The proof derives fourth coordinate moments from these invariances, proves integrability of the physical swap expressions, and computes every five-cut mean purity as $1/162$. Finite summation gives the defect mean $1/2$. No moment formula is assumed. The measure assumptions specify the invariant sphere probability being integrated against.
 
-and derives the claimed interval from the Gram theorem. The Haar statement uses the standard second moment $\mathbb E|xx\rangle\langle xx|=P_{\rm sym}/6$. For completeness, this follows because the moment commutes with every $U\otimes U$, is supported on the symmetric square, and has trace one. Irreducibility of $\operatorname{Sym}^2(\mathbb C^3)$ and Schur's lemma make it scalar on that subspace, whose dimension is six. Its application to $T$ gives the stated mean. This invariant-integration argument is analytical.
+The principal declarations in namespace `AME113Results.AS` are:
 
-## Formal verification and its boundary
+- `conditional_purity_interval_of_ame_norm`: the physical interval for every normalized conditional vector.
+- `conditional_purity_interval_at_every_site_and_basis`: the interval at any of the eleven sites after any product unitary.
+- `conditional_five_purity_haar_mean`: physical mean purity $1/162$ for each five-site cut.
+- `conditional_purity_haar_mean_of_ame`: physical mean defect $1/2$.
+- `conditional_purity_haar_mean_at_every_site_and_basis`: the mean at every site and in every product basis.
 
-The checked statements include `row_energy_of_scalar_gram`, `contraction_energy_bounds`, `scalarSwapCoefficient_eq`, `fixedPurityContribution_eq`, `averageDefect_of_swap`, and `conditional_purity_interval`. They use general complex Hilbert spaces and exact rational constants.
+**Verification status:** the physical interval and Haar mean are formalized from `IsAME` and checked by the Lean kernel. The final declaration audit contains only `propext`, `Classical.choice`, and `Quot.sound`, the standard axioms allowed by the repository. There is no stabilizer classification hypothesis. The earlier general Hilbert-space Gram theorem remains available as an independent result.
 
-The operator equation `hgram` and the conditional-purity equation `hswap` are explicit hypotheses of the final interface theorem. Their AME tensor derivations, physical swap expansions, conditional marginal calculations, and Haar integration have not been connected to `IsAME` in Lean. The exact evaluation of the Haar-derived moment is checked, but the integration theorem itself is not. Accordingly, the status is **an analytical theorem with a Lean-verified Gram-operator core**, rather than an end-to-end formalization of the physical statement.
+**Lean sources:** [ConditionalAntisymmetricPhysical.lean](https://github.com/wareshubham/AME-11-3/blob/main/lean/AME113Results/ConditionalAntisymmetricPhysical.lean) and [ConditionalAntisymmetricHaar.lean](https://github.com/wareshubham/AME-11-3/blob/main/lean/AME113Results/ConditionalAntisymmetricHaar.lean), together with their explicit physical partial-trace, projection and Haar-moment dependencies.
 
-**Lean source:** [ConditionalAntisymmetric.lean](https://github.com/wareshubham/AME-11-3/blob/main/lean/AME113Results/ConditionalAntisymmetric.lean).
-
-The release uses Lean 4.33.1 and Mathlib commit [`0df444a3`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). The verification record reports the actual build, source-scan and declaration-audit outcomes. Standard Lean axioms are distinguished from the explicit mathematical hypotheses of each theorem. A clean axiom audit does not discharge those hypotheses. [Verification record](https://github.com/wareshubham/AME-11-3/blob/main/publications/verification-2026-11-30.txt) · [Coverage manifest](https://github.com/wareshubham/AME-11-3/blob/main/publications/formalization-coverage-2026-11-30.json).
+The package uses Lean 4.33.1 and Mathlib commit [`0df444a3`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). [Physical verification record](verification-physical-2026-11-30.txt) · [Coverage manifest](formalization-coverage-2026-11-30.json).
 
 ## Reproducibility
 
@@ -103,6 +106,7 @@ From the repository root, run the pinned Lean package:
 ```sh
 cd lean
 lake exe cache get
+lake --wfail build AME113Results.ConditionalAntisymmetricHaar
 bash check.sh
 ```
 

@@ -54,3 +54,4 @@ import AME113Results.FourierRobustDensity
 import AME113Results.ParentPositiveGap
 import AME113Results.TwelfthRootNorm
 import AME113Results.TwelfthRootSums
+import AME113Results.ConditionalAntisymmetricHaar

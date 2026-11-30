@@ -1,3 +1,7 @@
+UPDATE: AS-05 now has a complete physical interval/Haar formalization.
+See verification-physical-2026-11-30.txt and the version1.1 paper.
+The record below preserves the earlier core-only release verification.
+
 AME(11,3): four-paper publication verification
 Date: 30 November 2026
 Repository: https://github.com/wareshubham/AME-11-3

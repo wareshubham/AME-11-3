@@ -1,0 +1,28 @@
+Physical formalization extension —30 November2026
+
+AS-05: PASS, complete physical conditional purity interval and Haar mean.
+Pinned Lean4.33.1; Mathlib0df444a360eaa60ab8c11dca51a86af692955474.
+
+Targeted strict build:
+  cd lean
+  lake --wfail build AME113Results.ConditionalAntisymmetricPhysical AME113Results.ConditionalAntisymmetricHaar
+The every-site/product-basis wrapper build passed; reported module times41s and5.7s.
+Six final declarations were audited independently, with warningAsError enabled.
+Every dependency audit contains only propext, Classical.choice and Quot.sound.
+Source hashes and exact names: physical-axiom-audit-2026-11-30.json.
+
+Hypotheses: an actual IsAME state; a normalized actual conditional vector for
+the interval; an invariant probability on the logical unit sphere for the mean;
+actual local unitaries for the every-site/product-basis corollaries.
+No assumed scalar Gram equation, swap identity, or Haar moment formula remains.
+No external classification hypothesis enters AS-05.
+
+NC-06, PG-07 and TP-08 physical extensions remain in progress. Their original
+core verification is recorded separately in verification-2026-11-30.txt.
+The extended full historical package gate is pending. A targeted module build
+and final dependency audit above are distinct from that full historical gate.
+
+AS-05 PDF: four pages, version1.1; built twice with local offline pdfLaTeX.
+All four rendered pages inspected; no overfull/underfull box warnings.
+The runtime Tectonic attempt was blocked by automatic approval review because
+it requested an external resource. No result from that attempt was used.
