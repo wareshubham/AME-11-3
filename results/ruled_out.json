@@ -146,5 +146,20 @@
     "assumptions": "All five-site marginals maximally mixed. The theorem concerns literal tensor-factor permutations and their local-unitary conjugates.",
     "proof": "https://github.com/wareshubham/AME-11-3/blob/df0113462040125db208afde774b7ac8b0cf47a9/proofs/small-permutation-symmetry.md",
     "status": "review_pending"
+  },
+  {
+    "id": "R05h-logical-dyadic-second-bits",
+    "family": "Equal-magnitude rank-eight Clifford phase inputs on 59 additional ternary orbits at twelfth roots, including five orbits at arbitrary dyadic orders",
+    "assumptions": "Eight fixed stabilizer ancillas and the published length-eleven stabilizer distance exclusion. Scope includes arbitrary local physical unitaries.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/dd3e47c3b247d51045dcaa64cf695469ce075f51/proofs/three_logical_dyadic_second_bits.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/dd3e47c3b247d51045dcaa64cf695469ce075f51/experiments/r05h-logical-dyadic-second-bits.output.jsonl",
+    "status": "review_pending"
+  },
+  {
+    "id": "remote-four-swap-negative-symmetry",
+    "family": "Pure eleven-qutrit states in the negative eigenspace of four disjoint tensor-factor swaps",
+    "assumptions": "All five-site marginals maximally mixed.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/00eb6ea540d4acaba2e6af593353a1284eda3e9b/proofs/disjoint-swap-counts.md",
+    "status": "review_pending"
   }
 ]
