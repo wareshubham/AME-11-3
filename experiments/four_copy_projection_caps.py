@@ -178,7 +178,9 @@ def rational_solution(recovery, original, rhs, columns):
         return None
     dense = (original @ lift_matrix(recovery, original.shape[1])).toarray()
     b = np.array([float(x) for x in rhs])
-    _, triangular, pivots = qr((dense / b[:, None]).T, pivoting=True, mode="economic")
+    # Homogeneous active inequalities can have zero targets during recovery.
+    scale = np.where(b == 0, np.maximum(abs(dense).max(axis=1), 1), abs(b))
+    _, triangular, pivots = qr((dense / scale[:, None]).T, pivoting=True, mode="economic")
     if min(abs(triangular.diagonal()), default=0) < 1e-10:
         return None
     chosen = list(map(int, pivots[:n]))

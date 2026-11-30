@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 open scoped BigOperators
@@ -33,5 +34,32 @@ theorem overlap_gram_nonnegative {I J : Type*} [Fintype I] [Fintype J]
       simp only [Finset.mul_sum]
       exact Finset.sum_congr rfl fun _ _ =>
         Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+
+/-- The Schur complement tests the quadratic form left after a positive pivot. -/
+theorem positive_pivot_nonnegative_iff (d u v : ℝ) (hd : 0 < d) :
+    (∀ x : ℝ, 0 ≤ d * x^2 + 2 * u * x + v) ↔ 0 ≤ v - u^2 / d := by
+  have heq (x : ℝ) : d * x^2 + 2 * u * x + v =
+      d * (x + u / d)^2 + (v - u^2 / d) := by
+    field_simp [ne_of_gt hd]
+    ring
+  constructor
+  · intro h
+    have hh := h (-(u / d))
+    rw [heq] at hh
+    simpa using hh
+  · intro h x
+    rw [heq]
+    exact add_nonneg (mul_nonneg hd.le (sq_nonneg _)) h
+
+/-- A zero diagonal in a nonnegative quadratic form forces the corresponding
+off-diagonal coefficient to vanish. -/
+theorem zero_pivot_forces_zero (u v : ℝ)
+    (h : ∀ x : ℝ, 0 ≤ 2 * u * x + v) : u = 0 := by
+  by_contra hu
+  have heq : 2 * u * (-(v + 1) / (2 * u)) + v = -1 := by
+    field_simp [hu]
+  have hh := h (-(v + 1) / (2 * u))
+  rw [heq] at hh
+  linarith
 
 end Ame11_3.FourCopyPairOverlaps

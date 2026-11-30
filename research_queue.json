@@ -107,9 +107,16 @@
   {
     "id": "R07d",
     "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/four_copy_overlap_grams.md",
+    "hypothesis": "Test exact feasibility with all conditional pair overlap lower bounds and Hilbert\u2013Schmidt distance inequalities, and diagnose the Gram blocks."
+  },
+  {
+    "id": "R07e",
+    "priority": 4,
     "status": "open",
-    "path": "proofs/four_copy_conditioned_moments.md",
-    "hypothesis": "Test exact feasibility with all conditional pair overlap lower bounds and Hilbert\u2013Schmidt distance inequalities. Then test the full Gram positivity constraints."
+    "path": "proofs/four_copy_overlap_grams.md",
+    "hypothesis": "Impose the 182 positive semidefinite Gram blocks and the 91 larger-marginal bounds. Use exact quadratic separators for violated Gram blocks and check any recovered rational witness."
   },
   {
     "id": "R05a",
