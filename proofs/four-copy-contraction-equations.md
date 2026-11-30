@@ -32,3 +32,19 @@ Write a background as a multiplicity vector of total ten on the 24 permutations 
 The coefficient of \(x^{10}y^s\) counts fixed backgrounds of exact support \(s\). Averaging the coefficients over the relabelings counts each orbit once. The [independent counter](../experiments/verify_four_copy_background_count.py) gives 2,042 orbits through support four and 165,690 in total through support ten.
 
 The exact search tests a linear system. A physical moment function must also satisfy positivity. For any permutation words \(g_1,\ldots,g_m\), the matrix with entries \(f(g_i^{-1}g_j)\) is a Gram matrix before taking real parts and site averages. Its real part and its site average are positive semidefinite. This is the type of additional condition used in permutation-moment semidefinite methods. [Huber and Wyderka, *Refuting spectral compatibility of quantum marginals*](https://arxiv.org/abs/2211.06349)
+
+## Independent exact replay
+
+The [independent row generator](../experiments/four_copy_contraction_rows.cpp) visits normalized backgrounds in a different order. When it sees a new background, it marks every normalized member of that orbit. For a most frequent permutation \(a\), all permutations \(p\) of the word are relabeled by \(p\mapsto c a^{-1} p c^{-1}\), with \(c\) ranging over the permutation group. These are all the left and right relabelings taking \(a\) to the identity. At least one such image is present in the normalized enumeration. The replay compares the emitted row count with the separate Burnside calculation.
+
+The diagram reducer keeps the original labels and follows each surviving wire through all previously deleted pairs. At each step it contracts a pair with a greatest number of shared sites. The order-independence argument for odd site counts gives the same scalar and reduced diagram as any other eligible order. The generator identifies the final real moment with the smaller of the two signatures for the network and the network with ket and bra exchanged. Multiplying each equation by \(d^{\lfloor n/2\rfloor(d+1)}\) clears all denominators, since each of at most \(d+1\) deletions contributes at most \(\lfloor n/2\rfloor\) factors of \(1/d\).
+
+The [Python verifier](../experiments/verify_four_copy_contractions.py) eliminates those integer rows with exact integer multiples and replaces pivots by their primitive multiples. A nonzero row supported only on the constant column is a contradiction. For a signed combination from the search, the verifier instead reduces the supplied backgrounds and evaluates the combination in \(\mathbb Q\). The support-four qutrit return and the four-qubit contradiction serve as regression controls.
+
+```bash
+c++ -std=c++20 -O3 experiments/four_copy_contraction_rows.cpp -o /tmp/contraction-rows
+python3 -B experiments/verify_four_copy_contractions.py /tmp/contraction-rows \
+  experiments/four-copy-contractions-local-2026-11-30/result.json
+python3 -B experiments/verify_four_copy_contractions.py /tmp/contraction-rows \
+  experiments/four-copy-contractions-local-2026-11-30/four-qubit.json
+```
