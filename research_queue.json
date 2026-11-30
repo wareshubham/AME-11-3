@@ -86,9 +86,23 @@
   {
     "id": "R07",
     "priority": 4,
-    "status": "open",
+    "status": "review_pending",
     "path": "proofs/four_copy_pair_moments.md",
-    "hypothesis": "Test the stronger four-copy count model with every representation-conditioned projection cap. The exact witness for the independent-pair equations violates 36 caps."
+    "hypothesis": "Check the four-copy sector-count equations with full independent-pair swap statistics."
+  },
+  {
+    "id": "R07b",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/four_copy_projection_caps.md",
+    "hypothesis": "Check exact four-copy feasibility after imposing every representation-conditioned projection cap."
+  },
+  {
+    "id": "R07c",
+    "priority": 4,
+    "status": "open",
+    "path": "proofs/four_copy_projection_caps.md",
+    "hypothesis": "Test the 4,512 five-site sector equations conditioned on the full weight of one copy-pair swap pattern. Start with the independent tests for each even weight, then impose the projection caps."
   },
   {
     "id": "R05a",

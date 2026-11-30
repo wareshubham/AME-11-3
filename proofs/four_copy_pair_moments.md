@@ -79,4 +79,4 @@ python -S experiments/four_copy_pair_moments.py \
   certificates/four_copy_pair_moments.json.gz --verify
 ```
 
-The basic four-copy count constraints are feasible. Feasibility after adding the projection inequalities and unrestricted AME(11,3) remain open.
+The basic four-copy count constraints are feasible. A [follow-up certificate](four_copy_projection_caps.md) satisfies the projection inequalities as well. Unrestricted AME(11,3) remains open.

@@ -35,4 +35,13 @@ theorem scaledSwapProbability_odd :
     ∀ b : SwapWeight, b.val % 2 = 1 → scaledSwapProbability b = 0 := by
   decide +kernel
 
+/-- Summing the outside swap signs gives the expected independent
+five-site sign marginal. The integer scaling is the same as above. -/
+theorem scaledSwapProbability_five_site_marginal :
+    ∀ a : Fin 6,
+      (∑ r : Fin 7, (Nat.choose 6 r.val : ℤ) *
+        scaledSwapProbability ⟨a.val + r.val, by omega⟩) =
+      (2 : ℤ)^11 * 2^(5 - a.val) := by
+  decide +kernel
+
 end Ame11_3.FourCopyPairMoments
