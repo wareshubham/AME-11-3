@@ -6,6 +6,7 @@
 Public research repository · 30 November 2026
 
 [![Fractional-support CI](https://github.com/wareshubham/AME-11-3/actions/workflows/lean-formal.yml/badge.svg)](https://github.com/wareshubham/AME-11-3/actions/workflows/lean-formal.yml)
+[![Lean research proofs](https://github.com/wareshubham/AME-11-3/actions/workflows/lean-research.yml/badge.svg)](https://github.com/wareshubham/AME-11-3/actions/workflows/lean-research.yml)
 
 ---
 
@@ -30,7 +31,7 @@ The existence of an absolutely maximally entangled pure state of eleven qutrits,
 
 The notes give theorem statements, proofs, limitations, references and reproducibility information. The named contribution credit includes ChatGPT 6.2 as an AI contributor, not an accountable academic author. The [29 November verification record](publications/verification-2026-11-29.txt) records source snapshots, commands, outcomes, and certificate checksums.
 
-**30 November release.** The four new papers include substantive Lean proofs of their mathematical cores. Their full physical statements are **not yet formalized end to end**. The AME tensor identities, quantum rounding and sector constructions, and phase-orbit/sign coverage have the exact boundaries listed in the [formalization coverage manifest](publications/formalization-coverage-2026-11-30.json). The [new verification record](publications/verification-2026-11-30.txt) and [declaration audit](publications/axiom-audit-2026-11-30.json) accompany the source and PDF documents.
+**30 November release.** The four new papers include substantive Lean proofs of their mathematical cores. Their full physical statements are **not yet formalized end to end**. The AME tensor identities, quantum rounding and sector constructions, and phase-orbit/sign coverage have the exact boundaries listed in the [formalization coverage manifest](publications/formalization-coverage-2026-11-30.json). The [new verification record](publications/verification-2026-11-30.txt) and [hosted declaration audit](publications/hosted-axiom-audit-2026-11-30.json) accompany the source and PDF documents.
 
 ## 2. Problem statement
 
@@ -114,7 +115,7 @@ Its 29 November audit selected **134 declarations: 126 in `AME113Results` and ei
 
 The 30 November additions introduce five Lean modules and audit all **53 new public declarations**, bringing the selected audit to **187 declarations**. These are supporting results and interface theorems, not 53 new physical AME theorems. The unchanged `check.sh` gate builds the package, scans all 79 project Lean source files, and checks the declared axiom dependencies. [30 November verification](publications/verification-2026-11-30.txt) · [Automatic main-branch Lean check](https://github.com/wareshubham/AME-11-3/actions/workflows/lean-research.yml).
 
-All 53 new declarations passed fresh strict builds and axiom checks, and the independent 79-file source scan passed. The full local rebuild was terminated with exit 137 in the pre-existing `LogicalLineCertificates` module; its cause was not established. The earlier 134-declaration audit remains historical evidence. The [hosted full-package run](https://github.com/wareshubham/AME-11-3/actions/runs/46477392581) is recorded separately from these successful new-core checks.
+The [hosted full-package run](https://github.com/wareshubham/AME-11-3/actions/runs/46477392581) **passed**, including all **187 selected declaration audits** and the **79-file source scan**. All 53 new declarations also passed separate local strict builds and axiom checks. The [hosted declaration audit](publications/hosted-axiom-audit-2026-11-30.json) records the complete list and source hashes. Earlier local attempts terminated with exit 137 in an unchanged older certificate; those attempts remain in the verification record. The [publication receipt](publications/publication-record-2026-11-30.json) records the successful Lean and PDF workflows and exact source commits.
 
 ~~~sh
 cd formal

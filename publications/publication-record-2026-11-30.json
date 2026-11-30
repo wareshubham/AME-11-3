@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-11-30T17:50:05.136879+00:00",
+  "recorded_utc": "2026-11-30T18:02:24.022580+00:00",
   "repository": "wareshubham/AME-11-3",
   "version": "1.0",
   "authors": [
@@ -9,17 +9,21 @@
   ],
   "base_commit": "5acb91d98c7605aa6fd54ef39da48aed99f7a12c",
   "lean_source_commit": "5acb91d98c7605aa6fd54ef39da48aed99f7a12c",
-  "publication_status": "verified release candidate; Git commit receipt added after publication",
+  "publication_status": "published on main",
   "verification": {
-    "status": "PASS_NEW_CORES_FULL_GATE_PENDING",
+    "status": "PASS_FOR_STATED_FORMAL_CORES_AND_FULL_LEAN_PACKAGE",
     "record": "publications/verification-2026-11-30.txt",
-    "axiom_audit": "publications/axiom-audit-2026-11-30.json",
-    "freshly_audited_declarations": 53,
+    "axiom_audit": "publications/hosted-axiom-audit-2026-11-30.json",
+    "freshly_audited_declarations": 187,
     "full_project_selected_declarations": 187,
     "hosted_workflow_run": "https://github.com/wareshubham/AME-11-3/actions/runs/46477392581",
-    "scope": "lean/ mathematical cores; complete physical formalizations remain incomplete"
+    "scope": "lean/ mathematical cores; complete physical formalizations remain incomplete",
+    "new_audited_declarations": 53,
+    "local_axiom_audit": "publications/axiom-audit-2026-11-30.json",
+    "hosted_axiom_audit": "publications/hosted-axiom-audit-2026-11-30.json",
+    "full_physical_theorems_formalized": false
   },
-  "artifact_hash_basis": "Initial publication payload, before any automated PDF rebuild",
+  "artifact_hash_basis": "Each artifact records its exact Git commit; PDF hashes refer to the successful hosted typesetting commit.",
   "papers": [
     {
       "code": "AS-05",
@@ -30,19 +34,23 @@
       "artifacts": [
         {
           "path": "publications/conditional-antisymmetric.md",
-          "sha256": "41a330d3a7654cf8c06af88a1b96a2163cdeefb1d7d5391024df9a2c10f54532"
+          "sha256": "41a330d3a7654cf8c06af88a1b96a2163cdeefb1d7d5391024df9a2c10f54532",
+          "commit": "0f6244150644dc59080ee057ec1bf38817f8b4e0"
         },
         {
           "path": "publications/conditional-antisymmetric.tex",
-          "sha256": "ff6e0f3a701636c143f1d109a6fb62102cb8a252eb20a5632b2449923d07d109"
+          "sha256": "ff6e0f3a701636c143f1d109a6fb62102cb8a252eb20a5632b2449923d07d109",
+          "commit": "0f6244150644dc59080ee057ec1bf38817f8b4e0"
         },
         {
           "path": "publications/conditional-antisymmetric.pdf",
-          "sha256": "d6cfd697b4a299ef1c3b1365bb372ed5775bd3dfb45185878285a7fddead236e"
+          "sha256": "553d946eb0dace08c35b1319563d932be57ec5b8806921d39e5f93fa0d9cbda8",
+          "commit": "f209d16a61eaf66676e9c3231535e22660d21c8f"
         },
         {
           "path": "lean/AME113Results/ConditionalAntisymmetric.lean",
-          "sha256": "4ef4b99fe5d26163dde8d6868392d3b8d90e31f10152a2fae7bfeac504708f21"
+          "sha256": "4ef4b99fe5d26163dde8d6868392d3b8d90e31f10152a2fae7bfeac504708f21",
+          "commit": "5acb91d98c7605aa6fd54ef39da48aed99f7a12c"
         }
       ]
     },
@@ -55,19 +63,23 @@
       "artifacts": [
         {
           "path": "publications/robust-noncommutation.md",
-          "sha256": "6ca4df4a3cd4d0f614c8e8c14b6f0ce1bb1785aa4b11ddb47715b33dd41b314f"
+          "sha256": "6ca4df4a3cd4d0f614c8e8c14b6f0ce1bb1785aa4b11ddb47715b33dd41b314f",
+          "commit": "0f6244150644dc59080ee057ec1bf38817f8b4e0"
         },
         {
           "path": "publications/robust-noncommutation.tex",
-          "sha256": "2789d80bc765f429ae0feeff40bfa478237096514863912f0278b083c453019b"
+          "sha256": "2789d80bc765f429ae0feeff40bfa478237096514863912f0278b083c453019b",
+          "commit": "0f6244150644dc59080ee057ec1bf38817f8b4e0"
         },
         {
           "path": "publications/robust-noncommutation.pdf",
-          "sha256": "b0a283b329f851996d75c6a5196c31212383c099066b7c69fba4b242a374a58c"
+          "sha256": "d93c32d035cec581ce7dfd0727df80b754deb6bbe565f3d9d107dc5d7a710442",
+          "commit": "f209d16a61eaf66676e9c3231535e22660d21c8f"
         },
         {
           "path": "lean/AME113Results/FourierRobustDensity.lean",
-          "sha256": "f112c290010b83771c754196a18a20f80c6b78f4df0667b019d1b92f3f9e82ae"
+          "sha256": "f112c290010b83771c754196a18a20f80c6b78f4df0667b019d1b92f3f9e82ae",
+          "commit": "5acb91d98c7605aa6fd54ef39da48aed99f7a12c"
         }
       ]
     },
@@ -80,19 +92,23 @@
       "artifacts": [
         {
           "path": "publications/parent-positive-gap.md",
-          "sha256": "61dd2ad7d32aeccf329cfe7d9495aede83b931795d43c4a55167360c367cff4c"
+          "sha256": "61dd2ad7d32aeccf329cfe7d9495aede83b931795d43c4a55167360c367cff4c",
+          "commit": "0f6244150644dc59080ee057ec1bf38817f8b4e0"
         },
         {
           "path": "publications/parent-positive-gap.tex",
-          "sha256": "bdd98b04558b976182fdb4b63352ece1d4d0d8f7237020826389db446cff6b32"
+          "sha256": "bdd98b04558b976182fdb4b63352ece1d4d0d8f7237020826389db446cff6b32",
+          "commit": "0f6244150644dc59080ee057ec1bf38817f8b4e0"
         },
         {
           "path": "publications/parent-positive-gap.pdf",
-          "sha256": "1e1b18524192787bc7b3197e725ab2239b3310aabcc74562bf6a89fd39d26d14"
+          "sha256": "f250a91232da9fa7da5e8756d2a121aa1569e994c12715089638b016bc9dba14",
+          "commit": "f209d16a61eaf66676e9c3231535e22660d21c8f"
         },
         {
           "path": "lean/AME113Results/ParentPositiveGap.lean",
-          "sha256": "eb739dfe0bb42ccc598eb80161eac3ee5acd25bb2b060823abc74d5090a1f232"
+          "sha256": "eb739dfe0bb42ccc598eb80161eac3ee5acd25bb2b060823abc74d5090a1f232",
+          "commit": "5acb91d98c7605aa6fd54ef39da48aed99f7a12c"
         }
       ]
     },
@@ -105,27 +121,53 @@
       "artifacts": [
         {
           "path": "publications/twelfth-root-exclusion.md",
-          "sha256": "f7e15f8b4b1b867e3a5d117a6529000406f4be52716ecddbddb98acbc26a1cc8"
+          "sha256": "f7e15f8b4b1b867e3a5d117a6529000406f4be52716ecddbddb98acbc26a1cc8",
+          "commit": "0f6244150644dc59080ee057ec1bf38817f8b4e0"
         },
         {
           "path": "publications/twelfth-root-exclusion.tex",
-          "sha256": "88a01f64a7eeeaa48a2a91ea2f22a22de2b77dccb90980604c249572461d5abc"
+          "sha256": "88a01f64a7eeeaa48a2a91ea2f22a22de2b77dccb90980604c249572461d5abc",
+          "commit": "0f6244150644dc59080ee057ec1bf38817f8b4e0"
         },
         {
           "path": "publications/twelfth-root-exclusion.pdf",
-          "sha256": "73eab25146d4286669024e12333389ed1f140dabeb9eb467785ced690aeff4ec"
+          "sha256": "087920c5528c536176e37b2f368d07b301d6b0e8f0ba727c459e7cfeb28a51ee",
+          "commit": "f209d16a61eaf66676e9c3231535e22660d21c8f"
         },
         {
           "path": "lean/AME113Results/TwelfthRootNorm.lean",
-          "sha256": "edddf57615df8d19520bb66064659adfe714c8617ed9ac2a52c81bf662749690"
+          "sha256": "edddf57615df8d19520bb66064659adfe714c8617ed9ac2a52c81bf662749690",
+          "commit": "5acb91d98c7605aa6fd54ef39da48aed99f7a12c"
         },
         {
           "path": "lean/AME113Results/TwelfthRootSums.lean",
-          "sha256": "9e4b11d2c886c699aa7d9757ef990c2c6f8ca27c3a96975cad280cd83d7ef665"
+          "sha256": "9e4b11d2c886c699aa7d9757ef990c2c6f8ca27c3a96975cad280cd83d7ef665",
+          "commit": "5acb91d98c7605aa6fd54ef39da48aed99f7a12c"
         }
       ]
     }
   ],
   "unrestricted_ame_11_3_status": "open",
-  "novelty_or_peer_review_claimed": false
+  "novelty_or_peer_review_claimed": false,
+  "publication_source_commit": "0f6244150644dc59080ee057ec1bf38817f8b4e0",
+  "publication_pdf_commit": "f209d16a61eaf66676e9c3231535e22660d21c8f",
+  "publication_parent_commit": "3b805c7af5c9365bdaac2ba32841f1f55e3196bc",
+  "pdf_workflow": {
+    "run_id": 46478044627,
+    "conclusion": "success",
+    "url": "https://github.com/wareshubham/AME-11-3/actions/runs/46478044627"
+  },
+  "lean_workflow": {
+    "run_id": 46477392581,
+    "conclusion": "success",
+    "url": "https://github.com/wareshubham/AME-11-3/actions/runs/46477392581"
+  },
+  "pdf_verification": "publications/pdf-verification-2026-11-30.json",
+  "preserved_concurrent_commits": [
+    "977a09d22e2276d1dded5ffab00c91f063706e4b",
+    "3b805c7af5c9365bdaac2ba32841f1f55e3196bc",
+    "a755064519f4754d045e3a1760ec4673cfba7c97",
+    "37bd523323ae6f7772ae3e8cc988b65aeda74f8e"
+  ],
+  "receipt_parent_commit": "37bd523323ae6f7772ae3e8cc988b65aeda74f8e"
 }

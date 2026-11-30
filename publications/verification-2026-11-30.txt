@@ -6,8 +6,9 @@ Consolidation merge: 7c230449a028a8cc69ddcb5553f74c2995be58ed
 Lean publication source: 5acb91d98c7605aa6fd54ef39da48aed99f7a12c
 
 RESULT: PASS for all 53 new Lean mathematical-core declarations and the
-independent 79-file forbidden-source scan. The full historical local gate
-is INCOMPLETE; hosted verification is pending.
+independent 79-file forbidden-source scan. The later hosted full gate PASSED
+all 187 selected declarations. Unsuccessful local full-gate attempts are
+preserved below; see Section 7 for the successful hosted verification.
 This is not an end-to-end Lean formalization of the four physical theorems.
 The exact boundary is recorded in formalization-coverage-2026-11-30.json
 and in each paper's abstract and formal-verification section.
@@ -23,14 +24,15 @@ All three local attempts terminated at the existing LogicalLineCertificates
 compiler process with exit 137. No fresh full-project axiom audit completed.
 There are 187 selected declarations: 134 previously audited on 29 November and
 53 new declarations verified separately in this release. The older 134 are
-historical evidence and are not represented as freshly reverified here.
+historical evidence in the local attempt. Section 7 records their later
+successful hosted reverification.
 The independent source scan passed for all 79 files across AME113 and AME113Results.
 No sorry, admit, native_decide, added axioms or other prohibited shortcuts were found.
 The public audit JSON contains the 53 freshly checked declarations, dependencies,
 source/control hashes, compiler details, and every failed attempt.
 Hosted full gate: https://github.com/wareshubham/AME-11-3/actions/runs/46477392581
-Hosted status at preparation: pending. Consult the publication receipt for the
-observed hosted result; a queued or running workflow is not a successful check.
+Hosted final status: PASS. See Section 7 and hosted-axiom-audit-2026-11-30.json.
+The local failed attempts remain recorded independently of that success.
 This gate covers lean/ only. The separate older Lean 4.19 formal/ and
 formalization/ projects were not rebuilt as part of this release.
 
@@ -116,3 +118,25 @@ The new lean-research workflow runs the unchanged lean/check.sh gate on main
 and pull requests affecting that package, after separate strict builds of the
 three large finite certificates. Local new-core verification above is complete;
 hosted workflow status is recorded separately after publication.
+
+7. Completed hosted verification and publication receipt
+Lean workflow: https://github.com/wareshubham/AME-11-3/actions/runs/46477392581
+Verified Lean source commit: 5acb91d98c7605aa6fd54ef39da48aed99f7a12c
+Outcome: SUCCESS. The three separate strict certificate builds passed, followed
+by the unchanged lean/check.sh gate, all 79 source scans and all 187 selected
+axiom dependency checks. Only propext, Classical.choice and Quot.sound occurred.
+The hosted audit records the complete declaration list, source hash comparison,
+job/run identifiers, compiler and dependency context, and log checksums.
+The 53 new declarations are included in the 187; these counts are not numbers
+of new physical AME theorems. Physical formalization boundaries remain unchanged.
+
+Publication source commit: 0f6244150644dc59080ee057ec1bf38817f8b4e0
+PDF workflow: https://github.com/wareshubham/AME-11-3/actions/runs/46478044627
+PDF commit: f209d16a61eaf66676e9c3231535e22660d21c8f
+PDF workflow outcome: SUCCESS. All four published PDFs have the expected
+author metadata and page counts (4, 5, 4, 5). Their extracted mathematical and
+prose content matches the visually reviewed documents; the only extraction
+differences are discretionary line-break hyphens in arXiv in two bibliographies.
+Exact PDF hashes and review details: pdf-verification-2026-11-30.json.
+Final receipt: publication-record-2026-11-30.json.
+Receipt recorded (UTC): 2026-11-30T18:02:24.022580+00:00

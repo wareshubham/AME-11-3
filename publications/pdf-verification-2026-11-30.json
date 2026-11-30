@@ -1,0 +1,50 @@
+{
+  "source_commit": "0f6244150644dc59080ee057ec1bf38817f8b4e0",
+  "pdf_commit": "f209d16a61eaf66676e9c3231535e22660d21c8f",
+  "workflow_run_id": 46478044627,
+  "workflow_conclusion": "success",
+  "pdfs": [
+    {
+      "path": "publications/conditional-antisymmetric.pdf",
+      "pages": 4,
+      "normalized_layout_text_equal": true,
+      "same_extracted_character_counts": true,
+      "author": "Shubham Ware and ChatGPT 6.2 (AI contributor)",
+      "sha256": "553d946eb0dace08c35b1319563d932be57ec5b8806921d39e5f93fa0d9cbda8",
+      "bytes": 285661,
+      "content_equivalent_to_visually_reviewed_pdf": true
+    },
+    {
+      "path": "publications/robust-noncommutation.pdf",
+      "pages": 5,
+      "normalized_layout_text_equal": false,
+      "same_extracted_character_counts": false,
+      "author": "Shubham Ware and ChatGPT 6.2 (AI contributor)",
+      "sha256": "d93c32d035cec581ce7dfd0727df80b754deb6bbe565f3d9d107dc5d7a710442",
+      "bytes": 273551,
+      "content_equivalent_to_visually_reviewed_pdf": true,
+      "text_difference_review": "Only the discretionary line-break hyphen in arXiv differs; all other normalized layout text agrees."
+    },
+    {
+      "path": "publications/parent-positive-gap.pdf",
+      "pages": 4,
+      "normalized_layout_text_equal": true,
+      "same_extracted_character_counts": true,
+      "author": "Shubham Ware and ChatGPT 6.2 (AI contributor)",
+      "sha256": "f250a91232da9fa7da5e8756d2a121aa1569e994c12715089638b016bc9dba14",
+      "bytes": 262870,
+      "content_equivalent_to_visually_reviewed_pdf": true
+    },
+    {
+      "path": "publications/twelfth-root-exclusion.pdf",
+      "pages": 5,
+      "normalized_layout_text_equal": false,
+      "same_extracted_character_counts": false,
+      "author": "Shubham Ware and ChatGPT 6.2 (AI contributor)",
+      "sha256": "087920c5528c536176e37b2f368d07b301d6b0e8f0ba727c459e7cfeb28a51ee",
+      "bytes": 288713,
+      "content_equivalent_to_visually_reviewed_pdf": true,
+      "text_difference_review": "Only the discretionary line-break hyphen in arXiv differs; all other normalized layout text agrees."
+    }
+  ]
+}
