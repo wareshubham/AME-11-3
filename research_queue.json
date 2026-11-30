@@ -128,9 +128,16 @@
   {
     "id": "R07g",
     "priority": 4,
-    "status": "open",
-    "path": "proofs/four_copy_full_gram_sdp.md",
+    "status": "review_pending",
+    "path": "proofs/four_copy_profile_effects.md",
     "hypothesis": "Derive representation-profile compatibility equations and operator-norm bounds from the compressed sector effects. Test them with the full Gram model, starting with the exact four-standard equality."
+  },
+  {
+    "id": "R07h",
+    "priority": 4,
+    "status": "open",
+    "path": "proofs/four_copy_profile_effects.md",
+    "hypothesis": "Test simultaneous profile realization through the centered Hilbert-Schmidt Gram and purity bound. Recover an exact witness or exact separating inequalities."
   },
   {
     "id": "R05a",

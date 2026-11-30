@@ -154,4 +154,33 @@ theorem four_standard_projection_coefficients (s : ℝ) (hs : s^2 = 3/4) :
   rw [h4]
   norm_num
 
+/-- A zero Gram quadratic form certifies a linear relation among the vectors. -/
+theorem gram_zero_implies_linear_relation {I J : Type*} [Fintype I] [Fintype J]
+    (x : I → J → ℝ) (c : I → ℝ)
+    (h : (∑ i, ∑ j, (c i * c j) * ∑ k, x i k * x j k) = 0) :
+    ∀ k, ∑ i, c i * x i k = 0 := by
+  rw [overlap_gram_eq_sum_sq] at h
+  intro k
+  have hz := (Finset.sum_eq_zero_iff_of_nonneg
+    (fun j _ => sq_nonneg (∑ i, c i * x i j))).mp h k (Finset.mem_univ k)
+  nlinarith
+
+/-- A trace and squared trace bound individual eigenvalues. The hypothesis
+on the other eigenvalues is the scalar Cauchy--Schwarz inequality. -/
+theorem spectral_variance_cap (r x s v u : ℝ) (hr : 0 < r) (hu : 0 ≤ u)
+    (hrest : s^2 ≤ (r - 1) * v)
+    (hupper : (r - 1) * (r * (x^2 + v) - (x + s)^2) ≤ u^2) :
+    x ≤ (x + s + u) / r := by
+  have hvariance : (r * x - (x + s))^2 ≤ (r - 1) * (r * (x^2 + v) - (x + s)^2) := by
+    apply sub_nonneg.mp
+    calc
+      0 ≤ r * ((r - 1) * v - s^2) := mul_nonneg hr.le (sub_nonneg.mpr hrest)
+      _ = _ := by ring
+  have hsquare := hvariance.trans hupper
+  apply (le_div_iff₀ hr).2
+  by_contra! ht
+  have hprod := mul_pos (show 0 < r*x - (x+s) - u by linarith)
+    (show 0 < r*x - (x+s) + u by linarith)
+  nlinarith
+
 end Ame11_3.FourCopyPairOverlaps

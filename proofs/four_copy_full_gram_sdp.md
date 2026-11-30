@@ -57,4 +57,4 @@ More generally, for one fixed representation word with profile \(a\), let \(D_n\
 \[
 p_n\le \|P_a D_n P_a\|\,p_a.
 \]
-This refines the earlier trace cap. Identifying such relations and testing their compatibility with the Gram conditions remains open, as does unrestricted AME(11,3).
+This refines the earlier trace cap. The [compressed-effect calculation](four_copy_profile_effects.md) derives 756 additional relations and 3,868 tighter caps and tests them with the full Gram model.
