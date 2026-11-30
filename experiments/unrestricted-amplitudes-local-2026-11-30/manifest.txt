@@ -1,0 +1,8 @@
+Mon Nov 30 17:49:42 UTC 2026
+Linux x86_64
+Python 3.14.4
+Z3 4.13.3.0
+542fd3380753f24d981e7be3c5c4348a859cb5f947d8352246db5dc2bc3f4da2  unrestricted_amplitudes.py
+49274e89f4723d4133306578a808164ae0a9701807b4027ab440769af0362517  run-local.sh
+ccd2ca2302f378b72e6772c9c8065731ac7d3dba687117fb087d2b0560fb6c46  measure.py
+scope=all 462 cuts; tactic=smt; seed=solver default; solver_seconds=3600; wall_seconds=3900; kill_grace_seconds=30; address_space_bytes=19488968704
