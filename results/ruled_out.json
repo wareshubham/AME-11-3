@@ -122,5 +122,14 @@
     "proof": "https://github.com/wareshubham/AME-11-3/blob/a8307ee89c1f835514761f2df75a5349b7b22a7c/proofs/three_logical_prime_power_phases.md",
     "certificate": "https://github.com/wareshubham/AME-11-3/blob/a8307ee89c1f835514761f2df75a5349b7b22a7c/experiments/r05e-logical-prime-power-phases.output.json",
     "status": "review_pending"
+  },
+  {
+    "id": "R05f-logical-sixth-root",
+    "family": "Eleven-qutrit Clifford encodings of full-support equal-magnitude three-qutrit inputs with sixth-root relative phases and eight fixed stabilizer ancillas, including arbitrary physical local unitaries",
+    "assumptions": "Exact sixth-root phases on all 27 logical words and the published distance-six exclusion for length-eleven trace-Hermitian self-dual additive GF(9) codes.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/662c1a8c487b9f092437f97e19993344f37c4013/proofs/three_logical_sixth_root.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/662c1a8c487b9f092437f97e19993344f37c4013/experiments/r05f-logical-sixth-root.output.jsonl.gz",
+    "direct_certificate": "https://github.com/wareshubham/AME-11-3/blob/662c1a8c487b9f092437f97e19993344f37c4013/experiments/r05f-logical-sixth-root-direct.output.jsonl",
+    "status": "review_pending"
   }
 ]
