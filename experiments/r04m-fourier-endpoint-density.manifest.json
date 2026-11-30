@@ -1,0 +1,25 @@
+{
+  "id": "r04m-fourier-endpoint-density",
+  "branch": "research/ame-fourier-endpoint-density",
+  "base_commit": "605322af060778c517cf7733e0677c3c9e150b6f",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "Exact code enumerator and Weyl-error inequalities reduce the global upper bound on the number of fully Fourier-saturated six-cuts.",
+  "scope": "Ranks one through eight of the parity Pauli stabilizer group, with exact MacWilliams transforms, ternary simplex embedding, mixed shadows, shortening, and three families of orthogonal errors. Optimize weight-six word count in the real linear relaxation and preserve matching exact primal and dual evidence.",
+  "parameters": {
+    "seed": null,
+    "solver": "SciPy 1.15.3 HiGHS for discovery, exact Fraction for acceptance"
+  },
+  "budget": {
+    "seconds": 60,
+    "memory_mib": 1024
+  },
+  "command": "ulimit -v 1048576 && OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 60s /usr/bin/python3 -B experiments/fourier_endpoint_density.py experiments/r04m-fourier-endpoint-density.output.json",
+  "sha256": {
+    "experiments/fourier_endpoint_density.py": "88a5d8c6f3b569bf6f17a665c61f9ecf5efbe6dab16b3101d2571ba5cb467af4",
+    "experiments/parent_ground_gap.py": "f1d5347692646111325d48aba48e0c65571dde4235ca2c75db6956ce723bb8f4"
+  },
+  "artifacts": [
+    "experiments/r04m-fourier-endpoint-density.output.json",
+    "results/experiments.jsonl"
+  ]
+}
