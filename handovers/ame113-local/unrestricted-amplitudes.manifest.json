@@ -1,0 +1,26 @@
+{
+  "id": "unrestricted-amplitude-decision",
+  "status": "registered",
+  "hypothesis": "A shared complex amplitude function on eleven qutrits realizes every exact five-site identity marginal.",
+  "scope": "Exact satisfiability, finite bit-vector domains and unrestricted real amplitudes, with implicit normalization from the marginal traces.",
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 90 prlimit --as=2147483648 python -uB experiments/unrestricted_amplitudes.py --seconds 60 --evidence /tmp/ame113-solver-evidence",
+  "budget": {
+    "solver_seconds": 60,
+    "wall_seconds": 90,
+    "memory_mib": 2048
+  },
+  "seed": null,
+  "base_commit": "11bc6ce",
+  "output": "experiments/unrestricted-amplitudes.output.txt",
+  "retry": {
+    "reason": "Default preprocessing exhausted its 2 GiB address space.",
+    "base_commit": "e2c9382",
+    "command": "timeout 135 prlimit --as=8589934592 python -uB experiments/unrestricted_amplitudes.py --direct-smt --seconds 120 --evidence /tmp/ame113-solver-evidence",
+    "budget": {
+      "wall_seconds": 135,
+      "solver_seconds": 120,
+      "memory_mib": 8192
+    },
+    "output": "experiments/unrestricted-amplitudes-retry.output.txt"
+  }
+}
