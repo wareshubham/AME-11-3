@@ -84,6 +84,13 @@
     "hypothesis": "Test full three-copy PPT feasibility on the 24-dimensional affine space satisfying the exact copy-factorization equations."
   },
   {
+    "id": "R07",
+    "priority": 4,
+    "status": "open",
+    "path": "proofs/four_copy_pair_moments.md",
+    "hypothesis": "Test the stronger four-copy count model with every representation-conditioned projection cap. The exact witness for the independent-pair equations violates 36 caps."
+  },
+  {
     "id": "R05a",
     "priority": 5,
     "status": "review_pending",

@@ -28,4 +28,6 @@ A source build with `lake build` is also possible when the mathlib cache is unav
 
 - `Ame11_3.ThreeLogicalWeyl` verifies the weighted counting and three-point Fourier inversion steps for the [three-logical-qutrit constraints](../proofs/three_logical_qutrits.md). It also verifies the perpendicular count and conditional quotient implications used in the [anchored graph sweep](../proofs/physical_three_logical_encoders.md). The linear witness and graph sweep are checked by standalone exact verifiers.
 
+- `Ame11_3.FourCopyPairMoments` checks the exact two-copy swap probabilities, normalization, and parity used by the [four-copy independent-pair model](../proofs/four_copy_pair_moments.md).
+
 The classical Golay uniqueness and stabilizer classification are external results. The [Golay phase exclusion](../proofs/golay_phases.md) uses an exact integer certificate and an argument about the component group that remain outside the Lean project. The unrestricted AME(11,3) existence question remains open.
