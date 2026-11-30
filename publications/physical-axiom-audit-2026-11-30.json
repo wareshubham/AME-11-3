@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "scope": "AS-05 complete physical conditional interval and Haar mean; PG-07 complete physical positive parent-Hamiltonian gap bound",
+  "scope": "AS-05 complete physical conditional interval and Haar mean; NC-06 complete physical noncommutation density with explicit Danielsen premise; PG-07 complete physical positive parent-Hamiltonian gap bound",
   "toolchain": "leanprover/lean4:v4.33.1",
   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
   "targeted_strict_build": "PASS",
@@ -80,6 +80,46 @@
     },
     {
       "name": "AME113Results.ParentPositiveGapPhysical.physical_parent_gap_strict",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.ParentProductParity.exists_product_parity_at_threshold",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.PhysicalRoundedWeylFamily.exists_common_weyl_family",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.RoundedWeylRankCaps.rankCapped_span_of_errors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.ParentNoncommutationComplete.low_cut_count_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AME113Results.ParentNoncommutationComplete.physical_parent_noncommutation_density",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -279,9 +319,553 @@
     {
       "path": "lean/AME113Results/SixSiteCuts.lean",
       "sha256": "7257ac4cbe9dfa2442f9bf617f9cc71f40645d4e85a9d3256ac81337484fcfa6"
+    },
+    {
+      "path": "lean/AME113/Certificates.lean",
+      "sha256": "1ebbab16674cdc05de978bddc8311fd33a2e7b4430e7dd02a76adb3aae26addf"
+    },
+    {
+      "path": "lean/AME113/Defs.lean",
+      "sha256": "311b94878c30feeaa70d8c0d47bc7d069386a47fb41af23dc57fd3135515069e"
+    },
+    {
+      "path": "lean/AME113/Marginals.lean",
+      "sha256": "8676cef143ab655ca27a7ff0fb243a3554d90e5a1a63f8520cd56022b9ce95bb"
+    },
+    {
+      "path": "lean/AME113/MaxModulus.lean",
+      "sha256": "a3c58c2b48602b1c1937b4c7584780fd40564b314505ee69aa8056af72c2092f"
+    },
+    {
+      "path": "lean/AME113/Support.lean",
+      "sha256": "94252fc9ff9360aaee62c1adc169de812d432cd87c9de2c0e383c9126d77dc66"
+    },
+    {
+      "path": "lean/AME113Results/AMEWeylCumulative.lean",
+      "sha256": "e7a302adf5a98aa5be528004b1ee0a05fc75444b6a7ab237c06c054ac7359829"
+    },
+    {
+      "path": "lean/AME113Results/ApproximateProductParity.lean",
+      "sha256": "54bf610f741823e0af88244aef11b3cef75743526f27851b095665205e6252f2"
+    },
+    {
+      "path": "lean/AME113Results/ApproximateWeylIsotropy.lean",
+      "sha256": "2a4f237a5c1377eb00b9911b0f2bd4ffb8aba496910487b4cc1debfc348af167"
+    },
+    {
+      "path": "lean/AME113Results/ChoiAlternatingTrace.lean",
+      "sha256": "bec53cde2fb8b541c9dbe959409e01169b96b51d2418a08ff9527cc0b26a9942"
+    },
+    {
+      "path": "lean/AME113Results/ChoiDephasingLoss.lean",
+      "sha256": "bd89a1985926473d50b889d8921e9aa7accc6be771860f7bcc3846fa7b0630ba"
+    },
+    {
+      "path": "lean/AME113Results/ChoiSchwarz.lean",
+      "sha256": "5421807ad8594c502c551d56bdde741cf1f0cc8d6d7d3b5a242f639caadd2c67"
+    },
+    {
+      "path": "lean/AME113Results/CommonParityFamily.lean",
+      "sha256": "fd2fc4e9d6d672931f045d2edf62020a490d076f147634e9736f53396539c6a9"
+    },
+    {
+      "path": "lean/AME113Results/CommutingProjectionBounds.lean",
+      "sha256": "f36ceefb98841f0650fcd3ec3292b6006acfb8505e70a3d0ca3ab8abecb01219"
+    },
+    {
+      "path": "lean/AME113Results/ComplementaryChoiGram.lean",
+      "sha256": "d70d941841828d94d1b281b075980f9aec51f8e0d12866e4846fe45b9be407fe"
+    },
+    {
+      "path": "lean/AME113Results/ConditionalProjectors.lean",
+      "sha256": "79b74a058d6ee1209a97ed79630660ee0d06cdefff38205eee6cfc4fa861e7c9"
+    },
+    {
+      "path": "lean/AME113Results/ConditionalWeights.lean",
+      "sha256": "8981f7df27419167c44671e1263f442f925e0c852a31046c68e6c822fbbcb86f"
+    },
+    {
+      "path": "lean/AME113Results/CoordinateDephasing.lean",
+      "sha256": "f2f84617267befb1d44a79ae8c14dd71c3da278171c436e629d5d25b762a3e29"
+    },
+    {
+      "path": "lean/AME113Results/CubicProjectionDistance.lean",
+      "sha256": "f6ac3ee35aae7498d1e08ba68abe39539cf11e22c060ccc9b1704d7c08c9c0c7"
+    },
+    {
+      "path": "lean/AME113Results/DeterministicExtensions.lean",
+      "sha256": "9d7f1f5162dc86deaac55ef8623b837b9499e57891b9f94f449f30fb6aaa24e7"
+    },
+    {
+      "path": "lean/AME113Results/DiagonalReductions.lean",
+      "sha256": "3bcdad156d957be271953c92691a1bd781b65ca5daa9563620f9d8ec64e4d92e"
+    },
+    {
+      "path": "lean/AME113Results/DiagonalTernaryParity.lean",
+      "sha256": "a0636f250aa277757ec4a75d47af29f7a87f9017c5ca44e29c0bd19215e3f0d7"
+    },
+    {
+      "path": "lean/AME113Results/FourierRobustDensity.lean",
+      "sha256": "f112c290010b83771c754196a18a20f80c6b78f4df0667b019d1b92f3f9e82ae"
+    },
+    {
+      "path": "lean/AME113Results/HammingRayPropagation.lean",
+      "sha256": "4aa475caa54f65fddaebde5c63afd1f42628717705440940335e08b8d66457fe"
+    },
+    {
+      "path": "lean/AME113Results/LogicalJointTable.lean",
+      "sha256": "45971bd9ce81834aea88abfa965dcebd979bdb2b9f312f177d38fd9722494e02"
+    },
+    {
+      "path": "lean/AME113Results/LogicalLine.lean",
+      "sha256": "79a08bed53943406d9d175d9d3681e05903ac4706f21975d36b52aacf4ceaf1c"
+    },
+    {
+      "path": "lean/AME113Results/LogicalLineCertificates.lean",
+      "sha256": "40d81403ee368b5265ec5c4d5d4a4e5800bc353830a143b4eb8871610a1a0792"
+    },
+    {
+      "path": "lean/AME113Results/LogicalLineData.lean",
+      "sha256": "f1b16dfbec68927717700c9e26a76978b8cecd5e924f62c3093ceda286a45963"
+    },
+    {
+      "path": "lean/AME113Results/LogicalLineRescaling.lean",
+      "sha256": "2156eb3517ef238a7e226cf037aba9911329423fb64f2d96611561e4f66ae0fe"
+    },
+    {
+      "path": "lean/AME113Results/MatrixEntryDephasing.lean",
+      "sha256": "be18700e29efa1d31305a2b4a90bb7aef18f1d399ea0eed7db205cff9669107d"
+    },
+    {
+      "path": "lean/AME113Results/NCRoundingConstants.lean",
+      "sha256": "777cc0ff1ce0b0aa373af63ea904c1b7077c1ed788870e383823c6f0245b468b"
+    },
+    {
+      "path": "lean/AME113Results/Observables.lean",
+      "sha256": "17b4a504343b0d26e5cd5603a1b8ca6394dc9d6aaa9154144fd660211448faef"
+    },
+    {
+      "path": "lean/AME113Results/OverlappingProjectors.lean",
+      "sha256": "355408f1f95e3ff6eb906ec0d49ca83f4729b2692d7a360c5aa2d8a9b3b95a7e"
+    },
+    {
+      "path": "lean/AME113Results/ParentAffineParity.lean",
+      "sha256": "34e89eb6f3aa7a5d6a3c44c0e0ce8d6528694085b8875dec57a12dcd5b9014c4"
+    },
+    {
+      "path": "lean/AME113Results/ParentBlockBasis.lean",
+      "sha256": "324e076362d0753c74c176dead0647c24f1a98c93de2dd31a06a57634059f612"
+    },
+    {
+      "path": "lean/AME113Results/ParentCartanDephasing.lean",
+      "sha256": "662aef3addd4839bcb8e60af7dfd0360bc759e6fd190b5256771631ebb4692ee"
+    },
+    {
+      "path": "lean/AME113Results/ParentChoiDephasing.lean",
+      "sha256": "bb69b78ca54982ccbbb0f3ce64db1b8dcd6be3513d9d9a42a80e1ac601960e32"
+    },
+    {
+      "path": "lean/AME113Results/ParentChoiGram.lean",
+      "sha256": "fd184e1a284f9238ea9025a8d45f0594b835a2559984234b8e6dce35e06834e9"
+    },
+    {
+      "path": "lean/AME113Results/ParentChoiProductBasis.lean",
+      "sha256": "8f71497c881439ae55f189dd0362a9cbb61d4d5e243057ff36dff3275d281d68"
+    },
+    {
+      "path": "lean/AME113Results/ParentCommutatorGram.lean",
+      "sha256": "98062938faaee536cef8a7bd3f086a0b3c63a5ebdb5d1ada8bfffdd723574a36"
+    },
+    {
+      "path": "lean/AME113Results/ParentGramDirichlet.lean",
+      "sha256": "463a8b227ed7da4f99cc2d655a85f43ff79493c5e276f3f95a4cdbc6bdfbb28c"
+    },
+    {
+      "path": "lean/AME113Results/ParentGramTensor.lean",
+      "sha256": "1054cdfb2d0b59a3a72e2e8b5f9f1979824fba780c9bd6f2f33b1c2265a8cc3f"
+    },
+    {
+      "path": "lean/AME113Results/ParentLocalDephasing.lean",
+      "sha256": "3297d5e62180704210bfee9d59aad106d8dbfb95094aa214146a3b4f778158c8"
+    },
+    {
+      "path": "lean/AME113Results/ParentNoncommutationComplete.lean",
+      "sha256": "1cc417aea9dbd5e0348141c86c4cdbee179ff7923ab90f429bf10add383b39e8"
+    },
+    {
+      "path": "lean/AME113Results/ParentNoncommutationPhysical.lean",
+      "sha256": "d88a0d2a2b23c7a680b0e8622397de3dba3ed479e50bd111beb6f2767fc7e933"
+    },
+    {
+      "path": "lean/AME113Results/ParentOverlapMoment.lean",
+      "sha256": "2c8fb102a1f28178c89f93b9f6a066eaeb25cb2d19197de2f0b88e3b13156856"
+    },
+    {
+      "path": "lean/AME113Results/ParentParityCoordinates.lean",
+      "sha256": "c308dc5ec6894256e04f425ee0ec4a34cd2d3354731a0e21595c56c01c7611be"
+    },
+    {
+      "path": "lean/AME113Results/ParentProductParity.lean",
+      "sha256": "2e86cf6136c2ae4cdf48c2310a766bcd56ea70ec0e05515972bbe73c63b3682c"
+    },
+    {
+      "path": "lean/AME113Results/ParentProjectiveCommutation.lean",
+      "sha256": "45f279507b56adaad9a229f3006b22a41fd1a77de2437438bde19d6c5679b49a"
+    },
+    {
+      "path": "lean/AME113Results/ParentQuantumBlocks.lean",
+      "sha256": "9fc94c4986b7c134d23dec355b6b965e028edfe916874d0830987d6881f8558e"
+    },
+    {
+      "path": "lean/AME113Results/Pauli.lean",
+      "sha256": "5110a33d970fd99c5e1c6a7fe13b11191da10e1630918233999a87d5b3a1c6ac"
+    },
+    {
+      "path": "lean/AME113Results/PauliAdmissibleOnes.lean",
+      "sha256": "8629f18bbdc68baaf2bda44650dc1f9843410c94949181c018fbc04da405f1e3"
+    },
+    {
+      "path": "lean/AME113Results/PauliCoordinateRank.lean",
+      "sha256": "2d23ffc3568f806908faf5818b94d83df87672ea673ca8317ed4ea75a83c5662"
+    },
+    {
+      "path": "lean/AME113Results/PauliCutCount.lean",
+      "sha256": "1a19334aa687809fbbeee484687fa1d857a75d450f3d0852c9b1f7cc47f2a292"
+    },
+    {
+      "path": "lean/AME113Results/PauliRankOneCap.lean",
+      "sha256": "fba839efaaabd5b6f7ccfd7253110eefbbe9ac408f06bd1f1e3e08922a0f1e46"
+    },
+    {
+      "path": "lean/AME113Results/PauliShortening.lean",
+      "sha256": "3e54e00f9b8c3805f38d08366e42f1ef0ed0811ad2b476582d61217fe04f3dec"
+    },
+    {
+      "path": "lean/AME113Results/PauliSupportBasic.lean",
+      "sha256": "1cd74364c4c3f1d02b7712378c0a3b6f01404e1f202aeda0651929af2f91e6fd"
+    },
+    {
+      "path": "lean/AME113Results/PauliSupportCount.lean",
+      "sha256": "7be21f84f5df285090f626567d63fa363b9e9a49bcf4a61ade4c23af056bdca9"
+    },
+    {
+      "path": "lean/AME113Results/PauliSupportRecurrence.lean",
+      "sha256": "47fac69659aa3024d1e7b46e3e52c7072d1bba4a95d035a328da1de3c9ccffc4"
+    },
+    {
+      "path": "lean/AME113Results/PhysicalLowDegreeParities.lean",
+      "sha256": "d6fb22a69da979cabeddd256d15a17601ca6fc6dcd5000c5a673f83fdb3351ef"
+    },
+    {
+      "path": "lean/AME113Results/PhysicalPauliRankCaps.lean",
+      "sha256": "329acf4e3469299d6fa1f76710ced1eef830fad2ec31e76ac8326adcc39db0ab"
+    },
+    {
+      "path": "lean/AME113Results/PhysicalRoundedWeylFamily.lean",
+      "sha256": "81bb6004c34535e2e54066aed052985ff9f85f5e85af738617d8bd2d47a4156e"
+    },
+    {
+      "path": "lean/AME113Results/ProductBases.lean",
+      "sha256": "9174eefa487541bde3371724a27b85c8e2d92fa2cea4bfa3d257aaf73a18ef2c"
+    },
+    {
+      "path": "lean/AME113Results/ProductLocalFlatness.lean",
+      "sha256": "af3bd1283dff36ca554b4b9de302c92504a7801c48eb6658602746d80b18aa16"
+    },
+    {
+      "path": "lean/AME113Results/ProductParityConjugation.lean",
+      "sha256": "83e4b907825c9ce9f9824eb9b0655bb21fc8f0c36086c4f3f9b9636a31fac427"
+    },
+    {
+      "path": "lean/AME113Results/ProductParityOverlap.lean",
+      "sha256": "d0c555638f5404951cd518b0548a627dfb02036d1c5c0a2fae40de280228a424"
+    },
+    {
+      "path": "lean/AME113Results/ProductUnitaryAlgebra.lean",
+      "sha256": "87c8367342bbdd2088599acc56660361f5d85b5f36a37f6e093552b44fae1c6b"
+    },
+    {
+      "path": "lean/AME113Results/ProductUnitaryDeterminant.lean",
+      "sha256": "b329aba60738c149fe24c5b1df192a1e9ecd5c58325f37f223fe1925ab535b6a"
+    },
+    {
+      "path": "lean/AME113Results/ProjectivePauli.lean",
+      "sha256": "8080ef4fdfb6304993649441990bf2d4fc0ec6d440d149a33881918aaab9c8ec"
+    },
+    {
+      "path": "lean/AME113Results/QutritBlockRounding.lean",
+      "sha256": "e3e2f18197496ac5f1fbffdc5ab55c1a20412366b68dc93db53c5f7a9f4b7b03"
+    },
+    {
+      "path": "lean/AME113Results/QutritCartanPlane.lean",
+      "sha256": "f71bde219a52c6b3b26d84410dc1cd2bc6da506ea8930d6b2f3efd6c1b0a83f2"
+    },
+    {
+      "path": "lean/AME113Results/QutritClockBands.lean",
+      "sha256": "617a28fe13ed54e7cb8c26d1c4893c9a835d318364da76273bde5fa4b5581094"
+    },
+    {
+      "path": "lean/AME113Results/QutritCommonWeylRounding.lean",
+      "sha256": "b34fc5ea31cbdfc06b1c348dc308ef4f0c5b59912c89e580596eb5c711f21c47"
+    },
+    {
+      "path": "lean/AME113Results/QutritCommutatorPlane.lean",
+      "sha256": "e282bce8797c0f789d5e4544499629218d47d6d080ade56fa328f98249283fc2"
+    },
+    {
+      "path": "lean/AME113Results/QutritConjugation.lean",
+      "sha256": "35ff4274c8bba463ce43d2f3008867764c094241295776b528307cb079f766fa"
+    },
+    {
+      "path": "lean/AME113Results/QutritDephasingGap.lean",
+      "sha256": "0d5ab7276927441e07a24b6e9a693c88aa2b88049cb49b3f59182db153f00298"
+    },
+    {
+      "path": "lean/AME113Results/QutritDeterminantPhaseRounding.lean",
+      "sha256": "4614b69ff6c98d9493f8492a89e7d5a7b8beff881ae6badb139fd42360e00424"
+    },
+    {
+      "path": "lean/AME113Results/QutritDeterminantZero.lean",
+      "sha256": "1a7f79f5ef5c758a016f5279e1e40996c4bb6c33f5566ff73ad64667e5741092"
+    },
+    {
+      "path": "lean/AME113Results/QutritDiagonalRounding.lean",
+      "sha256": "6c6250b373a1bd695be8b0a286132680b2257747b13bf523ebddcaeae4e438b5"
+    },
+    {
+      "path": "lean/AME113Results/QutritFourier.lean",
+      "sha256": "00e6e50e505f8a2411d59cfa52b9c5b7d40b121c7b417bac98aec83e3c013b85"
+    },
+    {
+      "path": "lean/AME113Results/QutritFrobenius.lean",
+      "sha256": "da6c9ed87dc32f4c7d233a70757b7878cbad86dd0ab333f464d1aaf38f06b0b8"
+    },
+    {
+      "path": "lean/AME113Results/QutritGramCenter.lean",
+      "sha256": "ead78e05ffdf942120d9073795f8ab801f5cf7812c39fcbd2f576f47b9f529f0"
+    },
+    {
+      "path": "lean/AME113Results/QutritGramDirichlet.lean",
+      "sha256": "c8c3e63be303ff51a8f481d65edfee15344194c244fe1446c139a95613782750"
+    },
+    {
+      "path": "lean/AME113Results/QutritGramSpectralReconstruction.lean",
+      "sha256": "84e04584978f68eabc535c047dc761b21701ca91323555bd1b24f5197d83fad4"
+    },
+    {
+      "path": "lean/AME113Results/QutritHermitianCoordinates.lean",
+      "sha256": "c0fde690c179d0e2d54e0bb4fc5fdc5350d547d92c5b50ea3cc1925548d999cd"
+    },
+    {
+      "path": "lean/AME113Results/QutritHermitianSpectral.lean",
+      "sha256": "3a321b0fecf21bbb00fe0497c2b28a402677b1d42cd72a3a90d9db38bdd49b52"
+    },
+    {
+      "path": "lean/AME113Results/QutritLatinAssignment.lean",
+      "sha256": "7993c670e6b5121b07395da4fbbb1a6a46659bd957c8c0ad0c1a703b6e8c12fd"
+    },
+    {
+      "path": "lean/AME113Results/QutritLineRounding.lean",
+      "sha256": "dc5e2d837594c25094ef6ddf64d219a70881c613e4ab774bc619e9513d8e624c"
+    },
+    {
+      "path": "lean/AME113Results/QutritMonomial.lean",
+      "sha256": "37ab4e197c3f6f337e47a70552cf98900b50eacc6f398124ccd07c354b4b4711"
+    },
+    {
+      "path": "lean/AME113Results/QutritParallelMatching.lean",
+      "sha256": "62d9d7872adbd01779d8f48e600d74f5480ec2b9c708e13a2ba19d3ededa3876"
+    },
+    {
+      "path": "lean/AME113Results/QutritPolarRounding.lean",
+      "sha256": "89c929786d0e306d8f2b5a39e22e910ec027b84806b3dcea325eefa0afe936f4"
+    },
+    {
+      "path": "lean/AME113Results/QutritPrincipalAngle.lean",
+      "sha256": "bdf40efa9169e34e56d1ea6074ad68a345ba8aee5b3745eb9418a308b78ead87"
+    },
+    {
+      "path": "lean/AME113Results/QutritRayDistance.lean",
+      "sha256": "9e8b8a58a98ea477507c23d36d78c39cbcbcf40545f97d3ebb02de7a0137c412"
+    },
+    {
+      "path": "lean/AME113Results/QutritRayGeometry.lean",
+      "sha256": "191d76c71fb6ccd71076e247019ec4a9c02e7c178f21a10ad97edcb3c7b908de"
+    },
+    {
+      "path": "lean/AME113Results/QutritRaySeparation.lean",
+      "sha256": "864640aa63e58c0ba2f63e5929faf3f364f1105f73767e45a03f30611feb42fe"
+    },
+    {
+      "path": "lean/AME113Results/QutritRootSpectrum.lean",
+      "sha256": "53f980e3816f30927998cd3bb788cb70416f32cd8c644acf5a8bb29e59217256"
+    },
+    {
+      "path": "lean/AME113Results/QutritScalarRounding.lean",
+      "sha256": "1c2dab7aa94635f949328c92afec4dcf2159dbfa82ba7284cf577747bf975c97"
+    },
+    {
+      "path": "lean/AME113Results/QutritShiftGauge.lean",
+      "sha256": "16c91fc3430be9543ced694fea2d99e7a48d4d5f54092e06996e74ea1df0839f"
+    },
+    {
+      "path": "lean/AME113Results/QutritSliceMatching.lean",
+      "sha256": "5da5c777fc27356b01b1efa4c20d0c9bee64dda05472a9f3734bb66208560b02"
+    },
+    {
+      "path": "lean/AME113Results/QutritSliceRayRounding.lean",
+      "sha256": "b20a0e38774c27763fa87720f777c34507330e85e360f0fe1fc52fb42573cf81"
+    },
+    {
+      "path": "lean/AME113Results/QutritSliceRounding.lean",
+      "sha256": "69798ef74e1d1e1ab7051e3b1be34f151cbfc835330d9ab1b6175fb2187ca31a"
+    },
+    {
+      "path": "lean/AME113Results/QutritSpectralBounds.lean",
+      "sha256": "cb39a7a34b7c4eb3a9637a7ac28a4c060187c237ad3ad9188cd03c17b5cc3afd"
+    },
+    {
+      "path": "lean/AME113Results/QutritTopRay.lean",
+      "sha256": "732e7bc89ac96bd308a5ddb095c4aa8a2f628b1554053b56a9718465229f8468"
+    },
+    {
+      "path": "lean/AME113Results/QutritUnitarySpectral.lean",
+      "sha256": "16a7c80d027455f96582a37a3ff727b384f1754dfec1ce97b0ee4c34ec712ad7"
+    },
+    {
+      "path": "lean/AME113Results/QutritWeylAlgebra.lean",
+      "sha256": "3dad3d46a7af0545f1a03f45c7e946492f15f93bbd9b5e2c1ff84a6a3b171a83"
+    },
+    {
+      "path": "lean/AME113Results/QutritWeylCoordinates.lean",
+      "sha256": "fc5ea5dc24b7b9db58bbf88311ba57665c8eb472465490dc542b9694032db749"
+    },
+    {
+      "path": "lean/AME113Results/QutritWeylProjection.lean",
+      "sha256": "b1fec77919d0305ee10df72d9b336fff5a2d1f3970668d8ab2e38d840e7c9c42"
+    },
+    {
+      "path": "lean/AME113Results/RankNineBound.lean",
+      "sha256": "4e1b019b5b06b10232e18681a37056f02751f1aa22a6c092290f8c9abd2e59b5"
+    },
+    {
+      "path": "lean/AME113Results/RankNineConditioning.lean",
+      "sha256": "43e089772e832a182b1ff5b520768f3136193383aa1554a97d7a53d5528e498e"
+    },
+    {
+      "path": "lean/AME113Results/RankNineGeometry.lean",
+      "sha256": "c394efaf59b7f38f374b28177663cb84c077d714b92a4727d1cba76de031555c"
+    },
+    {
+      "path": "lean/AME113Results/RankNineGroups.lean",
+      "sha256": "fb4b742671bba0471f0aaa65d8a34c0a9b0a9b5bd3c376755b40577eed5f188e"
+    },
+    {
+      "path": "lean/AME113Results/RankNineJoint.lean",
+      "sha256": "4a9d65777c44803adcba3fe0a92d7bed1a3cac64acb88ddac6002b92b42082db"
+    },
+    {
+      "path": "lean/AME113Results/RankNineLogical.lean",
+      "sha256": "4f216e2e83e4c255ac923f228cb47bb71301806c67c7d8e3c44b127832ee7244"
+    },
+    {
+      "path": "lean/AME113Results/RoundedProductWeyl.lean",
+      "sha256": "d2b4a8c6899e06dc5198b497921c4a079ba6ac889d9609798b9e272b4b1c926f"
+    },
+    {
+      "path": "lean/AME113Results/RoundedWeylRankCaps.lean",
+      "sha256": "fcdc1d216dfd0c284d15b0e7fe970a8a816937133635282fff5fb1c02a1f5a23"
+    },
+    {
+      "path": "lean/AME113Results/SectorCoordinates.lean",
+      "sha256": "ebdbc48e24d434f2563834e763326a1026e15c5cd577766466f7c64cf4696eea"
+    },
+    {
+      "path": "lean/AME113Results/SectorDephasing.lean",
+      "sha256": "b1ac12c0c7924c068decc4d9cb1ca31b57fde4c90769771544204e16b7c4f833"
+    },
+    {
+      "path": "lean/AME113Results/SharedQutritAlgebra.lean",
+      "sha256": "897b1bd9b5a82c907b88cd31a5875255f0c4c609bbfd3e2c623cb08f53f47808"
+    },
+    {
+      "path": "lean/AME113Results/SharedSiteTrace.lean",
+      "sha256": "2e96255e63513418672f3d5dc299596a82383975af818f5a1754761aff2a87b3"
+    },
+    {
+      "path": "lean/AME113Results/SupportGap.lean",
+      "sha256": "414dc4471977b92e24d3366765fd46e5438640419e0e760d1b118105d3501922"
+    },
+    {
+      "path": "lean/AME113Results/SymmetricWeyl.lean",
+      "sha256": "ad30f399598137ecfd7e1a74f6fd4430e18150e0a0965c1ed6d79fc7f7676166"
+    },
+    {
+      "path": "lean/AME113Results/SymplecticCoordinates.lean",
+      "sha256": "f4206f35b6954a395313a955dd033a36a13b17821abeca8aced41bd64ec8f9e9"
+    },
+    {
+      "path": "lean/AME113Results/TensorChoiDephasing.lean",
+      "sha256": "e29168f618a5d7d14d764ab55d15cf6e20c528622bc98992692e7c377b1df1dd"
+    },
+    {
+      "path": "lean/AME113Results/TensorUnitaryPerturbation.lean",
+      "sha256": "f6d1f7f3fc905a3b818d4fd454ed17f1eb7a145602d0f4dbb80fb8cab79a87fa"
+    },
+    {
+      "path": "lean/AME113Results/TernaryClockConjugacy.lean",
+      "sha256": "51000b642fc53899453129309fce768e8c741bfa545ed23a0f2e0d4b19e9e1ac"
+    },
+    {
+      "path": "lean/AME113Results/TernaryHammingBound.lean",
+      "sha256": "75de7895abe24cea095486071b784d74b3a5e5141a0f94a5ff30614a9df3a670"
+    },
+    {
+      "path": "lean/AME113Results/TernaryLatinAffine.lean",
+      "sha256": "094e0b193ab1d0934e49ae10509485847c00db6694e5c241895492b5eea7a11e"
+    },
+    {
+      "path": "lean/AME113Results/TwoDirectionEnergy.lean",
+      "sha256": "f9c1db2c982ac87c65962b69f9c0b0059bcb5524ffaa3b4caa9e8b0541c32e10"
+    },
+    {
+      "path": "lean/AME113Results/WeylDephasing.lean",
+      "sha256": "bd65a395af0cce25b23a17cb850c6e30572ef1ad9b31b4852e94086d141112e3"
+    },
+    {
+      "path": "lean/AME113Results/WeylEigenvectors.lean",
+      "sha256": "3de1313e7753409433c10ae8ee9390469d0181da23d301a8547eb63ced6f5d4e"
+    },
+    {
+      "path": "lean/AME113Results/WeylGeneratorSelection.lean",
+      "sha256": "6ee84961841c92ab6edaaa3c94f3a1012eedaca928fe6fe6a1a2dfe1fe8748f8"
+    },
+    {
+      "path": "lean/AME113Results/WeylMeasurements.lean",
+      "sha256": "268a03916ee6535e01703ddc6ad43429023f9c061dba1577cf07e24a821641ee"
+    },
+    {
+      "path": "lean/AME113Results/WeylParseval.lean",
+      "sha256": "64be7866b7a4c79b5a9717df783ec37d16d6ad3398b3233219c47c83640e292d"
+    },
+    {
+      "path": "lean/AME113Results/WeylSectorLowerBound.lean",
+      "sha256": "28e0a170f0973e20bb13ad2204820561f3f731466386f497f48b87f7e93a3f2c"
+    },
+    {
+      "path": "lean/AME113Results/WeylSectorMass.lean",
+      "sha256": "c47e960542ddc164e0d6b416b907fe09f36a44497386aa9a6d0b292c927c2510"
+    },
+    {
+      "path": "lean/AME113Results/WeylSectors.lean",
+      "sha256": "bd3976ca7e1f0d9da37cc19ffb82702c1f79d4d19a584adf5b5c499b41bdce5d"
+    },
+    {
+      "path": "lean/AME113Results/WeylSpectrum.lean",
+      "sha256": "2d204e91f90e64bd92cd80ee16169a892c0c3b9a96bc05f32c49b2f337fcdfa1"
     }
   ],
-  "full_historical_gate": "separate hosted baseline audit; extended full gate pending",
+  "full_historical_gate": "Earlier hosted gates retained in their receipts;208-declaration extended gate pending this release.",
   "publication_artifacts": [
     {
       "path": "publications/conditional-antisymmetric.md",
@@ -308,6 +892,18 @@
     {
       "path": "publications/parent-positive-gap.pdf",
       "sha256": "327112c380e5f8a3828b4fb655706bb65bd00ce9c191a57ed0740ae59db51f46"
+    },
+    {
+      "path": "publications/robust-noncommutation.md",
+      "sha256": "674fbab4550f8d358bf8bed6730d3af2c1dd8808ae6aae78eb149f0220a1192c"
+    },
+    {
+      "path": "publications/robust-noncommutation.tex",
+      "sha256": "76b17a0740c0465b7ab8bc6d1c472b773445da955ba831cb8f97aa30a3dad88c"
+    },
+    {
+      "path": "publications/robust-noncommutation.pdf",
+      "sha256": "a4594a4f0b9ccd74e241b14afa870aa99fea63a2da253b05485ab16268f4f26b"
     }
   ],
   "pdf_reviews": {
@@ -322,6 +918,13 @@
       "local_offline_latex": "PASS",
       "visual_review": "all four rendered pages inspected; no clipping or overlap",
       "latex_box_warnings": 0
+    },
+    "NC-06": {
+      "pages": 6,
+      "offline_latex": "PASS",
+      "latex_box_warnings": 0,
+      "visual_review": "All six rendered pages inspected; revised pages4-6 inspected again after typesetting fixes; no clipping or overlap."
     }
-  }
+  },
+  "nc_complete_audit": "publications/noncommutation-physical-audit-2026-11-30.json"
 }

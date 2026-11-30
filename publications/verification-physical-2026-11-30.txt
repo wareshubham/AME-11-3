@@ -61,3 +61,25 @@ NC physical rounding checkpoint (30 November 2026):
 - Actual physical product-parity and projective-commutation hypotheses discharged.
 - Full hosted gate through 201 declarations PASS: https://github.com/wareshubham/AME-11-3/actions/runs/46519592537
 - NC final density assembly and TP finite coverage remain in progress.
+
+2026-11-30 NC-06 COMPLETE PHYSICAL FORMALIZATION
+Strict target: lake --wfail build AME113Results.ParentNoncommutationComplete
+Result: PASS;3,689 dependency/build jobs completed. The unchanged LogicalLineCertificates also passed an isolated rebuild (64seconds;6,977,300KiB peak RSS).
+Final physical theorem premises: DanielsenDistanceBound and actual IsAME only.
+Source closure:148 modules,15new modules. Forbidden-token scan:PASS.
+PDF:6pages;all pages visually inspected;zero LaTeX overfull/underfull box warnings.
+Extended selected declaration audit gate:208;hosted release gate pending.
+'AME113Results.ParentProductParity.exists_product_parity_at_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AME113Results.PhysicalRoundedWeylFamily.exists_common_weyl_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AME113Results.RoundedWeylRankCaps.rankCapped_span_of_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AME113Results.ParentNoncommutationComplete.low_cut_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AME113Results.ParentNoncommutationComplete.physical_parent_noncommutation_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AME113Results.ParentNoncommutationComplete.physical_parent_noncommutation_density
+  (hD : AME113Results.DanielsenDistanceBound) {ψ : OpenQuantumProblem35.StateVector 11 3}
+  (hψ : OpenQuantumProblem35.IsAME ψ) : 303 ≤ (AME113Results.ParentNoncommutationPhysical.largeEdges ψ).card

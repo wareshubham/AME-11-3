@@ -45,17 +45,22 @@
     },
     "NC-06": {
       "files": [
+        "lean/AME113Results/AMEWeylCumulative.lean",
         "lean/AME113Results/ApproximateProductParity.lean",
+        "lean/AME113Results/ApproximateWeylIsotropy.lean",
         "lean/AME113Results/ChoiAlternatingTrace.lean",
         "lean/AME113Results/ChoiDephasingLoss.lean",
         "lean/AME113Results/ChoiSchwarz.lean",
+        "lean/AME113Results/CommonParityFamily.lean",
         "lean/AME113Results/CommutingProjectionBounds.lean",
         "lean/AME113Results/ComplementaryChoiGram.lean",
         "lean/AME113Results/CoordinateDephasing.lean",
+        "lean/AME113Results/CubicProjectionDistance.lean",
         "lean/AME113Results/DiagonalTernaryParity.lean",
         "lean/AME113Results/FourierRobustDensity.lean",
         "lean/AME113Results/HammingRayPropagation.lean",
         "lean/AME113Results/MatrixEntryDephasing.lean",
+        "lean/AME113Results/NCRoundingConstants.lean",
         "lean/AME113Results/ParentAffineParity.lean",
         "lean/AME113Results/ParentBlockBasis.lean",
         "lean/AME113Results/ParentCartanDephasing.lean",
@@ -66,6 +71,7 @@
         "lean/AME113Results/ParentGramDirichlet.lean",
         "lean/AME113Results/ParentGramTensor.lean",
         "lean/AME113Results/ParentLocalDephasing.lean",
+        "lean/AME113Results/ParentNoncommutationComplete.lean",
         "lean/AME113Results/ParentNoncommutationPhysical.lean",
         "lean/AME113Results/ParentOverlapMoment.lean",
         "lean/AME113Results/ParentParityCoordinates.lean",
@@ -80,6 +86,9 @@
         "lean/AME113Results/PauliSupportBasic.lean",
         "lean/AME113Results/PauliSupportCount.lean",
         "lean/AME113Results/PauliSupportRecurrence.lean",
+        "lean/AME113Results/PhysicalLowDegreeParities.lean",
+        "lean/AME113Results/PhysicalPauliRankCaps.lean",
+        "lean/AME113Results/PhysicalRoundedWeylFamily.lean",
         "lean/AME113Results/ProductLocalFlatness.lean",
         "lean/AME113Results/ProductParityConjugation.lean",
         "lean/AME113Results/ProductParityOverlap.lean",
@@ -122,13 +131,19 @@
         "lean/AME113Results/QutritWeylAlgebra.lean",
         "lean/AME113Results/QutritWeylCoordinates.lean",
         "lean/AME113Results/QutritWeylProjection.lean",
+        "lean/AME113Results/RoundedProductWeyl.lean",
+        "lean/AME113Results/RoundedWeylRankCaps.lean",
         "lean/AME113Results/SharedQutritAlgebra.lean",
         "lean/AME113Results/SharedSiteTrace.lean",
         "lean/AME113Results/TensorChoiDephasing.lean",
+        "lean/AME113Results/TensorUnitaryPerturbation.lean",
         "lean/AME113Results/TernaryClockConjugacy.lean",
         "lean/AME113Results/TernaryHammingBound.lean",
         "lean/AME113Results/TernaryLatinAffine.lean",
-        "lean/AME113Results/TwoDirectionEnergy.lean"
+        "lean/AME113Results/TwoDirectionEnergy.lean",
+        "lean/AME113Results/WeylGeneratorSelection.lean",
+        "lean/AME113Results/WeylSectorLowerBound.lean",
+        "lean/AME113Results/WeylSectorMass.lean"
       ],
       "verified": [
         "monotone recurrence and inductive domination",
@@ -140,19 +155,21 @@
         "actual rank-capped subspace has\u2264159 weight-six supports; direct six-cut family wrapper",
         "actual complementary Choi and Gram identities, Cartan dephasing, quantum Latin block rounding and affine six-site parity from IsAME",
         "actual overlap flatness and determinant-one spectral repair imply local projective commutation",
-        "actual common unitary basis, nonzero local Weyl labels and cube-root phases with operator error at most 19 mu"
+        "actual common unitary basis, nonzero local Weyl labels and cube-root phases with operator error at most 19 mu",
+        "actual tensor perturbation, exact six-site supports and AME-preserving common product basis",
+        "common Weyl sector constructed from actual approximate eigenvector errors",
+        "rank at most eight from the strict rank-nine mass theorem; every shortening rank cap from actual subsystem Weyl Parseval",
+        "complete physical theorem: at least303 actual edges exceed normalized commutator square2/125423842527, with only IsAME and explicit DanielsenDistanceBound premises"
       ],
-      "outside_lean": [
-        "final tensor perturbation and approximate stabilizer assembly",
-        "common sector mass, global rank at most eight and physical shortened rank caps integrated into the final theorem",
-        "complete final connection from physical deficits to the 303-edge count"
-      ],
+      "outside_lean": [],
       "external_classification": [
         "Danielsen length-eleven distance bound via rank-nine fidelity theorem"
       ],
-      "full_physical_theorem_formalized": false,
+      "full_physical_theorem_formalized": true,
       "actual_subspace_count_audit": "publications/noncommutation-count-audit-2026-11-30.json",
-      "physical_rounding_audit": "publications/noncommutation-rounding-audit-2026-11-30.json"
+      "physical_rounding_audit": "publications/noncommutation-rounding-audit-2026-11-30.json",
+      "version": "1.1",
+      "full_physical_axiom_audit": "publications/noncommutation-physical-audit-2026-11-30.json"
     },
     "PG-07": {
       "files": [
@@ -240,9 +257,9 @@
   "freshly_audited_declarations": 187,
   "previously_audited_declarations": 134,
   "full_historical_gate_status": "PASS on GitHub run 46477392581; unsuccessful local attempts preserved separately",
-  "verification_status": "AS-05 and PG-07 complete physical proofs; hosted Lean gates through 201 declarations PASS. NC-06 physical parity, local projective commutation, common Weyl rounding and actual subspace count pass strict builds and axiom audits. Final NC-06 assembly and TP-08 finite coverage remain in progress.",
+  "verification_status": "AS-05, NC-06 and PG-07 complete physical proofs. Targeted strict builds and final axiom audits pass. NC-06 retains explicit DanielsenDistanceBound. TP-08 finite coverage remains in progress.",
   "locally_audited_new_declarations": 53,
   "hosted_full_package_audit": "publications/hosted-axiom-audit-2026-11-30.json",
-  "physical_extension_selected_declarations": 17,
-  "selected_declarations_for_extended_full_gate": 204
+  "physical_extension_selected_declarations": 21,
+  "selected_declarations_for_extended_full_gate": 208
 }

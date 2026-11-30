@@ -201,3 +201,7 @@ import AME113Results
 #print axioms AME113Results.QutritCommonWeylRounding.exists_common_weyl_rounding
 #print axioms AME113Results.ParentProductParity.exists_product_parity_at_threshold
 #print axioms AME113Results.ParentProjectiveCommutation.parity_projective_commutation
+#print axioms AME113Results.PhysicalRoundedWeylFamily.exists_common_weyl_family
+#print axioms AME113Results.RoundedWeylRankCaps.rankCapped_span_of_errors
+#print axioms AME113Results.ParentNoncommutationComplete.low_cut_count_le
+#print axioms AME113Results.ParentNoncommutationComplete.physical_parent_noncommutation_density

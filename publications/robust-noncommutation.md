@@ -1,13 +1,13 @@
 # A Quantitative Density Bound for Noncommuting AME Parent Projectors
 
 **Shubham Ware · ChatGPT 6.2 (AI contributor)**  
-Technical report **NC-06**, version **1.0** · **30 November 2026**
+Technical report **NC-06**, version **1.1** · **30 November 2026**
 
 [PDF document](robust-noncommutation.pdf) · [LaTeX source](robust-noncommutation.tex)
 
 ## Abstract
 
-For a hypothetical pure AME(11,3), consider the graph of its 462 six-site marginal-support projections, with edges joining supports that intersect in one qutrit. We obtain at least 303 of the 1,386 edges with squared normalized Hilbert--Schmidt commutator greater than $2/125423842527$. The argument combines quantitative local dephasing and Pauli rounding, a strict rank-nine fidelity restriction, and a finite shortening recurrence. The rank-nine restriction uses the length-eleven self-dual additive-code classification as an explicit external premise. Companion Lean code verifies recurrence domination, the complete eleven-site rank table, an incidence double count, and the exact rounding constants. The quantum rounding construction and its connection to the recurrence hypotheses remain analytical. The result is a quantitative necessary condition, not a resolution of unrestricted AME existence.
+For a hypothetical pure AME(11,3), consider the graph of its 462 six-site marginal-support projections, with edges joining supports that intersect in one qutrit. We prove that at least 303 of the 1,386 edges have squared normalized Hilbert--Schmidt commutator greater than $2/125423842527$. The argument combines quantitative local dephasing and Weyl rounding, a strict rank-nine fidelity restriction, and a finite shortening recurrence. The companion Lean development proves the complete physical theorem: it constructs the marginal projectors and their Gram operators, derives the approximate product parities, rounds them in common local bases, obtains the actual shortened-code rank bounds, and counts the physical edges. The length-eleven self-dual additive-code classification remains an explicit external mathematical premise through `DanielsenDistanceBound`. The result gives a quantitative necessary condition for AME existence; unrestricted existence remains open.
 
 **Keywords:** parent projectors; noncommutation; Weyl operators; shortening; exact arithmetic; Lean.
 
@@ -19,7 +19,7 @@ All Hilbert--Schmidt norms below use normalized trace: $\|X\|_\tau^2=3^{-11}\ope
 
 ## Main result and proof
 
-**Theorem 1 (main statement).** For any hypothetical pure AME(11,3) state, at least **303 of the 1,386 unordered pairs** of six-site projectors sharing one qutrit have squared normalized Hilbert–Schmidt commutator above
+**Theorem 1 (main statement).** Assuming Danielsen's length-eleven distance classification, for any hypothetical pure AME(11,3) state, at least **303 of the 1,386 unordered pairs** of six-site projectors sharing one qutrit have squared normalized Hilbert–Schmidt commutator above
 $$
 \frac{2}{125423842527}.
 $$
@@ -54,9 +54,27 @@ $$
 \xi^2=\frac1{825}.
 $$
 
-The rounded Paulis commute, since their commutators are cube roots and have vector error at most $4\xi<\sqrt3$. Nine independent labels would have a common $+1$ projection of mass at least $1-9\xi^2/3=274/275$ by the commuting-projector union bound. This contradicts the strict [rank-nine bound](https://github.com/wareshubham/AME-11-3/blob/4cf5f42f7efc61205dcf4cfd0b85697b72139810/proofs/rank-nine-overlap.md#sharper-sector-bound) in the common local Pauli bases. Hence the label span has rank at most eight. For an independent generating set, its common projector $\Pi$ has mass at least $1-11\xi^2/3>1/3$. The other rounded Paulis agree in phase with the corresponding group elements, since a different phase would give vector error squared at least $3\langle\Pi\rangle>\xi^2$.
+The rounded Paulis commute, since their commutators are cube roots and have vector error at most $4\xi<\sqrt3$. Choose independent generators directly from the original rounded family. Nine independent labels would have a common $+1$ projection of mass at least $1-9\xi^2/3=274/275$ by the commuting-projector union bound. This contradicts the strict [rank-nine bound](https://github.com/wareshubham/AME-11-3/blob/4cf5f42f7efc61205dcf4cfd0b85697b72139810/proofs/rank-nine-overlap.md#sharper-sector-bound) in the common local Weyl bases. Hence the label span $L$ has rank at most eight.
 
-No nonidentity group label has weight at most five, because its $+1$ projection would have mass $1/3$. On $k\ge6$ sites the shortened rank is at most $2k-11$, since its fixed projector has mass greater than $1/3$ and the marginal has largest eigenvalue $3^{-(11-k)}$. These are exactly the hypotheses of the [shortening recurrence](https://github.com/wareshubham/AME-11-3/blob/4cf5f42f7efc61205dcf4cfd0b85697b72139810/proofs/fourier_endpoint_density.md#counting-by-shortening). It permits at most 159 distinct supports of weight six, so at most 159 cuts can have five small deficits.
+A basis selected from this original family constructs a common Weyl sector with projector $\Pi$ and mass
+$$
+p=\|\Pi\psi\|^2\ge1-11\xi^2/3\ge7/8.
+$$
+For every $u\in L$, the Weyl operator acts as a unit scalar on the sector and preserves its orthogonal complement. Splitting the expectation over these two subspaces therefore gives
+$$
+|\langle\psi,W_u\psi\rangle|\ge 2p-1\ge3/4.
+$$
+This bound applies to every label in the span, including labels obtained by linear combination of the selected generators.
+
+For a site set $S$ of cardinality $k$, let $L_S$ be the labels in $L$ supported inside $S$, and let $r_S=\dim_{\mathbb F_3}L_S$. Actual subsystem Weyl Parseval and the AME marginal spectra give
+$$
+3^{r_S}\left(\frac34\right)^2
+\le\sum_{\operatorname{supp}(u)\subseteq S}
+ |\langle\psi,W_u\psi\rangle|^2
+=3^k\operatorname{Tr}(\rho_S^2)
+=3^{\max(0,2k-11)}.
+$$
+Because $3(3/4)^2>1$, this forces $r_S\le\max(0,2k-11)$. Together with $\dim L\le8$, it proves all the shortening caps required by the [shortening recurrence](https://github.com/wareshubham/AME-11-3/blob/4cf5f42f7efc61205dcf4cfd0b85697b72139810/proofs/fourier_endpoint_density.md#counting-by-shortening). That recurrence permits at most 159 distinct supports of weight six. Every rounded label retains exactly its original six-site support, so at most 159 cuts can have five small deficits.
 
 Each remaining cut has at least two incident deficits greater than $\eta$. There are at least $462-159=303$ such cuts, and each unordered edge is counted twice. This proves the density bound. The exact commutator square is $2\delta/27$, giving the claimed threshold on each of the 303 pairs. Unrestricted AME(11,3) existence remains open.
 
@@ -73,21 +91,37 @@ If $m$ active coordinates have one-dimensional image and the others have two-dim
 
 $$T(n,r)\le\max_m\left\lfloor\frac{mT(n-1,r-1)+(n-m)T(n-1,r-2)}{n-6}\right\rfloor.$$
 
-Admissible $m$ satisfy the rank caps after deleting any number of rank-one coordinates. When $n-r=5$ and $r\ge3$, the ternary independence argument in [3] gives the additional restriction $m\le r+1$. Lean proves the recurrence is monotone and proves by induction that any count array satisfying these structural inequalities is bounded by its computed values. Kernel evaluation gives, at eleven sites and ranks zero through eight,
+Admissible $m$ satisfy the rank caps after deleting any number of rank-one coordinates. When $n-r=5$ and $r\ge3$, the additional restriction is $m\le r+1$. The formal proof derives it from ternary radius-one Hamming sphere packing: $r+2$ such coordinates would produce a length-$r+2$, dimension-$r$ ternary code of minimum distance at least three, forcing $3^r(1+2(r+2))\le3^{r+2}$ and hence $r\le2$. Lean derives the coordinate ranks, double counts the actual shortened supports, and proves that their counts obey the recurrence. Kernel evaluation gives, at eleven sites and ranks zero through eight,
 
 $$0,\ 1,\ 4,\ 12,\ 30,\ 66,\ 87,\ 114,\ 159.$$
 
-The separate Lean incidence theorem applies to any relation between 462 vertices and 1,386 edges with exactly two ends per edge. If at most 159 vertices have selected degree below two, summing degrees proves that at least 303 edges are selected. The physical graph and the small-deficit-to-shortened-code construction supply these inputs analytically.
+Lean constructs the physical graph from the actual six-element subsets of eleven sites, proves its 462 vertices, 1,386 unordered edges and degree six, and identifies each incident edge with its shared site. The complete physical construction above proves that at most 159 vertices have selected degree below two. Summing degrees on this graph then proves that at least 303 edges are selected.
 
-## Formal verification and its boundary
+## Full physical formalization and hypotheses
 
-The module checks `shorteningStep_mono`, `shortening_recurrence_sound`, `eleven_shortening_table`, `eleven_support_bound`, `selected_edge_density`, and `exact_rounding_constants`. The finite table uses kernel reduction; the rational inequalities are exact. Neither the table value 159 nor the final incidence count 303 is taken as an unproved arithmetic assertion.
+Version 1.1 supplies the complete physical Lean proof of Theorem 1. The following final declaration belongs to namespace `AME113Results.ParentNoncommutationComplete`:
 
-The recurrence theorem assumes the structural shortening inequalities. The density theorem assumes that at most 159 vertices have selected degree below two. Establishing these hypotheses for AME marginal projectors requires the analytical dephasing, parity labeling, local projective-commutation, Pauli-rounding, and shortened-code arguments. The shared-qutrit operator identity is also analytical in this release. The separately formalized rank-nine theorem retains the explicit `DanielsenDistanceBound` premise. The new module therefore verifies the **finite combinatorial and exact arithmetic core**, not the complete physical theorem from `IsAME` alone.
+```lean
+theorem physical_parent_noncommutation_density
+    (hD : DanielsenDistanceBound)
+    {psi : StateVector 11 3} (hpsi : IsAME psi) :
+    Nat.le 303 (largeEdges psi).card
+```
 
-**Lean source:** [FourierRobustDensity.lean](https://github.com/wareshubham/AME-11-3/blob/main/lean/AME113Results/FourierRobustDensity.lean).
+Here `largeEdges psi` is defined using the actual six-site marginal-support projectors and the strict threshold $2/125423842527$ on their normalized squared commutator norm. The proof has two explicit mathematical inputs: the normalized physical AME predicate and `DanielsenDistanceBound`. The latter states the classification consequence excluding distance-six length-eleven self-dual ternary additive codes; its classification proof remains external.
 
-The release uses Lean 4.33.1 and Mathlib commit [`0df444a3`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). The verification record reports the actual build, source-scan and declaration-audit outcomes. Standard Lean axioms are distinguished from the explicit mathematical hypotheses of each theorem. A clean axiom audit does not discharge those hypotheses. [Verification record](https://github.com/wareshubham/AME-11-3/blob/main/publications/verification-2026-11-30.txt) · [Coverage manifest](https://github.com/wareshubham/AME-11-3/blob/main/publications/formalization-coverage-2026-11-30.json).
+The checked construction proceeds through the following stages:
+
+1. **Physical overlaps and dephasing.** `ParentCommutatorGram` proves the shared-site Gram identity from the actual reduced states. `ParentCartanDephasing` derives the quantitative Cartan loss. `ParentProductParity` constructs a genuine six-site product parity from five small incident deficits, including the positive block identities, polar rounding, quantum Latin assignment and affine ternary parity.
+2. **A common physical Weyl basis.** `ParentProjectiveCommutation` derives local projective commutation from AME overlap flatness. `QutritCommonWeylRounding` proves the simultaneous local bound $19\mu$. `PhysicalRoundedWeylFamily` applies the actual tensor perturbation inequality, preserves the six-site supports and the AME condition, and obtains global error $\xi$ with $\xi^2=1/825$.
+3. **Constructed sectors and shortening ranks.** `ApproximateWeylIsotropy` proves exact commutation of the rounded labels. `WeylSectorMass` constructs their common sector from the vector errors. `RoundedWeylRankCaps` selects original independent generators, applies the strict rank-nine sector theorem, and derives every shortening rank cap through the physical Parseval argument above.
+4. **Actual support and edge counts.** `PauliSupportRecurrence` proves the bound of 159 for actual shortened label spaces, including the ternary Hamming-packing restriction. `PhysicalLowDegreeParities` constructs the parity family from the physical low-degree vertices. `ParentNoncommutationComplete` combines their support bound with the physical graph's degree count to prove the 303-edge conclusion.
+
+The targeted strict build passed. The final theorem, its low-cut count, and the principal physical construction and rank-cap interfaces passed declaration audits with only the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`. The proof uses kernel-checked finite arithmetic and exact rational constants. The complete declaration has no `sorry`, admitted proof, new axiom, or native-decision dependency.
+
+**Lean entry point:** [ParentNoncommutationComplete.lean](https://github.com/wareshubham/AME-11-3/blob/main/lean/AME113Results/ParentNoncommutationComplete.lean). **Physical rounding:** [PhysicalRoundedWeylFamily.lean](https://github.com/wareshubham/AME-11-3/blob/main/lean/AME113Results/PhysicalRoundedWeylFamily.lean). **Physical rank caps:** [RoundedWeylRankCaps.lean](https://github.com/wareshubham/AME-11-3/blob/main/lean/AME113Results/RoundedWeylRankCaps.lean). **Finite recurrence:** [PauliSupportRecurrence.lean](https://github.com/wareshubham/AME-11-3/blob/main/lean/AME113Results/PauliSupportRecurrence.lean).
+
+The release uses Lean 4.33.1 and Mathlib commit [`0df444a3`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). The verification records identify the checked declarations and source snapshots. Standard Lean axioms are distinguished from the explicit external classification hypothesis. [Physical verification record](https://github.com/wareshubham/AME-11-3/blob/main/publications/verification-physical-2026-11-30.txt) · [Physical declaration audit](https://github.com/wareshubham/AME-11-3/blob/main/publications/physical-axiom-audit-2026-11-30.json) · [Coverage manifest](https://github.com/wareshubham/AME-11-3/blob/main/publications/formalization-coverage-2026-11-30.json).
 
 ## Reproducibility
 
@@ -96,6 +130,7 @@ From the repository root, run the pinned Lean package:
 ```sh
 cd lean
 lake exe cache get
+lake --wfail build AME113Results.ParentNoncommutationComplete
 bash check.sh
 ```
 
