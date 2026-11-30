@@ -9,7 +9,9 @@ import json
 from math import comb, prod
 from pathlib import Path
 
-from four_copy_pair_exchange import SIGN_EXCHANGE, collect_masses, exchanged, quotient, split_masses
+from four_copy_pair_exchange import (
+    AntisymmetricReferenceModel, SIGN_EXCHANGE, collect_masses, exchanged, quotient, split_masses,
+)
 from four_copy_paired_swaps import multinomial, per_swap_word, verify_weights
 from four_copy_postselection import (
     Row, audit, build_model, collapse, controls, covariance_cut, evaluate, exact_dual,
@@ -142,6 +144,8 @@ def control(check_aggregate=False):
         raise ValueError("Bell exchange projection changed the count probabilities")
     compressed = quotient(model)
     verify_weights(compressed, combined)
+    verify_weights(AntisymmetricReferenceModel(model), masses)
+    verify_weights(AntisymmetricReferenceModel(compressed), combined)
     eq, ub, cones = test_model(2, 1, Q(1, 3), pair_exchange=True, flat=True)
     if audit(combined, eq, ub, cones, terms=orbit_terms) != {"linear": {}, "covariance": []}:
         raise ValueError("Bell orbit or flat-marginal audit failed")
@@ -209,10 +213,12 @@ def save(path, report):
 
 
 def run(model, equalities, bounds, blocks, prior, output, seconds, rounds, *, base, feature_terms,
-        flat, aggregate):
+        pair_exchange, flat, aggregate, method, tolerance):
     law, inherited_cuts = old_law(base, prior)
-    if base is not model:
+    if pair_exchange:
         law = collect_masses(law)
+    reference = isinstance(model, AntisymmetricReferenceModel)
+    expanded_model = AntisymmetricReferenceModel(base) if reference and pair_exchange else base
     report = {
         "status": "inconclusive",
         "equalities": dict(Counter(row.family for row in equalities)),
@@ -221,18 +227,33 @@ def run(model, equalities, bounds, blocks, prior, output, seconds, rounds, *, ba
         "haar_harmonic_blocks": sum(len(label) == 3 for label, _ in blocks),
         "prior_audit": audit(law, equalities, bounds, blocks, terms=feature_terms),
         "probability_columns": len(model.cells),
-        "pair_exchange": base is not model,
+        "pair_exchange": pair_exchange,
         "flat_marginals": flat,
         "aggregate_features": aggregate,
+        "antisymmetric_reference": reference,
+        "solver": method,
+        "solver_tolerance": tolerance,
         "rounds": [],
     }
+    if reference:
+        start = len(model.base.targets)
+        remaining = model.targets[start:]
+        for count, value in law.items():
+            if value:
+                for row, coefficient in model.equalities(count):
+                    if row >= start:
+                        remaining[row-start] -= coefficient * value
+        violations = [label for label, gap in zip(model.labels, remaining, strict=True) if gap]
+        report["reference_rows"] = len(remaining)
+        report["reference_violations_in_prior"] = len(violations)
+        report["reference_violation_examples"] = violations[:5]
     save(output, report)
     print(json.dumps(report), flush=True)
     cuts = list(dict.fromkeys([(tuple(label), tuple(direction)) for label, direction in inherited_cuts]
                               + initial_cuts(blocks)))
     add_cuts(cuts, blocks, features(law, terms=feature_terms))
     def group_key(count):
-        return aggregate_class(count, base is not model)
+        return aggregate_class(count, pair_exchange)
 
     for _ in range(rounds):
         # Preserve the last successful exact certificate if the next solve is interrupted.
@@ -240,7 +261,7 @@ def run(model, equalities, bounds, blocks, prior, output, seconds, rounds, *, ba
         linear_bounds = make_bounds(bounds, blocks, used_cuts)
         certificate, weights, info = find_law(
             model, equalities, linear_bounds, seconds, terms=feature_terms,
-            group_key=group_key if aggregate else None
+            group_key=group_key if aggregate else None, method=method, tolerance=tolerance
         )
         report["rounds"].append(info)
         if weights is None:
@@ -250,8 +271,8 @@ def run(model, equalities, bounds, blocks, prior, output, seconds, rounds, *, ba
             elif "attempted_basis" in info:
                 info["attempted_cuts"] = used_cuts
             break
-        if base is not model:
-            verify_weights(base, split_masses(weights))
+        if pair_exchange:
+            verify_weights(expanded_model, split_masses(weights))
         check = audit(weights, equalities, linear_bounds, blocks, terms=feature_terms)
         if check["linear"]:
             values = features(weights, terms=feature_terms)
@@ -284,8 +305,9 @@ def verify(model, equalities, bounds, blocks, saved, *, base, feature_terms):
             raise ValueError("Exact dual target mismatch")
         return
     law = recover(model, saved["certificate"], equalities, linear_bounds, terms=feature_terms)
-    if base is not model:
-        verify_weights(base, split_masses(law))
+    if saved.get("pair_exchange", False):
+        expanded_model = AntisymmetricReferenceModel(base) if saved.get("antisymmetric_reference", False) else base
+        verify_weights(expanded_model, split_masses(law))
     result = audit(law, equalities, linear_bounds, blocks, terms=feature_terms)
     if json.loads(json.dumps(result)) != saved["final_audit"] or result["linear"]:
         raise ValueError("Exact witness audit mismatch")
@@ -305,6 +327,9 @@ def main():
     parser.add_argument("--pair-exchange", action="store_true")
     parser.add_argument("--flat-marginals", action="store_true")
     parser.add_argument("--aggregate-features", action="store_true")
+    parser.add_argument("--antisymmetric-reference", action="store_true")
+    parser.add_argument("--solver", default="highs-ipm", choices=("highs-ipm", "highs-ds"))
+    parser.add_argument("--solver-tolerance", type=float, default=1e-9)
     args = parser.parse_args()
     control(check_aggregate=args.control)
     if args.control:
@@ -316,10 +341,15 @@ def main():
             parser.error("The certificate did not use --pair-exchange")
         if args.flat_marginals and not saved.get("flat_marginals", False):
             parser.error("The certificate did not use --flat-marginals")
+        if args.antisymmetric_reference and not saved.get("antisymmetric_reference", False):
+            parser.error("The certificate did not use --antisymmetric-reference")
         args.pair_exchange = saved.get("pair_exchange", False)
         args.flat_marginals = saved.get("flat_marginals", False)
+        args.antisymmetric_reference = saved.get("antisymmetric_reference", False)
     base = build_model(11)
     model = quotient(base) if args.pair_exchange else base
+    if args.antisymmetric_reference:
+        model = AntisymmetricReferenceModel(model)
     feature_terms = orbit_terms if args.pair_exchange else terms
     eq, ub, blocks = test_model(11, 5, Q(1, 729),
                                 pair_exchange=args.pair_exchange, flat=args.flat_marginals)
@@ -327,10 +357,11 @@ def main():
         verify(model, eq, ub, blocks, saved, base=base, feature_terms=feature_terms)
         print(json.dumps({"verified": saved["status"]}))
         return
-    if not args.prior or args.seconds <= 0 or args.rounds <= 0:
+    if not args.prior or args.seconds <= 0 or args.rounds <= 0 or args.solver_tolerance <= 0:
         parser.error("--prior and positive solver budgets are required")
     run(model, eq, ub, blocks, args.prior, args.output, args.seconds, args.rounds,
-        base=base, feature_terms=feature_terms, flat=args.flat_marginals, aggregate=args.aggregate_features)
+        base=base, feature_terms=feature_terms, pair_exchange=args.pair_exchange, flat=args.flat_marginals,
+        aggregate=args.aggregate_features, method=args.solver, tolerance=args.solver_tolerance)
 
 
 if __name__ == "__main__":

@@ -409,7 +409,8 @@ def grouped_program(model, equalities, eq, ub, b_eq, b_ub, terms, group_key):
     return numeric_eq, numeric_ub, numeric_rhs, b_ub, retained, stats
 
 
-def find_law(model, equalities, bounds, seconds, *, terms=postselection_terms, group_key=None):
+def find_law(model, equalities, bounds, seconds, *, terms=postselection_terms, group_key=None,
+             method="highs-ipm", tolerance=1e-9):
     import numpy as np
     from scipy.linalg import qr
     from scipy.optimize import linprog
@@ -424,9 +425,9 @@ def find_law(model, equalities, bounds, seconds, *, terms=postselection_terms, g
         )
         print(json.dumps(stats), flush=True)
     options = {"time_limit": seconds, "small_matrix_value": 1e-12, "threads": 1, "disp": True,
-               "primal_feasibility_tolerance": 1e-9, "dual_feasibility_tolerance": 1e-9}
+               "primal_feasibility_tolerance": tolerance, "dual_feasibility_tolerance": tolerance}
     fit = linprog(np.zeros(numeric_eq.shape[1]), A_eq=numeric_eq, b_eq=rhs_eq, A_ub=numeric_ub, b_ub=rhs_ub,
-                  bounds=(0, None), method="highs-ipm", options=options)
+                  bounds=(0, None), method=method, options=options)
     report = {"solver_status": int(fit.status), "solver_message": fit.message, **stats}
     try:
         if fit.success:
@@ -455,7 +456,7 @@ def find_law(model, equalities, bounds, seconds, *, terms=postselection_terms, g
             dual = linprog(np.r_[rhs_eq, rhs_ub], A_ub=-hstack((numeric_eq.T, numeric_ub.T)),
                            b_ub=np.zeros(numeric_eq.shape[1]),
                            bounds=[(-1, 1)] * len(rhs_eq) + [(0, 1)] * len(rhs_ub),
-                           method="highs-ipm", options=options)
+                           method=method, options=options)
             if dual.success:
                 physical, z = np.split(dual.x, [len(rhs_eq)])
                 y = np.zeros(len(b_eq))

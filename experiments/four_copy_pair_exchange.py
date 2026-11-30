@@ -30,6 +30,43 @@ class PairExchangeModel(Model):
         yield from combined.items()
 
 
+class AntisymmetricReferenceModel(Model):
+    """Impose the dimension ratios on the detailed probability columns."""
+
+    def __init__(self, base):
+        super().__init__(base.order, base.cells, base.shapes, base.moments,
+                         base.targets.copy(), base.caps, base.groups)
+        self.base = base
+        self.exchange = isinstance(base, PairExchangeModel)
+        self.reference_rows = {}
+        self.labels = []
+        for shape, shape_row in self.shapes.items():
+            groups = ((1, (2,), Fraction(5, 6)), (2, (3,), Fraction(5, 6)),
+                      (3, (5,), Fraction(2, 3)))
+            if self.exchange and shape[1] == shape[2]:
+                groups = ((1, (2, 3), Fraction(5, 6)), groups[-1])
+            rows = []
+            for sign, outcomes, proportion in groups:
+                multiplicity = shape[sign] * len(outcomes)
+                if multiplicity:
+                    rows.append((len(self.targets), outcomes))
+                    self.labels.append((shape, outcomes))
+                    self.targets.append(base.targets[shape_row] * multiplicity * proportion)
+            self.reference_rows[shape] = rows
+
+    def equalities(self, count):
+        yield from self.base.equalities(count)
+        shape = collapse(count, 1)
+        if self.exchange:
+            canonical = representative(shape, SIGN_EXCHANGE)
+            if canonical != shape:
+                count, shape = exchanged(count), canonical
+        for row, outcomes in self.reference_rows[shape]:
+            coefficient = sum(count[outcome] for outcome in outcomes)
+            if coefficient:
+                yield row, coefficient
+
+
 def orbit_rows(base, source, permutation, targets):
     rows = {}
     for count, index in source.items():

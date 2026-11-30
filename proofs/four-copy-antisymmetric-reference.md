@@ -33,3 +33,5 @@ Summing the conditional probability of \((\lambda,h)\) over the \(r_h\) sites wi
 = r_h\,c_{\lambda,h}\, Q_r.
 \]
 The equation for the other irrep in that sign follows from the fixed shape mass. These rows supplement the \(++\)-sector [harmonic vanishing and moment bounds](four-copy-flat-postselection.md).
+
+For the [pair-exchange reduction](four-copy-harmonic-postselection.md#exchange-of-the-copy-pairs), sum the equations over the exchanged shapes and signs. When the shape is fixed by the exchange, sum the two mixed-sign rows within that shape and keep the both-minus row separately. This leaves 114 rows from the 210 labeled-shape equations at eleven sites. They act on the detailed probability columns, since the aggregate Haar features only use the \(++\) counts. A recovered orbit law can be split and checked against all 210 rows.
