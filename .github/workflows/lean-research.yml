@@ -1,0 +1,49 @@
+name: Lean research proofs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean-research.yml'
+  pull_request:
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lean-research-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  research-proofs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean launcher
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build large finite certificates separately
+        working-directory: lean
+        run: |
+          set -e
+          for target in AME113.GolayData AME113Results.RankEightData AME113Results.LogicalLineCertificates; do
+            lake --wfail build "$target"
+          done
+      - name: Build proofs, scan shortcuts, and audit axioms
+        working-directory: lean
+        run: |
+          set -o pipefail
+          bash check.sh 2>&1 | tee verification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-research-verification
+          path: lean/verification.log

@@ -1,6 +1,10 @@
 name = "ame113"
 defaultTargets = ["AME113", "AME113Results"]
 
+# Bound elaboration concurrency for the large kernel-checked finite certificates.
+# These execution options keep proof checking and the verification gate unchanged.
+weakLeanArgs = ["-j1", "-DElab.async=false"]
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
