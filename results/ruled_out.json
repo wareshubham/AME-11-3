@@ -131,5 +131,20 @@
     "certificate": "https://github.com/wareshubham/AME-11-3/blob/662c1a8c487b9f092437f97e19993344f37c4013/experiments/r05f-logical-sixth-root.output.jsonl.gz",
     "direct_certificate": "https://github.com/wareshubham/AME-11-3/blob/662c1a8c487b9f092437f97e19993344f37c4013/experiments/r05f-logical-sixth-root-direct.output.jsonl",
     "status": "review_pending"
+  },
+  {
+    "id": "R05g-logical-dyadic-low-bits",
+    "family": "Rank-eight Clifford encodings of full-support equal-magnitude logical inputs with arbitrary dyadic phase factors in the 54 additional zero-only ternary orbits",
+    "assumptions": "Eleven physical qutrits, eight fixed stabilizer ancillas, ternary base phase in a zero-only orbit of the certificate, and the published length-eleven stabilizer distance exclusion.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/81b030aeba7d7241b1c1c731bf8040f2f2c8df21/proofs/three_logical_dyadic_low_bits.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/81b030aeba7d7241b1c1c731bf8040f2f2c8df21/experiments/r05g-logical-dyadic-low-bits.output.jsonl",
+    "status": "review_pending"
+  },
+  {
+    "id": "remote-small-permutation-symmetry",
+    "family": "Pure eleven-qutrit eigenstates of a nonidentity site permutation with a nonidentity power moving at most six sites, including physical local conjugates",
+    "assumptions": "All five-site marginals maximally mixed. The theorem concerns literal tensor-factor permutations and their local-unitary conjugates.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/df0113462040125db208afde774b7ac8b0cf47a9/proofs/small-permutation-symmetry.md",
+    "status": "review_pending"
   }
 ]
