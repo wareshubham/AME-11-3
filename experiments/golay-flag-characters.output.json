@@ -1,0 +1,262 @@
+{
+  "character_count": 729,
+  "coverage_methods": [
+    "low-weight enumeration",
+    "minimum-weight dynamic programming"
+  ],
+  "sites": [
+    {
+      "characters_covered_through_weight_five": 729,
+      "characters_covered_through_weight_four": 725,
+      "missing_ray_representatives": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "omitted_site": 1
+    },
+    {
+      "characters_covered_through_weight_five": 729,
+      "characters_covered_through_weight_four": 725,
+      "missing_ray_representatives": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "omitted_site": 2
+    },
+    {
+      "characters_covered_through_weight_five": 729,
+      "characters_covered_through_weight_four": 725,
+      "missing_ray_representatives": [
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "omitted_site": 3
+    },
+    {
+      "characters_covered_through_weight_five": 729,
+      "characters_covered_through_weight_four": 725,
+      "missing_ray_representatives": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "omitted_site": 4
+    },
+    {
+      "characters_covered_through_weight_five": 729,
+      "characters_covered_through_weight_four": 725,
+      "missing_ray_representatives": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          0,
+          2,
+          0
+        ]
+      ],
+      "omitted_site": 5
+    },
+    {
+      "characters_covered_through_weight_five": 729,
+      "characters_covered_through_weight_four": 725,
+      "missing_ray_representatives": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          0,
+          2
+        ]
+      ],
+      "omitted_site": 6
+    },
+    {
+      "characters_covered_through_weight_five": 729,
+      "characters_covered_through_weight_four": 725,
+      "missing_ray_representatives": [
+        [
+          0,
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "omitted_site": 7
+    },
+    {
+      "characters_covered_through_weight_five": 729,
+      "characters_covered_through_weight_four": 725,
+      "missing_ray_representatives": [
+        [
+          0,
+          0,
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "omitted_site": 8
+    },
+    {
+      "characters_covered_through_weight_five": 729,
+      "characters_covered_through_weight_four": 725,
+      "missing_ray_representatives": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "omitted_site": 9
+    },
+    {
+      "characters_covered_through_weight_five": 729,
+      "characters_covered_through_weight_four": 725,
+      "missing_ray_representatives": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "omitted_site": 10
+    },
+    {
+      "characters_covered_through_weight_five": 729,
+      "characters_covered_through_weight_four": 725,
+      "missing_ray_representatives": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "omitted_site": 11
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "endpoint": {
+    "equations": 3258,
+    "facial_equations": 0,
+    "free_variables": 126,
+    "largest_block": 12,
+    "psd_blocks": 389,
+    "solver": {
+      "compressed_blocks": 389,
+      "iterations": 17,
+      "largest_compressed_block": 2,
+      "last_rational_check": {
+        "failed_block": [
+          0,
+          0,
+          3,
+          8,
+          0
+        ],
+        "verified": false
+      },
+      "removed_kernel_dimensions": 1162,
+      "scaled_margin": 0.003512733759580709,
+      "solver_status": "Solved",
+      "verified": false
+    },
+    "status": "inconclusive",
+    "variables": 467
+  },
+  "ghz": {
+    "equations": 29,
+    "psd_blocks": 4,
+    "verified": true
+  }
+}

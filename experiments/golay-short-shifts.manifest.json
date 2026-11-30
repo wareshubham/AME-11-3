@@ -1,0 +1,13 @@
+{
+  "id": "golay-short-shift-character-coverage",
+  "branch": "research/ame-golay-short-shifts",
+  "base_commit": "bc19980ba105aa469709b749ae8cdf295d77dedc",
+  "hypothesis": "For any nonzero physical shift a of weight at most two, the phase labels b with union support of (a,b) of size at most five represent every character of the ternary Golay code.",
+  "scope": "All one- and two-site shift supports and all 729 Golay characters. Also measure coverage of the 2187 characters on each line extension G+span(a). This is a test for Golay-coset supports.",
+  "parameters": {"seed": null, "python": "3.12.14", "traversal": "lexicographic supports and phases"},
+  "budget": {"seconds": 300, "memory_mib": 512},
+  "command": "ulimit -v 524288 && timeout 300s python -B -S experiments/golay_short_shifts.py --output experiments/golay-short-shifts.output.json",
+  "script_sha256": "326e5611dbcc865c3e92861e08475b3b3572d87cc5e4eb5ffe462a052e4f0dc2",
+  "prior_amplitude_result_sha256": "4253f6c9b79cef3fdeec774e86802e5ccc64a23b084f8e432aca4cce92e854b9",
+  "artifacts": ["experiments/golay-short-shifts.output.json", "proofs/golay-short-shifts.md", "results/experiments.jsonl"]
+}

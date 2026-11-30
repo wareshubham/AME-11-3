@@ -1,0 +1,46 @@
+{
+  "id": "r04-projector-product-moments",
+  "utc": "2026-11-29T18:19:01.536553+00:00",
+  "status": "registered",
+  "hypothesis": "The ranks, common subprojector, distinct pair overlaps, and positivity of the ordered-product Gram are inconsistent.",
+  "scope": "Tracial identities on seven lifted six-site projectors from a fixed seven-site set in an unrestricted pure AME(11,3). The relaxation omits labeled partial traces and tensor-factor constraints.",
+  "parameters": {
+    "projectors": 7,
+    "max_word_length": 2,
+    "witness_profiles": [
+      [
+        22,
+        0
+      ],
+      [
+        24,
+        4
+      ],
+      [
+        27,
+        0
+      ]
+    ]
+  },
+  "seed": null,
+  "timeout_seconds": 30,
+  "address_space_bytes": 536870912,
+  "command": [
+    "timeout",
+    "30",
+    "prlimit",
+    "--as=536870912:536870912",
+    "--",
+    "python",
+    "-B",
+    "research/weight_enumerators/projector_product_moments.py"
+  ],
+  "commit": "dc84fcef304bfe880694e02884103bf8f0f5d211",
+  "sha256": {
+    "research/weight_enumerators/projector_product_moments.py": "032ffc68d32e72ea8312213cee2a5384dd8912e34f3127f71649303cdc95296c",
+    "research/weight_enumerators/projector_shadows.py": "c4370fa0292f4a18698f958c38d47e536f59ba73328a5f1e4d6d2c0078ea0fc2"
+  },
+  "manifest": "experiments/r04-projector-product-moments.manifest.json",
+  "output": "experiments/r04-projector-product-moments.output.json",
+  "log": "results/experiments.jsonl"
+}

@@ -1,0 +1,13 @@
+{"representative":1,"orbit_size":27,"status":"excluded","exact_sign_checks":7484160,"zero_derivatives":29235}
+{"representative":2,"orbit_size":27,"status":"excluded","exact_sign_checks":7484160,"zero_derivatives":29235}
+{"representative":112,"orbit_size":2106,"status":"excluded","exact_sign_checks":6345216,"zero_derivatives":24786}
+{"representative":224,"orbit_size":2106,"status":"excluded","exact_sign_checks":6345216,"zero_derivatives":24786}
+{"representative":838,"orbit_size":2808,"status":"excluded","exact_sign_checks":3172608,"zero_derivatives":12393}
+{"representative":841,"orbit_size":2808,"status":"excluded","exact_sign_checks":3172608,"zero_derivatives":12393}
+{"representative":864,"orbit_size":351,"status":"excluded","exact_sign_checks":5667328,"zero_derivatives":22138}
+{"representative":945,"orbit_size":351,"status":"excluded","exact_sign_checks":5667328,"zero_derivatives":22138}
+{"representative":2524,"orbit_size":6318,"status":"excluded","exact_sign_checks":7525120,"zero_derivatives":29395}
+{"representative":2614,"orbit_size":6318,"status":"excluded","exact_sign_checks":4989440,"zero_derivatives":19490}
+{"representative":2860,"orbit_size":6318,"status":"excluded","exact_sign_checks":4989440,"zero_derivatives":19490}
+{"representative":5048,"orbit_size":6318,"status":"excluded","exact_sign_checks":7525120,"zero_derivatives":29395}
+{"direct_orbits": 12, "direct_sign_checks": 70367744, "direct_zero_derivatives": 274874, "first_pass_uncompressed_sha256": "f43dc7622e3bfca7f8ae62c8df396d85b763c7f9defea415c20dab1871c2bd63", "modular_certificate_sha256": "50f7da02f785d2597b0cf86c952ca69fe1a66024c40aef0e931a7a238dc3cb1c", "outcomes": {"excluded": 119}, "residual_orbits": 119, "status": "complete"}

@@ -1,0 +1,45 @@
+{
+  "ambient_dimension": 2187,
+  "common_projector_rank": 81,
+  "residual_dimension": 2106,
+  "residual_projector_rank": 648,
+  "distinct_residual_pair_overlap": 162,
+  "witnesses": [
+    {
+      "diagonal_multiplicity_per_subset_size": [
+        202,
+        6,
+        52,
+        22
+      ],
+      "two_dimensional_blocks_per_pair": 0,
+      "distinct_triple_residual_trace": 22,
+      "alternating_pair_residual_trace": "162",
+      "gram_size": 50
+    },
+    {
+      "diagonal_multiplicity_per_subset_size": [
+        111,
+        18,
+        41,
+        24
+      ],
+      "two_dimensional_blocks_per_pair": 4,
+      "distinct_triple_residual_trace": 24,
+      "alternating_pair_residual_trace": "645/4",
+      "gram_size": 50
+    },
+    {
+      "diagonal_multiplicity_per_subset_size": [
+        27,
+        81,
+        27,
+        27
+      ],
+      "two_dimensional_blocks_per_pair": 0,
+      "distinct_triple_residual_trace": 27,
+      "alternating_pair_residual_trace": "162",
+      "gram_size": 50
+    }
+  ]
+}

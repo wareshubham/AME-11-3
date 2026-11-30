@@ -1,0 +1,13 @@
+{
+  "id": "algebraic-verifier-controls",
+  "branch": "research/ame-pilot-review",
+  "base_commit": "5f39d4b",
+  "hypothesis": "A separate exact algebraic-field calculation certifies known AME controls, agrees with the existing Eisenstein evaluator on a shared input, and rejects a perturbed state and invalid field specifications.",
+  "scope": "Three- and four-qutrit controls for the certificate format, with no eleven-qutrit construction claim.",
+  "parameters": {"seed": null, "python": "3.12.14", "sympy": "1.14.0"},
+  "budget": {"seconds": 300, "memory_mib": 512},
+  "command": "ulimit -v 524288 && timeout 300s python -m unittest research.tests.test_exact_algebraic -v",
+  "verifier_sha256": "73df8cbddde2942407cbec51b6f00c67d38bcda3a8714daa8561281169a58fee",
+  "controls_sha256": "6f7bd7a8eee0949cce09b4be72f17660af756ddff9c64439310155992eb1fbb0",
+  "artifacts": ["research/exact_algebraic.py", "research/algebraic-certification.md", "results/experiments.jsonl"]
+}

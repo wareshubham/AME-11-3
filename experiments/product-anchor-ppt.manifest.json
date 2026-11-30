@@ -1,0 +1,14 @@
+{
+  "id": "product-anchor-full-copy-ppt-check",
+  "branch": "research/ame-product-anchor",
+  "commit": "63a915f892d2a68fc281b2296c6faec6a9e40b3c",
+  "script_sha256": "8aebc0b1fb89de995adaefa71e25bcb24f2b8536838328a41dee663dd5c9b9e5",
+  "model_sha256": "c8c380b3a01b3603dfff54493e0cdb1f151991580d01bcfcc917c131a6fc3c65",
+  "input_sha256": "929b73a440fe7ee6ebf89c43f18ab14df73afaf99585e4cb89af0546dda0a3b1",
+  "hypothesis": "The exact anchored endpoint witness may also be positive after transposing one full copy.",
+  "scope": "Exhaust all conjugate-first commutant blocks for the fixed recorded endpoint witness. Positive control uses the twirled GHZ two-copy state. No search for a different witness.",
+  "parameters": {"seed": null, "arithmetic": "fractions", "python": "3.12.14"},
+  "budget": {"seconds": 60, "memory_mib": 512},
+  "command": "ulimit -v 524288 && timeout 60s python -S experiments/product_anchor_ppt.py experiments/product-anchor-endpoint.output.json --output experiments/product-anchor-ppt.output.json",
+  "artifacts": ["experiments/product-anchor-ppt.output.json"]
+}

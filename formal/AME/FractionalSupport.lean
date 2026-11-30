@@ -1,13 +1,21 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
 
 /-!
 # Fractional support gap for uniform finite marginals
 
-Proof draft: weights are scaled so each positive entry is at most 1,
+Weights are scaled so each positive entry is at most 1,
 and each t-coordinate fibre has total mass m. Lower-order fibre masses
 are integral (as they are for a scaled t-wise uniform distribution).
 
-No new axioms or admitted proofs. Compilation must be checked.
 -/
 
 open scoped BigOperators
@@ -422,6 +430,236 @@ theorem ternary_support_gap (w : (Fin 11 → Fin 3) → ℝ)
 
 end FiniteCoordinates
 
+section TernaryProbability
+
+private abbrev Word := Fin 11 → Fin 3
+
+private theorem mass_scale (c : ℝ) (p : Word → ℝ) (S : Finset (Fin 11)) (y : Word) :
+    mass (fun x => c * p x) S y = c * mass p S y := by
+  simp [mass, Finset.mul_sum]
+
+private theorem integral_scaled_mass (p : Word → ℝ)
+    (hu : ∀ S : Finset (Fin 11), S.card = 5 →
+      ∀ y ∈ keys S, mass p S y = 1 / 243) :
+    ∀ S : Finset (Fin 11), S.card ≤ 5 → ∀ y,
+      IntegralMass (mass (fun x => 729 * p x) S y) := by
+  intro S hS y
+  obtain ⟨T, hST, hT⟩ := Finset.exists_superset_card_eq
+    hS (by decide)
+  rw [mass_refine _ hST]
+  apply integral_sum
+  intro z hz
+  rw [mass_scale, hu T hT z (Finset.mem_filter.mp hz).1]
+  exact ⟨3, by norm_num⟩
+
+private def mismatch {n : ℕ} (a x : Fin n → Fin 3) : Finset (Fin n) :=
+  Finset.univ.filter (fun i => x i ≠ a i)
+
+private theorem mismatch_mass {n : ℕ} (hn : 5 ≤ n)
+    (p : (Fin n → Fin 3) → ℝ) (a : Fin n → Fin 3)
+    (hu : ∀ S : Finset (Fin n), S.card = 5 →
+      ∀ y ∈ keys S, mass p S y = 1 / 243)
+    (S : Finset (Fin n)) (hS : S.card ≤ 5) :
+    (∑ x : Fin n → Fin 3, if S ⊆ mismatch a x then p x else 0) = (2 / 3 : ℝ) ^ S.card := by
+  classical
+  obtain ⟨T, hST, hT⟩ := Finset.exists_superset_card_eq
+    hS (by simpa using hn)
+  let B : Finset (Fin n → Fin 3) := (keys T).filter (fun z => S ⊆ mismatch a z)
+  have hm (x : Fin n → Fin 3) : S ⊆ mismatch a (mask T x) ↔ S ⊆ mismatch a x := by
+    constructor <;> intro h i hi <;>
+      simpa [mismatch, mask, hST hi] using h hi
+  have hmap : ∀ x ∈ Finset.univ.filter (fun x => S ⊆ mismatch a x),
+      mask T x ∈ B := by
+    intro x hx
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx
+    exact Finset.mem_filter.mpr ⟨mem_keys T x, (hm x).2 hx⟩
+  -- Each constrained site offers two symbols and each other site offers three.
+  have hcount : B.card = 2 ^ S.card * 3 ^ (5 - S.card) := by
+    let A (i : T) := if i.val ∈ S then
+      (Finset.univ.erase (a i.val)) else (Finset.univ : Finset (Fin 3))
+    let extend (f : T → Fin 3) : Fin n → Fin 3 :=
+      fun i => if hi : i ∈ T then f ⟨i, hi⟩ else default
+    have hinj : Function.Injective extend := by
+      intro f g h
+      funext i
+      simpa [extend, i.property] using congrFun h i.val
+    have hB : B = (Fintype.piFinset A).image extend := by
+      ext z
+      simp only [B, Finset.mem_filter, Finset.mem_image, Fintype.mem_piFinset]
+      constructor
+      · rintro ⟨hz, hn⟩
+        refine ⟨fun i => z i.val, ?_, ?_⟩
+        · intro i
+          by_cases hi : i.val ∈ S
+          · have hh := hn hi
+            simpa [A, hi, mismatch] using hh
+          · simp [A, hi]
+        · calc
+            extend (fun i => z i.val) = mask T z := by
+              funext i
+              by_cases hi : i ∈ T <;> simp [extend, mask, hi]
+            _ = z := key_fixed hz
+      · rintro ⟨f, hf, rfl⟩
+        refine ⟨?_, ?_⟩
+        · have he : mask T (extend f) = extend f := by
+            funext i
+            by_cases hi : i ∈ T <;> simp [mask, extend, hi]
+          rw [← he]
+          exact mem_keys T (extend f)
+        · intro i hi
+          have ht := hST hi
+          simpa [A, hi, mismatch, extend, ht] using hf ⟨i, ht⟩
+    rw [hB, Finset.card_image_of_injective _ hinj, Fintype.card_piFinset]
+    have ha (i : T) : (A i).card = if i.val ∈ S then 2 else 3 := by
+      by_cases hi : i.val ∈ S
+      · simp [A, hi, Finset.card_erase_of_mem (Finset.mem_univ (a i.val))]
+      · simp [A, hi]
+    simp_rw [ha]
+    rw [Finset.prod_ite]
+    have hsub : (Finset.univ.filter (fun i : T => i.val ∈ S)).card = S.card := by
+      apply Finset.card_bij (fun i _ => i.val)
+      · intro i hi
+        exact (Finset.mem_filter.mp hi).2
+      · intro i _ j _ hij
+        exact Subtype.ext hij
+      · intro i hi
+        exact ⟨⟨i, hST hi⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩, rfl⟩
+    have hrest : (Finset.univ.filter (fun i : T => i.val ∉ S)).card = 5 - S.card := by
+      have h := Finset.filter_card_add_filter_neg_card_eq_card
+        (s := (Finset.univ : Finset T)) (p := fun i : T => i.val ∈ S)
+      rw [hsub] at h
+      rw [Finset.card_univ, Fintype.card_coe, hT] at h
+      omega
+    simp only [Finset.prod_const, hsub, hrest]
+  rw [← Finset.sum_filter, ← Finset.sum_fiberwise_of_maps_to hmap p]
+  have hf (z : Fin n → Fin 3) (hz : z ∈ B) :
+      ((Finset.univ.filter (fun x => S ⊆ mismatch a x)).filter
+        (fun x => mask T x = z)) = fibre T z := by
+    ext x
+    simp only [fibre, Finset.mem_filter, Finset.mem_univ, true_and]
+    refine ⟨And.right, fun hx => ⟨(hm x).1 ?_, hx⟩⟩
+    rw [hx]
+    exact (Finset.mem_filter.mp hz).2
+  have hweight (z : Fin n → Fin 3) (hz : z ∈ B) :
+      (∑ x ∈ (Finset.univ.filter (fun x => S ⊆ mismatch a x)).filter
+        (fun x => mask T x = z), p x) = 1 / 243 := by
+    rw [hf z hz]
+    exact hu T hT z (Finset.mem_filter.mp hz).1
+  rw [Finset.sum_congr rfl hweight]
+  simp only [Finset.sum_const, nsmul_eq_mul, hcount, Nat.cast_mul, Nat.cast_pow,
+    Nat.cast_ofNat]
+  interval_cases (S.card) <;> norm_num
+
+-- Newton coefficients of the unnormalized bound in the binomial basis.
+private def coeff (k : ℕ) : ℝ :=
+  match k with
+  | 0 => 23760
+  | 1 => -12560
+  | 2 => 5896
+  | 3 => -2328
+  | 4 => 696
+  | 5 => -120
+  | _ => 0
+
+private def dual (d : ℕ) : ℝ :=
+  (5 - (d : ℝ)) * (6 - d) * (8 - d) * (9 - d) * (11 - d)
+
+private theorem dual_expansion (d : ℕ) (hd : d ≤ 11) :
+    dual d = ∑ k ∈ Finset.range 6, coeff k * (d.choose k : ℝ) := by
+  interval_cases d <;> norm_num [dual, coeff, Finset.sum_range_succ, Nat.choose]
+
+private theorem dual_nonneg (d : ℕ) (hd : d ≤ 11) : 0 ≤ dual d := by
+  interval_cases d <;> norm_num [dual]
+
+/-- A degree-five Hamming-distance bound on every atom of a five-wise
+uniform nonnegative law on eleven ternary coordinates. -/
+theorem ternary_point_mass (p : (Fin 11 → Fin 3) → ℝ) (hn : ∀ x, 0 ≤ p x)
+    (hu : ∀ S : Finset (Fin 11), S.card = 5 →
+      ∀ y ∈ keys S, mass p S y = 1 / 243) (a : Fin 11 → Fin 3) : p a ≤ 1 / 729 := by
+  classical
+  have hm (x : Word) : (mismatch a x).card ≤ 11 := by
+    simpa using Finset.card_le_card (Finset.subset_univ (mismatch a x))
+  -- Count k-subsets of mismatched sites before taking their expectations.
+  have hs (k : ℕ) (hk : k ≤ 5) :
+      (∑ x : Word, p x * ((mismatch a x).card.choose k : ℝ)) =
+        ((Nat.choose 11 k : ℝ) * (2 / 3 : ℝ) ^ k) := by
+    let C := (Finset.univ : Finset (Fin 11)).powersetCard k
+    have hC (x : Word) :
+        ((mismatch a x).powersetCard k) = C.filter (fun S => S ⊆ mismatch a x) := by
+      ext S
+      simp only [C, Finset.mem_powersetCard, Finset.mem_filter]
+      exact ⟨fun h => ⟨⟨Finset.subset_univ _, h.2⟩, h.1⟩, fun h => ⟨h.2, h.1.2⟩⟩
+    calc
+      _ = ∑ x : Word, ∑ S ∈ C, if S ⊆ mismatch a x then p x else 0 := by
+        apply Finset.sum_congr rfl
+        intro x _
+        rw [← Finset.sum_filter, ← hC, Finset.sum_const, Finset.card_powersetCard,
+          nsmul_eq_mul, mul_comm]
+      _ = ∑ S ∈ C, (2 / 3 : ℝ) ^ k := by
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro S hS
+        have hc := (Finset.mem_powersetCard.mp hS).2
+        have hSle : S.card ≤ 5 := by simpa [hc] using hk
+        rw [mismatch_mass (by decide) p a hu S hSle, hc]
+      _ = _ := by simp [C, Finset.card_powersetCard, nsmul_eq_mul]
+  have hmean : (∑ x : Word, p x * dual (mismatch a x).card) =
+      23760 / 729 := by
+    calc
+      _ = ∑ k ∈ Finset.range 6, coeff k *
+          ∑ x : Word, p x * ((mismatch a x).card.choose k : ℝ) := by
+        simp_rw [fun x : Word => dual_expansion _ (hm x), Finset.mul_sum]
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro k _
+        apply Finset.sum_congr rfl
+        intro x _
+        ring
+      _ = ∑ k ∈ Finset.range 6, coeff k *
+          ((Nat.choose 11 k : ℝ) * (2 / 3 : ℝ) ^ k) := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        have hkle : k ≤ 5 := by
+          have := Finset.mem_range.mp hk
+          omega
+        rw [hs k hkle]
+      _ = _ := by norm_num [coeff, Finset.sum_range_succ, Nat.choose]
+  have hdiag : mismatch a a = ∅ := by ext i; simp [mismatch]
+  have hle := Finset.single_le_sum (f := fun x => p x * dual (mismatch a x).card)
+    (fun x _ => mul_nonneg (hn x) (dual_nonneg _ (hm x))) (Finset.mem_univ a)
+  change p a * dual (mismatch a a).card ≤ _ at hle
+  rw [hmean, hdiag] at hle
+  norm_num [dual] at hle ⊢
+  linarith
+
+/-- The classical support dichotomy for five-wise uniform ternary laws.
+The stated fibre masses also force normalization. -/
+theorem five_wise_uniform_ternary_support_gap (p : (Fin 11 → Fin 3) → ℝ)
+    (hn : ∀ x, 0 ≤ p x)
+    (hu : ∀ S : Finset (Fin 11), S.card = 5 →
+      ∀ y ∈ keys S, mass p S y = 1 / 243) :
+    (support p).card = 729 ∨ 761 ≤ (support p).card := by
+  let w : Word → ℝ := fun x => 729 * p x
+  have hsupport : support w = support p := by
+    ext x
+    simp [support, w, mul_pos_iff]
+  rw [← hsupport]
+  apply ternary_support_gap w
+  · intro x
+    exact mul_nonneg (by norm_num) (hn x)
+  · intro x
+    have h := ternary_point_mass p hn hu x
+    dsimp [w]
+    linarith
+  · exact integral_scaled_mass p hu
+  · intro S hS y hy
+    rw [show w = fun x => 729 * p x from rfl, mass_scale, hu S hS y hy]
+    norm_num
+
+end TernaryProbability
+
 #print axioms fractional_support_gap
 #print axioms ternary_support_gap
+#print axioms ternary_point_mass
+#print axioms five_wise_uniform_ternary_support_gap
 end AME

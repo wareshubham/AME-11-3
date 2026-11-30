@@ -1,0 +1,296 @@
+{
+  "date": "2026-11-30",
+  "base_main": "794f34b806081fdf5d03eb0c992f07dd565485bc",
+  "branch_heads": [
+    {
+      "branch": "origin",
+      "sha": "794f34b806081fdf5d03eb0c992f07dd565485bc"
+    },
+    {
+      "branch": "ame-11-3-three-logical-qutrits",
+      "sha": "7fbaefc2531493c1a2569661148d88233805a5e4"
+    },
+    {
+      "branch": "ame-11-3-weyl-zero-patterns",
+      "sha": "ecaa43df447c34c27d5d7844d4ff13e8dd188275"
+    },
+    {
+      "branch": "formal/five-wise-support-gap",
+      "sha": "50b3b4101d806af817a4ca1c5dca2ffe8a58758d"
+    },
+    {
+      "branch": "research/ame-anchor-ppt",
+      "sha": "26f53e8b351f6ede1aaaec3440ded2ce7cd469b4"
+    },
+    {
+      "branch": "research/ame-anchored-weyl-grams",
+      "sha": "ec30f27117e46adf91e34e6bfe5efb1a7ea81ac5"
+    },
+    {
+      "branch": "research/ame-bell-compression",
+      "sha": "74dd277221912ed1116f133736e30cbf7f275566"
+    },
+    {
+      "branch": "research/ame-conditional-antisymmetric-map",
+      "sha": "ecc0691b6ff7a00ee18ef227fb4c9d74fa40b130"
+    },
+    {
+      "branch": "research/ame-cross-cut",
+      "sha": "6ccb143fc10662b2264bee8e9a5051aafac7a5d6"
+    },
+    {
+      "branch": "research/ame-cubic-phase",
+      "sha": "fdf9429880fef783347c3c9c6ceb8d0297c83905"
+    },
+    {
+      "branch": "research/ame-fine-moments",
+      "sha": "dcaf04cfee5a84413efa66c604fb855f4104fef3"
+    },
+    {
+      "branch": "research/ame-four-golay",
+      "sha": "4451948d0fdb1a1096334d1db033c25449e84740"
+    },
+    {
+      "branch": "research/ame-fourier-cartan-gap",
+      "sha": "605322af060778c517cf7733e0677c3c9e150b6f"
+    },
+    {
+      "branch": "research/ame-fourier-choi",
+      "sha": "bd662da2b5fde036b64d72e20d66bc7b70c93e79"
+    },
+    {
+      "branch": "research/ame-fourier-endpoint-density",
+      "sha": "420a483a343b8354172c9335cdcacaf65b732e10"
+    },
+    {
+      "branch": "research/ame-fourier-robust-density",
+      "sha": "4cf5f42f7efc61205dcf4cfd0b85697b72139810"
+    },
+    {
+      "branch": "research/ame-gate-repair",
+      "sha": "9579d65c69c019a9b96a6b7329f6b1e338a6b3b1"
+    },
+    {
+      "branch": "research/ame-golay-flag",
+      "sha": "13295360b633955c22f72bfb3f2a396cd059a9be"
+    },
+    {
+      "branch": "research/ame-golay-pair",
+      "sha": "2e699d73af9f4756e8a1d7ca1eb4987e2f2e159d"
+    },
+    {
+      "branch": "research/ame-golay-short-shifts",
+      "sha": "3e4157a24a1f362e438ed362d8c1882e04ce9655"
+    },
+    {
+      "branch": "research/ame-high-trivial-moments",
+      "sha": "74f31a215c91d2fcd8e139b76d06f13532a95720"
+    },
+    {
+      "branch": "research/ame-logical-dyadic-linear",
+      "sha": "81b030aeba7d7241b1c1c731bf8040f2f2c8df21"
+    },
+    {
+      "branch": "research/ame-logical-dyadic-second",
+      "sha": "0765d5cb7d3fab0b5a5d702d908b13c75d784ae5"
+    },
+    {
+      "branch": "research/ame-logical-prime-power-phases",
+      "sha": "a8307ee89c1f835514761f2df75a5349b7b22a7c"
+    },
+    {
+      "branch": "research/ame-logical-rational-magnitude-torsion",
+      "sha": "08d36741e524710e42f3877103f8c79a4c37e8e4"
+    },
+    {
+      "branch": "research/ame-logical-sixth-root",
+      "sha": "662c1a8c487b9f092437f97e19993344f37c4013"
+    },
+    {
+      "branch": "research/ame-logical-ternary-phase-orbits",
+      "sha": "f53ef24919511efb4843825a8664ce28b6c7ec77"
+    },
+    {
+      "branch": "research/ame-logical-torsion",
+      "sha": "89e108e43a0321e28e5088fd3912f2c9da949d1f"
+    },
+    {
+      "branch": "research/ame-logical-twelfth-final",
+      "sha": "512c36bc1044e2440ac6db132e1faf1ec1b59003"
+    },
+    {
+      "branch": "research/ame-logical-twelfth-root",
+      "sha": "5eb1a8852ff2ced73a5e832bea08b15d6ba6a323"
+    },
+    {
+      "branch": "research/ame-parent-commutator-energy",
+      "sha": "b867652a3dcd135b8668edf8c4764d9731116d2d"
+    },
+    {
+      "branch": "research/ame-parent-ground-algebra",
+      "sha": "557be0465cdfba258eced4d3824519c145d9a6f7"
+    },
+    {
+      "branch": "research/ame-parent-positive-gap",
+      "sha": "9c1af6dcecfdb765c78c0ba5b6423c1c0fb20c65"
+    },
+    {
+      "branch": "research/ame-parent-projector-twirl",
+      "sha": "467acf78806e41898983ec2bfa0827987584a8a0"
+    },
+    {
+      "branch": "research/ame-parent-sector-shadows",
+      "sha": "f48beb11fef6fd6273ec94d8a25b3dcccdff81be"
+    },
+    {
+      "branch": "research/ame-pilot-review",
+      "sha": "33f258ab988cb02ffc6b2dc593f1cba669cae5a2"
+    },
+    {
+      "branch": "research/ame-product-anchor",
+      "sha": "86096071b18c46222e8c192ad9042bb25414cbec"
+    },
+    {
+      "branch": "research/ame-realignment",
+      "sha": "14e1a85fd78073c8f2cf142673bead683170c538"
+    },
+    {
+      "branch": "research/ame-small-permutation-symmetry",
+      "sha": "00eb6ea540d4acaba2e6af593353a1284eda3e9b"
+    },
+    {
+      "branch": "research/ame-swap-compression",
+      "sha": "6357a079c0f54baef3089cdbfcf01795d5078b02"
+    },
+    {
+      "branch": "research/ame-three-site-fourier",
+      "sha": "26531598fe0b905a6ed47864c582d1ffd9cbb982"
+    },
+    {
+      "branch": "research/ame-tripartition-energy",
+      "sha": "4599026e291297616152e1f7230618c8cee330e9"
+    },
+    {
+      "branch": "research/ame-tripartition-gap",
+      "sha": "2bfa72418929f803c3eaeeda47715fe4ba70a024"
+    },
+    {
+      "branch": "research/ame-tripartition-saturation",
+      "sha": "286147f5694a76c71595bcbf68fdc59733dedced"
+    },
+    {
+      "branch": "research/ame-two-site-fourier",
+      "sha": "70c990ac45c51f48a44faf7eaaf57174bee80769"
+    },
+    {
+      "branch": "research/ame-two-site-half-trace",
+      "sha": "cd47ac4b2fe64d553712cef1493c545787e058bc"
+    },
+    {
+      "branch": "research/ame-weyl-gap",
+      "sha": "6b73df9f0d627a64b1eb7cebf3f09e341532adc0"
+    },
+    {
+      "branch": "research/lean-results",
+      "sha": "62a6c4c49ad8905e2eb247fd4b4064c591fdeab4"
+    },
+    {
+      "branch": "research/milestone-review",
+      "sha": "53d8a77541c9bc0ee262d68aa428c66af920c582"
+    },
+    {
+      "branch": "research/r04-projector-product-moments",
+      "sha": "e8bad4e5cb0320c3a892f9cc7650433bf2ab920a"
+    },
+    {
+      "branch": "research/rank-nine-sharper-gap",
+      "sha": "a0edee3818aae0282bf3bdd377cb7ad5fc750378"
+    },
+    {
+      "branch": "research/three-logical-weyl",
+      "sha": "11691fe413f0bb1e668dcb4a61cfc626ede9b159"
+    },
+    {
+      "branch": "work",
+      "sha": "9fac77cc111c069656ba8d5f715041856222ac62"
+    }
+  ],
+  "maximal_merged_heads": [
+    {
+      "branch": "ame-11-3-three-logical-qutrits",
+      "sha": "7fbaefc2531493c1a2569661148d88233805a5e4"
+    },
+    {
+      "branch": "formal/five-wise-support-gap",
+      "sha": "50b3b4101d806af817a4ca1c5dca2ffe8a58758d"
+    },
+    {
+      "branch": "research/ame-anchor-ppt",
+      "sha": "26f53e8b351f6ede1aaaec3440ded2ce7cd469b4"
+    },
+    {
+      "branch": "research/ame-anchored-weyl-grams",
+      "sha": "ec30f27117e46adf91e34e6bfe5efb1a7ea81ac5"
+    },
+    {
+      "branch": "research/ame-cross-cut",
+      "sha": "6ccb143fc10662b2264bee8e9a5051aafac7a5d6"
+    },
+    {
+      "branch": "research/ame-cubic-phase",
+      "sha": "fdf9429880fef783347c3c9c6ceb8d0297c83905"
+    },
+    {
+      "branch": "research/ame-four-golay",
+      "sha": "4451948d0fdb1a1096334d1db033c25449e84740"
+    },
+    {
+      "branch": "research/ame-gate-repair",
+      "sha": "9579d65c69c019a9b96a6b7329f6b1e338a6b3b1"
+    },
+    {
+      "branch": "research/ame-logical-rational-magnitude-torsion",
+      "sha": "08d36741e524710e42f3877103f8c79a4c37e8e4"
+    },
+    {
+      "branch": "research/ame-logical-twelfth-final",
+      "sha": "512c36bc1044e2440ac6db132e1faf1ec1b59003"
+    },
+    {
+      "branch": "research/ame-pilot-review",
+      "sha": "33f258ab988cb02ffc6b2dc593f1cba669cae5a2"
+    },
+    {
+      "branch": "research/ame-two-site-half-trace",
+      "sha": "cd47ac4b2fe64d553712cef1493c545787e058bc"
+    },
+    {
+      "branch": "research/r04-projector-product-moments",
+      "sha": "e8bad4e5cb0320c3a892f9cc7650433bf2ab920a"
+    }
+  ],
+  "integration_method": "Standard sequential three-way merges prepared locally; the published merge commit retains the original main and all thirteen maximal research tips as parents. No branch or history is deleted.",
+  "resolutions": [
+    "Append-only experiments.jsonl merged by canonical JSON identity; all 359 records from every branch tip retained.",
+    "Research queue and scoped exclusion registries retain all IDs, assumptions and evidence. Historical completion reports are retained without upgrading central review_pending states.",
+    "Independent lifted-weight and plane-free Weyl checkers preserved as experiments/three_logical_weyl.py and experiments/three_logical_qutrits.py; physical encoder imports and reproduction instructions updated.",
+    "README and pilot summaries combine independent findings and retain snapshot provenance.",
+    "Direct-main AGENTS.md workflow retained unchanged."
+  ],
+  "validation": {
+    "all_52_branch_heads_ancestors": true,
+    "all_branch_tip_file_paths_retained": true,
+    "all_branch_tip_experiment_records_retained": true,
+    "experiment_records": 359,
+    "research_queue_unique_ids": 40,
+    "scoped_exclusion_unique_ids": 25,
+    "json_and_jsonl_parse": "passed",
+    "python_compileall": "passed",
+    "evaluator_unittests": "8 passed",
+    "algebraic_verifier_unittests": "4 passed",
+    "lifted_weyl_witness": "replayed; exact output matches retained artifact",
+    "plane_free_weyl_certificate": "verified; 364 rays, 1120 Lagrangians, 208 zero directions",
+    "physical_encoder_certificate": "verified; 9841 syndrome spaces, 8974 perpendicular-weight obstructions and 867 conditional quotient obstructions, zero survivors"
+  },
+  "verification_scope": "This integration audit checks merge preservation, syntax, existing unit tests and affected checker paths. It does not claim a fresh Lean build or independent proof review of all merged analytical results. AME(11,3) unrestricted remains open."
+}

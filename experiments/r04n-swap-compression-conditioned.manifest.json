@@ -1,0 +1,37 @@
+{
+  "id": "R04n-swap-compression-conditioned-retry",
+  "branch": "research/ame-swap-compression",
+  "base_commit": "9b8419ce85460ce1783b5d7f2ca86c976e1a89f3",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "The fixed three-copy witness admits an exact nine-label law respecting swap-cylinder spectral caps and the one-qutrit compression identities.",
+  "scope": "Audit the previous exact law. Run a single bounded re-fit for the same witness and require exact arithmetic for a mathematical decision.",
+  "parameters": {
+    "seed": null,
+    "scipy": "1.17.0",
+    "python_flint": "0.8.0",
+    "blas_threads": 1,
+    "solver": "HiGHS interior point",
+    "primal_seconds": 155,
+    "conditioning": "per-cell scale from high-moment capacities"
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 3072
+  },
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python -B experiments/three_copy_swap_compression.py certificates/three_copy_factorized_ppt_extension.json experiments/r04m-high-trivial.output.json --seconds 155 --condition-columns --output experiments/r04n-swap-compression-conditioned.output.json",
+  "sha256": {
+    "experiments/three_copy_swap_compression.py": "a4acdbccb5ce05f234052c7d3771b14cc528ab016ab87a06cef55638332fc7bb",
+    "experiments/three_copy_high_trivial.py": "73daabff3f134495c9c8cf41d88233643ad89cc009585dd815ecc0f3a7a44b38",
+    "experiments/three_copy_fine_budget.py": "f321ea57d98ce00987502be0f775c4860c76a861bbf9fe726f10fd2a62d2bce2",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+    "experiments/r04m-high-trivial.output.json": "a899817522c26ea65aecbd624901fe01f1cb4a537aa287f5eef98ba7b8473176",
+    "experiments/r04n-swap-compression.output.json": "92dfd2fb67c4be0e8f633a166e01c03cd39ce6de4c054337a12eb901024c3384"
+  },
+  "artifacts": [
+    "experiments/r04n-swap-compression.output.json",
+    "proofs/three_copy_swap_compression.md",
+    "results/experiments.jsonl",
+    "experiments/r04n-swap-compression-conditioned.output.json"
+  ],
+  "preregistered_change": "The unconditioned HiGHS run exited at iteration zero with status 4. Condition variables by their largest permitted probability scales, normalize both sides of an interval by its upper bound, and omit numerically inert rows; still verify every exact original and tightened constraint."
+}

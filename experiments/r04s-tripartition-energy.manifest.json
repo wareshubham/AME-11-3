@@ -1,0 +1,35 @@
+{
+  "id": "R04s-tripartition-energy",
+  "branch": "research/ame-tripartition-energy",
+  "base_commit": "74dd277221912ed1116f133736e30cbf7f275566",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "The fixed archived three-copy witness admits an exact cumulative count law obeying the full tripartition symmetry of Fourier energies.",
+  "scope": "Audit one affine relation between five orders and twelve shared tripartition intervals. Run a bounded re-fit only if needed.",
+  "parameters": {
+    "seed": null,
+    "scipy": "1.17.0",
+    "python_flint": "0.8.0",
+    "blas_threads": 1,
+    "solver": "HiGHS interior point",
+    "solver_tolerance": 1e-07,
+    "primal_seconds": 155
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 3072
+  },
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python -B experiments/three_copy_tripartition_energy.py certificates/three_copy_factorized_ppt_extension.json experiments/r04r-bell-compression.output.json --seconds 155 --output experiments/r04s-tripartition-energy.output.json",
+  "sha256": {
+    "experiments/three_copy_tripartition_energy.py": "a83ae1c1a2e5d834bb2f4c13bde4c7d74d4fb1ac4331a195a32ea2a6ec5897ce",
+    "experiments/three_copy_bell_compression.py": "c0c229a8c5165b2952fbb30d6dd8654a1df948cbebd43873fdad3d3184679c35",
+    "experiments/three_copy_fourier_choi.py": "c280e63ccad74e59f86f68810010fad9e2865218903a97bedb02c342242b6a9a",
+    "experiments/three_copy_high_trivial.py": "e8b95b2af30b30fadc0e37bad4782f19813dcd94f14c01430e1241a4edca8321",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+    "experiments/r04r-bell-compression.output.json": "fed7acc617c67b98cfa760790380e846695e9685c1f551545a8da596f9d8665f"
+  },
+  "artifacts": [
+    "experiments/r04s-tripartition-energy.output.json",
+    "proofs/three_copy_tripartition_energy.md",
+    "results/experiments.jsonl"
+  ]
+}

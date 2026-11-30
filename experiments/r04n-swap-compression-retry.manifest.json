@@ -1,0 +1,34 @@
+{
+  "id": "R04n-swap-compression-retry",
+  "branch": "research/ame-swap-compression",
+  "base_commit": "c06cace7d585e3ac213dd5b2cf29a3dbbc4bf8a4",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "The fixed three-copy witness admits an exact nine-label law respecting swap-cylinder spectral caps and the one-qutrit compression identities.",
+  "scope": "Audit the previous exact law. Run a single bounded re-fit for the same witness and require exact arithmetic for a mathematical decision.",
+  "parameters": {
+    "seed": null,
+    "scipy": "1.17.0",
+    "python_flint": "0.8.0",
+    "blas_threads": 1,
+    "solver": "HiGHS interior point",
+    "primal_seconds": 155
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 3072
+  },
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python -B experiments/three_copy_swap_compression.py certificates/three_copy_factorized_ppt_extension.json experiments/r04m-high-trivial.output.json --seconds 155 --output experiments/r04n-swap-compression.output.json",
+  "sha256": {
+    "experiments/three_copy_swap_compression.py": "fca4ff0cc5ce7298b09d3ef8a7333898a069ef532ba642013dac3553b8524a5f",
+    "experiments/three_copy_high_trivial.py": "9bb21ebb237e4404037cf05cee36535813cacaa75c3c306c3b58676b287b77dd",
+    "experiments/three_copy_fine_budget.py": "f321ea57d98ce00987502be0f775c4860c76a861bbf9fe726f10fd2a62d2bce2",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+    "experiments/r04m-high-trivial.output.json": "a899817522c26ea65aecbd624901fe01f1cb4a537aa287f5eef98ba7b8473176"
+  },
+  "artifacts": [
+    "experiments/r04n-swap-compression.output.json",
+    "proofs/three_copy_swap_compression.md",
+    "results/experiments.jsonl"
+  ],
+  "preregistered_change": "Recover the prior basis with its original active bound values before auditing exactly the same law on the new intervals. The first attempt failed before reaching the solver."
+}

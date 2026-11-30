@@ -1,0 +1,10 @@
+{
+  "rays": 364,
+  "lagrangians": 1120,
+  "seed_zero_rays": 180,
+  "seed_pure_symplectic_planes": 1,
+  "transvections_checked": 728,
+  "cover_preserving_averages": 8,
+  "averages_with_every_one_qutrit_subsystem_mixed": 0,
+  "first_mixed_average": null
+}

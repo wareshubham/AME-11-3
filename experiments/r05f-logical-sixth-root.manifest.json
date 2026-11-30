@@ -1,0 +1,32 @@
+{
+  "id": "R05f-logical-sixth-root",
+  "branch": "research/ame-logical-sixth-root",
+  "base_commit": "a8307ee89c1f835514761f2df75a5349b7b22a7c",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "Every equimagnitude full-support sixth-root logical state in the 119 residual ternary orbits has a complete Weyl graph.",
+  "scope": "Exact modulo-four binary affine branching and exact signed Weyl checks on the residual orbits. A logical blocking example defeats this Weyl graph criterion only.",
+  "parameters": {
+    "seed": null,
+    "residual_orbits": 119,
+    "binary_variables": 26,
+    "graph_candidates": 729,
+    "node_limit_per_orbit": 25000,
+    "sign_checks_limit_per_orbit": 262144
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 1024
+  },
+  "command": "ulimit -v 1048576 && timeout 285s python -B -S experiments/logical_sixth_root.py experiments/r05e-logical-prime-power-phases.output.json --node-limit 25000 --sign-limit 262144 --output experiments/r05f-logical-sixth-root.output.jsonl",
+  "sha256": {
+    "experiments/logical_sixth_root.py": "e0bc59f71af63a7e051e0efbc7daa160dd33e053b260386fad6af542006141b4",
+    "experiments/r05e-logical-prime-power-phases.output.json": "50f7da02f785d2597b0cf86c952ca69fe1a66024c40aef0e931a7a238dc3cb1c",
+    "experiments/logical_prime_power_phases.py": "1171b692c43bebb1b2b6a8f7b28a99c1b32eaac6cc1eef3a5d6b9c6196821f24",
+    "experiments/verify_logical_ternary_phase_orbits.py": "c03a4f10ed9369ff4609bccb24979b03efca499fabdb584636b0f3a768360fe9"
+  },
+  "artifacts": [
+    "experiments/r05f-logical-sixth-root.output.jsonl",
+    "proofs/three_logical_sixth_root.md",
+    "results/experiments.jsonl"
+  ]
+}

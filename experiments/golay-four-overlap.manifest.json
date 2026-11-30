@@ -1,0 +1,13 @@
+{
+  "id": "golay-four-coset-positive-overlap-verification",
+  "branch": "research/ame-four-golay",
+  "base_commit": "b75304fe5a5785c8ae3645bc14de99807bf936a9",
+  "hypothesis": "The exceptional four-coset supports have a unique quotient difference for which every nonconstant Fourier overlap term has nonnegative real coefficient.",
+  "scope": "The 24 retained four-coset orbit representatives. Uses cofactor kernels of the exact diagonal Fourier equations and the short-shift necessary condition.",
+  "parameters": {"seed": null, "python": "3.12.14", "arithmetic": "integer Eisenstein pairs"},
+  "budget": {"seconds": 60, "memory_mib": 512},
+  "command": "ulimit -v 524288 && timeout 60s python -B -S experiments/golay_four_overlap.py experiments/golay-four-cosets.output.json --output experiments/golay-four-overlap.output.json",
+  "script_sha256": "50d424cb62a8b2a25ea940a3a7efa906aefeae106cae40be81713e215b223b20",
+  "input_sha256": "2241681cd53e7421ffd313e0ed5f657796085b19c4bf53fbdb8818246c7cc6c9",
+  "artifacts": ["experiments/golay-four-overlap.output.json", "proofs/golay-four-cosets.md", "results/experiments.jsonl"]
+}

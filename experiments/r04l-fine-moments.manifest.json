@@ -1,0 +1,14 @@
+{
+  "id": "R04l-full-nine-label-moments",
+  "branch": "research/ame-fine-moments",
+  "base_commit": "14e1a85fd78073c8f2cf142673bead683170c538",
+  "hypothesis": "The archived three-copy PPT witness satisfies the full nine-label five-site mixed-moment relaxation, including all swap-shape totals and refined realignment demands.",
+  "scope": "A fixed rational three-copy witness. An infeasibility certificate would reject that witness only. A feasible law establishes feasibility of these necessary moment conditions.",
+  "parameters": {"seed": null, "scipy": "1.17.0", "python_flint": "0.8.0", "solver": "HiGHS dual simplex", "primal_seconds": 145, "blas_threads": 1},
+  "budget": {"seconds": 300, "memory_mib": 3072},
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python -B experiments/three_copy_fine_budget.py certificates/three_copy_factorized_ppt_extension.json --seconds 145 --output experiments/r04l-fine-moments.output.json",
+  "script_sha256": "d9eaae46cec87961ac14a421e1bd7c94cac91b6df82d4a21d3e87b4b22edc10e",
+  "witness_sha256": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+  "swap_transform_sha256": "d25f0e408f65b0d022716e9329f78274912eb2546a741793072c707d5cc04d8e",
+  "artifacts": ["experiments/r04l-fine-moments.output.json", "proofs/three_copy_fine_budget.md", "results/experiments.jsonl"]
+}

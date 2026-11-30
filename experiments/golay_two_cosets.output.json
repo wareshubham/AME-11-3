@@ -1,0 +1,8 @@
+{
+  "code_words": 729,
+  "cut_translation_pairs": 3300,
+  "minimum_distance": 5,
+  "nine_by_nine_components_per_pair": 27,
+  "nonzero_cosets": 242,
+  "weight_five_cuts": 66
+}

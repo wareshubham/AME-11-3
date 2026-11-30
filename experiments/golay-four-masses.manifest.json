@@ -1,0 +1,13 @@
+{
+  "id": "golay-four-coset-mass-certificate-verification",
+  "branch": "research/ame-four-golay",
+  "base_commit": "92d6a71ac9f977192500587da611e46cafb62096",
+  "hypothesis": "For every exception remaining after the positive-overlap check, the exact diagonal kernels and unique short shifts force four equal masses carried at constant values of a single low-weight physical character.",
+  "scope": "Exact verification of the existing residual cases. Check equal cofactor norms, at most two independent Fourier directions, a perfect matching of unique edges, and the negative half-norm overlap coefficient on each edge.",
+  "parameters": {"seed": null, "python": "3.12.14", "arithmetic": "integer Eisenstein pairs"},
+  "budget": {"seconds": 60, "memory_mib": 512},
+  "command": "ulimit -v 524288 && timeout 60s python -B -S experiments/golay_four_overlap.py experiments/golay-four-cosets.output.json --certify-masses --output experiments/golay-four-masses.output.json",
+  "script_sha256": "171a6472972458b4db62d322491d3be9fed7889d9cba4db0db03de87ff957cbc",
+  "input_sha256": "2241681cd53e7421ffd313e0ed5f657796085b19c4bf53fbdb8818246c7cc6c9",
+  "artifacts": ["experiments/golay-four-masses.output.json", "proofs/golay-four-cosets.md", "results/experiments.jsonl"]
+}

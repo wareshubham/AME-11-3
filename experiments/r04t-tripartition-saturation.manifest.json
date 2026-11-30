@@ -1,0 +1,36 @@
+{
+  "id": "R04t-tripartition-saturation",
+  "branch": "research/ame-tripartition-saturation",
+  "base_commit": "4599026e291297616152e1f7230618c8cee330e9",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "The archived count law attains the analytically excluded (1,5,5) saturation endpoint. Exact positive controls check the rank and channel mechanisms in dimension five.",
+  "scope": "Exact archive replay, complete ternary Latin-square check, and exact five-cycle AME controls. Exclusion at length eleven is by the proof using Danielsen Section VI.",
+  "parameters": {
+    "seed": null,
+    "python_flint": "0.8.0",
+    "blas_threads": 1,
+    "floating_solver": null
+  },
+  "budget": {
+    "seconds": 120,
+    "memory_mib": 3072
+  },
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 120s python -B experiments/three_copy_tripartition_saturation.py certificates/three_copy_factorized_ppt_extension.json experiments/r04s-tripartition-energy.output.json --output experiments/r04t-tripartition-saturation.output.json",
+  "sha256": {
+    "experiments/three_copy_tripartition_saturation.py": "79e68d58ebd35ee033c29a2fe3d976399f5be014bd8ed3997013d9986aa17466",
+    "experiments/three_copy_tripartition_energy.py": "a83ae1c1a2e5d834bb2f4c13bde4c7d74d4fb1ac4331a195a32ea2a6ec5897ce",
+    "experiments/three_copy_high_trivial.py": "e8b95b2af30b30fadc0e37bad4782f19813dcd94f14c01430e1241a4edca8321",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+    "experiments/r04s-tripartition-energy.output.json": "d8295c71eb88d1e43aecf19b2da30a7cf0050ac931a9a1a3f4ad0b09b9bda177"
+  },
+  "primary_source": {
+    "url": "https://arxiv.org/pdf/1106.2428",
+    "section": "VI, page 7",
+    "sha256": "b2784210291009092263e8869d6e4aa20bbcef79ea3c3a8bf62b937cd491b0c5"
+  },
+  "artifacts": [
+    "experiments/r04t-tripartition-saturation.output.json",
+    "proofs/three_copy_tripartition_saturation.md",
+    "results/experiments.jsonl"
+  ]
+}

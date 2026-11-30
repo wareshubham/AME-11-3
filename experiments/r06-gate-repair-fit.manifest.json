@@ -1,0 +1,32 @@
+{
+  "id": "R06-gate-repair-fit",
+  "branch": "research/ame-gate-repair",
+  "base_commit": "bd2c2a0fa75be9a1e04e7b7ec5427e074537ba5a",
+  "hypothesis": "A unitary on a representative Hall-compatible triple can decrease the Dahbi seed's worst five-cut defect.",
+  "scope": "The first surviving support from each of the three Hall count profiles. Two starts per support and a finite optimization over U(27). Numerical outcomes do not exclude a placement or certify AME.",
+  "parameters": {
+    "seed": 9135,
+    "iterations_per_start": 32,
+    "starts": ["near_identity", "haar"],
+    "temperature": 0.07,
+    "mean_loss_weight": 0.1,
+    "step_sizes": [1, 0.5, 0.25, 0.125, 0.0625],
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threads": 1
+  },
+  "budget": {"seconds": 300, "memory_mib": 1024},
+  "command": "(ulimit -v 1048576 && OPENBLAS_NUM_THREADS=1 timeout 300s python experiments/gate_repair_fit.py experiments/r06-gate-repair.output.json experiments/r06-gate-repair-fit.output.json --seed 9135 --iterations 32)",
+  "script_sha256": "b1f5324e3ddaec91da74ac6f91a4549811764c2dd9db9ba37c48030af5eaf00c",
+  "input_sha256": "93def8a4ce9f07189988705323cc7e1ba47a6682b0ddd7f6950d7e55afe6ded7",
+  "evaluator": {
+    "commit": "11691fe413f0bb1e668dcb4a61cfc626ede9b159",
+    "sha256": "5771cc0373bef89cd075ce396f96a9a7ab4f9384c33687f6d7fbcf3d39cde61b"
+  },
+  "artifacts": [
+    "experiments/gate_repair_fit.py",
+    "experiments/r06-gate-repair-fit.output.json",
+    "proofs/gate-repair.md"
+  ]
+}

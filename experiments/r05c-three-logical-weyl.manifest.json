@@ -1,0 +1,17 @@
+{
+  "id": "R05c-three-logical-weyl",
+  "branch": "research/three-logical-weyl",
+  "base_commit": "c50eb42a0f6747eaa8d8dd764f7fcf2953fe61c0",
+  "hypothesis": "The three-logical-qutrit purity equations and Lagrangian zero cover admit weights capped at one quarter. A transvection average of the lifted witness may also give strictly mixed purity on every symplectic two-plane.",
+  "scope": "An exact tensor lift of the archived two-qutrit capped witness and all 728 equal averages with its symplectic transvection images. No pure-state feasibility claim.",
+  "parameters": {"seed": null, "python": "3.12.14", "arithmetic": "integers and fractions"},
+  "budget": {"seconds": 60, "memory_mib": 512},
+  "command": "(ulimit -v 524288 && timeout 60s python -S experiments/three_logical_weyl.py experiments/r05c-three-logical-weyl.output.json)",
+  "script_sha256": "c01432d65373b87729c0f53101d802e4b2c4503c33738c13106eb864313c490e",
+  "input_sha256": "3ef95d441f2b4be660b17f56678721b8a90f2572f99a1a094b58624d23756187",
+  "artifacts": [
+    "experiments/three_logical_weyl.py",
+    "experiments/r05c-three-logical-weyl.output.json",
+    "proofs/three-logical-weyl.md"
+  ]
+}

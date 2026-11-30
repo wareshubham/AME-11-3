@@ -60,7 +60,7 @@ that marginal. Finally, expand each local swap projector as
 Each coefficient is the expectation of a positive operator against
 a positive tensor product and must be nonnegative.
 
-### Next hypothesis
+### Follow-up hypothesis
 
 Test constraints on products of three distinct lifted six-site projectors.
 Begin with `Tr(Q_i Q_j Q_k)` and the Gram matrix of ordered products
@@ -70,3 +70,12 @@ to identify which trace moments are forced and which remain variables.
 ## Additional Weyl-branch research
 
 The baseline computes the sector lengths by exact binomial inversion. The [initial three-copy tests](../../proofs/three_copy_relaxation.md) verify feasibility of the joint-projector probabilities and exclude an extension model with only global-flip coherences. An [exact positive extension](../../proofs/three_copy_coherences.md) with additional coherences shows that global symmetry and the five-site marginal constraints are feasible together. The [partial-transpose screen](../../proofs/three_copy_ppt_screen.md) excludes the extension and the one- and two-orbit generator cone under a family of product-vector tests. A [larger exact extension](../../proofs/three_copy_ppt_pricing.md) passes all those tests. Its [full partial transpose](../../proofs/three_copy_ppt_blocks.md) has an exact negative minor. The [full symmetry-reduced SDP](../../proofs/three_copy_ppt_sdp.md) has 303 blocks of size at most six. Numerical candidates are nearly singular and have failed exact PSD verification. The [copy-factorization identities](../../proofs/three_copy_factorization.md) reduce the affine search to 24 dimensions. An [exact PPT extension](../../proofs/three_copy_factorized_sdp.md) satisfies the strengthened affine system. The unrestricted pure-state question remains open.
+
+## Exact projector product moments
+
+Three explicit block constructions satisfy the seven-projector tracial
+relaxation, including the shared rank-81 projector, all pair overlaps,
+and positivity of the ordered-product Gram. The distinct triple trace
+and the alternating fourth moment vary between the constructions.
+The next test should retain labeled partial traces of the residual
+projectors. [Proof and exact witnesses](../../proofs/projector-product-moments.md)

@@ -1,0 +1,30 @@
+{
+  "id": "r05j-logical-twelfth-root-orbits",
+  "branch": "research/ame-logical-twelfth-root",
+  "base_commit": "89e108e43a0321e28e5088fd3912f2c9da949d1f",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "Affine symmetries preserving each ternary phase modulo quadratics permit bounded exact twelfth-root screening of all six still-truncated low-bit lists.",
+  "scope": "Exact order four for the dyadic factor on the 526212 nonzero first-order masks in six ternary phase orbits. Test all affine low-mask orbits, documenting exact blockers or finite inconclusive bounds separately.",
+  "parameters": {
+    "seed": null,
+    "node_limit_per_mask_orbit": 4096,
+    "sign_limit_per_mask_orbit": 32768
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 1024
+  },
+  "command": "ulimit -v 1048576 && timeout 300s python -B -S experiments/logical_twelfth_root_orbits.py experiments/r05g-logical-dyadic-low-bits.output.jsonl --node-limit 4096 --sign-limit 32768 --output experiments/r05j-logical-twelfth-root-orbits.output.jsonl.gz",
+  "sha256": {
+    "experiments/logical_twelfth_root_orbits.py": "1e7db5cfe3616ab3fb59b3d9cfda75634555d8e6c0acae81e3ae04f5f36e5ebd",
+    "experiments/logical_dyadic_second_bits.py": "bcd44196c5c7bd464af4a4c970f4cd6033a9cbd6be3a740f55fbeb86d8849968",
+    "experiments/logical_sixth_root.py": "e0bc59f71af63a7e051e0efbc7daa160dd33e053b260386fad6af542006141b4",
+    "experiments/logical_prime_power_phases.py": "1171b692c43bebb1b2b6a8f7b28a99c1b32eaac6cc1eef3a5d6b9c6196821f24",
+    "experiments/verify_logical_ternary_phase_orbits.py": "c03a4f10ed9369ff4609bccb24979b03efca499fabdb584636b0f3a768360fe9",
+    "experiments/r05g-logical-dyadic-low-bits.output.jsonl": "dfdc5e59bf64585e17365c7e0c06d66d3eb2debda974f0e7bb49c340914c25be"
+  },
+  "artifacts": [
+    "experiments/r05j-logical-twelfth-root-orbits.output.jsonl.gz",
+    "results/experiments.jsonl"
+  ]
+}

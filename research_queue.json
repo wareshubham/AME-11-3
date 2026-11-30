@@ -4,21 +4,42 @@
     "priority": 1,
     "status": "review_pending",
     "path": "literature",
-    "hypothesis": "Audit known existence bounds and classification theorems."
+    "hypothesis": "Audit known existence bounds and classification theorems.",
+    "evidence": "literature/README.md",
+    "branch_review": {
+      "branch": "formal/five-wise-support-gap",
+      "reported_status": "completed",
+      "hypothesis": "Audit known existence bounds and classification theorems.",
+      "note": "Branch review retained; central independent-review status remains review_pending."
+    }
   },
   {
     "id": "R02",
     "priority": 2,
     "status": "review_pending",
     "path": "research/stabilizer",
-    "hypothesis": "Verify maximum distance of self-dual additive GF(9) codes at length 11."
+    "hypothesis": "Verify maximum distance of self-dual additive GF(9) codes at length 11.",
+    "evidence": "proofs/golay-equality-review.md",
+    "branch_review": {
+      "branch": "formal/five-wise-support-gap",
+      "reported_status": "completed",
+      "hypothesis": "Independently verify the length-11 GF(9) distance classification and its application to qutrit stabilizer states.",
+      "note": "Branch review retained; central independent-review status remains review_pending."
+    }
   },
   {
     "id": "R03",
     "priority": 3,
     "status": "review_pending",
     "path": "research/minimal_support",
-    "hypothesis": "Test orthogonal array constraints for OA(243,11,3,5)."
+    "hypothesis": "Test orthogonal array constraints for OA(243,11,3,5).",
+    "evidence": "proofs/ame-11-3-scoped.md",
+    "branch_review": {
+      "branch": "formal/five-wise-support-gap",
+      "reported_status": "completed",
+      "hypothesis": "Test orthogonal array constraints for OA(243,11,3,5).",
+      "note": "Branch review retained; central independent-review status remains review_pending."
+    }
   },
   {
     "id": "R03b",
@@ -84,6 +105,109 @@
     "hypothesis": "Test full three-copy PPT feasibility on the 24-dimensional affine space satisfying the exact copy-factorization equations."
   },
   {
+    "id": "R04l-fine-moments",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_fine_budget.md",
+    "hypothesis": "Test all nine-label five-site moment equations together with the refined realignment demands on the archived rational three-copy witness.",
+    "progress": "Recovered a rational mass law from an exact basis of 1,322 columns. All 2,002 mixed moments through order five, 91 swap-shape totals and 860 realignment lower bounds pass exact verification."
+  },
+  {
+    "id": "R04m-high-trivial-moments",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_high_trivial.md",
+    "hypothesis": "Test the fixed archived three-copy witness against exact degree-six through degree-eleven trivial-label moments from complementary purity, rank and swap parity."
+  },
+  {
+    "id": "R04n-swap-compression",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_swap_compression.md",
+    "hypothesis": "Test refined eigenvalue bounds and exact ten-site trivial-label compression identities on the archived three-copy witness.",
+    "progress": "The prior law violates eleven upper bounds and one complementary-word equation. A replacement rational basis passes all 323 intervals, 11 structural zeros and three complementary-word equations along with the earlier count constraints."
+  },
+  {
+    "id": "R04o-two-site-fourier",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_two_site_fourier.md",
+    "hypothesis": "Test the two-qutrit complementary Fourier energy and partial-trace inequalities on the archived three-copy witness.",
+    "progress": "The previous law fails six nonnegativity conditions and six cancellation inequalities. A rational replacement passes all 110 new rows and the earlier exact count model."
+  },
+  {
+    "id": "R04p-three-site-fourier",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_three_site_fourier.md",
+    "hypothesis": "Test exact joint cubic and quartic Fourier Gram positivity on all three-qutrit complementary label triples.",
+    "progress": "Five exact dual inequalities reject the previous law in the full Gram cone. A replacement satisfies all earlier rows and independently decomposes into positive Gram rays for all 75 triples."
+  },
+  {
+    "id": "R04q-fourier-choi",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_fourier_choi.md",
+    "hypothesis": "Test Choi rank, eigenvalue and overlap bounds on cumulative Fourier energies.",
+    "progress": "The preceding rational law violates 18 bounds. A replacement law passes all 24 spectral intervals and the cumulative exact count and Fourier-Gram conditions."
+  },
+  {
+    "id": "R04r-bell-compression",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_bell_compression.md",
+    "hypothesis": "Test local Bell-sector Choi bounds and exact compression inequalities coupling consecutive Fourier moment orders.",
+    "progress": "The unchanged archived rational law satisfies all 36 new inequalities. Exact small-state tensor controls verify the cross-order identities."
+  },
+  {
+    "id": "R04s-tripartition-energy",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_tripartition_energy.md",
+    "hypothesis": "Test full tripartition symmetry and joint Choi inequalities on cumulative Fourier energies.",
+    "progress": "The archived law passes the exact relation across orders six through ten and all twelve shared intervals. Each of the four inferred energies saturates its universal cap."
+  },
+  {
+    "id": "R04t-tripartition-saturation",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_tripartition_saturation.md",
+    "hypothesis": "Determine whether a pure AME(11,3) state can saturate the one-five-five Fourier-energy endpoint.",
+    "progress": "Saturation makes all six-site marginals product diagonal and forces a rank-eleven local Pauli stabilizer. The published distance bound excludes the endpoint and the archived law that attains it."
+  },
+  {
+    "id": "R04u-tripartition-gap",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_tripartition_gap.md",
+    "hypothesis": "Quantify the tripartition endpoint obstruction and test the cumulative model strictly below it.",
+    "progress": "Proved an explicit one-five-five deficit exceeding 1e-40. An exact replacement survives the cumulative model and has deficit 1/181398528."
+  },
+  {
+    "id": "R04i",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_realignment.md",
+    "hypothesis": "Test whether the archived three-copy PPT witness satisfies weighted realignment and exact isotypic-label moment constraints.",
+    "progress": "An exact probability budget certifies the coarse three-label relaxation for the archived witness."
+  },
+  {
+    "id": "R04j",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_realignment.md",
+    "hypothesis": "Test whether a joint ket/bra swap-shape budget can support all swap-refined realignment demands.",
+    "progress": "An exact adaptive coupling certifies feasibility with all 91 swap-shape masses, fixed trivial weights, and all 56 coarse mixed moments. The nine-label mixed-moment extension remains open."
+  },
+  {
+    "id": "R04v-two-site-half-trace",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/three_copy_half_trace.md",
+    "hypothesis": "The archived R04u rational law violates at least one exact two-qutrit partial-trace equality.",
+    "progress": "R04u violated 22 of 40 single-copy partial-trace equations. A 1,363-column rational replacement for the same witness passes the cumulative model and both word and Johnson-basis replays."
+  },
+  {
     "id": "R05a",
     "priority": 5,
     "status": "review_pending",
@@ -101,8 +225,46 @@
     "id": "R05c",
     "priority": 5,
     "status": "open",
-    "path": "research/non_stabilizer",
-    "hypothesis": "Investigate the Weyl support of pure three-qutrit inputs for eleven-qutrit Clifford encoders with eight stabilizer ancillas."
+    "path": "proofs/three-logical-weyl.md",
+    "hypothesis": "Investigate the Weyl support of pure three-qutrit inputs for eleven-qutrit Clifford encoders with eight stabilizer ancillas.",
+    "progress": "Proved a 32-zero necessary condition and a rational subsystem purity gap. An exact signed Fourier certificate excludes the tensor lift's fixed zero pattern. General Lagrangian zero covers remain open. The independent three_logical_qutrits branch strengthens the zero-ray necessary condition to 36 and supplies a plane-free rational witness and a scoped physical-encoder exclusion; see related_paths.",
+    "related_paths": [
+      "proofs/three_logical_qutrits.md",
+      "proofs/physical_three_logical_encoders.md"
+    ],
+    "next_step": "Extend the three-logical-qutrit physical encoder exclusion beyond the verified anchored graph family, using the perpendicular-weight and conditional quotient tests."
+  },
+  {
+    "id": "R05d-logical-ternary-phase-orbits",
+    "priority": 5,
+    "status": "review_pending",
+    "path": "proofs/three_logical_ternary_phases.md",
+    "hypothesis": "Test whether every equimagnitude full-support pure three-qutrit input with ternary phases has a complete Weyl Lagrangian.",
+    "progress": "All 3^17 quadratic phase classes belong to 833 affine orbits with exact graph witnesses. Every covered Clifford encoding has normalized worst five-site defect at least 2/81."
+  },
+  {
+    "id": "R05e-logical-prime-power-phases",
+    "priority": 5,
+    "status": "review_pending",
+    "path": "proofs/three_logical_prime_power_phases.md",
+    "hypothesis": "Test modular Weyl graphs that survive all prime-power phase factors over each ternary orbit.",
+    "progress": "Every orbit passes modulo 5 and every prime at least 11. The modulo-two test certifies 714 orbits and the modulo-seven test certifies 828. The remaining orbits require other arguments."
+  },
+  {
+    "id": "R05f-logical-sixth-root",
+    "priority": 5,
+    "status": "review_pending",
+    "path": "proofs/three_logical_sixth_root.md",
+    "hypothesis": "Resolve all arbitrary signs in the 119 residual ternary phase orbits using mod-four constraints and exact signed Weyl checks.",
+    "progress": "All 119 residual orbits are excluded. This covers the entire full-support equal-magnitude sixth-root family, with normalized five-site defect at least 2/729."
+  },
+  {
+    "id": "R05g-logical-dyadic-low-bits",
+    "priority": 5,
+    "status": "review_pending",
+    "path": "proofs/three_logical_dyadic_low_bits.md",
+    "hypothesis": "Use first-order characteristic-two Weyl coefficients to constrain dyadic phase factors.",
+    "progress": "Exact low-bit enumeration covers all 119 residual ternary phase orbits. Fifty-four admit only the zero mask and are excluded for arbitrary dyadic order by descent. Counts and spans for the other 65 replay independently."
   },
   {
     "id": "R05",
@@ -117,5 +279,53 @@
     "status": "open",
     "path": "research/non_stabilizer",
     "hypothesis": "Explore nonquadratic phases and non-stabilizer tensor constructions."
+  },
+  {
+    "id": "R06-golay-short-shifts",
+    "priority": 6,
+    "status": "review_pending",
+    "path": "proofs/golay-short-shifts.md",
+    "hypothesis": "Check whether short physical Weyl shifts give a complete Fourier screen on the Golay code.",
+    "progress": "All 66 short-shift supports cover all 729 Golay characters. This excludes three noncollinear Golay cosets and support equal to four whole cosets. Collinear line extensions have 12 or 18 uncovered frequencies."
+  },
+  {
+    "id": "R06-golay-flag",
+    "priority": 6,
+    "status": "review_pending",
+    "path": "proofs/golay-flag.md",
+    "hypothesis": "Determine whether rank-one conditional projectors can satisfy AME on a one-site Golay line extension.",
+    "progress": "The two missing Fourier character pairs yield an additive two-index family. Rank-one rigidity and one-site uniformity reduce it by a local unitary to the excluded 729-term case."
+  },
+  {
+    "id": "R06-golay-pair",
+    "priority": 6,
+    "status": "review_pending",
+    "path": "proofs/golay-pair.md",
+    "hypothesis": "Determine whether the nonsplitting marginal equations exclude weight-two Golay line extensions.",
+    "progress": "A pair unitary reduces a putative candidate to phased Golay support. The full 13-dimensional mixed-difference image has no solution on the 30 retained interacting cuts, covering all 55 pairs by an exact site symmetry check."
+  },
+  {
+    "id": "R06-golay-four",
+    "priority": 6,
+    "status": "review_pending",
+    "path": "proofs/golay-four-cosets.md",
+    "hypothesis": "Test whether the diagonal Fourier and unique short-shift equations exclude support contained in four Golay cosets allowing arbitrary holes.",
+    "progress": "The exact flat-endpoint screen leaves 24 orbit representatives. One contradicts a positive overlap. The other 23 force equal masses and a low-weight phase measurement with probabilities in quarters, contradicting uniform thirds."
+  },
+  {
+    "id": "R07-anchor-ppt",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/product-anchor-ppt-sdp.md",
+    "hypothesis": "Test exact feasibility of the maximizing-product cap endpoint with full-copy partial-transpose positivity.",
+    "progress": "An exact rational point satisfies the 3,258 affine equations and the 389 original and 543 transposed PSD blocks. The original and PPT relaxations are feasible at the cap."
+  },
+  {
+    "id": "R07",
+    "priority": 7,
+    "status": "completed",
+    "path": "research/minimal_support",
+    "hypothesis": "Review the 729-term equality case and exact phase certificates.",
+    "evidence": "proofs/golay-equality-review.md"
   }
 ]

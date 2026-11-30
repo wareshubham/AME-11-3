@@ -1,0 +1,35 @@
+{
+  "id": "R04o-two-site-fourier",
+  "branch": "research/ame-two-site-fourier",
+  "base_commit": "6357a079c0f54baef3089cdbfcf01795d5078b02",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "The fixed archived three-copy PPT witness admits an exact count law with two-site complementary Fourier energies and partial-trace cancellation.",
+  "scope": "Audit the previous rational law against 90 Fourier energy rows and 20 cancellation rows, then run a single bounded re-fit if necessary. Exact replay is required for acceptance.",
+  "parameters": {
+    "seed": null,
+    "scipy": "1.17.0",
+    "python_flint": "0.8.0",
+    "blas_threads": 1,
+    "solver": "HiGHS interior point",
+    "solver_tolerance": 1e-08,
+    "primal_seconds": 155
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 3072
+  },
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python -B experiments/three_copy_two_site_fourier.py certificates/three_copy_factorized_ppt_extension.json experiments/r04n-swap-compression-basis.output.json --seconds 155 --output experiments/r04o-two-site-fourier.output.json",
+  "sha256": {
+    "experiments/three_copy_two_site_fourier.py": "19c10c6a8800d2d4592d4617404c264ab2f3c6ae3592b6101ea767e9b35eb386",
+    "experiments/three_copy_high_trivial.py": "b34860f338827b40493d5f794062afe6e25c384fe171b5e44009770aa1d1b05a",
+    "experiments/three_copy_swap_compression.py": "fce3832b050a27170776846e909409475790c4c7ae61128864c915cfefb293d2",
+    "experiments/three_copy_fine_budget.py": "f321ea57d98ce00987502be0f775c4860c76a861bbf9fe726f10fd2a62d2bce2",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+    "experiments/r04n-swap-compression-basis.output.json": "3107c6a8393eb13d73ff74e9c2093f8a20d2b03cdcf8d5a3a5324623a5efde71"
+  },
+  "artifacts": [
+    "experiments/r04o-two-site-fourier.output.json",
+    "proofs/three_copy_two_site_fourier.md",
+    "results/experiments.jsonl"
+  ]
+}

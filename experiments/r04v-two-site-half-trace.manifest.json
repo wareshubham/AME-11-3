@@ -1,0 +1,35 @@
+{
+  "id": "R04v-two-site-half-trace",
+  "branch": "research/ame-two-site-half-trace",
+  "base_commit": "2bfa72418929f803c3eaeeda47715fe4ba70a024",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "The archived R04u rational law violates at least one exact two-qutrit partial-trace equality.",
+  "scope": "Necessary for every normalized pure AME(11,3) state. Audit 40 antipodal fine-label equalities, cross-check in the Johnson basis, and attempt a single bounded rational re-fit for the same fixed three-copy witness if the old law fails.",
+  "parameters": {
+    "seed": null,
+    "scipy": "1.17.0",
+    "python_flint": "0.8.0",
+    "blas_threads": 1,
+    "solver": "HiGHS interior point",
+    "solver_tolerance": 1e-07,
+    "primal_seconds": 155
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 3072
+  },
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python -B experiments/three_copy_half_trace.py certificates/three_copy_factorized_ppt_extension.json experiments/r04u-tripartition-gap.output.json --seconds 155 --output experiments/r04v-two-site-half-trace.output.json",
+  "sha256": {
+    "experiments/three_copy_half_trace.py": "6c18932be6f6319e26222d24268e52f6f559bf599dca1c0f06a32538895fac36",
+    "experiments/three_copy_two_site_fourier.py": "19c10c6a8800d2d4592d4617404c264ab2f3c6ae3592b6101ea767e9b35eb386",
+    "experiments/three_copy_tripartition_gap.py": "a3496a8e4d9df22ff2b1cfa0f901310c543d7889d64f47f001386672d7c90407",
+    "experiments/three_copy_high_trivial.py": "e8b95b2af30b30fadc0e37bad4782f19813dcd94f14c01430e1241a4edca8321",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+    "experiments/r04u-tripartition-gap.output.json": "34e5ea00d71d2906a30d8061f3acefb63d641a73f3abb894e74c6b731d6d86bd"
+  },
+  "artifacts": [
+    "experiments/r04v-two-site-half-trace.output.json",
+    "proofs/three_copy_half_trace.md",
+    "results/experiments.jsonl"
+  ]
+}

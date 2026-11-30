@@ -1,0 +1,32 @@
+{
+  "id": "R05e-logical-prime-power-phases",
+  "branch": "research/ame-logical-prime-power-phases",
+  "base_commit": "f53ef24919511efb4843825a8664ce28b6c7ec77",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "A full Weyl graph in each ternary phase orbit survives reduction modulo 2, 5 or 7, separately for each prime.",
+  "scope": "Complete finite modular screen of the 833 archived ternary phase orbit representatives. Record all exceptions without treating modular failure as complex Weyl failure.",
+  "parameters": {
+    "seed": null,
+    "primes": [
+      2,
+      5,
+      7
+    ],
+    "graph_candidates": 729
+  },
+  "budget": {
+    "seconds": 120,
+    "memory_mib": 1024
+  },
+  "command": "ulimit -v 1048576 && timeout 120s python -B -S experiments/logical_prime_power_phases.py experiments/r05d-logical-ternary-phase-orbits.output.jsonl --output experiments/r05e-logical-prime-power-phases.output.json",
+  "sha256": {
+    "experiments/logical_prime_power_phases.py": "1171b692c43bebb1b2b6a8f7b28a99c1b32eaac6cc1eef3a5d6b9c6196821f24",
+    "experiments/r05d-logical-ternary-phase-orbits.output.jsonl": "ae21036c80d882098c7c66fc60d7d977a6e1d10e12696ec1d84eab36ca837c6b",
+    "experiments/verify_logical_ternary_phase_orbits.py": "c03a4f10ed9369ff4609bccb24979b03efca499fabdb584636b0f3a768360fe9"
+  },
+  "artifacts": [
+    "experiments/r05e-logical-prime-power-phases.output.json",
+    "proofs/three_logical_prime_power_phases.md",
+    "results/experiments.jsonl"
+  ]
+}

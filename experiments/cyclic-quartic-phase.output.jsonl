@@ -1,0 +1,2 @@
+{"mode":"quartic","control":"exact","ame_10_3_circulant":[2,1,0,1,1],"ame_10_3_cuts":252,"dahbi_ideal_cuts":456,"dahbi_rank_four":6,"direct_graph_shift_checks":3872,"direct_fourier_entries":972}
+{"mode":"quartic","checked":38880,"direct_rejections":38182,"unresolved":698,"gram_tests":26476,"maximum_gram_tests_per_orbit_coefficient":256}

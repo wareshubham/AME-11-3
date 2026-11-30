@@ -35,5 +35,203 @@
     "proof": "proofs/two_logical_qutrits_joint_caps.md",
     "status": "review_pending",
     "certificate": "certificates/weyl_joint_cap_infeasible.json.gz"
+  },
+  {
+    "id": "R05d-logical-ternary-phase-orbits",
+    "family": "Eleven-qutrit Clifford encodings of full-support equal-magnitude three-qutrit inputs with ternary relative phases and eight stabilizer ancillas, including physical local-unitary equivalents",
+    "assumptions": "Exact ternary relative phases on all 27 input words and the published distance-six exclusion for length-eleven trace-Hermitian self-dual additive GF(9) codes.",
+    "proof": "proofs/three_logical_ternary_phases.md",
+    "certificate": "experiments/r05d-logical-ternary-phase-orbits.output.jsonl",
+    "status": "review_pending",
+    "source_snapshot": {
+      "certificate": "https://github.com/wareshubham/AME-11-3/blob/f53ef24919511efb4843825a8664ce28b6c7ec77/experiments/r05d-logical-ternary-phase-orbits.output.jsonl",
+      "proof": "https://github.com/wareshubham/AME-11-3/blob/f53ef24919511efb4843825a8664ce28b6c7ec77/proofs/three_logical_ternary_phases.md"
+    }
+  },
+  {
+    "id": "R05e-logical-prime-power-phases",
+    "family": "Rank-eight Clifford encodings of equal-magnitude full-support three-logical-qutrit inputs with relative phase orders dividing 3p^r, and their physical local-unitary equivalents",
+    "assumptions": "For p=5 or p>=11 every ternary part is covered. For p=2 or p=7 the ternary part must belong to an orbit with a modular graph in the certificate. The encoder uses eight fixed stabilizer ancillas and the proof uses the published length-eleven distance exclusion.",
+    "proof": "proofs/three_logical_prime_power_phases.md",
+    "certificate": "experiments/r05e-logical-prime-power-phases.output.json",
+    "status": "review_pending",
+    "source_snapshot": {
+      "certificate": "https://github.com/wareshubham/AME-11-3/blob/a8307ee89c1f835514761f2df75a5349b7b22a7c/experiments/r05e-logical-prime-power-phases.output.json",
+      "proof": "https://github.com/wareshubham/AME-11-3/blob/a8307ee89c1f835514761f2df75a5349b7b22a7c/proofs/three_logical_prime_power_phases.md"
+    }
+  },
+  {
+    "id": "R05f-logical-sixth-root",
+    "family": "Eleven-qutrit Clifford encodings of full-support equal-magnitude three-qutrit inputs with sixth-root relative phases and eight fixed stabilizer ancillas, including arbitrary physical local unitaries",
+    "assumptions": "Exact sixth-root phases on all 27 logical words and the published distance-six exclusion for length-eleven trace-Hermitian self-dual additive GF(9) codes.",
+    "proof": "proofs/three_logical_sixth_root.md",
+    "certificate": "experiments/r05f-logical-sixth-root.output.jsonl.gz",
+    "direct_certificate": "experiments/r05f-logical-sixth-root-direct.output.jsonl",
+    "status": "review_pending",
+    "source_snapshot": {
+      "certificate": "https://github.com/wareshubham/AME-11-3/blob/662c1a8c487b9f092437f97e19993344f37c4013/experiments/r05f-logical-sixth-root.output.jsonl.gz",
+      "direct_certificate": "https://github.com/wareshubham/AME-11-3/blob/662c1a8c487b9f092437f97e19993344f37c4013/experiments/r05f-logical-sixth-root-direct.output.jsonl",
+      "proof": "https://github.com/wareshubham/AME-11-3/blob/662c1a8c487b9f092437f97e19993344f37c4013/proofs/three_logical_sixth_root.md"
+    }
+  },
+  {
+    "id": "R05g-logical-dyadic-low-bits",
+    "family": "Rank-eight Clifford encodings of full-support equal-magnitude logical inputs with arbitrary dyadic phase factors in the 54 additional zero-only ternary orbits",
+    "assumptions": "Eleven physical qutrits, eight fixed stabilizer ancillas, ternary base phase in a zero-only orbit of the certificate, and the published length-eleven stabilizer distance exclusion.",
+    "proof": "proofs/three_logical_dyadic_low_bits.md",
+    "certificate": "experiments/r05g-logical-dyadic-low-bits.output.jsonl",
+    "status": "review_pending",
+    "source_snapshot": {
+      "certificate": "https://github.com/wareshubham/AME-11-3/blob/81b030aeba7d7241b1c1c731bf8040f2f2c8df21/experiments/r05g-logical-dyadic-low-bits.output.jsonl",
+      "proof": "https://github.com/wareshubham/AME-11-3/blob/81b030aeba7d7241b1c1c731bf8040f2f2c8df21/proofs/three_logical_dyadic_low_bits.md"
+    }
+  },
+  {
+    "id": "R04t-tripartition-saturation",
+    "family": "Pure AME(11,3) states attaining the site-averaged one-five-five Fourier-energy endpoint, or having product-diagonal six-site marginals on every six-subset",
+    "assumptions": "Eleven qutrits, pure state, all five-site marginals maximally mixed, and the published distance-six exclusion for length-eleven trace-Hermitian self-dual additive GF(9) codes.",
+    "proof": "proofs/three_copy_tripartition_saturation.md",
+    "certificate": "experiments/r04t-tripartition-saturation.output.json",
+    "status": "review_pending",
+    "source_snapshot": {
+      "certificate": "https://github.com/wareshubham/AME-11-3/blob/286147f5694a76c71595bcbf68fdc59733dedced/experiments/r04t-tripartition-saturation.output.json",
+      "proof": "https://github.com/wareshubham/AME-11-3/blob/286147f5694a76c71595bcbf68fdc59733dedced/proofs/three_copy_tripartition_saturation.md"
+    }
+  },
+  {
+    "id": "R04u-tripartition-gap",
+    "family": "Pure AME(11,3) states with site-averaged one-five-five Fourier energy at least 3^-11 minus 1e-40",
+    "assumptions": "Eleven qutrits, pure state, all five-site marginals maximally mixed, and the published distance-six exclusion for length-eleven trace-Hermitian self-dual additive GF(9) codes.",
+    "proof": "proofs/three_copy_tripartition_gap.md",
+    "status": "review_pending",
+    "source_snapshot": {
+      "proof": "https://github.com/wareshubham/AME-11-3/blob/2bfa72418929f803c3eaeeda47715fe4ba70a024/proofs/three_copy_tripartition_gap.md"
+    }
+  },
+  {
+    "id": "R05c-fixed-mask",
+    "family": "Three-logical-qutrit inputs whose Weyl zero set contains the archived tensor-lift zero pattern or a symplectic image of it",
+    "assumptions": "Pure three-qutrit logical input with at least one zero Weyl expectation in every maximal isotropic subgroup. For an AME(11,3) encoding with eight fixed stabilizer ancillas, the zero-cover reduction uses the published stabilizer distance exclusion.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/6b73df9f0d627a64b1eb7cebf3f09e341532adc0/proofs/weyl-fixed-mask.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/6b73df9f0d627a64b1eb7cebf3f09e341532adc0/experiments/r05c-fixed-mask.output.json",
+    "status": "review_pending"
+  },
+  {
+    "id": "R06-two-golay-cosets",
+    "family": "States supported in the union of two ternary Golay cosets in a product basis",
+    "assumptions": "Eleven qutrits, arbitrary complex coefficients, and ternary [11,6,5] Golay support. The case with only one occupied coset uses the existing single-coset phase exclusion.",
+    "proof": "proofs/two-golay-cosets.md",
+    "certificate": "experiments/golay_two_cosets_diagonals.output.json",
+    "status": "review_pending"
+  },
+  {
+    "id": "R06-cyclic-quartic-one-orbit",
+    "family": "Full-support constant-magnitude states with ternary phase from one cyclic quartic monomial orbit and a cyclic quadratic baseline",
+    "assumptions": "Eleven qutrits, no cubic part, and one nonzero orbit coefficient in F3. Exact five-site Gram entries reject each of the 38,880 tested polynomials.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/fdf9429880fef783347c3c9c6ceb8d0297c83905/proofs/cyclic-ternary-phases.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/fdf9429880fef783347c3c9c6ceb8d0297c83905/experiments/cyclic-quartic-phase.followup.json",
+    "status": "review_pending"
+  },
+  {
+    "id": "R06-golay-short-shifts",
+    "family": "States supported within three noncollinear ternary Golay cosets, or with support exactly equal to four whole ternary Golay cosets, in a product basis",
+    "assumptions": "Eleven qutrits with arbitrary complex amplitudes. For three cosets the five-site diagonal constraints force full occupation on each coset of positive mass. The four-coset clause assumes nonzero amplitudes at every word in the union.",
+    "proof": "proofs/golay-short-shifts.md",
+    "certificate": "experiments/golay-short-shifts.output.json",
+    "status": "review_pending",
+    "source_snapshot": {
+      "certificate": "https://github.com/wareshubham/AME-11-3/blob/3e4157a24a1f362e438ed362d8c1882e04ce9655/experiments/golay-short-shifts.output.json",
+      "proof": "https://github.com/wareshubham/AME-11-3/blob/3e4157a24a1f362e438ed362d8c1882e04ce9655/proofs/golay-short-shifts.md"
+    }
+  },
+  {
+    "id": "R06-golay-flag",
+    "family": "States supported in an affine translate of a one-site ternary Golay line extension in a product basis",
+    "assumptions": "Eleven qutrits, arbitrary complex amplitudes, and a weight-one representative of the collinear coset direction. The last step uses the 729-term exclusion.",
+    "proof": "proofs/golay-flag.md",
+    "certificate": "experiments/golay-flag-characters.output.json",
+    "status": "review_pending",
+    "source_snapshot": {
+      "certificate": "https://github.com/wareshubham/AME-11-3/blob/13295360b633955c22f72bfb3f2a396cd059a9be/experiments/golay-flag-characters.output.json",
+      "proof": "https://github.com/wareshubham/AME-11-3/blob/13295360b633955c22f72bfb3f2a396cd059a9be/proofs/golay-flag.md"
+    }
+  },
+  {
+    "id": "R06-golay-pair",
+    "family": "States supported within at most three ternary Golay cosets in a product basis, and images of single-coset-supported states under an arbitrary unitary on a single pair of sites",
+    "assumptions": "Eleven qutrits with arbitrary complex amplitudes. The remaining weight-two collinear case reduces to the exact nonsplitting phase screen, using the earlier results for the other coset configurations.",
+    "proof": "proofs/golay-pair.md",
+    "certificate": "experiments/golay-pair-phase-image.output.json",
+    "status": "review_pending",
+    "source_snapshot": {
+      "certificate": "https://github.com/wareshubham/AME-11-3/blob/2e699d73af9f4756e8a1d7ca1eb4987e2f2e159d/experiments/golay-pair-phase-image.output.json",
+      "proof": "https://github.com/wareshubham/AME-11-3/blob/2e699d73af9f4756e8a1d7ca1eb4987e2f2e159d/proofs/golay-pair.md"
+    }
+  },
+  {
+    "id": "R06-golay-four",
+    "family": "States supported within at most four ternary Golay cosets in a product basis",
+    "assumptions": "Eleven qutrits with arbitrary complex amplitudes, including zeros. The four occupied cosets case uses exact diagonal Fourier ranks and the short-shift obstruction.",
+    "proof": "proofs/golay-four-cosets.md",
+    "certificate": "experiments/golay-four-masses.output.json",
+    "status": "review_pending",
+    "source_snapshot": {
+      "certificate": "https://github.com/wareshubham/AME-11-3/blob/4451948d0fdb1a1096334d1db033c25449e84740/experiments/golay-four-masses.output.json",
+      "proof": "https://github.com/wareshubham/AME-11-3/blob/4451948d0fdb1a1096334d1db033c25449e84740/proofs/golay-four-cosets.md"
+    }
+  },
+  {
+    "id": "R05c-partial",
+    "family": "Three-logical-qutrit Clifford encodings with logical input factoring across a Clifford-equivalent one-qutrit versus two-qutrit split, or with at most four nonzero computational amplitudes, including physical local-unitary equivalents",
+    "assumptions": "Eleven qutrits, eight fixed stabilizer ancillas, and the published distance exclusion for Pauli stabilizer AME(11,3) states.",
+    "proof": "proofs/three_logical_qutrits.md",
+    "status": "review_pending"
+  },
+  {
+    "id": "R05c-anchored-graph",
+    "family": "Three-dimensional ternary syndrome spaces containing span(11200101100, 11200110121) for Danielsen graph W_{11,0}, including affine translates and physical local-unitary equivalents",
+    "assumptions": "Arbitrary normalized pure logical input in each of the 9,841 graph-basis spans and all five-site marginals maximally mixed.",
+    "proof": "proofs/physical_three_logical_encoders.md",
+    "certificate": "certificates/physical_three_logical_encoders.json",
+    "status": "review_pending"
+  },
+  {
+    "id": "remote-small-permutation-symmetry",
+    "family": "Pure eleven-qutrit eigenstates of a nonidentity site permutation with a nonidentity power moving at most six sites, including physical local conjugates",
+    "assumptions": "All five-site marginals maximally mixed. The theorem concerns literal tensor-factor permutations and their local-unitary conjugates.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/df0113462040125db208afde774b7ac8b0cf47a9/proofs/small-permutation-symmetry.md",
+    "status": "review_pending"
+  },
+  {
+    "id": "R05h-logical-dyadic-second-bits",
+    "family": "Equal-magnitude rank-eight Clifford phase inputs on 59 additional ternary orbits at twelfth roots, including five orbits at arbitrary dyadic orders",
+    "assumptions": "Eight fixed stabilizer ancillas and the published length-eleven stabilizer distance exclusion. Scope includes arbitrary local physical unitaries.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/dd3e47c3b247d51045dcaa64cf695469ce075f51/proofs/three_logical_dyadic_second_bits.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/dd3e47c3b247d51045dcaa64cf695469ce075f51/experiments/r05h-logical-dyadic-second-bits.output.jsonl",
+    "status": "review_pending"
+  },
+  {
+    "id": "remote-four-swap-negative-symmetry",
+    "family": "Pure eleven-qutrit states in the negative eigenspace of four disjoint tensor-factor swaps",
+    "assumptions": "All five-site marginals maximally mixed.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/00eb6ea540d4acaba2e6af593353a1284eda3e9b/proofs/disjoint-swap-counts.md",
+    "status": "review_pending"
+  },
+  {
+    "id": "R05j-logical-twelfth-root-orbits",
+    "family": "Equal-magnitude rank-eight Clifford phase inputs on four additional ternary orbits at twelfth roots, and all but one low-mask case in each of two conjugate orbits",
+    "assumptions": "Eight fixed stabilizer ancillas and the published length-eleven stabilizer distance exclusion. Scope includes arbitrary local physical unitaries.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/5eb1a8852ff2ced73a5e832bea08b15d6ba6a323/proofs/three_logical_twelfth_root_orbits.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/5eb1a8852ff2ced73a5e832bea08b15d6ba6a323/experiments/r05j-logical-twelfth-root-orbits.output.jsonl.gz",
+    "status": "review_pending"
+  },
+  {
+    "id": "R05k-logical-twelfth-root-final",
+    "family": "All equal-magnitude full-support three-logical-qutrit inputs with relative twelfth-root phases to eleven-qutrit Clifford encoders with eight fixed stabilizer ancillas, including physical local-unitary equivalents",
+    "assumptions": "Pure logical input and the published length-eleven distance exclusion for trace-Hermitian self-dual additive GF(9) codes.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/512c36bc1044e2440ac6db132e1faf1ec1b59003/proofs/three_logical_twelfth_root_complete.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/512c36bc1044e2440ac6db132e1faf1ec1b59003/experiments/r05k-logical-twelfth-root-final.output.json",
+    "audit": "https://github.com/wareshubham/AME-11-3/blob/512c36bc1044e2440ac6db132e1faf1ec1b59003/experiments/r05k-logical-twelfth-root-final.audit.json",
+    "status": "review_pending"
   }
 ]

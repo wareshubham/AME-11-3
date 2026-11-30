@@ -1,0 +1,20 @@
+{
+  "id": "R05c-fixed-mask",
+  "branch": "research/ame-weyl-gap",
+  "base_commit": "11691fe413f0bb1e668dcb4a61cfc626ede9b159",
+  "hypothesis": "Every even Fourier-fixed weight vector with t(0)=1 and all zeros of the R05c seed forces the same logical one-qutrit subsystem purity to be one. Equivalently, the supported signed Fourier equations F_A h=-9h admit no h with h(0)=1.",
+  "scope": "The fixed tensor-lift zero pattern only, with any additional zeros permitted. Exact elimination and a directly verifiable rational row combination or signed witness.",
+  "parameters": {"seed": null, "python": "3.12.14", "arithmetic": "rational"},
+  "budget": {"seconds": 300, "memory_mib": 512},
+  "command": "(ulimit -v 524288 && timeout 300s python -B -S experiments/weyl_fixed_mask.py experiments/r05c-fixed-mask.output.json)",
+  "sha256": {
+    "experiments/weyl_fixed_mask.py": "64e601b0ae8a33317c1af3fc2ccce1780f6c93962b9f07aeefa1049b1d94cbcc",
+    "experiments/three_logical_weyl.py": "c01432d65373b87729c0f53101d802e4b2c4503c33738c13106eb864313c490e",
+    "certificates/capped_weyl_zero_patterns.json": "3ef95d441f2b4be660b17f56678721b8a90f2572f99a1a094b58624d23756187"
+  },
+  "artifacts": [
+    "experiments/weyl_fixed_mask.py",
+    "experiments/r05c-fixed-mask.output.json",
+    "proofs/weyl-fixed-mask.md"
+  ]
+}

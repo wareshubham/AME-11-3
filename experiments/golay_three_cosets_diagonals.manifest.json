@@ -1,0 +1,12 @@
+{
+  "id": "three-golay-cosets-diagonal-fourier",
+  "branch": "research/ame-pilot-review",
+  "base_commit": "ded2bfd1af535ddcd63be1cc359f730dd2df0568",
+  "hypothesis": "For three distinct cosets, uniform five-site diagonals force every nonidentity Fourier coefficient of each coset distribution to vanish.",
+  "scope": "The full five-wise diagonal system on three complete Golay cosets, classified by whether their coset indices are collinear. Off-diagonal feasibility is separate.",
+  "parameters": {"seed": null, "traversal": "ternary digit enumeration", "compiler": "g++ 14.2.0"},
+  "budget": {"seconds": 300, "memory_mib": 512},
+  "command": "ulimit -v 524288 && g++ -std=c++17 -O3 -Wall -Wextra -pedantic experiments/golay_three_cosets_diagonals.cpp -o /tmp/ame-three-golay-cosets && timeout 300s /tmp/ame-three-golay-cosets",
+  "script_sha256": "d751e82c1c011c4ea7b9c9b84337ec3d89900a30169070c4757d4e1b4c6c438a",
+  "artifacts": ["experiments/golay_three_cosets_diagonals.output.json", "proofs/three-golay-cosets.md", "results/experiments.jsonl"]
+}

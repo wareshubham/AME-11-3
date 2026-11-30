@@ -1,0 +1,35 @@
+{
+  "id": "R04r-bell-compression",
+  "branch": "research/ame-bell-compression",
+  "base_commit": "bd662da2b5fde036b64d72e20d66bc7b70c93e79",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "The fixed archived three-copy witness admits an exact count law with local Bell-sector and consecutive-order Fourier compression bounds.",
+  "scope": "Audit six strictly improved stand-alone bounds and 30 consecutive-order bounds on the archived rational law. Use a bounded re-fit if needed and require exact replay.",
+  "parameters": {
+    "seed": null,
+    "scipy": "1.17.0",
+    "python_flint": "0.8.0",
+    "blas_threads": 1,
+    "sqrt_upper_dyadic_bits": 80,
+    "solver": "HiGHS interior point",
+    "solver_tolerance": 1e-07,
+    "primal_seconds": 155
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 3072
+  },
+  "command": "ulimit -v 3145728 && PYTHONPATH=/tmp/ame-fine-budget-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300s python -B experiments/three_copy_bell_compression.py certificates/three_copy_factorized_ppt_extension.json experiments/r04q-fourier-choi-basis.output.json --seconds 155 --output experiments/r04r-bell-compression.output.json",
+  "sha256": {
+    "experiments/three_copy_bell_compression.py": "c0c229a8c5165b2952fbb30d6dd8654a1df948cbebd43873fdad3d3184679c35",
+    "experiments/three_copy_fourier_choi.py": "c280e63ccad74e59f86f68810010fad9e2865218903a97bedb02c342242b6a9a",
+    "experiments/three_copy_high_trivial.py": "e8b95b2af30b30fadc0e37bad4782f19813dcd94f14c01430e1241a4edca8321",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a",
+    "experiments/r04q-fourier-choi-basis.output.json": "b05575070d7e01a02329d2f647c40c55acc4d5b4c1384bcbac7a5ff10ac49dcf"
+  },
+  "artifacts": [
+    "experiments/r04r-bell-compression.output.json",
+    "proofs/three_copy_bell_compression.md",
+    "results/experiments.jsonl"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "R04k-joint-swap-budget",
+  "base_commit": "2f62880",
+  "branch": "research/ame-realignment",
+  "hypothesis": "The archived witness admits a joint adaptive budget satisfying the exact ket/bra swap-shape law, the coarse five-wise isotypic moments, and all projected realignment demands.",
+  "scope": "Necessary linear probability constraints on the refined isotypic label law. The LP imposes coarse five-wise label moments plus the complete swap-shape law, leaving mixed finer label moments open.",
+  "parameters": {"parties": 11, "local_dimension": 3, "moment_degree": 5, "scipy": "1.17.0", "sympy": "1.14.0"},
+  "seed": null,
+  "timeout_seconds": 300,
+  "address_space_bytes": 2147483648,
+  "command": ["env", "OPENBLAS_NUM_THREADS=1", "OMP_NUM_THREADS=1", "timeout", "300s", "prlimit", "--as=2147483648:2147483648", "--", "python", "-B", "experiments/three_copy_swap_realignment.py", "certificates/three_copy_factorized_ppt_extension.json", "experiments/r04i-realignment.output.json", "experiments/r04k-swap-budget.output.json", "--joint-budget"],
+  "sha256": {
+    "experiments/three_copy_realignment.py": "0f3ee21ac9c748fcb0c12a87778de37bcf637267647855cc14e8c3524cd35e33",
+    "experiments/three_copy_swap_realignment.py": "d25f0e408f65b0d022716e9329f78274912eb2546a741793072c707d5cc04d8e",
+    "experiments/three_copy_swap_budget.py": "eb6d3185859a02366fda480a6c3259f83ad316644fc152f4ba7f6e54dec3ad8f",
+    "experiments/r04i-realignment.output.json": "7b7e4aebc23d746b77013adf7e34a2e001637864ca685ee61e38488daaf92506",
+    "certificates/three_copy_factorized_ppt_extension.json": "c8a697c8fe8599d49ba685b73f94df6284de1dffd29fd727067a538d62214e6a"
+  },
+  "artifacts": ["experiments/r04k-swap-budget.output.json", "proofs/three_copy_realignment.md", "results/experiments.jsonl"]
+}

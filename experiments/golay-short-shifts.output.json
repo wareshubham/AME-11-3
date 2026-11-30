@@ -1,0 +1,23 @@
+{
+  "by_shift_weight": {
+    "1": {
+      "code_characters_covered_by_support_count": {
+        "729": 11
+      },
+      "line_extension_characters_covered_by_shift_count": {
+        "2175": 22
+      }
+    },
+    "2": {
+      "code_characters_covered_by_support_count": {
+        "729": 55
+      },
+      "line_extension_characters_covered_by_shift_count": {
+        "2169": 220
+      }
+    }
+  },
+  "code_character_count": 729,
+  "line_extension_character_count": 2187,
+  "physical_phase_labels": 21627
+}

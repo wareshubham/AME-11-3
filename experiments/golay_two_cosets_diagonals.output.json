@@ -1,0 +1,13 @@
+{
+  "characters": 729,
+  "example_by_representative_weight": {},
+  "physical_labels": 21627,
+  "surviving_nonzero_character_histogram_by_representative_weight": {
+    "1": {
+      "0": 22
+    },
+    "2": {
+      "0": 220
+    }
+  }
+}
