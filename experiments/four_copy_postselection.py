@@ -185,6 +185,7 @@ def controls():
     report = audit(masses, equalities, bounds, blocks)
     if report != {"linear": {}, "covariance": []}:
         raise ValueError(f"Exact Bell control fails: {report}")
+    return model, masses
 
 
 def recover(model, certificate, equalities, bounds):
@@ -260,8 +261,57 @@ def float_rows(rows, keys, feature):
     matrix = (coo_matrix((vv, (ii, jj)), shape=(len(rows), len(keys))).tocsr() @ feature).tocsr()
     rhs = np.array([float(row.rhs) for row in rows])
     scale = np.maximum(abs(rhs), np.asarray(abs(matrix).max(axis=1).toarray()).ravel())
+    conditional = [i for i, row in enumerate(rows) if row.family == "conditional"]
+    scale[conditional] = rhs[conditional]
     scale[scale == 0] = 1
     return diags(1 / scale) @ matrix, rhs / scale, 1 / scale
+
+
+def scaled_matrices(model, equalities, bounds):
+    import numpy as np
+    from scipy.sparse import diags, vstack
+
+    eq0, ub0, caps, eq_scale, cap_scale = numerical_matrix(model)
+    column_scales = eq0[:len(model.shapes)].T @ np.asarray(model.targets[:len(model.shapes)], dtype=float)
+    keys, feature = feature_matrix(model, column_scales)
+
+    # Each conditional row is a nonnegative probability sum. Normalize it by
+    # its target and then bound each column by its tightest such target.
+    conditional = [row for row in equalities if row.family == "conditional"]
+    if conditional:
+        matrix, _, _ = float_rows(conditional, keys, feature)
+        maxima = np.asarray(matrix.max(axis=0).toarray()).ravel()
+        reduction = diags(1 / np.maximum(1, maxima))
+        eq0 = eq0 @ reduction
+        ub0 = ub0 @ reduction
+        feature = feature @ reduction
+        cap_maxima = np.asarray(abs(ub0).max(axis=1).toarray()).ravel()
+        cap_maxima[cap_maxima == 0] = 1
+        ub0 = diags(1 / cap_maxima) @ ub0
+        cap_scale = np.asarray(cap_scale) / cap_maxima
+
+    eq1, rhs1, scale1 = float_rows(equalities, keys, feature)
+    ub1, cap_rhs, scale2 = float_rows(bounds, keys, feature)
+    eq, ub = vstack((eq0, eq1)).tocsr(), vstack((ub0, ub1)).tocsr()
+    b_eq, b_ub = np.r_[np.ones(eq0.shape[0]), rhs1], np.r_[np.zeros(ub0.shape[0]), cap_rhs]
+    return eq, ub, b_eq, b_ub, caps, np.r_[eq_scale, scale1], np.r_[cap_scale, scale2]
+
+
+def scaling_control(model, masses):
+    import numpy as np
+
+    equalities, bounds, blocks = rows(2, 1, Q(1, 3))
+    bounds = make_bounds(bounds, blocks, initial_cuts(blocks))
+    eq, ub, b_eq, b_ub, *_ = scaled_matrices(model, equalities, bounds)
+    target = np.asarray(model.targets[:len(model.shapes)], dtype=float)
+    units = eq[:len(target)].T @ target
+    scaled_law = np.asarray([float(masses.get(cell, 0)) for cell in model.cells]) / units
+    if max(abs(eq @ scaled_law - b_eq)) > 1e-12 or max(ub @ scaled_law - b_ub, default=0) > 1e-12:
+        raise ValueError("Numerical rescaling changed the Bell law constraints")
+    rare = Row("conditional", (), {(1, (2, 0, 0, 0)): Q(1)}, Q(1, 10**12))
+    eq, _, target, *_ = scaled_matrices(model, [*equalities, rare], bounds)
+    if target[-1] != 1 or abs(float(eq[-1:, :].max()) - 1) > 1e-12:
+        raise ValueError("A rare conditional event was not normalized to unit scale")
 
 
 def exact_dual(model, equalities, bounds, certificate, *, repair=False):
@@ -306,19 +356,15 @@ def find_law(model, equalities, bounds, seconds):
     from scipy.optimize import linprog
     from scipy.sparse import hstack, vstack
 
-    eq0, ub0, caps, eq_scale, cap_scale = numerical_matrix(model)
-    scales = eq0[:len(model.shapes)].T @ np.asarray(model.targets[:len(model.shapes)], dtype=float)
-    keys, feature = feature_matrix(model, scales)
-    eq1, rhs1, scale1 = float_rows(equalities, keys, feature)
-    ub1, cap_rhs, scale2 = float_rows(bounds, keys, feature)
-    eq, ub = vstack((eq0, eq1)).tocsr(), vstack((ub0, ub1)).tocsr()
-    b_eq, b_ub = np.r_[np.ones(eq0.shape[0]), rhs1], np.r_[np.zeros(ub0.shape[0]), cap_rhs]
-    options = {"time_limit": seconds, "small_matrix_value": 1e-12, "threads": 1, "disp": True}
+    eq, ub, b_eq, b_ub, caps, eq_scale, ub_scale = scaled_matrices(model, equalities, bounds)
+    options = {"time_limit": seconds, "small_matrix_value": 1e-12, "threads": 1, "disp": True,
+               "primal_feasibility_tolerance": 1e-9, "dual_feasibility_tolerance": 1e-9}
     fit = linprog(np.zeros(len(model.cells)), A_eq=eq, b_eq=b_eq, A_ub=ub, b_ub=b_ub,
                   bounds=(0, None), method="highs-ipm", options=options)
     report = {"solver_status": int(fit.status), "solver_message": fit.message}
     try:
         if fit.success:
+            report["max_scaled_equality_residual"] = float(max(abs(fit.eqlin.residual), default=0))
             support = np.flatnonzero(fit.x > 0)
             active = np.flatnonzero(abs(fit.ineqlin.residual) < 1e-8)
             candidates = vstack((eq, ub[active]))[:, support].tocsr()
@@ -337,6 +383,7 @@ def find_law(model, equalities, bounds, seconds):
                            "cap_cells": cap_cells, "selected_rows": [
                                i if i < eq.shape[0] else row_map[int(active[i-eq.shape[0]])] for i in chosen
                            ]}
+            report["attempted_basis"] = certificate
             return certificate, recover(model, certificate, equalities, bounds), report
         if fit.status == 2:
             dual = linprog(np.r_[b_eq, b_ub], A_ub=-hstack((eq.T, ub.T)), b_ub=np.zeros(len(model.cells)),
@@ -349,9 +396,10 @@ def find_law(model, equalities, bounds, seconds):
                     return str(Q(round(value * 10**14), 10**14))
 
                 zcaps, zremaining = np.split(z, [len(caps)])
-                certificate = {"equalities": [rational(v*s) for v, s in zip(y, np.r_[eq_scale, scale1])],
-                               "caps": {str(i): rational(v*s) for i, v, s in zip(caps, zcaps, cap_scale) if v > 0},
-                               "bounds": [rational(v*s) for v, s in zip(zremaining, scale2)]}
+                certificate = {"equalities": [rational(v*s) for v, s in zip(y, eq_scale)],
+                               "caps": {str(i): rational(v*s)
+                                        for i, v, s in zip(caps, zcaps, ub_scale[:len(caps)]) if v > 0},
+                               "bounds": [rational(v*s) for v, s in zip(zremaining, ub_scale[len(caps):])]}
                 report["dual_target"] = exact_dual(model, equalities, bounds, certificate, repair=True)
                 return certificate, None, report
     except (ValueError, ZeroDivisionError) as error:
@@ -380,9 +428,10 @@ def main():
     parser.add_argument("--seconds", type=float, default=120)
     parser.add_argument("--rounds", type=int, default=3)
     args = parser.parse_args()
-    controls()
+    control_model, control_masses = controls()
     if args.control:
-        print("Exact Bell postselection control passed")
+        scaling_control(control_model, control_masses)
+        print("Exact Bell postselection and numerical row-scaling controls passed")
         return
     if args.seconds <= 0 or args.rounds <= 0:
         parser.error("budgets must be positive")
@@ -423,8 +472,14 @@ def main():
             break
         check = audit(weights, eq, bounds, blocks)
         if check["linear"]:
-            report["rounds"][-1]["exact_linear_failures"] = check["linear"]
+            values = features(weights)
+            gaps = [(row.label, evaluate(row, values) - row.rhs) for row in eq]
+            info["exact_linear_failures"] = check["linear"]
+            info["failed_equality_labels"] = [label for label, gap in gaps if gap]
+            info["max_exact_equality_gap_rounded"] = float(max(abs(gap) for _, gap in gaps))
+            info["attempted_cuts"] = cuts.copy()
             break
+        info.pop("attempted_basis", None)
         report.update(status="exact_feasible" if not any(check.values()) else "exact_linear_feasible",
                       final_audit=check, certificate=certificate)
         report["cuts"] = cuts.copy()
