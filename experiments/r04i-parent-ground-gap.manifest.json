@@ -1,0 +1,25 @@
+{
+  "id": "r04i-parent-ground-gap",
+  "branch": "research/ame-parent-ground-algebra",
+  "base_commit": "467acf78806e41898983ec2bfa0827987584a8a0",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "Any classical sector of the ground space has total one-site impurity sufficient to bound the positive parent gap below one half.",
+  "scope": "All rational vertices of the 11-site ordered miss-rate polytope with smallest-five sum >= 1/2 and total >= 7/6, and the 10-site clamped polytope with smallest-five sum >= 1/2. The analytic sector argument handles all pure AME states conditionally.",
+  "parameters": {
+    "seed": null,
+    "arithmetic": "exact Fraction",
+    "maximum_increment": "1/2"
+  },
+  "budget": {
+    "seconds": 30,
+    "memory_mib": 256
+  },
+  "command": "ulimit -v 262144 && timeout 30s python -B -S experiments/parent_ground_gap.py experiments/r04i-parent-ground-gap.output.json",
+  "sha256": {
+    "experiments/parent_ground_gap.py": "f1d5347692646111325d48aba48e0c65571dde4235ca2c75db6956ce723bb8f4"
+  },
+  "artifacts": [
+    "experiments/r04i-parent-ground-gap.output.json",
+    "results/experiments.jsonl"
+  ]
+}
