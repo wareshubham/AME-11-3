@@ -34,4 +34,4 @@ The right side counts the possible ordered retained sector words and the complem
 
 The projection-cap certificate violates all 4,512 nontrivial equations of this form. For example, with ten swap-\((12)\) negatives and all five retained sectors equal to \([211]\) with signs \(-+\), its left side is zero and the required value is \(77/34012224\) in the normalization above.
 
-The new equations separate by the total swap weight \(b\). The existing full sign-count equations also separate by this weight. This gives independent linear tests for each even \(b\) before including the projection caps, which can couple different weights. Feasibility of the conditioned model and unrestricted AME(11,3) remain open.
+The new equations separate by the total swap weight \(b\). The existing full sign-count equations also separate by this weight. This gives independent linear tests for each even \(b\) before including the projection caps, which can couple different weights. A [follow-up certificate](four_copy_conditioned_moments.md) satisfies the conditioned equations and projection bounds together. Unrestricted AME(11,3) remains open.

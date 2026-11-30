@@ -100,9 +100,16 @@
   {
     "id": "R07c",
     "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/four_copy_conditioned_moments.md",
+    "hypothesis": "Check the swap-conditioned sector equations, full independent-pair sign counts, and projection bounds."
+  },
+  {
+    "id": "R07d",
+    "priority": 4,
     "status": "open",
-    "path": "proofs/four_copy_projection_caps.md",
-    "hypothesis": "Test the 4,512 five-site sector equations conditioned on the full weight of one copy-pair swap pattern. Start with the independent tests for each even weight, then impose the projection caps."
+    "path": "proofs/four_copy_conditioned_moments.md",
+    "hypothesis": "Test exact feasibility with all conditional pair overlap lower bounds and Hilbert\u2013Schmidt distance inequalities. Then test the full Gram positivity constraints."
   },
   {
     "id": "R05a",
