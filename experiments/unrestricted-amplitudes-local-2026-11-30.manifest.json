@@ -1,0 +1,32 @@
+{
+  "id": "unrestricted-amplitudes-local-2026-11-30",
+  "status": "registered",
+  "hypothesis": "A normalized pure state on eleven qutrits has all 462 five-site marginals equal to I/243.",
+  "scope": "Exact satisfiability of the bundled shared complex amplitude equations. All 177147 complex amplitudes are unrestricted. Marginal traces imply normalization.",
+  "base_commit": "977a09d22e2276d1dded5ffab00c91f063706e4b",
+  "solver_source_commit_as_recorded_in_handover": "66edddb",
+  "entrypoint": "handovers/ame113-local/run-local.sh",
+  "command": "bash run-local.sh",
+  "control_command": "bash run-local.sh --check",
+  "controls": {
+    "pinned_bell_pair": "sat",
+    "pinned_product_state": "unsat"
+  },
+  "platform": "Ubuntu 26.04 on WSL2, x86_64",
+  "z3_package": "libz3-4 4.13.3-1build1 (extracted locally and selected via LD_LIBRARY_PATH)",
+  "tactic": "smt",
+  "seed": "solver default",
+  "budget": {
+    "solver_seconds": 3600,
+    "wall_seconds": 3900,
+    "kill_grace_seconds": 30,
+    "address_space_limit": "At most 48 GiB and 12 GiB below measured available guest memory and any visible cgroup limits. Preflight displayed 18 GiB with the default WSL2 memory allocation. The runner records the exact launch limit."
+  },
+  "acceptance": "Independently verify a returned model against the exact norm and all 462 marginal Gram matrices or independently check a returned refutation. Record unknown, timeout or termination as inconclusive.",
+  "artifacts": {
+    "runner_output": "runs/<run-id>/{manifest.txt,solver.log,resources.txt,exit-code.txt}",
+    "conditional_solver_evidence": "runs/<run-id>/evidence.smt2",
+    "repository_summary": "results/unrestricted-amplitudes-local-2026-11-30.md",
+    "repository_archive_directory": "experiments/unrestricted-amplitudes-local-2026-11-30/"
+  }
+}
