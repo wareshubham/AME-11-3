@@ -1,0 +1,43 @@
+{
+  "id": "four-copy-contractions-local-2026-11-30",
+  "status": "registered",
+  "registered_utc": "2026-11-30T18:13:02Z",
+  "input_commit": "0bf35a1425fcce206468d3c78e326152a3277730",
+  "hypothesis": "The four-copy antisymmetrizer identities combined with the AME marginal identities yield a rational contradiction for every hypothetical pure AME(11,3) state.",
+  "scope": "Eleven sites of local dimension three. Enumerate antisymmetrizer backgrounds with at most four distinct permutations across ten sites. The restriction applies to the equation set; state amplitudes are unrestricted.",
+  "entrypoint": "handovers/four-copy-contractions/run-local.sh",
+  "command": "bash run-local.sh",
+  "search_command": "timeout -k 30s 7200s prlimit --as=12884901888 python3 -uB search.py --support 4 --out <run-directory>/result.json",
+  "seed": null,
+  "control_seed": 303,
+  "host": {
+    "platform": "Ubuntu 26.04 on WSL2, x86_64",
+    "python": "3.14.4",
+    "windows_total_visible_kib": 66986132,
+    "windows_free_physical_kib_at_preflight": 19040108,
+    "wsl_total_kib": 51390136,
+    "wsl_available_kib_at_preflight": 21995520,
+    "wsl_swap_kib": 13631488,
+    "concurrent_experiment": "The separately registered unrestricted-amplitudes-high-memory-2026-11-30 run was active during preflight."
+  },
+  "budget": {
+    "search_processes": 1,
+    "search_wall_seconds": 7200,
+    "kill_grace_seconds": 30,
+    "address_space_bytes": 12884901888
+  },
+  "input_sha256": {
+    "handovers/four-copy-contractions/search.py": "270a1370e56a4cf8d0dee6c67d7537322bb9ec8f7633bf9b70c36d497efa4b52",
+    "handovers/four-copy-contractions/controls.py": "76156d379af8a31b1793ef6c2323876fc624bf30384bdb4dd6fbbc5d336ce4f9",
+    "handovers/four-copy-contractions/run-local.sh": "c7bdabb9e6fb2eb0677fb44cd428773e697aac013a43f4e22010a5ed948141a4",
+    "handovers/ame113-local/measure.py": "ccd2ca2302f378b72e6772c9c8065731ac7d3dba687117fb087d2b0560fb6c46"
+  },
+  "acceptance": "Run the direct tensor controls and replay the four-qubit contradiction. Independently replay any eleven-qutrit certificate and audit its mathematical assumptions. Report scope, distinct backgrounds and rank if the tested equations are consistent. Preserve progress and resource records on failure.",
+  "artifacts": {
+    "wsl_run_parent": "/home/shubhubuntu/ame113-four-copy-20261130/handovers/four-copy-contractions/runs",
+    "runner_generated_subdirectory": "<utc-timestamp>-<mktemp-suffix>",
+    "runner_files": ["manifest.txt", "controls.log", "four-qubit.json", "search.log", "resources.txt", "exit-code.txt", "result.json"],
+    "repository_archive_directory": "experiments/four-copy-contractions-local-2026-11-30/",
+    "repository_summary": "results/four-copy-contractions-local-2026-11-30.md"
+  }
+}
