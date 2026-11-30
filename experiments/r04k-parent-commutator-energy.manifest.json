@@ -1,0 +1,29 @@
+{
+  "id": "r04k-parent-commutator-energy",
+  "branch": "research/ame-parent-commutator-energy",
+  "base_commit": "f48beb11fef6fd6273ec94d8a25b3dcccdff81be",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "For a flat pure 3-by-m-by-m tripartition the complementary Choi Grams coincide, and the shared-qutrit partial traces of the commutator square and alternating overlap are contractions of the Gram.",
+  "scope": "Four explicit balanced tripartite controls: GHZ, antisymmetric, Weyl triple, and two rationally rotated GHZ blocks. Compute the exact physical products and Choi Gram contractions independently for each.",
+  "parameters": {
+    "seed": null,
+    "arithmetic": "rational Eisenstein",
+    "outer_dimensions": [
+      3,
+      6
+    ]
+  },
+  "budget": {
+    "seconds": 30,
+    "memory_mib": 256
+  },
+  "command": "ulimit -v 262144 && timeout 30s python -B -S -m experiments.parent_commutator_energy experiments/r04k-parent-commutator-energy.output.json",
+  "sha256": {
+    "experiments/parent_commutator_energy.py": "205d01fab01ce7f9689314f547c15788a6056d6e6be2a7408efd8398c73231f5",
+    "evaluator/exact.py": "952e9d4d81d9decdb524a1808b750fc29bda6f5d46ef52513853e35853ed0937"
+  },
+  "artifacts": [
+    "experiments/r04k-parent-commutator-energy.output.json",
+    "results/experiments.jsonl"
+  ]
+}
