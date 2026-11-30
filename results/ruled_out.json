@@ -60,5 +60,13 @@
     "certificate": "experiments/r05f-logical-sixth-root.output.jsonl.gz",
     "direct_certificate": "experiments/r05f-logical-sixth-root-direct.output.jsonl",
     "status": "review_pending"
+  },
+  {
+    "id": "R05g-logical-dyadic-low-bits",
+    "family": "Rank-eight Clifford encodings of full-support equal-magnitude logical inputs with arbitrary dyadic phase factors in the 54 additional zero-only ternary orbits",
+    "assumptions": "Eleven physical qutrits, eight fixed stabilizer ancillas, ternary base phase in a zero-only orbit of the certificate, and the published length-eleven stabilizer distance exclusion.",
+    "proof": "proofs/three_logical_dyadic_low_bits.md",
+    "certificate": "experiments/r05g-logical-dyadic-low-bits.output.jsonl",
+    "status": "review_pending"
   }
 ]

@@ -130,6 +130,14 @@
     "progress": "All 119 residual orbits are excluded. This covers the entire full-support equal-magnitude sixth-root family, with normalized five-site defect at least 2/729."
   },
   {
+    "id": "R05g-logical-dyadic-low-bits",
+    "priority": 5,
+    "status": "review_pending",
+    "path": "proofs/three_logical_dyadic_low_bits.md",
+    "hypothesis": "Use first-order characteristic-two Weyl coefficients to constrain dyadic phase factors.",
+    "progress": "Exact low-bit enumeration covers all 119 residual ternary phase orbits. Fifty-four admit only the zero mask and are excluded for arbitrary dyadic order by descent. Counts and spans for the other 65 replay independently."
+  },
+  {
     "id": "R05",
     "priority": 5,
     "status": "open",
