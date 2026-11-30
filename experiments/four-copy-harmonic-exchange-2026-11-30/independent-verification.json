@@ -1,0 +1,6 @@
+{
+  "direct_first_harmonic_checks": 76,
+  "direct_first_harmonic_violations": 76,
+  "lower_bound_violations": 2,
+  "upper_bound_violations": 1
+}
