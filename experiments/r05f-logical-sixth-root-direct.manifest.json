@@ -1,0 +1,34 @@
+{
+  "id": "R05f-logical-sixth-root-direct",
+  "branch": "research/ame-logical-sixth-root",
+  "base_commit": "5cca5ea2fed8de7f994d3943b52e0b2d62198bc1",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "Every sign pattern in the twelve unresolved orbits has a nonzero Weyl graph.",
+  "scope": "Complete exact translation-line search for the node-limit orbits from the first pass. Preserve the complete first-pass output.",
+  "parameters": {
+    "seed": null,
+    "residual_orbits": 12,
+    "line_patterns": "4^9 per anchor ray",
+    "line_flips": "2^8 per exact zero derivative",
+    "cxx": "g++ -O3 -std=c++20"
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 1024
+  },
+  "command": "ulimit -v 1048576 && g++ -O3 -std=c++20 -Wall -Wextra -Werror experiments/logical_sixth_root_direct.cpp -o /tmp/ame-sixth-root-direct && timeout 280s python -B -S experiments/logical_sixth_root_direct.py experiments/r05e-logical-prime-power-phases.output.json experiments/r05f-logical-sixth-root.output.jsonl.gz /tmp/ame-sixth-root-direct --output experiments/r05f-logical-sixth-root-direct.output.jsonl",
+  "sha256": {
+    "experiments/logical_sixth_root_direct.py": "05dd7280d2d782162800c3e6d6a4b842df672ee58c98235a026c46fe7d9b5735",
+    "experiments/logical_sixth_root_direct.cpp": "c579f1f38a3317e74a921e30a5b6fd5abae5a717be9b9bc1cb949fe7849891b4",
+    "experiments/r05e-logical-prime-power-phases.output.json": "50f7da02f785d2597b0cf86c952ca69fe1a66024c40aef0e931a7a238dc3cb1c",
+    "experiments/r05f-logical-sixth-root.output.jsonl.gz": "1ca70e74ba6fd2af956db1e43fdb1d5261cd920fd5259cba56072480b6c7e3cc",
+    "experiments/logical_sixth_root.py": "e0bc59f71af63a7e051e0efbc7daa160dd33e053b260386fad6af542006141b4"
+  },
+  "first_pass_uncompressed_sha256": "f43dc7622e3bfca7f8ae62c8df396d85b763c7f9defea415c20dab1871c2bd63",
+  "artifacts": [
+    "experiments/r05f-logical-sixth-root.output.jsonl.gz",
+    "experiments/r05f-logical-sixth-root-direct.output.jsonl",
+    "proofs/three_logical_sixth_root.md",
+    "results/experiments.jsonl"
+  ]
+}
