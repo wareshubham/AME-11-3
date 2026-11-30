@@ -111,12 +111,18 @@ def sign_shapes(n, swap):
     return tuple(r for r in compositions(n, 4) if swap[r[1]+r[3]] and swap[r[2]+r[3]])
 
 
-def features(masses):
+def postselection_terms(count):
+    sign = collapse(count, 1)
+    for k in range(1, count[0]+1):
+        yield (k, sign), comb(count[0], k)
+
+
+def features(masses, *, terms=postselection_terms):
     values = defaultdict(Q)
     for count, mass in masses.items():
-        sign = collapse(count, 1)
-        for k in range(1, count[0]+1):
-            values[k, sign] += comb(count[0], k) * mass
+        if mass:
+            for key, coefficient in terms(count):
+                values[key] += coefficient * mass
     return values
 
 
@@ -163,8 +169,8 @@ def negative_direction(block, values):
     return None
 
 
-def audit(masses, equalities, bounds, blocks):
-    values = features(masses)
+def audit(masses, equalities, bounds, blocks, *, terms=postselection_terms):
+    values = features(masses, terms=terms)
     report = Counter()
     for row in equalities:
         if evaluate(row, values) != row.rhs:
@@ -188,7 +194,7 @@ def controls():
     return model, masses
 
 
-def recover(model, certificate, equalities, bounds):
+def recover(model, certificate, equalities, bounds, *, terms=postselection_terms):
     selected = certificate["selected_active_bounds"]
     if len(set(selected)) != len(selected) or any(type(i) is not int or not 0 <= i < len(bounds)
                                                  for i in selected):
@@ -213,10 +219,9 @@ def recover(model, certificate, equalities, bounds):
         yield from model.equalities(count)
         yield from post_coeffs[count]
         totals = Counter()
-        sign = collapse(count, 1)
-        for k in range(1, count[0]+1):
-            for row, value in post_coeffs[k, sign]:
-                totals[row] += comb(count[0], k) * value
+        for key, coefficient in terms(count):
+            for row, value in post_coeffs.get(key, ()):
+                totals[row] += coefficient * value
         yield from totals.items()
 
     weights = exact_weights(certificate, model.cells, column, targets)
@@ -233,17 +238,15 @@ def prepare_rows(rows):
     return integer_rows
 
 
-def feature_matrix(model, scales):
+def feature_matrix(model, scales, *, terms=postselection_terms):
     from scipy.sparse import coo_matrix
 
     keys, values, rows, cols = {}, [], [], []
     for j, count in enumerate(model.cells):
-        sign = collapse(count, 1)
-        for k in range(1, count[0]+1):
-            key = k, sign
+        for key, coefficient in terms(count):
             rows.append(keys.setdefault(key, len(keys)))
             cols.append(j)
-            values.append(comb(count[0], k) * scales[j])
+            values.append(coefficient * scales[j])
     return keys, coo_matrix((values, (rows, cols)), shape=(len(keys), len(model.cells))).tocsr()
 
 
@@ -267,13 +270,13 @@ def float_rows(rows, keys, feature):
     return diags(1 / scale) @ matrix, rhs / scale, 1 / scale
 
 
-def scaled_matrices(model, equalities, bounds):
+def scaled_matrices(model, equalities, bounds, *, terms=postselection_terms):
     import numpy as np
     from scipy.sparse import diags, vstack
 
     eq0, ub0, caps, eq_scale, cap_scale = numerical_matrix(model)
     column_scales = eq0[:len(model.shapes)].T @ np.asarray(model.targets[:len(model.shapes)], dtype=float)
-    keys, feature = feature_matrix(model, column_scales)
+    keys, feature = feature_matrix(model, column_scales, terms=terms)
 
     # Each conditional row is a nonnegative probability sum. Normalize it by
     # its target and then bound each column by its tightest such target.
@@ -314,7 +317,7 @@ def scaling_control(model, masses):
         raise ValueError("A rare conditional event was not normalized to unit scale")
 
 
-def exact_dual(model, equalities, bounds, certificate, *, repair=False):
+def exact_dual(model, equalities, bounds, certificate, *, repair=False, terms=postselection_terms):
     y = [Q(value) for value in certificate["equalities"]]
     z = [Q(value) for value in certificate["bounds"]]
     cap_weights = {int(i): Q(value) for i, value in certificate["caps"].items()}
@@ -334,8 +337,7 @@ def exact_dual(model, equalities, bounds, certificate, *, repair=False):
             for cell, coefficient in model.cap_row(cap_index):
                 cells[cell] += coefficient * weight
     minimum = min(cells[j] + sum(y[row] * v for row, v in model.equalities(count))
-                  + sum(feature_weights[k, collapse(count, 1)] * comb(count[0], k)
-                        for k in range(1, count[0]+1))
+                  + sum(feature_weights.get(key, 0) * coefficient for key, coefficient in terms(count))
                   for j, count in enumerate(model.cells))
     if minimum < 0:
         if not repair:
@@ -350,13 +352,13 @@ def exact_dual(model, equalities, bounds, certificate, *, repair=False):
     return str(value)
 
 
-def find_law(model, equalities, bounds, seconds):
+def find_law(model, equalities, bounds, seconds, *, terms=postselection_terms):
     import numpy as np
     from scipy.linalg import qr
     from scipy.optimize import linprog
     from scipy.sparse import hstack, vstack
 
-    eq, ub, b_eq, b_ub, caps, eq_scale, ub_scale = scaled_matrices(model, equalities, bounds)
+    eq, ub, b_eq, b_ub, caps, eq_scale, ub_scale = scaled_matrices(model, equalities, bounds, terms=terms)
     options = {"time_limit": seconds, "small_matrix_value": 1e-12, "threads": 1, "disp": True,
                "primal_feasibility_tolerance": 1e-9, "dual_feasibility_tolerance": 1e-9}
     fit = linprog(np.zeros(len(model.cells)), A_eq=eq, b_eq=b_eq, A_ub=ub, b_ub=b_ub,
@@ -384,7 +386,7 @@ def find_law(model, equalities, bounds, seconds):
                                i if i < eq.shape[0] else row_map[int(active[i-eq.shape[0]])] for i in chosen
                            ]}
             report["attempted_basis"] = certificate
-            return certificate, recover(model, certificate, equalities, bounds), report
+            return certificate, recover(model, certificate, equalities, bounds, terms=terms), report
         if fit.status == 2:
             dual = linprog(np.r_[b_eq, b_ub], A_ub=-hstack((eq.T, ub.T)), b_ub=np.zeros(len(model.cells)),
                            bounds=[(-1, 1)] * len(b_eq) + [(0, 1)] * len(b_ub),
@@ -400,7 +402,8 @@ def find_law(model, equalities, bounds, seconds):
                                "caps": {str(i): rational(v*s)
                                         for i, v, s in zip(caps, zcaps, ub_scale[:len(caps)]) if v > 0},
                                "bounds": [rational(v*s) for v, s in zip(zremaining, ub_scale[len(caps):])]}
-                report["dual_target"] = exact_dual(model, equalities, bounds, certificate, repair=True)
+                report["dual_target"] = exact_dual(model, equalities, bounds, certificate, repair=True,
+                                                 terms=terms)
                 return certificate, None, report
     except (ValueError, ZeroDivisionError) as error:
         report["exact_recovery_error"] = str(error)
