@@ -1,10 +1,13 @@
 """Exact Hilbert–Schmidt overlaps of copy-invariant paired-swap events."""
 
+from copy import copy
 from fractions import Fraction as Q
 from functools import cache
+from hashlib import sha256
 from itertools import permutations
 from math import isqrt, prod
 
+from four_copy_pair_exchange import exchanged
 from four_copy_paired_swaps import OUTCOMES, PAIRINGS, collapse, multinomial
 from three_copy_fine_budget import subcounts
 
@@ -104,3 +107,25 @@ def projection_cap(trace, squared_trace, rank, denominator=2**20):
     ceiling = -(-scaled.numerator // scaled.denominator)
     rounded_root = Q(isqrt(ceiling-1) + 1, denominator) if ceiling else Q(0)
     return min(Q(1), trace, (trace + rounded_root) / rank)
+
+
+def strengthen_projection_caps(model):
+    """Bound each pair-exchange orbit as one compressed event."""
+    ranks = {shape: invariant_rank(shape) for shape in model.groups}
+    caps = []
+    for cell, old_cap in zip(model.cells, model.caps, strict=True):
+        rank = ranks[collapse(cell, 0)]
+        if rank == 1:
+            caps.append(min(Q(1), old_cap))
+            continue
+        orbit_size = 1 if exchanged(cell) == cell else 2
+        # Common pair exchange acts as identity on the invariant space.
+        squared_trace = orbit_size**2 * projection_overlap(cell, cell)
+        caps.append(projection_cap(old_cap, squared_trace, rank))
+    strengthened = copy(model)
+    strengthened.caps = caps
+    stats = {"strictly_tightened": sum(new < min(Q(1), old)
+                                     for new, old in zip(caps, model.caps, strict=True)),
+             "active_caps": sum(cap < 1 for cap in caps),
+             "cap_sha256": sha256("\n".join(map(str, caps)).encode()).hexdigest()}
+    return strengthened, stats

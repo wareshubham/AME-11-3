@@ -14,7 +14,8 @@ from four_copy_pair_exchange import (
     AntisymmetricReferenceModel, SIGN_EXCHANGE, collect_masses, quotient, representative, split_masses,
 )
 from four_copy_paired_swaps import Model, build_model, collapse, multinomial, verify_weights
-from four_copy_postselection import Row, evaluate, exact_dual, features, find_law, recover, controls
+from four_copy_postselection import Row, evaluate, exact_dual, exact_equation_basis, features, find_law, recover, controls
+from four_copy_projection_overlap import strengthen_projection_caps
 from four_copy_reference_spectral import strengthen_reference_bounds
 from three_copy_fine_budget import compositions, subcounts
 
@@ -135,13 +136,16 @@ def numerical_control():
 
     base = build_model(4)
     detailed = AntisymmetricReferenceModel(quotient(base))
+    detailed, _ = strengthen_projection_caps(detailed)
     aggregate = AggregateModel(detailed)
     known = aggregate.project(collect_masses(ame4_count_law()))
     equalities, bounds, blocks = test_model(4, 2, Q(1, 9), pair_exchange=True, flat=True)
     cuts = initial_cuts(blocks)
     current = make_bounds(bounds, blocks, cuts)
     options = {"method": "highs-ds", "tolerance": 1e-8}
-    basis, weights, info = find_law(aggregate, equalities, current, 15, terms=master_terms, **options)
+    equation_rows = exact_equation_basis(aggregate, equalities, master_terms)
+    basis, weights, info = find_law(aggregate, equalities, current, 15, terms=master_terms,
+                                    equality_rows=equation_rows, **options)
     if weights is None:
         raise ValueError(f"Four-qutrit aggregate numerical control failed: {info}")
     _, check = audit_master(aggregate, basis, equalities, current, blocks)
@@ -179,12 +183,20 @@ def recorded_cuts(record):
     return [(tuple(label), tuple(direction)) for label, direction in record["cuts"]]
 
 
+def first_model_round(report, key):
+    after_last = len(report["rounds"]) + 1
+    first = report.get(key, after_last)
+    if type(first) is not int or not 1 <= first <= after_last:
+        raise ValueError(f"Invalid starting round for {key}")
+    return first
+
+
 def run(base, detailed, aggregate, equalities, bounds, blocks, prior, output, seconds, rounds, method, tolerance,
-        *, resume=None, reference_spectral=False):
+        *, resume=None, reference_spectral=False, projection_caps=False, aggregate_row_basis=False):
     expanded = AntisymmetricReferenceModel(base)
     if resume is not None:
         report = json.loads(resume.read_text())
-        status, learned, last_values = replay(base, detailed, aggregate, equalities, bounds, blocks, report)
+        status, learned, last_values, detailed = replay(base, detailed, aggregate, equalities, bounds, blocks, report)
         if status in ("exact_infeasible", "exact_joint_feasible"):
             raise ValueError(f"The seed archive already has a terminal certificate: {status}")
         cuts = recorded_cuts(report["rounds"][-1])
@@ -205,14 +217,24 @@ def run(base, detailed, aggregate, equalities, bounds, blocks, prior, output, se
         report.setdefault("reference_spectral_from", first)
     if "reference_spectral_from" in report:
         bounds = strengthen_reference_bounds(bounds)
+    if projection_caps:
+        report.setdefault("projection_caps_from", first)
+    if report.get("projection_caps_from") == first:
+        detailed, report["projection_caps"] = strengthen_projection_caps(detailed)
+    if aggregate_row_basis:
+        report["aggregate_row_basis"] = True
+    equation_rows = exact_equation_basis(aggregate, equalities, master_terms) if report.get("aggregate_row_basis") else None
     print(json.dumps({"start_round": first, "starting_covariance_cuts": len(cuts),
                       "starting_lift_cuts": len(learned), "reference_spectral": "reference_spectral_from" in report}),
           flush=True)
+    if "projection_caps" in report:
+        print(json.dumps(report["projection_caps"]), flush=True)
     for iteration in range(first, first+rounds):
         used = cuts.copy()
         current = make_bounds(bounds, blocks, used) + learned
         certificate, weights, info = find_law(aggregate, equalities, current, seconds,
-                                             terms=master_terms, method=method, tolerance=tolerance)
+                                             terms=master_terms, method=method, tolerance=tolerance,
+                                             equality_rows=equation_rows)
         record = {"cuts": used, "master_info": info}
         report["rounds"].append(record)
         if weights is None:
@@ -259,14 +281,17 @@ def run(base, detailed, aggregate, equalities, bounds, blocks, prior, output, se
 def replay(base, detailed, aggregate, equalities, bounds, blocks, report):
     learned = []
     expanded = AntisymmetricReferenceModel(base)
-    spectral_from = report.get("reference_spectral_from", len(report["rounds"]) + 1)
-    if type(spectral_from) is not int or not 1 <= spectral_from <= len(report["rounds"]) + 1:
-        raise ValueError("Invalid starting round for reference spectral bounds")
+    spectral_from = first_model_round(report, "reference_spectral_from")
+    projection_caps_from = first_model_round(report, "projection_caps_from")
     status = "inconclusive"
     last_values = None
     for iteration, record in enumerate(report["rounds"], 1):
         if iteration == spectral_from:
             bounds = strengthen_reference_bounds(bounds)
+        if iteration == projection_caps_from:
+            detailed, stats = strengthen_projection_caps(detailed)
+            if stats != report["projection_caps"]:
+                raise ValueError("Replayed projection caps differ")
         current = make_bounds(bounds, blocks, record["cuts"]) + learned
         last_values = None
         if "aggregate_dual" in record:
@@ -295,7 +320,7 @@ def replay(base, detailed, aggregate, equalities, bounds, blocks, report):
             status = "exact_joint_linear_feasible" if check["covariance"] else "exact_joint_feasible"
     if status != report["status"] or status == "inconclusive":
         raise ValueError("The archive has no final certificate or its outcome did not replay")
-    return status, learned, last_values
+    return status, learned, last_values, detailed
 
 
 def verify(base, detailed, aggregate, equalities, bounds, blocks, report):
@@ -312,6 +337,8 @@ def main():
     seeds.add_argument("--prior", type=Path)
     seeds.add_argument("--resume", type=Path)
     parser.add_argument("--reference-spectral", action="store_true")
+    parser.add_argument("--projection-caps", action="store_true")
+    parser.add_argument("--aggregate-row-basis", action="store_true")
     parser.add_argument("--seconds", type=float, default=120)
     parser.add_argument("--rounds", type=int, default=3)
     parser.add_argument("--solver", default="highs-ds", choices=("highs-ipm", "highs-ds"))
@@ -337,7 +364,8 @@ def main():
         parser.error("--resume and --output must be separate files")
     run(base, detailed, aggregate, equalities, bounds, blocks, args.prior, args.output, args.seconds,
         args.rounds, args.solver, args.solver_tolerance, resume=args.resume,
-        reference_spectral=args.reference_spectral)
+        reference_spectral=args.reference_spectral, projection_caps=args.projection_caps,
+        aggregate_row_basis=args.aggregate_row_basis)
 
 
 if __name__ == "__main__":

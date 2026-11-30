@@ -5,9 +5,11 @@ from fractions import Fraction as Q
 from itertools import combinations_with_replacement, product
 from math import prod
 
-from four_copy_paired_swaps import build_model, collapse
+from four_copy_pair_exchange import collect_masses, exchanged, quotient
+from four_copy_paired_swaps import build_model, collapse, verify_weights
 from four_copy_projection_overlap import (
     GROUP, IRREP_LABELS, LOCAL_MATRICES, NORMS, invariant_rank, projection_cap, projection_overlap,
+    strengthen_projection_caps,
 )
 from verify_four_copy_ame4 import ame4_count_law
 
@@ -57,7 +59,12 @@ def main():
                 tighter += cap < min(1, trace)
     assert all(collapse(count, 0) in model.groups for count in law)
     assert tighter > 0
+    orbits, stats = strengthen_projection_caps(quotient(model))
+    for cell in orbits.cells:
+        assert projection_overlap(cell, exchanged(cell)) == projection_overlap(cell, cell)
+    verify_weights(orbits, collect_masses(law))
     print(f"Verified {pair_count} event overlaps and {tighter} strictly improved caps on the AME(4,3) control.")
+    print(f"Verified {stats['strictly_tightened']} tightened pair-exchange orbit caps.")
 
 
 if __name__ == "__main__":

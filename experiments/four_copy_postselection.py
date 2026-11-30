@@ -238,6 +238,33 @@ def prepare_rows(rows):
     return integer_rows
 
 
+def exact_equation_basis(model, equalities, terms):
+    """Select original independent equations, including their right-hand sides."""
+    from flint import fmpq_mat
+
+    extras = prepare_rows(equalities)
+    width = len(model.targets) + len(extras)
+    transposed = []
+    for count in model.cells:
+        column = [0] * len(model.targets)
+        for row, coefficient in model.equalities(count):
+            column[row] += coefficient
+        feature = dict(terms(count))
+        transposed.extend(column)
+        transposed.extend(sum(weight * feature.get(key, 0) for key, weight in row.items())
+                          for row, _ in extras)
+    transposed.extend(map(str, model.targets))
+    transposed.extend(right for _, right in extras)
+    reduced, rank = fmpq_mat(len(model.cells) + 1, width, transposed).rref()
+    selected = []
+    start = 0
+    for i in range(rank):
+        pivot = next(j for j in range(start, width) if reduced[i, j])
+        selected.append(pivot)
+        start = pivot + 1
+    return selected
+
+
 def feature_matrix(model, scales, *, terms=postselection_terms):
     from scipy.sparse import coo_matrix
 
@@ -415,7 +442,7 @@ def grouped_program(model, equalities, eq, ub, b_eq, b_ub, terms, group_key):
 
 
 def find_law(model, equalities, bounds, seconds, *, terms=postselection_terms, group_key=None,
-             method="highs-ipm", tolerance=1e-9):
+             method="highs-ipm", tolerance=1e-9, equality_rows=None):
     import numpy as np
     from scipy.linalg import qr
     from scipy.optimize import linprog
@@ -424,6 +451,12 @@ def find_law(model, equalities, bounds, seconds, *, terms=postselection_terms, g
     eq, ub, b_eq, b_ub, caps, eq_scale, ub_scale = scaled_matrices(model, equalities, bounds, terms=terms)
     numeric_eq, numeric_ub, rhs_eq, rhs_ub, retained = eq, ub, b_eq, b_ub, list(range(eq.shape[0]))
     stats = {}
+    if equality_rows is not None:
+        if group_key is not None:
+            raise ValueError("An explicit equation basis requires the nonlinked formulation")
+        retained = equality_rows
+        numeric_eq, rhs_eq = eq[retained], b_eq[retained]
+        stats.update(exact_equation_rank=len(retained), full_equation_rows=eq.shape[0])
     if group_key is not None:
         numeric_eq, numeric_ub, rhs_eq, rhs_ub, retained, stats = grouped_program(
             model, equalities, eq, ub, b_eq, b_ub, terms, group_key
