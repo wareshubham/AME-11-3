@@ -161,5 +161,13 @@
     "assumptions": "All five-site marginals maximally mixed.",
     "proof": "https://github.com/wareshubham/AME-11-3/blob/00eb6ea540d4acaba2e6af593353a1284eda3e9b/proofs/disjoint-swap-counts.md",
     "status": "review_pending"
+  },
+  {
+    "id": "R05j-logical-twelfth-root-orbits",
+    "family": "Equal-magnitude rank-eight Clifford phase inputs on four additional ternary orbits at twelfth roots, and all but one low-mask case in each of two conjugate orbits",
+    "assumptions": "Eight fixed stabilizer ancillas and the published length-eleven stabilizer distance exclusion. Scope includes arbitrary local physical unitaries.",
+    "proof": "https://github.com/wareshubham/AME-11-3/blob/5eb1a8852ff2ced73a5e832bea08b15d6ba6a323/proofs/three_logical_twelfth_root_orbits.md",
+    "certificate": "https://github.com/wareshubham/AME-11-3/blob/5eb1a8852ff2ced73a5e832bea08b15d6ba6a323/experiments/r05j-logical-twelfth-root-orbits.output.jsonl.gz",
+    "status": "review_pending"
   }
 ]
