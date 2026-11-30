@@ -252,7 +252,10 @@ def feature_matrix(model, scales, *, terms=postselection_terms):
 
 def float_rows(rows, keys, feature):
     import numpy as np
-    from scipy.sparse import coo_matrix, diags
+    from scipy.sparse import coo_matrix, csr_matrix, diags
+
+    if not rows:
+        return csr_matrix((0, feature.shape[1])), np.empty(0), np.empty(0)
 
     ii, jj, vv = [], [], []
     for i, row in enumerate(rows):
@@ -288,15 +291,17 @@ def scaled_matrices(model, equalities, bounds, *, terms=postselection_terms):
         eq0 = eq0 @ reduction
         ub0 = ub0 @ reduction
         feature = feature @ reduction
-        cap_maxima = np.asarray(abs(ub0).max(axis=1).toarray()).ravel()
-        cap_maxima[cap_maxima == 0] = 1
-        ub0 = diags(1 / cap_maxima) @ ub0
-        cap_scale = np.asarray(cap_scale) / cap_maxima
+        if ub0.shape[0]:
+            cap_maxima = np.asarray(abs(ub0).max(axis=1).toarray()).ravel()
+            cap_maxima[cap_maxima == 0] = 1
+            ub0 = diags(1 / cap_maxima) @ ub0
+            cap_scale = np.asarray(cap_scale) / cap_maxima
 
     eq1, rhs1, scale1 = float_rows(equalities, keys, feature)
     ub1, cap_rhs, scale2 = float_rows(bounds, keys, feature)
     eq, ub = vstack((eq0, eq1)).tocsr(), vstack((ub0, ub1)).tocsr()
-    b_eq, b_ub = np.r_[np.ones(eq0.shape[0]), rhs1], np.r_[np.zeros(ub0.shape[0]), cap_rhs]
+    b_eq = np.r_[[float(bool(value)) for value in model.targets], rhs1]
+    b_ub = np.r_[np.zeros(ub0.shape[0]), cap_rhs]
     return eq, ub, b_eq, b_ub, caps, np.r_[eq_scale, scale1], np.r_[cap_scale, scale2]
 
 

@@ -183,15 +183,22 @@ def numerical_matrix(model):
     scales = []
     for count in model.cells:
         column = list(model.equalities(count))
-        scales.append(float(min(model.targets[row] / value for row, value in column)))
+        scales.append(float(min(model.targets[row] / value for row, value in column if model.targets[row])))
         for row, value in column:
             indices.append(row)
             values.append(value)
         offsets.append(len(indices))
     eq = csc_matrix((values, indices, offsets), shape=(len(model.targets), len(model.cells)))
-    scale_eq = np.array([float(1 / target) for target in model.targets])
+    scale_eq = np.array([float(1 / target) if target else 1.0 for target in model.targets])
     scale_col = diags(scales, format="csc")
     eq = diags(scale_eq) @ eq @ scale_col
+    zero_targets = np.flatnonzero([not target for target in model.targets])
+    if len(zero_targets):
+        correction = np.ones(eq.shape[0])
+        maxima = np.asarray(abs(eq.tocsr()[zero_targets]).max(axis=1).toarray()).ravel()
+        correction[zero_targets] = np.divide(1, maxima, out=np.ones_like(maxima), where=maxima > 0)
+        eq = diags(correction) @ eq
+        scale_eq *= correction
 
     indices, values, offsets = array("i"), array("d"), array("i", [0])
     cap_cells = [i for i, cap in enumerate(model.caps) if cap < 1]
