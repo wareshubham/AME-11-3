@@ -1,0 +1,1 @@
+{"base":"a755064519f4754d045e3a1760ec4673cfba7c97","scope":"Unrestricted AME(11,3), four-copy antisymmetrizer identities with at most two distinct background permutations","seed":null,"seconds":15,"bytes":536870912,"command":"timeout 15 prlimit --as=536870912 python3 -B search.py --support 2 --out cloud-pilot.json","output":"cloud-pilot.json"}
