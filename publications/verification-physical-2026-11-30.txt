@@ -53,3 +53,11 @@ Four final counting declarations audited with only the three standard axioms.
 The count derives the159 support bound from actual shortened-rank caps.
 The physical proof that the rounded label space has these caps remains in progress.
 Source hashes and assumptions: noncommutation-count-audit-2026-11-30.json.
+
+NC physical rounding checkpoint (30 November 2026):
+- Strict three-target dependency build PASS (3613 jobs).
+- Three physical theorem axiom audits PASS; only propext, Classical.choice, Quot.sound.
+- Complete local common-basis Weyl rounding proved with error 19 mu.
+- Actual physical product-parity and projective-commutation hypotheses discharged.
+- Full hosted gate through 201 declarations PASS: https://github.com/wareshubham/AME-11-3/actions/runs/46519592537
+- NC final density assembly and TP finite coverage remain in progress.

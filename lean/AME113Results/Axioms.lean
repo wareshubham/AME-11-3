@@ -198,3 +198,6 @@ import AME113Results
 #print axioms AME113Results.PauliShortening.actual_shortening_bound
 #print axioms AME113Results.PauliShortening.actual_eleven_support_bound
 #print axioms AME113Results.PauliShortening.cut_family_card_le
+#print axioms AME113Results.QutritCommonWeylRounding.exists_common_weyl_rounding
+#print axioms AME113Results.ParentProductParity.exists_product_parity_at_threshold
+#print axioms AME113Results.ParentProjectiveCommutation.parity_projective_commutation

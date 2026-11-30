@@ -57,3 +57,6 @@ import AME113Results.TwelfthRootSums
 import AME113Results.ConditionalAntisymmetricHaar
 import AME113Results.ParentPositiveGapPhysical
 import AME113Results.PauliCutCount
+import AME113Results.QutritCommonWeylRounding
+import AME113Results.ParentProductParity
+import AME113Results.ParentProjectiveCommutation
