@@ -36,3 +36,5 @@ Indeed, pairing the componentwise nonnegative column combination with any feasib
 Therefore the inequality \(y^{\mathsf T}w\ge-b^{\mathsf T}u\) is necessary for every aggregate law with a detailed lift and rejects \(y^\star\). The proof includes all detailed columns, including groups where the particular \(y^\star\) gives zero mass.
 
 One can add such verified inequalities to the aggregate test alongside rational quadratic-form cuts from failed harmonic blocks. An exact aggregate infeasibility certificate using only those necessary rows would apply to every hypothetical pure AME(11,3) state. An aggregate feasibility certificate concerns the verified aggregate conditions unless it also has an exact detailed lift.
+
+The continuation command replays each saved basis and lift dual before passing its inequality to the next solve. The new archive retains the earlier rounds and records the first round using the [complementary spectral bounds](four-copy-reference-spectral.md). Replacing the one-site right-hand sides from that round onward keeps the original row order and lets both verifiers use each round's exact constraints.

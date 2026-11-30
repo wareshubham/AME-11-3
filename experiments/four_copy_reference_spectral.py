@@ -56,3 +56,19 @@ def audit_reference(features, rows):
         if lhs > row.rhs:
             counts[row.family.rsplit("_", 1)[-1]] += 1
     return counts
+
+
+def strengthen_reference_bounds(bounds):
+    replacements = {("flat_" + row.family.rsplit("_", 1)[-1], row.label): row
+                    for row in reference_bounds()}
+    strengthened = []
+    for row in bounds:
+        replacement = replacements.pop((row.family, row.label), None)
+        if replacement is not None:
+            if replacement.coefficients != row.coefficients or replacement.rhs > row.rhs:
+                raise ValueError("Spectral inequality does not refine the original bound")
+            row = row._replace(rhs=replacement.rhs)
+        strengthened.append(row)
+    if replacements:
+        raise ValueError("Missing original reference bounds")
+    return strengthened

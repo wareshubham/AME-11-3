@@ -13,7 +13,7 @@ from four_copy_harmonic_lift import AggregateModel, FixedAggregateModel, master_
 from four_copy_pair_exchange import AntisymmetricReferenceModel, quotient, split_masses
 from four_copy_paired_swaps import build_model, collapse
 from four_copy_postselection import Row
-from four_copy_reference_spectral import audit_reference, reference_bounds
+from four_copy_reference_spectral import audit_reference, reference_bounds, strengthen_reference_bounds
 
 
 def indexed(values, limit):
@@ -169,12 +169,19 @@ def verify(saved, sites=11):
             raise ValueError("Spectral bounds do not refine the original inequalities")
         tightened += row.rhs < original.rhs
     learned, rounds = [], []
+    spectral_from = saved.get("reference_spectral_from", len(saved["rounds"]) + 1)
+    if type(spectral_from) is not int or not 1 <= spectral_from <= len(saved["rounds"]) + 1:
+        raise ValueError("Invalid starting round for reference spectral bounds")
     status = "inconclusive"
     for iteration, record in enumerate(saved["rounds"], 1):
+        if iteration == spectral_from:
+            base_bounds = strengthen_reference_bounds(base_bounds)
         cut_list = [quadratic_bound(tuple(label), blocks[tuple(label)], direction)
                     for label, direction in record["cuts"]]
         bounds = base_bounds + cut_list + learned
         result = {"covariance_cuts": len(cut_list), "prior_lift_cuts": len(learned)}
+        if iteration >= spectral_from:
+            result["spectral_bounds_imposed"] = True
         rounds.append(result)
         if "aggregate_dual" in record:
             _, target, minimum = replay_dual(aggregate, record["aggregate_dual"], equalities, bounds, master_terms)
