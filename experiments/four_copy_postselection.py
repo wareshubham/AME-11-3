@@ -352,22 +352,86 @@ def exact_dual(model, equalities, bounds, certificate, *, repair=False, terms=po
     return str(value)
 
 
-def find_law(model, equalities, bounds, seconds, *, terms=postselection_terms):
+def grouped_program(model, equalities, eq, ub, b_eq, b_ub, terms, group_key):
+    """Keep shared postselection features on aggregate mass columns."""
+    import numpy as np
+    from flint import fmpq_mat
+    from scipy.sparse import bmat, coo_matrix, eye
+
+    groups, members, dictionaries = {}, [], []
+    where = []
+    for column, count in enumerate(model.cells):
+        key = group_key(count)
+        feature = dict(terms(count))
+        if key not in groups:
+            groups[key] = len(members)
+            members.append([])
+            dictionaries.append(feature)
+        index = groups[key]
+        if dictionaries[index] != feature:
+            raise ValueError("An aggregate class contains different exact feature columns")
+        members[index].append(column)
+        where.append(index)
+
+    # Select an exact row basis of the additional equations in the smaller
+    # aggregate coordinates. Include the right-hand side in the rank test.
+    integer_rows = prepare_rows(equalities)
+    transposed = [
+        sum(weight * feature.get(key, 0) for key, weight in row.items())
+        for feature in dictionaries for row, _ in integer_rows
+    ] + [right for _, right in integer_rows]
+    reduced, rank = fmpq_mat(len(dictionaries)+1, len(integer_rows), transposed).rref()
+    chosen = []
+    start = 0
+    for i in range(rank):
+        index = next(j for j in range(start, len(integer_rows)) if reduced[i, j])
+        chosen.append(index)
+        start = index + 1
+
+    base = len(model.targets)
+    caps = sum(cap < 1 for cap in model.caps)
+    detail_columns = len(model.cells)
+    units = eq[:len(model.shapes)].T @ np.asarray(model.targets[:len(model.shapes)], dtype=float)
+    representatives = [max(group, key=units.__getitem__) for group in members]
+    where = np.asarray(where)
+    relative = units / units[representatives][where]
+    links = coo_matrix((relative, (where, np.arange(detail_columns))),
+                       shape=(len(members), detail_columns)).tocsr()
+
+    retained = [*range(base), *(base + i for i in chosen)]
+    extra = eq[retained[base:]][:, representatives]
+    numeric_eq = bmat(((eq[:base], None), (None, extra), (links, -eye(len(members)))), format="csr")
+    numeric_ub = bmat(((ub[:caps], None), (None, ub[caps:][:, representatives])), format="csr")
+    numeric_rhs = np.r_[b_eq[retained], np.zeros(len(members))]
+    stats = {"aggregate_columns": len(members), "exact_independent_feature_rows": rank,
+             "projected_nonzeros": int(eq.nnz + ub.nnz),
+             "aggregate_nonzeros": int(numeric_eq.nnz + numeric_ub.nnz)}
+    return numeric_eq, numeric_ub, numeric_rhs, b_ub, retained, stats
+
+
+def find_law(model, equalities, bounds, seconds, *, terms=postselection_terms, group_key=None):
     import numpy as np
     from scipy.linalg import qr
     from scipy.optimize import linprog
     from scipy.sparse import hstack, vstack
 
     eq, ub, b_eq, b_ub, caps, eq_scale, ub_scale = scaled_matrices(model, equalities, bounds, terms=terms)
+    numeric_eq, numeric_ub, rhs_eq, rhs_ub, retained = eq, ub, b_eq, b_ub, list(range(eq.shape[0]))
+    stats = {}
+    if group_key is not None:
+        numeric_eq, numeric_ub, rhs_eq, rhs_ub, retained, stats = grouped_program(
+            model, equalities, eq, ub, b_eq, b_ub, terms, group_key
+        )
+        print(json.dumps(stats), flush=True)
     options = {"time_limit": seconds, "small_matrix_value": 1e-12, "threads": 1, "disp": True,
                "primal_feasibility_tolerance": 1e-9, "dual_feasibility_tolerance": 1e-9}
-    fit = linprog(np.zeros(len(model.cells)), A_eq=eq, b_eq=b_eq, A_ub=ub, b_ub=b_ub,
+    fit = linprog(np.zeros(numeric_eq.shape[1]), A_eq=numeric_eq, b_eq=rhs_eq, A_ub=numeric_ub, b_ub=rhs_ub,
                   bounds=(0, None), method="highs-ipm", options=options)
-    report = {"solver_status": int(fit.status), "solver_message": fit.message}
+    report = {"solver_status": int(fit.status), "solver_message": fit.message, **stats}
     try:
         if fit.success:
             report["max_scaled_equality_residual"] = float(max(abs(fit.eqlin.residual), default=0))
-            support = np.flatnonzero(fit.x > 0)
+            support = np.flatnonzero(fit.x[:len(model.cells)] > 0)
             active = np.flatnonzero(abs(fit.ineqlin.residual) < 1e-8)
             candidates = vstack((eq, ub[active]))[:, support].tocsr()
             nonempty = np.flatnonzero(candidates.getnnz(axis=1))
@@ -388,11 +452,14 @@ def find_law(model, equalities, bounds, seconds, *, terms=postselection_terms):
             report["attempted_basis"] = certificate
             return certificate, recover(model, certificate, equalities, bounds, terms=terms), report
         if fit.status == 2:
-            dual = linprog(np.r_[b_eq, b_ub], A_ub=-hstack((eq.T, ub.T)), b_ub=np.zeros(len(model.cells)),
-                           bounds=[(-1, 1)] * len(b_eq) + [(0, 1)] * len(b_ub),
+            dual = linprog(np.r_[rhs_eq, rhs_ub], A_ub=-hstack((numeric_eq.T, numeric_ub.T)),
+                           b_ub=np.zeros(numeric_eq.shape[1]),
+                           bounds=[(-1, 1)] * len(rhs_eq) + [(0, 1)] * len(rhs_ub),
                            method="highs-ipm", options=options)
             if dual.success:
-                y, z = np.split(dual.x, [len(b_eq)])
+                physical, z = np.split(dual.x, [len(rhs_eq)])
+                y = np.zeros(len(b_eq))
+                y[retained] = physical[:len(retained)]
 
                 def rational(value):
                     return str(Q(round(value * 10**14), 10**14))

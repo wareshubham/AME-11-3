@@ -9,12 +9,12 @@ import json
 from math import comb, prod
 from pathlib import Path
 
-from four_copy_pair_exchange import collect_masses, exchanged, quotient, split_masses
+from four_copy_pair_exchange import SIGN_EXCHANGE, collect_masses, exchanged, quotient, split_masses
 from four_copy_paired_swaps import multinomial, per_swap_word, verify_weights
 from four_copy_postselection import (
     Row, audit, build_model, collapse, controls, covariance_cut, evaluate, exact_dual,
-    features, find_law, initial_cuts, make_bounds, negative_direction, postselection_terms,
-    recover, rows, sign_shapes,
+    features, find_law, grouped_program, initial_cuts, make_bounds, negative_direction,
+    postselection_terms, recover, rows, scaled_matrices, sign_shapes,
 )
 
 
@@ -47,6 +47,13 @@ def orbit_terms(count):
     combined = Counter(dict(terms(count)))
     combined.update(dict(terms(exchanged(count))))
     yield from combined.items()
+
+
+def aggregate_class(count, reciprocal_shape):
+    sign = collapse(count, 1)
+    if reciprocal_shape:
+        sign = min(sign, exchanged(sign, SIGN_EXCHANGE))
+    return sign, count[0], count[1], count[4]
 
 
 def lift(row, h, family):
@@ -98,7 +105,7 @@ def test_model(n, order, overlap, *, pair_exchange=False, flat=False):
     return eq, ub, blocks
 
 
-def control():
+def control(check_aggregate=False):
     model, masses = controls()
     equalities, bounds, blocks = test_model(2, 1, Q(1, 3))
     if audit(masses, equalities, bounds, blocks, terms=terms) != {"linear": {}, "covariance": []}:
@@ -133,10 +140,26 @@ def control():
     combined = collect_masses(masses)
     if split_masses(combined) != masses:
         raise ValueError("Bell exchange projection changed the count probabilities")
-    verify_weights(quotient(model), combined)
+    compressed = quotient(model)
+    verify_weights(compressed, combined)
     eq, ub, cones = test_model(2, 1, Q(1, 3), pair_exchange=True, flat=True)
     if audit(combined, eq, ub, cones, terms=orbit_terms) != {"linear": {}, "covariance": []}:
         raise ValueError("Bell orbit or flat-marginal audit failed")
+    if check_aggregate:
+        import numpy as np
+
+        bounded = make_bounds(ub, cones, initial_cuts(cones))
+        A, B, a, b, *_ = scaled_matrices(compressed, eq, bounded, terms=orbit_terms)
+        C, D, c, d, retained, _ = grouped_program(
+            compressed, eq, A, B, a, b, orbit_terms, lambda count: aggregate_class(count, True)
+        )
+        test = np.arange(1, A.shape[1]+1, dtype=float)
+        linked = np.r_[test, C[len(retained):, :A.shape[1]] @ test]
+        if (not np.allclose((C @ linked)[:len(retained)], (A @ test)[retained])
+                or not np.allclose((C @ linked)[len(retained):], 0)
+                or not np.allclose(D @ linked, B @ test)
+                or not np.allclose(c[:len(retained)], a[retained]) or not np.allclose(d, b)):
+            raise ValueError("Aggregate Bell columns did not reproduce the original rows")
     return model
 
 
@@ -186,7 +209,7 @@ def save(path, report):
 
 
 def run(model, equalities, bounds, blocks, prior, output, seconds, rounds, *, base, feature_terms,
-        flat):
+        flat, aggregate):
     law, inherited_cuts = old_law(base, prior)
     if base is not model:
         law = collect_masses(law)
@@ -200,6 +223,7 @@ def run(model, equalities, bounds, blocks, prior, output, seconds, rounds, *, ba
         "probability_columns": len(model.cells),
         "pair_exchange": base is not model,
         "flat_marginals": flat,
+        "aggregate_features": aggregate,
         "rounds": [],
     }
     save(output, report)
@@ -207,11 +231,17 @@ def run(model, equalities, bounds, blocks, prior, output, seconds, rounds, *, ba
     cuts = list(dict.fromkeys([(tuple(label), tuple(direction)) for label, direction in inherited_cuts]
                               + initial_cuts(blocks)))
     add_cuts(cuts, blocks, features(law, terms=feature_terms))
+    def group_key(count):
+        return aggregate_class(count, base is not model)
+
     for _ in range(rounds):
         # Preserve the last successful exact certificate if the next solve is interrupted.
         used_cuts = cuts.copy()
         linear_bounds = make_bounds(bounds, blocks, used_cuts)
-        certificate, weights, info = find_law(model, equalities, linear_bounds, seconds, terms=feature_terms)
+        certificate, weights, info = find_law(
+            model, equalities, linear_bounds, seconds, terms=feature_terms,
+            group_key=group_key if aggregate else None
+        )
         report["rounds"].append(info)
         if weights is None:
             if "dual_target" in info:
@@ -274,10 +304,11 @@ def main():
     parser.add_argument("--rounds", type=int, default=2)
     parser.add_argument("--pair-exchange", action="store_true")
     parser.add_argument("--flat-marginals", action="store_true")
+    parser.add_argument("--aggregate-features", action="store_true")
     args = parser.parse_args()
-    control()
+    control(check_aggregate=args.control)
     if args.control:
-        print("Exact Bell law, harmonic traces, labeled assignments, and pair exchange controls passed")
+        print("Exact Bell law, harmonic traces, labeled assignments, pair exchange, and aggregate controls passed")
         return
     saved = json.loads(args.verify.read_text()) if args.verify else None
     if saved is not None:
@@ -299,7 +330,7 @@ def main():
     if not args.prior or args.seconds <= 0 or args.rounds <= 0:
         parser.error("--prior and positive solver budgets are required")
     run(model, eq, ub, blocks, args.prior, args.output, args.seconds, args.rounds,
-        base=base, feature_terms=feature_terms, flat=args.flat_marginals)
+        base=base, feature_terms=feature_terms, flat=args.flat_marginals, aggregate=args.aggregate_features)
 
 
 if __name__ == "__main__":
