@@ -1,0 +1,29 @@
+{
+  "id": "r05h-logical-dyadic-second-bits",
+  "branch": "research/ame-logical-dyadic-second",
+  "base_commit": "81b030aeba7d7241b1c1c731bf8040f2f2c8df21",
+  "evaluator_tree": "45b1db330a23912e7fb475b65e9f79c1b6262212",
+  "hypothesis": "The next component of a dyadic exponent excludes additional complete low-bit orbits of logical equal-magnitude phase inputs.",
+  "scope": "The 637 nonzero anchored low masks in 59 residual orbits with fully recorded lists. Modulus-four numerator and fourth-order nilpotent tests cover r=2 and r>=3 respectively. Record finite exclusions, exact Weyl blockers, congruence survivors, and bounds separately.",
+  "parameters": {
+    "seed": null,
+    "node_limit_per_search": 1024,
+    "sign_limit_per_search": 4096
+  },
+  "budget": {
+    "seconds": 300,
+    "memory_mib": 1024
+  },
+  "command": "ulimit -v 1048576 && timeout 300s python -B -S experiments/logical_dyadic_second_bits.py experiments/r05g-logical-dyadic-low-bits.output.jsonl --node-limit 1024 --sign-limit 4096 --output experiments/r05h-logical-dyadic-second-bits.output.jsonl",
+  "sha256": {
+    "experiments/logical_dyadic_second_bits.py": "bcd44196c5c7bd464af4a4c970f4cd6033a9cbd6be3a740f55fbeb86d8849968",
+    "experiments/logical_sixth_root.py": "e0bc59f71af63a7e051e0efbc7daa160dd33e053b260386fad6af542006141b4",
+    "experiments/logical_prime_power_phases.py": "1171b692c43bebb1b2b6a8f7b28a99c1b32eaac6cc1eef3a5d6b9c6196821f24",
+    "experiments/verify_logical_ternary_phase_orbits.py": "c03a4f10ed9369ff4609bccb24979b03efca499fabdb584636b0f3a768360fe9",
+    "experiments/r05g-logical-dyadic-low-bits.output.jsonl": "dfdc5e59bf64585e17365c7e0c06d66d3eb2debda974f0e7bb49c340914c25be"
+  },
+  "artifacts": [
+    "experiments/r05h-logical-dyadic-second-bits.output.jsonl",
+    "results/experiments.jsonl"
+  ]
+}
