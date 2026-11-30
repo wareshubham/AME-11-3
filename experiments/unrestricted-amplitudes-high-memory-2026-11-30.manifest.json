@@ -1,0 +1,39 @@
+{
+  "id": "unrestricted-amplitudes-high-memory-2026-11-30",
+  "status": "registered",
+  "hypothesis": "A normalized pure state on eleven qutrits has all 462 five-site marginals equal to I/243.",
+  "scope": "Exact satisfiability with all 177147 complex amplitudes unrestricted, using the same bundled formula as the preceding local run.",
+  "base_commit": "a755064519f4754d045e3a1760ec4673cfba7c97",
+  "solver_input_commit": "977a09d22e2276d1dded5ffab00c91f063706e4b",
+  "assertions_sha256": "ea6f3f2729f94d41352e454e0452d5f8e50d3789e002379bbdf285e6f7893a60",
+  "previous_run": {
+    "address_space_bytes": 19488968704,
+    "result": "unknown",
+    "reason": "out of memory"
+  },
+  "entrypoint": "handovers/ame113-local/run-local.sh",
+  "command": "bash run-local.sh",
+  "control_command": "bash run-local.sh --check",
+  "controls": {
+    "pinned_bell_pair": "sat",
+    "pinned_product_state": "unsat"
+  },
+  "platform": "Ubuntu 26.04 on WSL2, x86_64",
+  "z3_package": "libz3-4 4.13.3-1build1",
+  "tactic": "smt",
+  "seed": "solver default",
+  "budget": {
+    "solver_seconds": 3600,
+    "wall_seconds": 3900,
+    "kill_grace_seconds": 30,
+    "wsl_vm_memory_setting": "50GB for the experiment",
+    "address_space_limit": "The unchanged runner will set the launch cap to at most 48 GiB and at least 12 GiB below measured guest memory availability and applicable cgroup limits. Expected solver ceiling is about 37 GiB."
+  },
+  "acceptance": "Independently check any model against the exact norm and all 462 marginal Gram matrices, or independently check any refutation. Record unknown, timeout or termination as inconclusive.",
+  "artifacts": {
+    "runner_output": "runs/<run-id>/{manifest.txt,solver.log,resources.txt,exit-code.txt}",
+    "conditional_solver_evidence": "runs/<run-id>/evidence.smt2",
+    "repository_summary": "results/unrestricted-amplitudes-high-memory-2026-11-30.md",
+    "repository_archive_directory": "experiments/unrestricted-amplitudes-high-memory-2026-11-30/"
+  }
+}
