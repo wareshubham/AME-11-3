@@ -58,8 +58,9 @@ options = ["--seconds", budget["solver_seconds_per_primal_or_dual"], "--rounds",
            "--solver", parameters["method"], "--solver-tolerance", parameters["tolerance"]]
 seed = "resume" if "resume" in parameters else "prior"
 options += ["--" + seed, parameters[seed]]
-if parameters.get("reference_spectral"):
-    options.append("--reference-spectral")
+for flag in ("reference_spectral", "projection_caps", "aggregate_row_basis"):
+    if parameters.get(flag):
+        options.append("--" + flag.replace("_", "-"))
 print(*options, sep="\n")
 PY
 )
