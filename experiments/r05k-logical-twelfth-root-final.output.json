@@ -1,0 +1,1 @@
+{"low_mask": 64444254, "mandatory_graph": 111, "prior_certificate_sha256": "2f4f4b90e2d0c79647b5ed23abce4d952f6cc2c9b47a8f4195b3865042099f73", "rays": [{"anchored_sign_visits": 3172608, "blocker_visits": 0, "ray": 243, "zero_derivatives": 12393}], "representative": 112, "status": "excluded"}
