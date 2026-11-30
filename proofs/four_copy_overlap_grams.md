@@ -52,4 +52,4 @@ After averaging, for a fixed first outside size \(i\) the left side is
 \]
 The two binomial coefficients count the second outside negative set with size \(j\) and intersection \(c\) with the first. The certificate satisfies all 91 such equalities for small \(A\). It violates 22 of the 91 upper bounds for larger \(A\). These comparisons use exact rational numbers.
 
-Feasibility with all Gram blocks and the larger-marginal bounds imposed, and unrestricted AME(11,3), remain open.
+A [follow-up certificate](four_copy_gram_cuts.md) passes all larger-marginal bounds and 414 Gram inequalities. Feasibility with all Gram blocks imposed and unrestricted AME(11,3) remain open.

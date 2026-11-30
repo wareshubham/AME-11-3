@@ -114,9 +114,16 @@
   {
     "id": "R07e",
     "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/four_copy_gram_cuts.md",
+    "hypothesis": "Test larger-marginal bounds and a growing set of exact linear Gram inequalities. Diagnose all full Gram blocks."
+  },
+  {
+    "id": "R07f",
+    "priority": 4,
     "status": "open",
-    "path": "proofs/four_copy_overlap_grams.md",
-    "hypothesis": "Impose the 182 positive semidefinite Gram blocks and the 91 larger-marginal bounds. Use exact quadratic separators for violated Gram blocks and check any recovered rational witness."
+    "path": "proofs/four_copy_gram_cuts.md",
+    "hypothesis": "Test feasibility of the full 182-block Gram cone and the centered degree-zero bounds. Use the exact linear witness and eliminate structural zero and fixed row directions before numerical recovery."
   },
   {
     "id": "R05a",

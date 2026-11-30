@@ -8,6 +8,7 @@ from itertools import combinations
 import json
 from math import comb, gcd, lcm
 from pathlib import Path
+from time import monotonic
 
 from four_copy_conditioned_moments import conditioned_model, signed_subset_count
 from four_copy_pair_moments import N, multinomial, save_artifact, swap_probability, verify
@@ -36,8 +37,8 @@ def overlap_rows(counts):
     }
 
 
-def combination(overlaps, terms):
-    """Clear denominators in a rational linear combination of overlaps."""
+def integral_inequality(overlaps, terms, bound=Fraction(0)):
+    """Clear denominators while preserving a rational lower bound."""
     factors = [(key, Fraction(c) / overlaps[key][1]) for key, c in terms.items() if c]
     denom = lcm(*(c.denominator for _, c in factors))
     row = defaultdict(int)
@@ -45,8 +46,8 @@ def combination(overlaps, terms):
         scale = int(c * denom)
         for i, value in overlaps[key][0].items():
             row[i] += scale * value
-    common = gcd(*row.values())
-    return {i: v // common for i, v in row.items() if v}
+    common = gcd(*row.values()) or 1
+    return {i: v // common for i, v in row.items() if v}, bound * denom / common
 
 
 def overlap_inequalities(overlaps):
@@ -64,7 +65,7 @@ def overlap_inequalities(overlaps):
             terms = defaultdict(int, {(m, a, b): -2})
             terms[(N - first, 0, 0, first), a, b] += 1
             terms[(N - second, 0, 0, second), a, b] += 1
-            rows.append((combination(overlaps, terms), Fraction(0)))
+            rows.append(integral_inequality(overlaps, terms))
     return rows
 
 
@@ -209,7 +210,65 @@ def verify_overlap(certificate, counts, rhs, columns, inequalities):
     return {**report, "overlap_inequalities_verified": len(inequalities)}
 
 
-def solve(counts, rhs, columns, inequalities, seconds):
+def restart_solver(start):
+    """Continue the exact witness's active face with a HiGHS dual-simplex basis."""
+    from types import SimpleNamespace
+    import numpy as np
+    from scipy.linalg import qr
+    from scipy.optimize._highspy import _core as high
+    from scipy.sparse import vstack
+
+    basis = None
+
+    def run(equality, target, inequalities, upper, limit):
+        nonlocal basis
+        mat = vstack([equality, inequalities]).tocsc()
+        m, n = mat.shape
+        status = high.HighsBasisStatus
+        if basis is None:
+            cols = np.flatnonzero(start > 0)
+            rows = np.r_[np.arange(len(target)),
+                         len(target) + np.flatnonzero(abs(inequalities @ start - upper) < 1e-8)]
+            _, factor, pivots = qr(mat[rows][:, cols].toarray().T, pivoting=True, mode="economic")
+            rank = int(np.count_nonzero(abs(factor.diagonal()) > 1e-10))
+            if rank != len(cols):
+                raise ValueError(f"Witness support has rank {rank}, expected {len(cols)}")
+            basis = high.HighsBasis()
+            chosen = set(rows[pivots[:rank]])
+            positive = set(cols)
+            basis.col_status = [status.kBasic if i in positive else status.kLower for i in range(n)]
+            basis.row_status = [status.kBasic if i not in chosen else
+                                status.kLower if i < len(target) else status.kUpper for i in range(m)]
+        else:
+            basis.row_status = basis.row_status + [status.kBasic] * (m - len(basis.row_status))
+        lp = high.HighsLp()
+        lp.num_col_, lp.num_row_ = n, m
+        lp.col_cost_, lp.col_lower_, lp.col_upper_ = np.zeros(n), np.zeros(n), np.full(n, np.inf)
+        lp.row_lower_ = np.r_[target, np.full(len(upper), -np.inf)]
+        lp.row_upper_ = np.r_[target, upper]
+        lp.a_matrix_.num_col_, lp.a_matrix_.num_row_ = n, m
+        lp.a_matrix_.format_ = high.MatrixFormat.kColwise
+        lp.a_matrix_.start_, lp.a_matrix_.index_, lp.a_matrix_.value_ = mat.indptr, mat.indices, mat.data
+        solver = high._Highs()
+        solver.setOptionValue("output_flag", False)
+        solver.setOptionValue("solver", "simplex")
+        solver.setOptionValue("time_limit", float(limit))
+        solver.setOptionValue("simplex_strategy", 1)
+        if solver.passModel(lp) != high.HighsStatus.kOk or solver.setBasis(basis) != high.HighsStatus.kOk:
+            raise ValueError("HiGHS rejected the restart basis")
+        solver.run()
+        state = solver.getModelStatus()
+        ok = state == high.HighsModelStatus.kOptimal
+        if ok:
+            basis = solver.getBasis()
+        return SimpleNamespace(success=ok, status=0 if ok else int(state),
+                               message=solver.modelStatusToString(state),
+                               x=np.asarray(solver.getSolution().col_value) if ok else None)
+
+    return run
+
+
+def solve(counts, rhs, columns, inequalities, seconds, cut=None, rounds=1, warm_weights=None):
     import numpy as np
     from scipy.optimize import linprog
     from scipy.sparse import csc_matrix, eye, hstack, vstack
@@ -236,31 +295,63 @@ def solve(counts, rhs, columns, inequalities, seconds):
         (capped_rows + capped_rows, active_columns + [n + groups[i] for i in active_columns]),
     ), shape=(len(capped_rows), n + group_count))
 
-    ii, jj, vv = [], [], []
-    for j, (row, _) in enumerate(inequalities):
-        for i, c in row.items():
-            ii.append(j)
-            jj.append(i)
-            vv.append(float(c))
-    extras = csc_matrix((vv, (ii, jj)), shape=(len(inequalities), len(counts)))
-    bounds = np.array([float(t) for _, t in inequalities])
-    packed = (extras @ lift).multiply(x_scale).tocsr()
-    row_scale = np.maximum(abs(packed).max(axis=1).toarray().ravel(), np.abs(bounds))
-    row_scale[row_scale == 0] = 1
-    packed = packed.multiply((1 / row_scale)[:, None]).tocsc()
-    bound_scaled = bounds / row_scale
-    inequality = vstack([projection,
-        hstack([-packed, csc_matrix((len(inequalities), group_count))])]).tocsc()
-    status = {"counts": len(counts), "bundles": n, "overlap_inequalities": len(inequalities)}
-    print(json.dumps(status), flush=True)
-    result = linprog(np.zeros(n + group_count), A_eq=equality, b_eq=np.r_[np.ones(len(rhs)), np.zeros(group_count)],
-                     A_ub=inequality, b_ub=np.r_[np.zeros(len(capped_rows)), -bound_scaled],
-                     options={"time_limit": seconds}, method="highs-ipm")
-    status.update(scipy_status=int(result.status), message=result.message)
-    print(json.dumps(status), flush=True)
-    if not result.success:
+    restart = None
+    if warm_weights is not None:
+        x = np.array([sum(float(warm_weights.get(i, 0)) for i, _ in bundle) for bundle in bundles])
+        y = np.zeros(group_count)
+        np.add.at(y, groups, x)
+        restart = restart_solver(np.r_[x / x_scale, y / y_scale])
+    deadline = monotonic() + seconds
+    statuses = []
+    last = None
+    for attempt in range(rounds):
+        remaining = deadline - monotonic()
+        if remaining <= 1:
+            break
+        ii, jj, vv = [], [], []
+        for j, (row, _) in enumerate(inequalities):
+            for i, c in row.items():
+                ii.append(j)
+                jj.append(i)
+                vv.append(float(c))
+        extras = csc_matrix((vv, (ii, jj)), shape=(len(inequalities), len(counts)))
+        bounds = np.array([float(t) for _, t in inequalities])
+        packed = (extras @ lift).multiply(x_scale).tocsr()
+        row_scale = np.maximum(abs(packed).max(axis=1).toarray().ravel(), np.abs(bounds))
+        row_scale[row_scale == 0] = 1
+        packed = packed.multiply((1 / row_scale)[:, None]).tocsc()
+        bound_scaled = bounds / row_scale
+        inequality = vstack([projection,
+            hstack([-packed, csc_matrix((len(inequalities), group_count))])]).tocsc()
+        report = {"round": attempt + 1, "counts": len(counts), "bundles": n,
+                  "overlap_inequalities": len(inequalities)}
+        print(json.dumps(report), flush=True)
+        limit = min(60, remaining) if cut is not None else remaining
+        target = np.r_[np.ones(len(rhs)), np.zeros(group_count)]
+        upper = np.r_[np.zeros(len(capped_rows)), -bound_scaled]
+        if restart is None:
+            result = linprog(np.zeros(n + group_count), A_eq=equality,
+                             b_eq=target, A_ub=inequality, b_ub=upper,
+                             options={"time_limit": limit}, method="highs-ipm")
+        else:
+            result = restart(equality, target, inequality, upper, limit)
+        report.update(scipy_status=int(result.status), message=result.message)
+        statuses.append(report)
+        print(json.dumps(report), flush=True)
+        if not result.success:
+            break
+        last = result, extras, packed, bound_scaled, inequalities
+        if cut is None or attempt + 1 == rounds:
+            break
+        rows = cut(lift @ (result.x[:n] * x_scale))
+        if not rows:
+            break
+        inequalities = inequalities + rows
+    status = {"rounds": statuses}
+    if last is None:
         return status, None
-
+    result, extras, packed, bound_scaled, inequalities = last
+    status["recovered_row_count"] = len(inequalities)
     approx = result.x[:n] * x_scale
     mass = result.x[n:] * y_scale
     slack = packed @ result.x[:n] - bound_scaled

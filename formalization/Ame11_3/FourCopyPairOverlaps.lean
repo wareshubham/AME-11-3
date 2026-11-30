@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
@@ -18,20 +19,60 @@ theorem twice_overlap_le_diagonals {I : Type*} [Fintype I] (x y : I → ℝ) :
     exact Finset.sum_le_sum fun i _ => by nlinarith [sq_nonneg (x i - y i)]
   simpa only [← Finset.mul_sum, Finset.sum_add_distrib] using h
 
-/-- The finite overlap matrix is positive semidefinite. -/
-theorem overlap_gram_nonnegative {I J : Type*} [Fintype I] [Fintype J]
+/-- The Gram quadratic form is the squared norm of the linear combination. -/
+theorem overlap_gram_eq_sum_sq {I J : Type*} [Fintype I] [Fintype J]
     (x : I → J → ℝ) (c : I → ℝ) :
-    0 ≤ ∑ i, ∑ j, (c i * c j) * ∑ k, x i k * x j k := by
+    (∑ i, ∑ j, (c i * c j) * ∑ k, x i k * x j k) =
+        ∑ k, (∑ i, c i * x i k)^2 := by
+  symm
   calc
-    0 ≤ ∑ k, (∑ i, c i * x i k)^2 :=
-      Finset.sum_nonneg fun _ _ => sq_nonneg _
-    _ = ∑ k, ∑ i, ∑ j, (c i * x i k) * (c j * x j k) := by
+    (∑ k, (∑ i, c i * x i k)^2) = ∑ k, ∑ i, ∑ j, (c i * x i k) * (c j * x j k) := by
       simp_rw [pow_two, Finset.sum_mul, Finset.mul_sum]
     _ = ∑ i, ∑ k, ∑ j, (c i * x i k) * (c j * x j k) := Finset.sum_comm
     _ = ∑ i, ∑ j, ∑ k, (c i * x i k) * (c j * x j k) := by
       exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
     _ = ∑ i, ∑ j, (c i * c j) * ∑ k, x i k * x j k := by
       simp only [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun _ _ =>
+        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+
+/-- The finite overlap matrix is positive semidefinite. -/
+theorem overlap_gram_nonnegative {I J : Type*} [Fintype I] [Fintype J]
+    (x : I → J → ℝ) (c : I → ℝ) :
+    0 ≤ ∑ i, ∑ j, (c i * c j) * ∑ k, x i k * x j k := by
+  rw [overlap_gram_eq_sum_sq]
+  exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+/-- A common inner product of one with a vector of squared norm d gives a
+rank-one lower bound for the Gram matrix. For density matrices the common
+vector is the identity operator in real Hilbert--Schmidt coordinates. -/
+theorem trace_one_gram_lower {I J : Type*} [Fintype I] [Fintype J]
+    (x : I → J → ℝ) (u : J → ℝ) (c : I → ℝ) (d : ℝ)
+    (hd : 0 < d) (hnorm : ∑ k, (u k)^2 = d)
+    (htrace : ∀ i, ∑ k, x i k * u k = 1) :
+    (∑ i, c i)^2 / d ≤ ∑ i, ∑ j, (c i * c j) * ∑ k, x i k * x j k := by
+  let y (k : J) : ℝ := ∑ i, c i * x i k
+  have hdot : (∑ k, y k * u k) = ∑ i, c i := by
+    simp only [y, Finset.sum_mul, mul_assoc]
+    rw [Finset.sum_comm]
+    simp_rw [← Finset.mul_sum, htrace, mul_one]
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ y u
+  rw [hdot, hnorm] at hcs
+  rw [overlap_gram_eq_sum_sq]
+  exact (div_le_iff₀ hd).2 hcs
+
+/-- A quadratic test of a weighted matrix is linear in the weights. -/
+theorem quadratic_cut_linear {I J : Type*} [Fintype I] [Fintype J]
+    (a : J → I → I → ℝ) (w : J → ℝ) (v : I → ℝ) :
+    (∑ i, ∑ j, (v i * v j) * ∑ k, w k * a k i j) =
+        ∑ k, w k * (∑ i, ∑ j, (v i * v j) * a k i j) := by
+  simp only [Finset.mul_sum]
+  calc
+    (∑ i, ∑ j, ∑ k, (v i * v j) * (w k * a k i j)) =
+        ∑ i, ∑ k, ∑ j, (v i * v j) * (w k * a k i j) := by
+      exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+    _ = ∑ k, ∑ i, ∑ j, (v i * v j) * (w k * a k i j) := Finset.sum_comm
+    _ = ∑ k, ∑ i, ∑ j, w k * (v i * v j * a k i j) := by
       exact Finset.sum_congr rfl fun _ _ =>
         Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 
