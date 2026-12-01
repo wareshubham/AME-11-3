@@ -8,16 +8,17 @@ import json
 from math import comb, gcd, lcm
 from pathlib import Path
 
+from four_copy_balanced_profile import profile_observable_trace
 from four_copy_conditioned_moments import conditioned_model
 from four_copy_full_gram_sdp import read_weights
 from four_copy_gram_cuts import marginal_inequalities, quadratic_terms
 from four_copy_harmonic_lift import master_terms
 from four_copy_outer_minimum import PHYSICAL_UPPER, frozen_problem
 from four_copy_overlap_grams import all_blocks, overlap_inequalities, overlap_rows
-from four_copy_pair_exchange import representative
+from four_copy_pair_exchange import exchanged, representative
 from four_copy_pair_moments import sectors
 from four_copy_paired_swaps import OUTCOMES, collapse, twice_matrix_coefficients
-from four_copy_postselection import Row, covariance_cut, negative_direction
+from four_copy_postselection import Row, covariance_cut
 from four_copy_projection_overlap import invariant_rank
 from four_copy_shared_profile import (
     BALANCED_LABELS, BALANCED_WORDS, balanced_conditions, balanced_mass, joint_cell_mass,
@@ -57,9 +58,7 @@ def conversion(counts, detailed):
     sizes = Counter(columns)
     if len(set(corrected)) != len(counts) or set(sizes) != set(range(len(cells))):
         raise ValueError("Count conversion is not surjective or duplicated")
-    if any(sizes[j] != (1 if representative(cell) == cell and
-                        tuple(cell[i] for i in (0, 1, 3, 2, 4, 5, 6, 8, 7)) == cell else 2)
-           for j, cell in enumerate(cells)):
+    if any(sizes[j] != (1 if exchanged(cell) == cell else 2) for j, cell in enumerate(cells)):
         raise ValueError("Wrong copy-exchange orbit sizes")
     return columns, [Q(1, sizes[j]) for j in columns]
 
@@ -149,10 +148,10 @@ class CommonLaw:
         for profile in self.profiles:
             if invariant_rank(profile) != 1:
                 continue
-            block = self.shared_block(profile)
-            for key, trace in zip(block.observables[-2:], block.traces[-2:], strict=True):
-                row = Row("rank_one_balanced", (profile, key[-1]),
-                          {key: Q(1), profile_mass(profile): -trace}, Q(0))
+            for label, word in zip(BALANCED_LABELS[:2], BALANCED_WORDS[:2], strict=True):
+                trace = profile_observable_trace(profile, word)
+                row = Row("rank_one_balanced", (profile, label),
+                          {balanced_mass(profile, label): Q(1), profile_mass(profile): -trace}, Q(0))
                 self.eq.append(self.feature_row(row))
 
     def raw_row(self, row, factor=1):
@@ -343,12 +342,14 @@ def numerical(problem, seconds, method):
     lp.a_matrix_.format_ = hi.MatrixFormat.kColwise
     lp.a_matrix_.start_, lp.a_matrix_.index_, lp.a_matrix_.value_ = matrix.indptr, matrix.indices, matrix.data
     solver = hi.Highs()
-    for name, value in {"threads": 1, "time_limit": float(seconds), "solver": method,
+    for name, value in {"threads": 1, "random_seed": 0, "time_limit": float(seconds), "solver": method,
                         "small_matrix_value": 1e-12, "primal_feasibility_tolerance": 1e-9,
                         "dual_feasibility_tolerance": 1e-9}.items():
         if solver.setOptionValue(name, value) != hi.HighsStatus.kOk:
             raise ValueError(f"HiGHS rejected {name}")
-    if solver.passModel(lp) != hi.HighsStatus.kOk:
+    # Tiny scaled entries may be dropped by HiGHS with kWarning. The
+    # certificate replay always retains them in the original rational rows.
+    if solver.passModel(lp) == hi.HighsStatus.kError:
         raise ValueError("HiGHS rejected the model")
     solver.run()
     status = solver.getModelStatus()

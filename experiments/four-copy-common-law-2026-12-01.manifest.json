@@ -6,7 +6,7 @@
   "scope": "Necessary for unrestricted pure AME(11,3); includes prior exact cuts and the closed physical outer-moment bound.",
   "base_commit": "ed8ef25e7693b4f13bc4a0cb6231562fab4b68c7",
   "input_sha256": {
-    "experiments/four_copy_common_law.py": "bbb9d7d6477b74ca90100b789a730e36f3f6ff6d694f1f200da3c0741f599c96",
+    "experiments/four_copy_common_law.py": "f6a4ec04bb0fe5bc07debfdb5cdef5af705716528e4ccee27185e4da4983cbd6",
     "experiments/four_copy_outer_minimum.py": "e333911e76fda186b33e9616250e40579e1c84d8754ea5bb98de64f5702306f1",
     "certificates/four_copy_profile_effects.json.gz": "b3f710f544f656c8f22d376c33c7f247913a1f6475e012befd811f52fe7aee84",
     "certificates/four_copy_profile_gram_sdp.json.gz": "900337a9260d4676e1ffd7021b5b8c1ff677263c56a2e7a31c5451a93c072d90",
@@ -33,5 +33,7 @@
     "experiments/four-copy-common-law-2026-12-01/solver.log",
     "experiments/four-copy-common-law-2026-12-01/resources.txt",
     "experiments/four-copy-common-law-2026-12-01/exit-code.txt"
-  ]
+  ],
+  "initial_driver_sha256": "bbb9d7d6477b74ca90100b789a730e36f3f6ff6d694f1f200da3c0741f599c96",
+  "retry_reason": "HiGHS returned kWarning for 13 dropped scaled coefficients; the launcher treated warnings as errors."
 }

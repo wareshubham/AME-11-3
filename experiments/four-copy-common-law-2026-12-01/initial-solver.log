@@ -1,0 +1,12 @@
+{"raw_columns": 18651, "orbit_columns": 10282, "free_moments": 680, "equalities": 6944, "seed_diagnostics": {"four_copy_full_gram_sdp": {"mass": "1", "outer_fourth_approx": 1.2588678243680058, "violated_mass_equalities": {"paired_swap": 44, "first_harmonic_zero": 76, "profile_effect_relation": 723}, "violated_mass_bounds": {"moment_upper": 1, "flat_upper": 4, "flat_lower": 4, "conditional_moment_upper": 1, "cauchy_moment_lower": 1, "cauchy_moment_upper": 3, "balanced_outer_fourth_upper": 1, "covariance_cut": 273, "projection_cap": 16, "profile_effect_cap": 16, "physical_upper": 1}}, "four_copy_profile_gram_sdp": {"mass": "1", "outer_fourth_approx": 0.16202386280540376, "violated_mass_equalities": {"paired_swap": 44, "first_harmonic_zero": 76}, "violated_mass_bounds": {"moment_upper": 1, "moment_lower": 2, "martingale": 1, "flat_upper": 6, "flat_lower": 6, "conditional_moment_upper": 1, "conditional_moment_lower": 1, "cauchy_moment_lower": 1, "coupled_haar_direction": 2, "balanced_outer_fourth_upper": 1, "covariance_cut": 233, "balanced_outer_fourth_lower": 1}}}}
+Running HiGHS 1.13.1 (git hash: 1d267d9): Copyright (c) 2026 under MIT licence terms
+WARNING: LP matrix packed vector contains 13 |values| in [9.78746e-14, 9.78746e-13] less than or equal to 1e-12: ignored
+Traceback (most recent call last):
+  File "/workspace/AME-11-3/experiments/four_copy_common_law.py", line 427, in <module>
+    run(args.output, args.seconds, args.rounds, args.shared_profiles, args.method)
+  File "/workspace/AME-11-3/experiments/four_copy_common_law.py", line 383, in run
+    status, values, dual = numerical(problem, seconds, method)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/AME-11-3/experiments/four_copy_common_law.py", line 352, in numerical
+    raise ValueError("HiGHS rejected the model")
+ValueError: HiGHS rejected the model
