@@ -3,15 +3,41 @@
 import argparse
 from fractions import Fraction as Q
 import json
+from math import comb
 from pathlib import Path
 
 from flint import fmpq_mat
 
+from four_copy_conditional_moment import conditional_moment_bounds
+from four_copy_pair_moments import sectors
 from four_copy_profile_effects import DENOMINATOR, conditioned_model, profile_blocks, read_weights
 
 
 def rational(value):
     return Q(int(value.p), int(value.q))
+
+
+def audit_haar(counts, weights):
+    """Evaluate the scalar Haar bounds directly in the pinned label order."""
+    if sectors()[0][:2] != (0, 0):
+        raise ValueError("The first label is not the fully symmetric irrep")
+    histogram = [Q(0)] * 12
+    for cell, mass in weights.items():
+        histogram[counts[cell][0][0]] += mass
+    moments = {k: Q(81, 15)**k * sum(mass*comb(count, k) for count, mass in enumerate(histogram)
+                                   if count >= k) / comb(11, k) for k in range(5, 12)}
+    if moments[5] != 1:
+        raise ValueError("The archived witness has the wrong five-site fourth moment")
+    rows = list(conditional_moment_bounds(11, 5, Q(1, 729)))
+    violations = []
+    for row in rows:
+        k, = row.label
+        increment = moments[k] - moments[k-1]
+        lhs = -increment if row.family == "conditional_moment_lower" else increment
+        if lhs > row.rhs:
+            violations.append({"family": row.family, "sites": k, "excess": str(lhs-row.rhs)})
+    return {"checked_rows": len(rows), "six_site_fourth_moment": str(moments[6]),
+            "violations": violations}
 
 
 def check_profile(raw, traces, rank, probabilities, *, denominator=DENOMINATOR):
@@ -118,7 +144,7 @@ def verify(witness, log):
     if summary is not None and summary != independent:
         raise ValueError("The independent counts differ from the frozen summary")
     return {**independent, "verified_cells": len(seen), "frozen_profiles_compared": len(archived),
-            "violations": failures}
+            "violations": failures, "supplementary_haar": audit_haar(counts, weights)}
 
 
 def control():
