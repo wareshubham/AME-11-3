@@ -4,6 +4,10 @@ from fractions import Fraction as Q
 from math import comb
 
 from four_copy_paired_swaps import collapse
+from four_copy_postselection import Row
+
+
+OUTER_FOURTH = ("balanced_trace_total", (4, 5))
 
 
 def signed_subset_mean(sites, mixed):
@@ -41,3 +45,11 @@ def audit_outer_fourth(masses):
     verdict = "below" if value < Q(1, 6) else "above" if value > Q(1, 3) else "within"
     return {"lower_enclosure": str(Q(lower, scale)), "upper_enclosure": str(Q(upper, scale)),
             "verdict": verdict}
+
+
+def outer_fourth_aggregate_bounds():
+    scale = Q(243**2)
+    return [
+        Row("balanced_outer_fourth_lower", (), {OUTER_FOURTH: -scale}, -Q(1, 6)),
+        Row("balanced_outer_fourth_upper", (), {OUTER_FOURTH: scale}, Q(1, 3)),
+    ]

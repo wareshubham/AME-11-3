@@ -8,6 +8,7 @@ from four_copy_conditional_moment import conditional_moment_bounds
 from four_copy_harmonic_lift import (
     AggregateModel, AntisymmetricReferenceModel, build_model, quotient, run, test_model, verify,
 )
+from four_copy_outer_fourth import outer_fourth_aggregate_bounds
 
 
 def main():
@@ -16,6 +17,8 @@ def main():
     mode.add_argument("--output", type=Path)
     mode.add_argument("--verify", type=Path)
     cli.add_argument("--coupled-haar", action="store_true")
+    cli.add_argument("--outer-fourth", action="store_true")
+    cli.add_argument("--coordinate-start", action="store_true")
     cli.add_argument("--method", choices=("highs-ds", "highs-ipm"), default="highs-ds")
     args = cli.parse_args()
     cap = Fraction(1, 729)
@@ -30,13 +33,16 @@ def main():
     if args.coupled_haar:
         from coupling import additional_rows
         bounds.extend(additional_rows())
+    if args.outer_fourth:
+        bounds.extend(outer_fourth_aggregate_bounds())
     if args.verify:
         report = json.loads(args.verify.read_text())
         print(verify(base, detailed, aggregate, eq, bounds, blocks, report))
         return
     prior = Path("experiments/four-copy-postselection-scaled-2026-11-30/result.json")
     run(base, detailed, aggregate, eq, bounds, blocks, prior, args.output, 125, 3,
-        args.method, 1e-9, reference_spectral=True, projection_caps=True, aggregate_row_basis=True)
+        args.method, 1e-9, reference_spectral=True, projection_caps=True, aggregate_row_basis=True,
+        coordinate_start=args.coordinate_start)
 
 
 if __name__ == "__main__":

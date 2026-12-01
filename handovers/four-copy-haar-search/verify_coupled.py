@@ -8,6 +8,7 @@ from pathlib import Path
 
 from four_copy_conditional_cauchy import cauchy_moment_bounds
 from four_copy_conditional_moment import conditional_moment_bounds
+from four_copy_outer_fourth import outer_fourth_aggregate_bounds
 from four_copy_postselection import Row
 from verify_four_copy_harmonic_lift import verify
 
@@ -44,9 +45,13 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("result", type=Path)
     cli.add_argument("previous_report", type=Path)
+    cli.add_argument("--outer-fourth", action="store_true")
     args = cli.parse_args()
     saved = json.loads(args.result.read_text())
     rows, directions = reconstructed_rows(json.loads(args.previous_report.read_text()))
-    replay = verify(saved, active_haar=True, check_cauchy_moments=True, extra_bounds=rows)
+    if args.outer_fourth:
+        rows.extend(outer_fourth_aggregate_bounds())
+    replay = verify(saved, active_haar=True, check_cauchy_moments=True, extra_bounds=rows,
+                    check_outer_fourth=args.outer_fourth)
     replay["active_coupled_directions"] = [[k, str(t)] for k,t in directions]
     print(json.dumps(replay, indent=2))

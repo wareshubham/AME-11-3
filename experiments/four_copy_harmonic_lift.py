@@ -10,6 +10,7 @@ from pathlib import Path
 from four_copy_harmonic import (
     add_cuts, aggregate_class, audit, initial_cuts, make_bounds, old_law, orbit_terms, save, test_model,
 )
+from four_copy_outer_fourth import OUTER_FOURTH, outer_fourth_aggregate_cell
 from four_copy_pair_exchange import (
     AntisymmetricReferenceModel, SIGN_EXCHANGE, collect_masses, quotient, representative, split_masses,
 )
@@ -78,6 +79,7 @@ class FixedAggregateModel(Model):
 def master_terms(count):
     yield from orbit_terms(count)
     yield ("aggregate_mass", aggregate_class(count, True)), 1
+    yield OUTER_FOURTH, outer_fourth_aggregate_cell(count)
 
 
 def no_features(_count):
@@ -192,7 +194,8 @@ def first_model_round(report, key):
 
 
 def run(base, detailed, aggregate, equalities, bounds, blocks, prior, output, seconds, rounds, method, tolerance,
-        *, resume=None, reference_spectral=False, projection_caps=False, aggregate_row_basis=False):
+        *, resume=None, reference_spectral=False, projection_caps=False, aggregate_row_basis=False,
+        coordinate_start=False):
     expanded = AntisymmetricReferenceModel(base)
     if resume is not None:
         report = json.loads(resume.read_text())
@@ -204,11 +207,13 @@ def run(base, detailed, aggregate, equalities, bounds, blocks, prior, output, se
             add_cuts(cuts, blocks, last_values)
         report["resumed_rounds"] = len(report["rounds"])
     else:
-        law, inherited_cuts = old_law(base, prior)
-        projected = aggregate.project(collect_masses(law))
-        cuts = [(tuple(label), tuple(direction)) for label, direction in inherited_cuts] + initial_cuts(blocks)
-        cuts = list(dict.fromkeys(cuts))
-        add_cuts(cuts, blocks, features(projected, terms=master_terms))
+        cuts = initial_cuts(blocks)
+        if not coordinate_start:
+            law, inherited_cuts = old_law(base, prior)
+            projected = aggregate.project(collect_masses(law))
+            inherited_cuts = [(tuple(label), tuple(direction)) for label, direction in inherited_cuts]
+            cuts = list(dict.fromkeys(inherited_cuts + cuts))
+            add_cuts(cuts, blocks, features(projected, terms=master_terms))
         learned = []
         report = {"status": "inconclusive", "aggregate_columns": len(aggregate.cells),
                   "detailed_columns": len(detailed.cells), "rounds": []}
