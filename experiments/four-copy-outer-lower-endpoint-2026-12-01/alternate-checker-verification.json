@@ -1,0 +1,7 @@
+{
+  "lower": "1/6",
+  "upper": "1/6",
+  "exact_minimum": "1/6",
+  "lower_at_least_physical_limit": false,
+  "primal_below_physical_limit": true
+}
