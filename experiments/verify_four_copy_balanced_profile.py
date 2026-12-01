@@ -15,7 +15,9 @@ from four_copy_pair_exchange import exchanged, quotient, representative
 from four_copy_paired_swaps import build_model, twice_matrix_coefficients
 from four_copy_postselection import evaluate, negative_direction
 from four_copy_projection_overlap import IRREP_LABELS, LOCAL_MATRICES, NORMS
-from four_copy_shared_profile import BALANCED_WORDS, balanced_conditions, balanced_mass, profile_mass, shared_profile
+from four_copy_shared_profile import (
+    BALANCED_LABELS, BALANCED_WORDS, balanced_conditions, balanced_mass, profile_mass, shared_profile,
+)
 from verify_four_copy_projection_overlap import direct_projector
 
 
@@ -123,6 +125,21 @@ def check_outer_fourth_identity():
         assert block.traces[-1] == sum(a*b for a,b in zip(coefficients, block.traces[:len(cells)], strict=True))
         for row in block.gram:
             assert row[-1] == sum(a*b for a,b in zip(coefficients, row[:len(cells)], strict=True))
+        reduced = shared_profile(profile, cells, BALANCED_WORDS[:2], BALANCED_LABELS[:2])
+        assert reduced.traces == block.traces[:-1]
+        assert reduced.gram == tuple(row[:-1] for row in block.gram[:-1])
+        values = {profile_mass(profile): Q(1)}
+        values.update((key, trace / block.rank)
+                      for key, trace in zip(block.observables, block.traces, strict=True))
+        original, original_bounds = balanced_conditions((profile,))
+        substituted, substituted_bounds = balanced_conditions((profile,), outer_effects={profile: cells})
+        for key, matrix in original.items():
+            for left, right in zip(matrix, substituted[key], strict=True):
+                for a, b in zip(left, right, strict=True):
+                    assert evaluate(a, values) - a.rhs == evaluate(b, values) - b.rhs
+        for row in substituted_bounds:
+            original_row = next(a for a in original_bounds if (a.family, a.label) == (row.family, row.label))
+            assert evaluate(row, values) - row.rhs == evaluate(original_row, values) - original_row.rhs
 
 
 def main():

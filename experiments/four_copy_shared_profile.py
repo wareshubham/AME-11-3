@@ -6,6 +6,7 @@ from fractions import Fraction as Q
 from four_copy_balanced_profile import (
     GROUP_INDEX, INVERSE, count_observable_overlap, profile_observable_overlap, profile_observable_trace,
 )
+from four_copy_outer_fourth import outer_fourth_cell
 from four_copy_pair_exchange import exchanged, representative
 from four_copy_paired_swaps import collapse
 from four_copy_postselection import Row, covariance_cut, negative_direction
@@ -128,10 +129,18 @@ def shared_profile(profile, cells, words=BALANCED_WORDS, labels=BALANCED_LABELS)
     return SharedProfile(profile, rank, tuple(variables), traces + word_traces, tuple(gram))
 
 
-def balanced_conditions(profiles):
+def balanced_conditions(profiles, *, outer_effects=None):
     """Return both cut moment matrices and the rational cross-cut inequality."""
     outer = 243
     profiles = tuple(profiles)
+    if outer_effects is None:
+        outer_terms = {balanced_mass(profile, (4, 5)): Q(1) for profile in profiles}
+    else:
+        if set(outer_effects) != set(profiles):
+            raise ValueError("The outer fourth substitution requires every modeled profile")
+        outer_terms = {joint_cell_mass(cell): outer_fourth_cell(cell)
+                       for profile in profiles for cell in outer_effects[profile]}
+    outer_fourth = {key: outer**2 * value for key, value in outer_terms.items()}
     blocks = {}
     for left, dimension in ((1, 3 * outer), (5, outer**2)):
         moments = [{} for _ in range(5)]
@@ -139,6 +148,8 @@ def balanced_conditions(profiles):
         for order, label in ((3, (3, 1)), (4, (4, left))):
             moments[order] = {balanced_mass(profile, label): Q(outer**order, dimension)
                               for profile in profiles}
+        if left == 5:
+            moments[4] = outer_fourth
 
         def entry(terms):
             coefficients = {}
@@ -156,14 +167,14 @@ def balanced_conditions(profiles):
         ):
             blocks[left, label] = [[entry(tuple((i + j + degree, sign) for degree, sign in polynomial))
                                    for j in range(size)] for i in range(size)]
-    outer_fourth = {balanced_mass(profile, (4, 5)): Q(outer**2) for profile in profiles}
     small_cubic = {balanced_mass(profile, (3, 1)): -72 * outer**2 for profile in profiles}
     bounds = [
         Row("balanced_outer_fourth_lower", (), {key: -value for key, value in outer_fourth.items()}, -Q(1, 6)),
         Row("balanced_cross_cut_upper", (), outer_fourth | small_cubic, Q(1, 6)),
     ]
+    labels = BALANCED_LABELS if outer_effects is None else BALANCED_LABELS[:2]
     for profile in profiles:
-        for label in BALANCED_LABELS:
+        for label in labels:
             for sign in (-1, 1):
                 coefficients = {balanced_mass(profile, label): Q(sign), profile_mass(profile): -Q(1)}
                 bounds.append(Row("balanced_profile_cap", (profile, label, sign), coefficients, Q(0)))
