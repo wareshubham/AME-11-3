@@ -1,0 +1,11 @@
+{
+  "method": "highs-ds",
+  "solver_status": 1,
+  "solver_message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Infeasible)",
+  "physical_upper": "6438423916285/19315271749158",
+  "columns": 753,
+  "equalities": 864,
+  "inequalities": 844,
+  "equality_rank": 391,
+  "model_sha256": "5eb483af4943a976ad965995ccbb715f9b406330c1287bd7b2698acad6564e32"
+}

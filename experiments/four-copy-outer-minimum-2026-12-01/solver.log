@@ -1,0 +1,91 @@
+/workspace/AME-11-3/experiments/four_copy_outer_minimum.py:176: OptimizeWarning: Unrecognized options detected: {'small_matrix_value': 1e-12, 'threads': 1}. These will be passed to HiGHS verbatim.
+  fit = linprog(cost * objective_scale, A_eq=eq[keep], b_eq=b_eq[keep], A_ub=ub, b_ub=b_ub,
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+Coefficient ranges:
+  Matrix [1e-12, 1e+00]
+  Cost   [3e-06, 1e+00]
+  Bound  [0e+00, 0e+00]
+  RHS    [1e-07, 1e+00]
+Presolving model
+1153 rows, 744 cols, 148936 nonzeros  0s
+1058 rows, 744 cols, 146541 nonzeros  0s
+Presolve : Reductions: rows 1058(-177); columns 744(-9); elements 146541(-2667)
+Solving the presolved LP
+Using EKK dual simplex solver - serial
+  Iteration        Objective     Infeasibilities num(sum)
+          0    -7.1562950122e+04 Ph1: 1028(236311); Du: 354(71563) 0s
+WARNING:    Increasing Markowitz threshold to 0.5
+       2456     1.4727272727e-03 Pr: 0(0); Du: 0(4.27891e-10) 3s
+Using EKK dual simplex solver - serial
+  Iteration        Objective     Infeasibilities num(sum)
+       2456     1.4727272727e-03 Pr: 3(5.26683e-07); Du: 0(5.17427e-12) 3s
+       2464     1.4727272759e-03 Pr: 0(0); Du: 0(1.20055e-08) 3s
+Solving the original LP from the solution after postsolve
+Using EKK primal simplex solver
+  Iteration        Objective     Infeasibilities num(sum)
+       2464     1.4727272701e-03 Pr: 0(0); Du: 96(6.14281e-06) 4s
+       2828     1.4727272689e-03 Pr: 0(0); Du: 78(9.16574e-07) 9s
+       3142     1.4727272714e-03 Pr: 0(0); Du: 52(1.09727e-06) 14s
+       3343     1.4727272829e-03 Pr: 0(0); Du: 34(2.45362e-07) 19s
+       3625     1.4727272750e-03 Pr: 0(0); Du: 22(2.0253e-07) 24s
+       3831     1.4727272589e-03 Pr: 0(0); Du: 59(1.28655e-06) 29s
+       4029     1.4727272917e-03 Pr: 0(0); Du: 28(2.85371e-07) 34s
+       4234     1.4727272732e-03 Pr: 0(0); Du: 30(4.84083e-07) 39s
+       4404     1.4727272694e-03 Pr: 0(0); Du: 40(9.95914e-07) 45s
+       4563     1.4727272999e-03 Pr: 0(0); Du: 33(8.30787e-07) 50s
+       4684     1.4727272643e-03 Pr: 0(0); Du: 31(4.24273e-07) 55s
+       4868     1.4727272819e-03 Pr: 0(0); Du: 35(6.27112e-07) 60s
+       5027     1.4727272997e-03 Pr: 0(0); Du: 49(8.55827e-07) 65s
+       5184     1.4727272660e-03 Pr: 0(0); Du: 19(2.1122e-07) 70s
+       5378     1.4727272731e-03 Pr: 0(0); Du: 18(2.00243e-07) 75s
+       5533     1.4727273109e-03 Pr: 0(0); Du: 49(1.28771e-06) 81s
+       5704     1.4727272515e-03 Pr: 0(0); Du: 27(4.9669e-07) 86s
+       5813     1.4727272038e-03 Pr: 0(0); Du: 41(2.57696e-06) 91s
+       5936     1.4727272488e-03 Pr: 0(0); Du: 40(7.39569e-07) 96s
+       6072     1.4727272794e-03 Pr: 0(0); Du: 16(9.13077e-08) 101s
+       6228     1.4727272465e-03 Pr: 0(0); Du: 26(2.97762e-07) 106s
+       6401     1.4727273045e-03 Pr: 0(0); Du: 63(2.55254e-06) 111s
+       6541     1.4727273254e-03 Pr: 0(0); Du: 41(1.74435e-06) 117s
+       6729     1.4727272858e-03 Pr: 0(0); Du: 48(2.40294e-06) 122s
+       6885     1.4727272977e-03 Pr: 0(0); Du: 109(5.71722e-06) 127s
+       7040     1.4727272859e-03 Pr: 0(0); Du: 30(3.94318e-07) 132s
+       7179     1.4727272687e-03 Pr: 0(0); Du: 21(1.53814e-07) 137s
+       7323     1.4727272811e-03 Pr: 0(0); Du: 49(8.44439e-07) 142s
+       7575     1.4727272668e-03 Pr: 0(0); Du: 17(4.35198e-07) 147s
+       7763     1.4727272743e-03 Pr: 0(0); Du: 42(8.33465e-07) 153s
+       7896     1.4727272849e-03 Pr: 0(0); Du: 25(4.08324e-07) 158s
+       8137     1.4727272690e-03 Pr: 0(0); Du: 55(1.93468e-06) 163s
+       8335     1.4727273028e-03 Pr: 0(0); Du: 106(7.6019e-06) 168s
+       8512     1.4727272783e-03 Pr: 0(0); Du: 17(1.90348e-07) 173s
+       8673     1.4727272769e-03 Pr: 0(0); Du: 54(1.88362e-06) 178s
+       8888     1.4727272548e-03 Pr: 0(0); Du: 41(1.01096e-06) 183s
+       9034     1.4727272835e-03 Pr: 0(0); Du: 28(4.24902e-07) 188s
+       9202     1.4727272730e-03 Pr: 0(0); Du: 39(3.1194e-07) 193s
+       9362     1.4727272400e-03 Pr: 0(0); Du: 87(7.83848e-06) 198s
+       9559     1.4727272714e-03 Pr: 0(0); Du: 43(9.2258e-07) 203s
+       9746     1.4727272591e-03 Pr: 0(0); Du: 28(2.95243e-07) 208s
+       9904     1.4727272820e-03 Pr: 0(0); Du: 14(1.90818e-07) 214s
+      10065     1.4727272529e-03 Pr: 0(0); Du: 38(6.12753e-07) 219s
+      10239     1.4727272308e-03 Pr: 0(0); Du: 26(6.03627e-07) 224s
+      10438     1.4727272718e-03 Pr: 0(0); Du: 42(2.05712e-06) 229s
+      10637     1.4727272708e-03 Pr: 0(0); Du: 71(1.5645e-06) 234s
+      10853     1.4727272787e-03 Pr: 0(0); Du: 39(7.52048e-07) 239s
+      11090     1.4727272659e-03 Pr: 0(0); Du: 41(2.98295e-07) 244s
+      11266     1.4727272419e-03 Pr: 0(0); Du: 38(3.7292e-07) 249s
+      11435     1.4727272623e-03 Pr: 0(0); Du: 27(3.52582e-07) 254s
+      11577     1.4727272844e-03 Pr: 0(0); Du: 105(1.68432e-05) 260s
+      11755     1.4727272973e-03 Pr: 0(0); Du: 39(1.4217e-06) 265s
+      11880     1.4727272796e-03 Pr: 0(0); Du: 56(2.12466e-06) 270s
+      12029     1.4727272816e-03 Pr: 0(0); Du: 25(4.61774e-07) 275s
+      12169     1.4727272688e-03 Pr: 0(0); Du: 28(5.61528e-07) 280s
+      12289     1.4727272643e-03 Pr: 0(0); Du: 35(1.18343e-06) 285s
+      12433     1.4727272992e-03 Pr: 0(0); Du: 52(8.60648e-07) 290s
+      12606     1.4727272616e-03 Pr: 0(0); Du: 38(6.96285e-07) 295s
+      12788     1.4727272446e-03 Pr: 0(0); Du: 29(1.40668e-06) 300s
+Required 10324 simplex iterations after postsolve
+Model status        : Time limit reached
+Simplex   iterations: 12788
+Objective value     :  1.4727272429e-03
+Relative P-D gap    :  1.6843558015e-11
+HiGHS run time      :        300.06
+{"method": "highs-ds", "solver_status": 1, "solver_message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Infeasible)", "physical_upper": "6438423916285/19315271749158", "columns": 753, "equalities": 864, "inequalities": 844, "equality_rank": 391, "model_sha256": "5eb483af4943a976ad965995ccbb715f9b406330c1287bd7b2698acad6564e32"}

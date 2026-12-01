@@ -1,0 +1,65 @@
+/workspace/AME-11-3/experiments/four_copy_postselection.py:467: OptimizeWarning: Unrecognized options detected: {'small_matrix_value': 1e-12, 'threads': 1}. These will be passed to HiGHS verbatim.
+  fit = linprog(np.zeros(numeric_eq.shape[1]), A_eq=numeric_eq, b_eq=rhs_eq, A_ub=numeric_ub, b_ub=rhs_ub,
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+Coefficient ranges:
+  Matrix [1e-12, 1e+00]
+  Cost   [0e+00, 0e+00]
+  Bound  [0e+00, 0e+00]
+  RHS    [1e-07, 1e+00]
+Presolving model
+1154 rows, 744 cols, 149680 nonzeros  0s
+1058 rows, 744 cols, 146541 nonzeros  0s
+Presolve : Reductions: rows 1058(-178); columns 744(-9); elements 146541(-3420)
+Solving the presolved LP
+Using EKK dual simplex solver - serial
+  Iteration        Objective     Infeasibilities num(sum)
+          0     2.9333608060e-10 Pr: 442(20.7768) 0s
+WARNING:    Increasing Markowitz threshold to 0.5
+       2676     0.0000000000e+00 Pr: 0(0) 5s
+Solving the original LP from the solution after postsolve
+Using EKK dual simplex solver - serial
+  Iteration        Objective     Infeasibilities num(sum)
+       2676     0.0000000000e+00 Pr: 15(1.30477e-05) 5s
+       2689     0.0000000000e+00 Pr: 0(0) 6s
+Required 13 simplex iterations after postsolve
+Model status        : Optimal
+Simplex   iterations: 2689
+Objective value     :  0.0000000000e+00
+Relative P-D gap    :  0.0000000000e+00
+HiGHS run time      :          6.03
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+Coefficient ranges:
+  Matrix [2e-08, 1e+00]
+  Cost   [0e+00, 0e+00]
+  Bound  [0e+00, 0e+00]
+  RHS    [1e+00, 1e+00]
+Presolving model
+Problem status detected on presolve: Infeasible
+Model status        : Infeasible
+Objective value     :  0.0000000000e+00
+HiGHS run time      :          0.19
+/workspace/AME-11-3/experiments/four_copy_postselection.py:494: OptimizeWarning: Unrecognized options detected: {'small_matrix_value': 1e-12, 'threads': 1}. These will be passed to HiGHS verbatim.
+  dual = linprog(np.r_[rhs_eq, rhs_ub], A_ub=-hstack((numeric_eq.T, numeric_ub.T)),
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+Coefficient ranges:
+  Matrix [2e-08, 1e+00]
+  Cost   [1e+00, 1e+00]
+  Bound  [1e+00, 1e+00]
+  RHS    [0e+00, 0e+00]
+Presolving model
+10282 rows, 4475 cols, 632563 nonzeros  0s
+10235 rows, 4409 cols, 631020 nonzeros  0s
+Presolve : Reductions: rows 10235(-47); columns 4409(-190); elements 631020(-2226)
+Solving the presolved LP
+Using EKK dual simplex solver - serial
+  Iteration        Objective     Infeasibilities num(sum)
+          0     0.0000000000e+00 Ph1: 0(0) 0s
+       4171    -3.4690976180e+00 Pr: 4548(17041.9) 6s
+       6124    -1.3522522277e-01 Pr: 5348(18031.9) 11s
+       7086    -1.9265298540e-02 Pr: 0(0); Du: 0(9.24412e-11) 14s
+Solving the original LP from the solution after postsolve
+Model status        : Optimal
+Simplex   iterations: 7086
+Objective value     : -1.9265298539e-02
+Relative P-D gap    :  2.6919438900e-14
+HiGHS run time      :         14.28
