@@ -29,12 +29,15 @@
     "replay_wall_seconds": 600,
     "address_space_bytes": 8589934592
   },
-  "command": "PYTHONPATH=/tmp/ame-flint:experiments PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 timeout 1800 prlimit --as=8589934592 -- /usr/bin/time -v -o experiments/four-copy-outer-minimum-2026-12-01/resources.txt python -B experiments/four_copy_outer_minimum.py --output experiments/four-copy-outer-minimum-2026-12-01/result.json",
+  "command": "PYTHONPATH=/tmp/ame-flint:experiments PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 timeout 1800 prlimit --as=8589934592 -- python -B handovers/ame113-local/measure.py experiments/four-copy-outer-minimum-2026-12-01/resources.txt python -B experiments/four_copy_outer_minimum.py --output experiments/four-copy-outer-minimum-2026-12-01/result.json",
   "artifacts": [
     "experiments/four-copy-outer-minimum-2026-12-01/result.json",
     "experiments/four-copy-outer-minimum-2026-12-01/verification.json",
     "experiments/four-copy-outer-minimum-2026-12-01/solver.log",
     "experiments/four-copy-outer-minimum-2026-12-01/resources.txt",
-    "experiments/four-copy-outer-minimum-2026-12-01/exit-code.txt"
-  ]
+    "experiments/four-copy-outer-minimum-2026-12-01/exit-code.txt",
+    "experiments/four-copy-outer-minimum-2026-12-01/launcher-failure.log",
+    "experiments/four-copy-outer-minimum-2026-12-01/launcher-exit-code.txt"
+  ],
+  "failed_launch_command": "PYTHONPATH=/tmp/ame-flint:experiments PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 timeout 1800 prlimit --as=8589934592 -- /usr/bin/time -v -o experiments/four-copy-outer-minimum-2026-12-01/resources.txt python -B experiments/four_copy_outer_minimum.py --output experiments/four-copy-outer-minimum-2026-12-01/result.json"
 }
