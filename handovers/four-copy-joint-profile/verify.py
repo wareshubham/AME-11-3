@@ -3,18 +3,14 @@
 import argparse
 from fractions import Fraction as Q
 import json
-from math import comb
+from math import comb, lcm
 from pathlib import Path
 
-from flint import fmpq_mat
+from flint import fmpz_mat
 
 from four_copy_conditional_moment import conditional_moment_bounds
 from four_copy_pair_moments import sectors
 from four_copy_profile_effects import DENOMINATOR, conditioned_model, profile_blocks, read_weights
-
-
-def rational(value):
-    return Q(int(value.p), int(value.q))
 
 
 def audit_haar(counts, weights):
@@ -52,8 +48,11 @@ def check_profile(raw, traces, rank, probabilities, *, denominator=DENOMINATOR):
     rhs = [scale * value for value in offsets]
     matrix = [[(rank-1) * (scale * value - trace_numerators[i]*trace_numerators[j])
                for j, value in enumerate(row)] for i, row in enumerate(raw)]
-    entries = [item for row, value in zip(matrix, rhs, strict=True) for item in (*row, str(value))]
-    reduced, row_rank = fmpq_mat(size, size+1, entries).rref()
+    common = lcm(*(value.denominator for value in rhs))
+    augmented = [[*row, value.numerator * (common // value.denominator)]
+                 for row, value in zip(matrix, rhs, strict=True)]
+    reduced, denominator_scale, row_rank = fmpz_mat(augmented).rref()
+    denominator_scale = int(denominator_scale)
     pivots = []
     start = 0
     for i in range(row_rank):
@@ -67,14 +66,14 @@ def check_profile(raw, traces, rank, probabilities, *, denominator=DENOMINATOR):
         for free in sorted(set(range(size)) - set(pivots)):
             direction = [Q(j == free) for j in range(size)]
             for i, pivot in enumerate(pivots):
-                direction[pivot] = -rational(reduced[i,free])
+                direction[pivot] = Q(-int(reduced[i,free]), denominator_scale)
             if sum(a*b for a,b in zip(direction, rhs, strict=True)):
                 break
         else:
             raise ValueError("An inconsistent range test yielded no null direction")
     else:
         for i, pivot in enumerate(pivots):
-            direction[pivot] = rational(reduced[i,size])
+            direction[pivot] = Q(int(reduced[i,size]), denominator_scale*common)
         # Exact solution of C x = w on the original integer-centered Gram.
         if any(sum(a*b for a,b in zip(row, direction, strict=True)) != value
                for row, value in zip(matrix, rhs, strict=True)):
