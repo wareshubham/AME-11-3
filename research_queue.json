@@ -327,5 +327,62 @@
     "path": "research/minimal_support",
     "hypothesis": "Review the 729-term equality case and exact phase certificates.",
     "evidence": "proofs/golay-equality-review.md"
+  },
+  {
+    "id": "R07-four-copy-pair-moments",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/four_copy_pair_moments.md",
+    "hypothesis": "Check the four-copy sector-count equations with full independent-pair swap statistics.",
+    "branch_original_id": "R07"
+  },
+  {
+    "id": "R07b",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/four_copy_projection_caps.md",
+    "hypothesis": "Check exact four-copy feasibility after imposing every representation-conditioned projection cap."
+  },
+  {
+    "id": "R07c",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/four_copy_conditioned_moments.md",
+    "hypothesis": "Check the swap-conditioned sector equations, full independent-pair sign counts, and projection bounds."
+  },
+  {
+    "id": "R07d",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/four_copy_overlap_grams.md",
+    "hypothesis": "Test exact feasibility with all conditional pair overlap lower bounds and Hilbert–Schmidt distance inequalities, and diagnose the Gram blocks."
+  },
+  {
+    "id": "R07e",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/four_copy_gram_cuts.md",
+    "hypothesis": "Test larger-marginal bounds and a growing set of exact linear Gram inequalities. Diagnose all full Gram blocks."
+  },
+  {
+    "id": "R07f",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/four_copy_full_gram_sdp.md",
+    "hypothesis": "Test exact feasibility of the full 182-block Gram cone, centered bounds, and larger-marginal bounds."
+  },
+  {
+    "id": "R07g",
+    "priority": 4,
+    "status": "review_pending",
+    "path": "proofs/four_copy_profile_effects.md",
+    "hypothesis": "Derive representation-profile compatibility equations and operator-norm bounds from the compressed sector effects. Test them with the full Gram model, starting with the exact four-standard equality."
+  },
+  {
+    "id": "R07h",
+    "priority": 4,
+    "status": "open",
+    "path": "proofs/four_copy_profile_effects.md",
+    "hypothesis": "Test simultaneous profile realization through the centered Hilbert-Schmidt Gram and purity bound. Recover an exact witness or exact separating inequalities."
   }
 ]
