@@ -126,12 +126,13 @@ public:
         std::cerr << "normalized=" << generated << " distinct=" << distinct << '\n';
     }
 
-    void read_terms() {
+    void read_words(bool reduce_only) {
         std::string line;
         while (std::getline(std::cin, line)) {
             std::istringstream input(line);
             Word word{};
-            for (int i = 0; i < n - 1; ++i) {
+            const int length = reduce_only ? n : n - 1;
+            for (int i = 0; i < length; ++i) {
                 if (!(input >> word[i]) || word[i] < 0 || word[i] >= groups[k].size()) {
                     throw std::invalid_argument("Invalid background permutation");
                 }
@@ -139,7 +140,12 @@ public:
             if (input >> line) {
                 throw std::invalid_argument("Extra data after the background");
             }
-            emit(word);
+            if (reduce_only) {
+                const auto [key, exponent] = reduce(word);
+                std::cout << key << ' ' << exponent << '\n';
+            } else {
+                emit(word);
+            }
         }
     }
 
@@ -274,18 +280,19 @@ int main(int argc, char** argv) {
     std::ios::sync_with_stdio(false);
     try {
         if (argc != 4) {
-            throw std::invalid_argument("Usage: contraction-rows SITES DIMENSION SUPPORT|terms");
+            throw std::invalid_argument("Usage: contraction-rows SITES DIMENSION SUPPORT|terms|reduce");
         }
         int n = std::stoi(argv[1]);
         int d = std::stoi(argv[2]);
-        bool terms = std::string(argv[3]) == "terms";
-        int support = terms ? n - 1 : std::stoi(argv[3]);
+        const std::string mode = argv[3];
+        const bool stdin_words = mode == "terms" || mode == "reduce";
+        int support = stdin_words ? n - 1 : std::stoi(mode);
         if (n < 2 || n > 11 || d < 2 || d > 3 || support < 1 || support >= n) {
             throw std::invalid_argument("Unsupported dimensions");
         }
         Replay replay(n, d, support);
-        if (terms) {
-            replay.read_terms();
+        if (stdin_words) {
+            replay.read_words(mode == "reduce");
         } else {
             replay.enumerate();
         }
