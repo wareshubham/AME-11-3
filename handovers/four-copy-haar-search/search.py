@@ -16,6 +16,7 @@ def main():
     mode.add_argument("--output", type=Path)
     mode.add_argument("--verify", type=Path)
     cli.add_argument("--coupled-haar", action="store_true")
+    cli.add_argument("--method", choices=("highs-ds", "highs-ipm"), default="highs-ds")
     args = cli.parse_args()
     cap = Fraction(1, 729)
     base = build_model(11)
@@ -35,7 +36,7 @@ def main():
         return
     prior = Path("experiments/four-copy-postselection-scaled-2026-11-30/result.json")
     run(base, detailed, aggregate, eq, bounds, blocks, prior, args.output, 125, 3,
-        "highs-ds", 1e-9, reference_spectral=True, projection_caps=True, aggregate_row_basis=True)
+        args.method, 1e-9, reference_spectral=True, projection_caps=True, aggregate_row_basis=True)
 
 
 if __name__ == "__main__":

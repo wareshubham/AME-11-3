@@ -10,7 +10,7 @@ b = m["budget"]
 print(m["input_commit"], m["artifacts"]["wsl_run_directory"], m["linux_environment"]["dependency_prefix"],
       b["search_wall_seconds"], b["control_wall_seconds"], b["replay_wall_seconds"],
       b["address_space_bytes"], b["kill_grace_seconds"],
-      "coupled" if m["parameters"].get("coupled_haar") else "baseline", sep="\n")
+      "coupled" if m["parameters"].get("coupled_haar") else "baseline", m["parameters"]["method"], sep="\n")
 PY
 )
 input=${job[0]}
@@ -63,9 +63,11 @@ done
 exe=handovers/four-copy-haar-search/search.py
 flags=()
 if test "${job[8]}" = coupled; then flags+=(--coupled-haar); fi
+method=()
+if test "${job[9]}" != highs-ds; then method=(--method "${job[9]}"); fi
 rc=0
 python3 -B handovers/ame113-local/measure.py "$out/resources.txt" timeout -k "${job[7]}s" "${job[3]}s" \
-    prlimit --as="${job[6]}" python3 -uB "$exe" "${flags[@]}" --output "$out/result.json" > "$out/search.log" 2>&1 || rc=$?
+    prlimit --as="${job[6]}" python3 -uB "$exe" "${flags[@]}" "${method[@]}" --output "$out/result.json" > "$out/search.log" 2>&1 || rc=$?
 printf '%s\n' "$rc" > "$out/exit-code.txt"
 if test -s "$out/result.json"; then
     replay=0
