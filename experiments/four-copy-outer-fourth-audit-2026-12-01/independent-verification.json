@@ -1,0 +1,22 @@
+{
+  "detailed_columns_checked": 10282,
+  "aggregate_columns_checked": 753,
+  "verified": "exact_aggregate_linear_feasible",
+  "rounds": [
+    {
+      "lower_enclosure": "7476169263593/1000000000000",
+      "upper_enclosure": "3738084631797/500000000000",
+      "verdict": "above"
+    },
+    {
+      "lower_enclosure": "2165714559087/500000000000",
+      "upper_enclosure": "173257164727/40000000000",
+      "verdict": "above"
+    },
+    {
+      "lower_enclosure": "235246813371/1000000000000",
+      "upper_enclosure": "58811703343/250000000000",
+      "verdict": "within"
+    }
+  ]
+}
