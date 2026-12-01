@@ -1,0 +1,1 @@
+The first invocation stopped before any run directory or checker process was created. Bash rejected CRLF in the launcher with set: pipefail\r: invalid option name. The successful invocation used the byte-identical Git blob with LF endings.

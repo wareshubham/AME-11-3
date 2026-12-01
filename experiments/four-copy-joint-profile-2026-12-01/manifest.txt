@@ -1,0 +1,5 @@
+{
+  "input_commit": "76a9fe138c5bfd98f83c65b19ab35eafc5919fe1",
+  "handover_commit": "a4afb602ede73169ded02ec768d756953744fd45",
+  "python": "3.14.4"
+}
