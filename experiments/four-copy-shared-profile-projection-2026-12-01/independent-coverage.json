@@ -1,0 +1,18 @@
+{
+  "active_profiles": 340,
+  "checked_profiles": 13,
+  "rank_one_profiles_checked": 12,
+  "priority_profile": [
+    4,
+    1,
+    2,
+    4
+  ],
+  "priority_invariant_rank": 40,
+  "priority_effect_rank": 14,
+  "priority_combined_rank": 16,
+  "priority_eliminated_observable": [
+    4,
+    5
+  ]
+}

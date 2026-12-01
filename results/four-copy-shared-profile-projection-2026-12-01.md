@@ -1,0 +1,7 @@
+# Exact projection of balanced observables within shared profiles
+
+The priority profile \((4,1,2,4)\) has invariant rank 40. Its 17 paired-swap orbit effects span 14 dimensions. Adding the three balanced observables raises the rank to 16. The outer \(5|5\) fourth moment lies entirely in the paired-swap span. The common cubic and the \(1|5\) fourth moment each add an independent direction at this profile. [Exact dependency records](../experiments/four-copy-shared-profile-projection-2026-12-01/projection.jsonl)
+
+For all 12 rank-one invariant profiles, the paired-swap effects span the full one-dimensional operator space and all three balanced traces are fixed by their mass. Separate enumeration with the five conjugacy classes of \(S_4\) checked coverage of every rank-one profile among the 340 active profiles. [Coverage replay](../experiments/four-copy-shared-profile-projection-2026-12-01/independent-coverage.json)
+
+The solver found column dependencies by rational elimination. The verifier substituted all dependences in every original Gram row and proved that the pivot principal minor has full rank modulo the prime 2,147,483,647. Because these are Hilbert–Schmidt Grams, the certified relations are identities of the compressed observables. The registered run took 18.836 seconds and 61,008 KiB peak RSS. The controls and registered search exited successfully. [Registration and scope](../experiments/four-copy-shared-profile-projection-2026-12-01.manifest.json)
