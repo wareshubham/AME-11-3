@@ -1,0 +1,25 @@
+# Local assignment — common feasibility of paired-swap and balanced moments
+
+Queue after the registered balanced projection and the coupled Haar search. Check main and research branches for an equivalent claim first. Use 4a572c4 for the coefficient formulas and import a later balanced-projection or coupled-Haar return only after its exact replay. Stop if a verified unrestricted verdict has already been returned.
+
+The preceding searches allow the two sets of moments to come from different abstract laws. Test whether the same law can pass both sets of necessary conditions. The profile matrix in proofs/joint-balanced-profile-moments.md couples them even when a paired-swap law and a choice of three scalar trace moments pass separate checks. Keep all state amplitudes unrestricted. This is a new local implementation assignment; no combined solver output exists at registration.
+
+## Model and exact check
+
+1. Reuse the pinned nine-outcome paired-swap model, including its shape probabilities, all degree-five equalities, exchange convention and tightened projection caps. Include the coupled Haar bounds as in 47fb324. Preserve exact rational row coefficients. Introduce three free unscaled balanced moments per profile. Sum them to form the global cubic, small-cut fourth and outer-cut fourth moments. For conversion to normalized moments multiply the unscaled trace by 243 to the appropriate power and divide by the cut dimension (729 or 59,049). Impose the independently verified affine projection when available, the balanced Hankel and localizing matrices, and the rational bounds from proofs/balanced-partial-transpose-coupling.md.
+2. For each profile use the block matrix in proofs/joint-balanced-profile-moments.md. Its first variables are sums of detailed orbit probabilities and its last three are the balanced contributions. Use the three word multisets from handovers/four-copy-balanced-cuts/project.py. Build the trace vector, effect/effect Gram, effect/word Gram and word/word Gram with the functions in experiments/four_copy_projection_overlap.py and experiments/four_copy_balanced_profile.py. Sum detailed members of each exchange orbit exactly once. Center by subtracting the trace outer product divided by the invariant rank. Use unnormalized masses throughout, including zero-mass profiles. Impose the always-valid bounds that each balanced contribution lies between minus and plus the profile mass.
+3. Use rational linear cuts of those block inequalities. Start with coordinate directions, then solve the linear relaxation, inspect the exact reconstructed candidate for negative directions, rationalize each separating vector, and add the corresponding exact linear row. Use a single-threaded HiGHS dual simplex, tolerance 1e-9, seed 0 where supported, and at most four cut rounds. Prioritize profile (4,1,2,4), then decreasing candidate profile mass with tuple order as tie-break. Cache completed exact coefficient blocks by input hash. Full PSD feasibility requires testing every profile. An infeasibility certificate may use any subset of necessary rows.
+4. For a proposed refutation, independently reconstruct its profile coefficients, verify every separating direction and replay the final rational Farkas combination over all detailed columns and free moment variables. Audit the physical identities and normalization independently. An exact feasible common law settles only the tested relaxation. A failed fixed law, numerical infeasibility, partial enumeration or timeout gives no unrestricted verdict.
+
+## Controls, budget and return
+
+Run the following at the pinned revision in the existing local research environment with python-flint installed:
+
+```bash
+PYTHONPATH=experiments python3 -B experiments/verify_four_copy_balanced_profile.py
+PYTHONPATH=experiments python3 -B experiments/verify_four_copy_conditional_moment.py
+```
+
+Also check the complete mixed profile matrix for the maximally mixed conditional state: the centered expectation vector vanishes and the remaining block is a nonnegative multiple of a Gram. Deliberately perturb a zero-variance observable and require exact rejection. Reproduce the existing four-qubit contraction control before using the balanced projection. For each completed profile verify that its effects sum to identity on the invariant space by summing effect traces and mixed Gram entries. In particular the sum of effect/word overlaps must equal the word trace.
+
+Register code revision, input hashes, bounds, solver version and output directory before the heavy job. On the 64 GB local machine use one worker, an 8 GiB address-space ceiling, 300 seconds per numerical solve, and a 3,600-second wall limit for the combined search including coefficient generation. Run through the existing measure.py wrapper with GNU timeout and prlimit. If the budget expires, archive reusable exact blocks, the coverage list, any rational cuts, the solver log and actual exit status. Keep feasibility claims scoped to replayed rows. Return compact evidence on main with runtime, peak memory and the precise certificate status.
