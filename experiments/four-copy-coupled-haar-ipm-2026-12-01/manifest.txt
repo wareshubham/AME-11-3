@@ -1,0 +1,7 @@
+{
+  "input_commit": "d05439ed55a36ddbd52156463679e9baa7b0add5",
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "scipy": "1.17.1",
+  "python_flint": "0.8.0"
+}

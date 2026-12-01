@@ -1,0 +1,7 @@
+# Interior-point retry of the coupled Haar model
+
+The retry kept the 27 Haar inequalities, the same equation basis and 622 starting covariance cuts. HiGHS ran 113 interior-point iterations before reporting no progress. Its maximum logged absolute primal residual was \(4.442\times10^{-10}\), and its maximum absolute dual residual was \(2.324\times10^{-8}\). Crossover did not run. HiGHS entered dual-simplex cleanup and exhausted the 125-second budget after 30,250 simplex iterations. [Frozen output](../experiments/four-copy-coupled-haar-ipm-2026-12-01/result.json) · [Archived solver log](../experiments/four-copy-coupled-haar-ipm-2026-12-01/search.log.gz)
+
+The search returned no basis or Farkas certificate, so the detailed lift was never called. Both controls passed. Exact independent replay reconstructed all active rows and confirmed the same 753 aggregate columns, 10,282 detailed columns and 212 covariance blocks. The frozen certificate-only replay exited with status 1 because the archive contained no terminal certificate. The search wrapper exited with status 0 after writing the timeout record. [Independent replay](../experiments/four-copy-coupled-haar-ipm-2026-12-01/independent-verification.json)
+
+The search used 136.733 seconds and 199,388 KiB peak RSS. The independent replay used 3.332 seconds and 60,480 KiB peak RSS. [Registration and scope](../experiments/four-copy-coupled-haar-ipm-2026-12-01.manifest.json)

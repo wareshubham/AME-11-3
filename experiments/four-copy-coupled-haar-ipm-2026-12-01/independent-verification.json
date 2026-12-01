@@ -1,0 +1,41 @@
+{
+  "verified": "inconclusive",
+  "aggregate_columns": 753,
+  "detailed_columns": 10282,
+  "covariance_blocks": 212,
+  "supplementary_spectral_bounds": 152,
+  "strictly_tightened_spectral_bounds": 122,
+  "rounds": [
+    {
+      "covariance_cuts": 622,
+      "prior_lift_cuts": 0,
+      "spectral_bounds_imposed": true,
+      "projection_caps_imposed": true
+    }
+  ],
+  "active_haar_bounds": 12,
+  "additional_active_bounds": 15,
+  "supplementary_cauchy_bounds": 10,
+  "active_coupled_directions": [
+    [
+      7,
+      "-11417/1010"
+    ],
+    [
+      7,
+      "-7252/691"
+    ],
+    [
+      7,
+      "-4343/984"
+    ],
+    [
+      8,
+      "-890/1023"
+    ],
+    [
+      8,
+      "-167/253"
+    ]
+  ]
+}
