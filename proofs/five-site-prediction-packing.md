@@ -126,3 +126,37 @@ bounds is open.
 
 [Registered computation](../experiments/five-site-prediction.manifest.json)
 · [Exact polynomial certificates](../experiments/five-site-prediction.output.json)
+
+## A constraint on joint local Gram operators
+
+There is a basis-independent form of the same obstruction in the
+eight-dimensional real space of traceless Hermitian operators on each
+input site \(i\). Use bases orthonormal for normalized trace and expand
+\(P_j=(I+\sum_{a=1}^8Y_a\otimes A_a)/3\) across \(i\) and its complement
+inside \(Bj\). The identity coefficient follows by tracing \(i\).
+The Gram \(G_{j,i}\) with entries
+\(\tau(A_a A_b)\) is positive and has trace two because \(P_j\) is a
+projection with normalized trace \(1/3\).
+A basis dephasing at \(i\) projects the \(Y_a\) onto the two-dimensional
+traceless diagonal plane with projector \(\Pi_i\). Its single-site
+loss, in the same normalization as \(\ell_j\), is
+\((2-\operatorname{Tr}(\Pi_i G_{j,i}))/3\).
+
+For commuting orthogonal projections \(\Delta_i\) on Hilbert–Schmidt
+space, \(I-\prod_i\Delta_i\preceq\sum_i(I-\Delta_i)\). Thus the loss of
+dephasing all five inputs is bounded above by the sum of the five
+single-site losses. For any subset \(J\) of outside sites with
+loss bound \(c_J\) from the table, every set of five diagonal planes satisfies
+\[
+ \sum_{i\in B}\operatorname{Tr}\!\left(\Pi_i
+           \sum_{j\in J}G_{j,i}\right)
+   \le 10|J|-3c_J .
+\]
+Equivalently each term on the left can be maximized independently over
+the traceless diagonal planes of that site. For six extensions the
+bound is 58, and for three it is 29. This couples the local Grams of
+different six-site marginals through a single product measurement.
+
+The radius-one calculation was [independently replayed](../experiments/five-site-prediction-packing-replay.log)
+by enumerating tensor-factor traces at the 28 overlap corners.
+That replay also checks a tight four-qutrit radius-one packing.
