@@ -12,6 +12,7 @@ from four_copy_conditional_cauchy import cauchy_directions, cauchy_moment_bounds
 from four_copy_conditional_moment import audit_conditional_moments, conditional_moment_bounds
 from four_copy_harmonic import test_model
 from four_copy_harmonic_lift import AggregateModel, FixedAggregateModel, first_model_round, master_terms, no_features
+from four_copy_outer_fourth import audit_outer_fourth
 from four_copy_pair_exchange import AntisymmetricReferenceModel, quotient, split_masses
 from four_copy_paired_swaps import build_model, collapse
 from four_copy_postselection import Row
@@ -157,8 +158,10 @@ def positive_block(block, features):
 
 
 def verify(saved, sites=11, *, check_conditional_moments=False, active_haar=False, check_cauchy_moments=False,
-           extra_bounds=()):
+           extra_bounds=(), check_outer_fourth=False):
     base = build_model(sites)
+    if check_outer_fourth and sites != 11:
+        raise ValueError("The outer fourth-moment audit requires eleven sites")
     expanded = AntisymmetricReferenceModel(base)
     detail = AntisymmetricReferenceModel(quotient(base))
     aggregate = AggregateModel(detail)
@@ -239,6 +242,8 @@ def verify(saved, sites=11, *, check_conditional_moments=False, active_haar=Fals
         if record["block_audit"] != {"linear": {}, "covariance": failed}:
             raise ValueError("Independent PSD audit disagrees")
         result["aggregate"] = {"support": len(masses), "failed_blocks": failed}
+        if check_outer_fourth:
+            result["outer_fourth"] = audit_outer_fourth(masses)
         if spectral:
             result["supplementary_spectral_violations"] = audit_reference(features, spectral)
         if conditional:
@@ -290,8 +295,11 @@ if __name__ == "__main__":
                         help="include the conditional Haar inequalities in all archived solve rows")
     parser.add_argument("--cauchy-moments", action="store_true",
                         help="also audit the tighter successive Haar increments")
+    parser.add_argument("--outer-fourth", action="store_true",
+                        help="also evaluate the exact balanced fourth-moment bounds")
     args = parser.parse_args()
     print(json.dumps(verify(json.loads(args.result.read_text()),
                             check_conditional_moments=args.conditional_moments,
                             active_haar=args.active_haar,
-                            check_cauchy_moments=args.cauchy_moments), indent=2))
+                            check_cauchy_moments=args.cauchy_moments,
+                            check_outer_fourth=args.outer_fourth), indent=2))

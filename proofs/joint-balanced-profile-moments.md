@@ -50,6 +50,8 @@ The [coefficient evaluator](../experiments/four_copy_balanced_profile.py) implem
 
 The [shared profile block builder](../experiments/four_copy_shared_profile.py) combines the detailed exchange orbits with the three unscaled balanced contributions. It checks that the effect traces sum to the profile rank and that the mixed overlaps sum to the corresponding word trace. It emits exact rational separating rows in the same form as the covariance cuts. The associated global blocks use the shared cubic variable with the separate cut normalizations and enforce the two families of scalar moment matrices, the rational cross-cut bound and each profile's mass bound. Direct controls verify complete blocks on two four-site profiles, an independent rank-one calculation on an eleven-site profile and exact rejection after perturbing a zero-variance observable.
 
+The [copy-permutation identity for the outer fourth trace](outer-fourth-paired-swaps.md) expresses that trace exactly in the detailed probabilities at every profile. Substituting it leaves only the shared cubic and the small-cut fourth as potentially independent balanced variables. Both are independent of the paired-swap effects at profile \((4,1,2,4)\), where exact Gram elimination increases the rank from 14 to 16. [Certified projection](../results/four-copy-shared-profile-projection-2026-12-01.md)
+
 ## Exact repair of a rational dual proposal
 
 The caps \(\pm b_{c\ell}\le s_c\) also handle rounding errors on free moment columns in a proposed Farkas certificate. They hold because all three \(T_{c\ell}\) are compressions of averages of Hermitian parts of unitaries, so each has operator norm at most one.

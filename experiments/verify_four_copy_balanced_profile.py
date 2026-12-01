@@ -10,8 +10,9 @@ from four_copy_balanced_profile import (
     CHARACTERS, GROUP_INDEX, INVERSE, PRODUCT, count_observable_overlap, profile_observable_overlap,
     profile_observable_trace,
 )
+from four_copy_outer_fourth import outer_fourth_cell
 from four_copy_pair_exchange import exchanged, quotient, representative
-from four_copy_paired_swaps import build_model
+from four_copy_paired_swaps import build_model, twice_matrix_coefficients
 from four_copy_postselection import evaluate, negative_direction
 from four_copy_projection_overlap import IRREP_LABELS, LOCAL_MATRICES, NORMS
 from four_copy_shared_profile import BALANCED_WORDS, balanced_conditions, balanced_mass, profile_mass, shared_profile
@@ -111,6 +112,19 @@ def check_eleven_site_rank_one_block():
     assert dependent == {i: {0: value / block.traces[0]} for i, value in enumerate(block.traces) if i}
 
 
+def check_outer_fourth_identity():
+    cycle = GROUP_INDEX[(2, 3, 1, 0)]
+    assert twice_matrix_coefficients()[cycle] == (2, -2, 0, 0, 2, -2, 2, 0, 0)
+    model = quotient(build_model(11))
+    for profile in ((9, 2, 0, 0), (4, 1, 2, 4)):
+        cells = tuple(model.cells[i] for i in model.groups[profile])
+        block = shared_profile(profile, cells)
+        coefficients = [outer_fourth_cell(cell) for cell in cells]
+        assert block.traces[-1] == sum(a*b for a,b in zip(coefficients, block.traces[:len(cells)], strict=True))
+        for row in block.gram:
+            assert row[-1] == sum(a*b for a,b in zip(coefficients, row[:len(cells)], strict=True))
+
+
 def main():
     c3 = GROUP_INDEX[(1,2,0,3)]
     c4 = GROUP_INDEX[(1,2,3,0)]
@@ -132,8 +146,10 @@ def main():
         check_shared_block(profile, projector, events, observables, matrices)
     check_scalar_blocks()
     check_eleven_site_rank_one_block()
+    check_outer_fourth_identity()
     print(f"Verified eight moment Gram entries and {tested} paired-swap/moment entries by exact matrices.")
     print("Verified two complete exchange-orbit blocks, the eleven-site rank-one block, exact cuts and both scalar controls.")
+    print("Verified the outer fourth-moment formula against two eleven-site effect/word Grams.")
 
 
 if __name__ == "__main__":
