@@ -106,6 +106,9 @@ def check_eleven_site_rank_one_block():
     assert block.traces[-3:] == tuple(expected)
     assert sorted(block.traces[:len(cells)]) == [Q(1, 3), Q(2, 3)]
     assert block.gram == tuple(tuple(a*b for b in block.traces) for a in block.traces)
+    pivots, dependent = block.affine_elimination()
+    assert pivots == (0,)
+    assert dependent == {i: {0: value / block.traces[0]} for i, value in enumerate(block.traces) if i}
 
 
 def main():

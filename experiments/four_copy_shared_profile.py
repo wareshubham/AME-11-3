@@ -66,6 +66,31 @@ class SharedProfile:
             return Row("shared_profile_cut", row.label, row.coefficients, row.rhs)
         return None
 
+    def affine_elimination(self):
+        """Find exact dependence relations in the given observable order."""
+        from flint import fmpq_mat
+
+        matrix = fmpq_mat([[str(value) for value in row] for row in self.gram])
+        reduced, rank = matrix.rref()
+        width = len(self.observables)
+        pivot_columns = []
+        cursor = 0
+        for i in range(rank):
+            cursor = next(j for j in range(cursor, width) if reduced[i, j])
+            pivot_columns.append(cursor)
+            cursor += 1
+        dependent = {}
+        for column in range(width):
+            if column in pivot_columns:
+                continue
+            coefficients = {}
+            for i, pivot in enumerate(pivot_columns):
+                entry = reduced[i, column]
+                if entry:
+                    coefficients[pivot] = Q(int(entry.p), int(entry.q))
+            dependent[column] = coefficients
+        return tuple(pivot_columns), dependent
+
 
 def shared_profile(profile, cells, words=BALANCED_WORDS, labels=BALANCED_LABELS):
     """Build an exact block for all nonzero exchange-orbit effects in a profile."""
