@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/shubhubuntu/ame113-coupled-haar-20261201/checkout/handovers/four-copy-haar-search/search.py", line 42, in <module>
+    main()
+    ~~~~^^
+  File "/home/shubhubuntu/ame113-coupled-haar-20261201/checkout/handovers/four-copy-haar-search/search.py", line 34, in main
+    print(verify(base, detailed, aggregate, eq, bounds, blocks, report))
+          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shubhubuntu/ame113-coupled-haar-20261201/checkout/experiments/four_copy_harmonic_lift.py", line 327, in verify
+    return replay(base, detailed, aggregate, equalities, bounds, blocks, report)[0]
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shubhubuntu/ame113-coupled-haar-20261201/checkout/experiments/four_copy_harmonic_lift.py", line 322, in replay
+    raise ValueError("The archive has no final certificate or its outcome did not replay")
+ValueError: The archive has no final certificate or its outcome did not replay
