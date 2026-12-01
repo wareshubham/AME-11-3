@@ -1,0 +1,19 @@
+{
+  "hypothesis": "The frozen aggregate LP has minimum at least the strong physical upper bound.",
+  "input_commit": "85e4b2d73e33816b9247f6a5a64d5a4e7b9d3eda",
+  "input_archive": "experiments/four-copy-outer-fourth-retry-2026-12-01/result.json",
+  "input_sha256": "6f8d01ba536c3f85dd027d1b2fca63467e12faebb8398f0216c5eb4266d112d6",
+  "scripts_sha256": {
+    "check_endpoint.py": "8789f2db0bf40beee4a8efe4e1c0c4ecda0fee72511bcdf3f13cca6f7a97f30c",
+    "minimize.py": "684edb8534cceea4547d8fab78b8b3f5e9595ca629c4ba913e353a0cceb2be44"
+  },
+  "seed": 0,
+  "dependencies": "Windows CPython 3.12, NumPy 2.5.5, SciPy 1.18.1, python-flint 0.9.0",
+  "solver_seconds_per_method": 300,
+  "process_wall_seconds_per_method": 900,
+  "threads": 1,
+  "memory_budget": "Monitor peak Windows working set. Abort at 8 GiB.",
+  "command": "python handovers/four-copy-endpoint-minimum/minimize.py highs-ds experiments/four-copy-endpoint-minimum-ds.json",
+  "retry": "python handovers/four-copy-endpoint-minimum/minimize.py highs-ipm experiments/four-copy-endpoint-minimum-ipm.json",
+  "verify": "python handovers/four-copy-endpoint-minimum/check_endpoint.py experiments/four-copy-endpoint-minimum-ds.json"
+}
