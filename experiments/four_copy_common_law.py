@@ -12,6 +12,7 @@ from four_copy_balanced_profile import profile_observable_trace
 from four_copy_conditioned_moments import conditioned_model
 from four_copy_full_gram_sdp import read_weights
 from four_copy_gram_cuts import marginal_inequalities, quadratic_terms
+from four_copy_harmonic import aggregate_class
 from four_copy_harmonic_lift import master_terms
 from four_copy_outer_minimum import PHYSICAL_UPPER, frozen_problem
 from four_copy_overlap_grams import all_blocks, overlap_inequalities, overlap_rows
@@ -246,15 +247,72 @@ class CommonLaw:
         return {"negative_target": str(rhs), "minimum_mass_coefficient": str(minimum),
                 "checked_mass_columns": self.n, "checked_free_columns": len(self.free)}
 
-    def exact_primal(self, basis):
+    def linked_matrix(self):
+        """Factor shared aggregate features and projection caps for the numerical LP."""
+        original = self.eq + self.ub
+        scales = list(self.column_scales)
+        groups = defaultdict(list)
+        for j, cell in enumerate(self.cells):
+            groups[aggregate_class(cell, True)].append(j)
+        slots, links = {}, []
+
+        def allocate(sets):
+            indices = {}
+            for key, group in sets.items():
+                index = len(scales)
+                indices[key] = index
+                scales.append(sum(self.column_scales[j] for j in group))
+                row = {j: -1 for j in group}
+                row[index] = 1
+                links.append(("mass_link", key, row, Q(0)))
+            return indices
+
+        aggregate_slots = allocate(groups)
+        group_sizes = {}
+        for key, indices in groups.items():
+            group_sizes[aggregate_slots[key]] = len(indices)
+            for i in indices:
+                slots[i] = aggregate_slots[key]
+        profile_slots = allocate(self.detail.groups)
+        reduced = []
+        for family, label, row, rhs in original:
+            replacement = row
+            if family in ("projection_cap", "profile_effect_cap"):
+                i = label[0]
+                key = collapse(self.cells[i], 0)
+                if family == "projection_cap":
+                    cap = self.detail.caps[i]
+                    replacement = {i: cap.denominator, profile_slots[key]: -cap.numerator}
+                else:
+                    replacement = {i: 1, profile_slots[key]: row.get(i, 0) - 1}
+            elif family == "balanced_profile_cap":
+                key, moment, sign = label
+                replacement = {self.free[balanced_mass(key, moment)]: sign, profile_slots[key]: -1}
+            elif row and family not in ("conditioned", "paired_swap", "profile_effect_relation",
+                                       "conditional_overlap", "conditional_large_marginal"):
+                # Move a row to the aggregate coordinates only after checking
+                # every member and the implicit zero entries of each orbit.
+                terms, counts = {}, Counter()
+                for j, value in row.items():
+                    if j not in slots or (slots[j] in terms and terms[slots[j]] != value):
+                        break
+                    terms[slots[j]] = value
+                    counts[slots[j]] += 1
+                else:
+                    if all(counts[j] == group_sizes[j] for j in terms):
+                        replacement = terms
+            reduced.append((family, label, replacement, rhs))
+        return reduced + links, scales
+
+    def exact_primal(self, basis, linked=False):
         from flint import fmpq, fmpq_mat
 
-        rows = self.eq + self.ub
+        rows, scales = self.linked_matrix() if linked else (self.eq + self.ub, self.column_scales)
         chosen, support = basis["active_rows"], basis["support"]
         if (len(chosen) != len(support) or not support
                 or len(set(chosen)) != len(chosen) or len(set(support)) != len(support)
                 or any(type(i) is not int or not 0 <= i < len(rows) for i in chosen)
-                or any(type(i) is not int or not 0 <= i < len(self.column_scales) for i in support)):
+                or any(type(i) is not int or not 0 <= i < len(scales) for i in support)):
             raise ValueError("Invalid common-law basis")
 
         def convert(value):
@@ -263,9 +321,12 @@ class CommonLaw:
         matrix = fmpq_mat([[convert(rows[i][2].get(j, 0)) for j in support] for i in chosen])
         rhs = fmpq_mat([[convert(rows[i][3])] for i in chosen])
         solution = matrix.solve(rhs)
-        values = [Q(0)] * len(self.column_scales)
+        values = [Q(0)] * len(scales)
         for k, j in enumerate(support):
             values[j] = Q(int(solution[k, 0].p), int(solution[k, 0].q))
+        if linked and any(row_value(row, values) != rhs for family, _, row, rhs in rows if family == "mass_link"):
+            raise ValueError("An exact profile or aggregate link does not replay")
+        values = values[:len(self.column_scales)]
         if min(values[:self.n]) < 0 or sum(values[:self.n]) != 1:
             raise ValueError("The recovered mass vector is not a probability law")
         for sense, original in (("eq", self.eq), ("ub", self.ub)):
@@ -377,7 +438,7 @@ def separate(problem, values, shared_limit):
     return cuts
 
 
-def numerical(problem, seconds, method, screen=False):
+def numerical(problem, seconds, method, screen=False, linked=False):
     from array import array
     import highspy as hi
     import numpy as np
@@ -385,26 +446,30 @@ def numerical(problem, seconds, method, screen=False):
 
     ids, values, offsets = array("i"), array("d"), array("i", [0])
     original = problem.eq + problem.ub
+    full_rows, variable_scales = problem.linked_matrix() if linked else (original, problem.column_scales)
     omitted = {"projection_cap", "profile_effect_cap"} if screen else set()
-    retained = [i for i, (family, _, _, _) in enumerate(original) if family not in omitted]
-    rows = [original[i] for i in retained]
+    retained = [i for i, (family, _, _, _) in enumerate(full_rows) if family not in omitted]
+    rows = [full_rows[i] for i in retained]
     row_scales, targets = [], []
     for _, _, row, rhs in rows:
-        dense = [(j, float(value) * problem.column_scales[j]) for j, value in row.items()]
+        dense = [(j, float(value) * variable_scales[j]) for j, value in row.items()]
         scale = max(abs(float(rhs)), max((abs(v) for _, v in dense), default=0.0)) or 1
         row_scales.append(scale)
         targets.append(float(rhs) / scale)
         ids.extend(j for j, _ in dense)
         values.extend(value / scale for _, value in dense)
         offsets.append(len(ids))
-    n, m = len(problem.column_scales), len(problem.eq)
+    n, m = len(variable_scales), len(problem.eq)
     matrix = csr_matrix((values, ids, offsets), shape=(len(rows), n)).tocsc()
     lp = hi.HighsLp()
     lp.num_col_, lp.num_row_ = n, len(rows)
     lp.col_cost_, lp.col_upper_ = np.zeros(n), np.full(n, hi.kHighsInf)
-    lp.col_lower_ = np.r_[np.zeros(problem.n), np.full(n - problem.n, -hi.kHighsInf)]
+    physical_columns = len(problem.column_scales)
+    lp.col_lower_ = np.r_[np.zeros(problem.n), np.full(physical_columns - problem.n, -hi.kHighsInf),
+                          np.zeros(n - physical_columns)]
     lp.row_upper_ = np.array(targets)
-    lp.row_lower_ = np.r_[targets[:m], np.full(len(rows) - m, -hi.kHighsInf)]
+    lp.row_lower_ = np.array([target if i < m or i >= len(original) else -hi.kHighsInf
+                              for i, target in zip(retained, targets, strict=True)])
     lp.a_matrix_.format_ = hi.MatrixFormat.kColwise
     lp.a_matrix_.start_, lp.a_matrix_.index_, lp.a_matrix_.value_ = matrix.indptr, matrix.indices, matrix.data
     solver = hi.Highs()
@@ -424,7 +489,8 @@ def numerical(problem, seconds, method, screen=False):
         if present:
             multipliers = [0.0] * len(original)
             for i, value, scale in zip(retained, ray, row_scales, strict=True):
-                multipliers[i] = -float(value) / scale
+                if i < len(original):
+                    multipliers[i] = -float(value) / scale
             for denominator in (10**12, 10**17, 10**22):
                 y = [Q(value).limit_denominator(denominator) for value in multipliers[:m]]
                 z = [Q(max(0, value)).limit_denominator(denominator) for value in multipliers[m:]]
@@ -435,7 +501,7 @@ def numerical(problem, seconds, method, screen=False):
                 except ValueError as error:
                     print(f"Farkas reconstruction {denominator}: {error}", flush=True)
     if status == hi.HighsModelStatus.kOptimal:
-        physical = np.asarray(solver.getSolution().col_value) * problem.column_scales
+        physical = np.asarray(solver.getSolution().col_value[:physical_columns]) * problem.column_scales
         basis_status, basic = solver.getBasicVariables()
         basis = None
         if basis_status == hi.HighsStatus.kOk and not screen:
@@ -446,17 +512,17 @@ def numerical(problem, seconds, method, screen=False):
     return str(status), None, None, None
 
 
-def run(output, seconds, rounds, shared_limit, method, screen=False):
+def run(output, seconds, rounds, shared_limit, method, screen=False, linked=False):
     problem = CommonLaw()
     report = {"raw_columns": len(problem.counts), "orbit_columns": problem.n, "free_moments": len(problem.free),
-              "equalities": len(problem.eq), "certificate_screen": screen,
+              "equalities": len(problem.eq), "certificate_screen": screen, "linked_form": linked,
               "seed_diagnostics": problem.seed_diagnostics(), "rounds": []}
     print(json.dumps({key: value for key, value in report.items() if key != "rounds"}), flush=True)
     for iteration in range(1, rounds + 1):
         record = {"cuts": problem.cut_specs.copy(), "inequalities": len(problem.ub)}
         report["rounds"].append(record)
         output.write_text(json.dumps(report, indent=2) + "\n")
-        status, values, basis, dual = numerical(problem, seconds, method, screen)
+        status, values, basis, dual = numerical(problem, seconds, method, screen, linked)
         record["solver_status"] = status
         if dual:
             record["farkas"] = dual
@@ -488,7 +554,7 @@ def verify(path, recover_primal, shared_limit):
     final = report["rounds"][-1]
     problem.add_cuts(final["cuts"])
     if recover_primal:
-        values = problem.exact_primal(final["numerical_basis"])
+        values = problem.exact_primal(final["numerical_basis"], report.get("linked_form", False))
         check = problem.exact_psd_audit(values, shared_limit)
         check.update(verified_linear_feasibility=True,
                      support=sum(bool(x) for x in values[:problem.n]))
@@ -510,7 +576,7 @@ def control():
     profile = collapse(cell, 0)
     label = BALANCED_LABELS[0]
     model.cells, model.n = [cell], 1
-    model.detail = SimpleNamespace(shapes={(): 0})
+    model.detail = SimpleNamespace(shapes={(): 0}, groups={profile: [0]})
     model.free = {balanced_mass(profile, label): 1}
     model.profile_by_free = {1: profile}
     model.column_scales = [1, 1]
@@ -532,6 +598,9 @@ def control():
     basis = {"active_rows": [0, 1], "support": [0, 1]}
     if model.exact_primal(basis) != [1, 1]:
         raise ValueError("Common-law basis control failed")
+    status, _, linked_basis, _ = numerical(model, 5, "simplex", linked=True)
+    if status != "HighsModelStatus.kOptimal" or model.exact_primal(linked_basis, linked=True)[0] != 1:
+        raise ValueError("Linked representation failed the common-law control")
     model.ub.append(("inconsistent", (), {1: -1}, Q(-2)))
     try:
         model.exact_primal(basis)
@@ -551,6 +620,8 @@ if __name__ == "__main__":
     parser.add_argument("--rounds", type=int, default=4)
     parser.add_argument("--shared-profiles", type=int, default=8)
     parser.add_argument("--recover-primal", action="store_true")
+    parser.add_argument("--linked-form", action="store_true",
+                        help="Factor aggregate and profile masses into linked sparse LP columns")
     parser.add_argument("--certificate-screen", action="store_true",
                         help="Omit per-profile projection caps from the numerical separator search")
     parser.add_argument("--method", choices=("simplex", "ipm"), default="simplex")
@@ -560,4 +631,5 @@ if __name__ == "__main__":
     elif args.verify:
         verify(args.verify, args.recover_primal, args.shared_profiles)
     else:
-        run(args.output, args.seconds, args.rounds, args.shared_profiles, args.method, args.certificate_screen)
+        run(args.output, args.seconds, args.rounds, args.shared_profiles, args.method,
+            args.certificate_screen, args.linked_form)
