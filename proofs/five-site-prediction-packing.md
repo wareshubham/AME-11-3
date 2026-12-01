@@ -176,3 +176,52 @@ six-set. At most three disjoint pairs fit in the seven remaining
 sites. Counting all incidences of qualifying six-sets and their
 four-subsets gives an upper bound \(3\binom{11}{4}/\binom64=66\).
 The statement includes exact diagonal projectors as a special case.
+
+## At most 28 exactly diagonal supports in a fixed product basis
+
+For exact diagonality the ternary parity argument gives one affine
+parity on each qualifying six-set, since its diagonal support projects
+bijectively onto every five of the six coordinates. Let \(L\) be
+the span over \(\mathbb F_3\) of those parity labels in the fixed
+basis. The full amplitude support lies in a single affine coset
+of \(L^\perp\). Every nonzero label in \(L\) has weight at least six,
+since a lower-weight parity would constrain a maximally mixed
+marginal. If \(\dim L\ge5\), the coset has at most 729 points.
+The amplitude bound requires at least 729, and the arbitrary
+complex phase exclusion rules out equality.
+[Parity reduction](three_copy_tripartition_saturation.md#six-site-diagonal-supports-give-product-constraints)
+· [Support bound](support.md) · [Golay phase exclusion](golay_phases.md)
+
+If \(\dim L\le3\), there are at most \((3^3-1)/2=13\) lines,
+with one distinct line required per diagonal support. Otherwise
+\(\dim L=4\), so there are 40 lines. If all eleven coordinates
+are active, each coordinate is nonzero on 27 lines, since 54
+vectors of a four-dimensional ternary space lie outside the
+kernel of an active coordinate. Hence the sum of the 40 line
+weights is 297. Their baseline weight six accounts for 240,
+so at least \(\lceil57/5\rceil=12\) lines have weight above six.
+At most 28 diagonal supports remain.
+
+If at most nine coordinates are active, pad that active set to
+nine. Within this nine-set, the complements of the qualifying
+six-sets are triples, and no two can share a pair because the
+six-sets would share five sites. Each triple uses three pairs,
+so at most \(\binom92/3=12\) qualify. If ten coordinates are
+active, the restricted \(L\) has parameters \([10,4,6]_3\).
+Its distance is exactly six since the generating parities
+have weight six. The unique code with those parameters is
+obtained by shortening the \([11,5,6]_3\) dual Golay code on
+one coordinate. Shortening lowers the dimension by one,
+keeps distance at least six, and the average nonzero weight
+is \(270/40<7\). Restoring the zero coordinate, equivalence
+by coordinate permutations and nonzero coordinate scalars
+embeds \(L\) into the dual Golay code. Those transformations
+are product-basis relabelings. The affine coset of \(L^\perp\)
+then lies in a union of three cosets of the ternary Golay
+code, which is already excluded with arbitrary complex
+coefficients. [Uniqueness after Lemma 3](https://pure.tue.nl/ws/files/1447906/462074.pdf#page=49)
+· [Golay coset exclusion](golay-four-cosets.md)
+
+The bound of 28 uses exact parity labels in one fixed product
+basis. The separate bound of 66 applies at positive tolerance
+and uses the conditional packing inequality alone.
