@@ -1,0 +1,41 @@
+{
+  "support": 2,
+  "backgrounds": 21,
+  "rank": 1,
+  "moments": [
+    {
+      "order": 3,
+      "left_sites": 1,
+      "right_sites": 5,
+      "column": 1,
+      "trace_factor": "1",
+      "trial_value": "2/177147"
+    },
+    {
+      "order": 3,
+      "left_sites": 5,
+      "right_sites": 5,
+      "column": 1,
+      "trace_factor": "1",
+      "trial_value": "2/177147"
+    },
+    {
+      "order": 4,
+      "left_sites": 1,
+      "right_sites": 5,
+      "column": 3,
+      "trace_factor": "1",
+      "trial_value": "2/43046721"
+    },
+    {
+      "order": 4,
+      "left_sites": 5,
+      "right_sites": 5,
+      "column": 2,
+      "trace_factor": "1",
+      "trial_value": "2/531441"
+    }
+  ],
+  "projected_rows": [],
+  "trial_passes": true
+}
