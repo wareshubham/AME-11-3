@@ -45,6 +45,30 @@ def size(model, level):
             "equation_rows_before_elimination": equalities}
 
 
+def isotropic_level_one(model):
+    """Certify the level-one functional with second moments I / real_variables."""
+    from fractions import Fraction as Q
+
+    variables = model.variables
+    k = model.sites // 2
+
+    def second_moment(term):
+        if not term:
+            return Q(1)
+        if len(term) == 2 and term[0] == term[1]:
+            return Q(1, variables)
+        return Q(0)
+
+    # Every balanced diagonal repeats the same complement count. Distinct
+    # row words give distinct variables in each real and imaginary product.
+    cut = list(range(k))
+    specifications = (["norm"], [cut, 0, 0, "real"], [cut, 0, 1, "real"], [cut, 0, 1, "imag"])
+    for spec in specifications:
+        if sum(value * second_moment(term) for term, value in model.equation(spec).items()):
+            raise ValueError("Isotropic moments fail a marginal equation")
+    return {"minimum_psd_diagonal": str(Q(1, variables)), "verified": True}
+
+
 def bell_control():
     from fractions import Fraction as Q
 
@@ -83,7 +107,8 @@ def main():
     if any(level < 1 for level in args.levels):
         parser.error("Moment levels must be at least one")
     if args.control:
-        print(json.dumps({"bell_moment_controls": bell_control(), "four_qubit_refutation": sos_control()}, indent=2))
+        print(json.dumps({"bell_moment_controls": bell_control(), "four_qubit_refutation": sos_control(),
+                          "ame113_level_one": isotropic_level_one(Marginals(11, 3))}, indent=2))
     else:
         model = Marginals(args.sites, args.dimension)
         print(json.dumps([size(model, level) for level in args.levels], indent=2))

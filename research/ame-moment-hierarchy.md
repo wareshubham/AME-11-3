@@ -1,0 +1,9 @@
+# Exact moment hierarchy for the unrestricted amplitude equations
+
+Use (2cdot3^{11}=354{,}294) real variables for the real and imaginary parts of the eleven-qutrit amplitudes. Fix the squared norm at one and impose the real and imaginary upper triangles of all 462 balanced marginal matrices. Lower-cut equations follow by tracing out sites, and the verifier also accepts those consequences.
+
+At level (t), keep moments through degree (2t). The moment matrix is indexed by monomials through degree (t); its entry at monomials (x^alpha,x^eta) is the corresponding moment of (x^{alpha+eta}). Set the constant moment to one and require a positive semidefinite moment matrix. For every quadratic marginal or norm equation impose its products by monomials through degree (2t-2). The sphere equation makes the real feasible set compact, and the real Positivstellensatz gives a finite-degree refutation if that set is empty. An explicit real algebraic vector can certify feasibility directly.
+
+The [constraint generator](ame_moment_hierarchy.py) implements the exact rows and moment-matrix indices. The [certificate verifier](verify_marginal_sos.py) checks the identity expressing (-1) as positive rational multiples of squares plus polynomial multiples of the equations. Its controls check a degree-four certificate for four qubits and reject two corrupted certificates. A rational Bell state passes the moment model at levels one through three. The eleven-qutrit level-one relaxation has an exact feasible isotropic functional with normalized second moments (I/354{,}294).
+
+The unreduced level-two eleven-qutrit matrix has order (62{,}762{,}650{,}660). These counts establish the size of the direct dense formulation. The common four-copy model works with much smaller invariant blocks. Full calculations at higher order require a tractable reduction with an exact proof of its scope.

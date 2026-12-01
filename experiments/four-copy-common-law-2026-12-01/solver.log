@@ -1,0 +1,45 @@
+{"raw_columns": 18651, "orbit_columns": 10282, "free_moments": 680, "equalities": 6944, "seed_diagnostics": {"four_copy_full_gram_sdp": {"mass": "1", "outer_fourth_approx": 1.2588678243680058, "violated_mass_equalities": {"paired_swap": 44, "first_harmonic_zero": 76, "profile_effect_relation": 723}, "violated_mass_bounds": {"moment_upper": 1, "flat_upper": 4, "flat_lower": 4, "conditional_moment_upper": 1, "cauchy_moment_lower": 1, "cauchy_moment_upper": 3, "balanced_outer_fourth_upper": 1, "covariance_cut": 273, "projection_cap": 16, "profile_effect_cap": 16, "physical_upper": 1}}, "four_copy_profile_gram_sdp": {"mass": "1", "outer_fourth_approx": 0.16202386280540376, "violated_mass_equalities": {"paired_swap": 44, "first_harmonic_zero": 76}, "violated_mass_bounds": {"moment_upper": 1, "moment_lower": 2, "martingale": 1, "flat_upper": 6, "flat_lower": 6, "conditional_moment_upper": 1, "conditional_moment_lower": 1, "cauchy_moment_lower": 1, "coupled_haar_direction": 2, "balanced_outer_fourth_upper": 1, "covariance_cut": 233, "balanced_outer_fourth_lower": 1}}}}
+Running HiGHS 1.13.1 (git hash: 1d267d9): Copyright (c) 2026 under MIT licence terms
+WARNING: LP matrix packed vector contains 13 |values| in [9.78746e-14, 9.78746e-13] less than or equal to 1e-12: ignored
+LP has 16237 rows; 10962 cols; 4290910 nonzeros
+Coefficient ranges:
+  Matrix  [1e-12, 1e+00]
+  Cost    [0e+00, 0e+00]
+  Bound   [0e+00, 0e+00]
+  RHS     [5e-09, 1e+00]
+WARNING: Problem has some excessively small row bounds
+Presolving model
+16099 rows, 10943 cols, 4286078 nonzeros  1s
+Dependent equations search running on 6782 equations with time limit of 3.00s
+Dependent equations search terminated after 0.0498s due to expected time exceeding limit
+14535 rows, 10918 cols, 3982184 nonzeros  3s
+Presolve reductions: rows 14535(-1702); columns 10918(-44); nonzeros 3982184(-308726)
+Solving the presolved LP
+Using dual simplex solver
+  Iteration        Objective     Infeasibilities num(sum)
+          0     7.1363845870e-12 Pr: 5805(5.36113); Du: 0(2.85886e-09) 4.1s
+       1590     9.7186813926e-09 Pr: 9510(60.7741); Du: 0(7.31339e-09) 9.7s
+       2337     1.0222500966e-08 Pr: 9637(129.456); Du: 0(9.92082e-09) 18.4s
+       2629     1.0364230131e-08 Pr: 9407(36.0004); Du: 0(1.10081e-08) 27.0s
+       2916     1.0523501106e-08 Pr: 9358(31.3425); Du: 0(1.05495e-08) 35.6s
+       3016     1.0562776349e-08 Pr: 9369(36.7595); Du: 0(6.8401e-09) 41.8s
+       3189     1.0644645084e-08 Pr: 9197(20.5489); Du: 0(9.46011e-09) 50.8s
+       3241     1.0663066519e-08 Pr: 9204(11.885); Du: 0(1.19429e-08) 59.6s
+       3376     1.0692134006e-08 Pr: 9134(80.7578); Du: 0(1.09229e-08) 70.3s
+       3438     1.0712799044e-08 Pr: 9268(49.4675); Du: 0(1.30612e-08) 82.6s
+       3607     1.0774707877e-08 Pr: 9166(27.653); Du: 0(1.12949e-08) 94.5s
+       3767     1.0813110496e-08 Pr: 9263(140.953); Du: 0(1.12854e-08) 109.5s
+       3790     1.0817947209e-08 Pr: 9377(34.3801); Du: 0(1.08558e-08) 123.5s
+       3855     1.0836897055e-08 Pr: 9389(91.2393); Du: 0(1.16454e-08) 139.8s
+WARNING:    Increasing Markowitz threshold to 0.5
+       3856     1.0836897051e-08 Pr: 9416(138.895); Du: 0(1.14267e-08) 165.2s
+       3925     1.0851739617e-08 Pr: 9197(127.874); Du: 0(7.04425e-09) 201.8s
+       3950     1.0856864228e-08 Pr: 9135(63.7908); Du: 0(8.5043e-09) 252.5s
+       3981     1.0862358557e-08 Pr: 9267(28.4427); Du: 0(7.75968e-09) 282.2s
+       4049     1.0879404522e-08 Pr: 9016(33.1568); Du: 0(1.14372e-08) 307.0s
+       4049     1.0879404522e-08 Pr: 9016(33.1568); Du: 0(1.14372e-08) 307.0s
+Model status        : Time limit reached
+Simplex   iterations: 4049
+Objective value     :  0.0000000000e+00
+HiGHS run time      :        306.98
+{"round": 1, "inequalities": 9293, "solver_status": "HighsModelStatus.kTimeLimit"}

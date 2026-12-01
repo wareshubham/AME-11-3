@@ -82,7 +82,41 @@ def verify(report):
     return audit
 
 
+def endpoint_certificate(report):
+    """Replace the active upper test ceiling by the negative original lower row."""
+    from copy import deepcopy
+
+    model, _, equalities, bounds, _, objective = frozen_problem()
+    columns, caps = exact_columns(model, equalities, bounds)
+    lower, = (i for i, row in enumerate(bounds) if row.family == "balanced_outer_fourth_lower")
+    value = -bounds[lower].rhs
+    if value != Q(report["exact_objective"]) or value != Q(report["imposed_aggregate_upper"]):
+        raise ValueError("The archived feasible law must attain the original lower bound")
+    basis = deepcopy(report["basis"])
+    indices = basis["selected_active_bounds"]
+    if len(bounds) in indices:
+        if lower in indices:
+            raise ValueError("The lower and upper active endpoint rows were both selected")
+        indices[indices.index(len(bounds))] = lower
+    equality_count = len(model.targets) + len(equalities)
+    inequalities = ["0"] * (len(bounds) + len(caps))
+    inequalities[lower] = "1"
+    return {"model_sha256": fingerprint(model, equalities, bounds, columns, objective),
+            "physical_upper": str(PHYSICAL_UPPER), "lower_bound": str(value), "upper_bound": str(value),
+            "minimum_residual": "0", "dual": {"equalities": ["0"] * equality_count,
+                                              "inequalities": inequalities},
+            "primal_basis": basis, "block_audit": {"linear": {}, "covariance": report["covariance_failures"]}}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("result", type=Path)
-    print(json.dumps(verify(json.loads(parser.parse_args().result.read_text())), indent=2))
+    parser.add_argument("--export-endpoint", type=Path)
+    args = parser.parse_args()
+    report = json.loads(args.result.read_text())
+    if args.export_endpoint:
+        report = endpoint_certificate(report)
+    check = verify(report)
+    if args.export_endpoint:
+        args.export_endpoint.write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps(check, indent=2))

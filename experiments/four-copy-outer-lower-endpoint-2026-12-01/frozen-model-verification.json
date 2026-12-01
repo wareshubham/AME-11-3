@@ -1,0 +1,12 @@
+{
+  "model_sha256": "5eb483af4943a976ad965995ccbb715f9b406330c1287bd7b2698acad6564e32",
+  "physical_upper": "6438423916285/19315271749158",
+  "lower_bound": "1/6",
+  "lower_at_least_physical_upper": false,
+  "checked_dual_columns": 753,
+  "minimum_residual": "0",
+  "upper_bound": "1/6",
+  "upper_below_physical_upper": true,
+  "primal_support": 624,
+  "failed_covariance_blocks": 65
+}
