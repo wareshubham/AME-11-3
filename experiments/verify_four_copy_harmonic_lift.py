@@ -8,6 +8,7 @@ from pathlib import Path
 
 from flint import fmpq, fmpq_mat
 
+from four_copy_conditional_cauchy import cauchy_directions, cauchy_moment_bounds
 from four_copy_conditional_moment import audit_conditional_moments, conditional_moment_bounds
 from four_copy_harmonic import test_model
 from four_copy_harmonic_lift import AggregateModel, FixedAggregateModel, first_model_round, master_terms, no_features
@@ -155,7 +156,7 @@ def positive_block(block, features):
     return True
 
 
-def verify(saved, sites=11, *, check_conditional_moments=False):
+def verify(saved, sites=11, *, check_conditional_moments=False, active_haar=False, check_cauchy_moments=False):
     base = build_model(sites)
     expanded = AntisymmetricReferenceModel(base)
     detail = AntisymmetricReferenceModel(quotient(base))
@@ -168,7 +169,11 @@ def verify(saved, sites=11, *, check_conditional_moments=False):
     )
     blocks = dict(block_list)
     conditional = (tuple(conditional_moment_bounds(sites, order, Q(1, 3**(sites-order))))
-                   if check_conditional_moments else ())
+                   if check_conditional_moments or active_haar else ())
+    if active_haar:
+        base_bounds += list(conditional)
+    cauchy = (tuple(cauchy_moment_bounds(sites, order, Q(1, 3**(sites-order))))
+              if check_cauchy_moments else ())
     spectral = tuple(reference_bounds()) if sites == 11 else ()
     original_reference = {(row.family, row.label): row for row in base_bounds if row.family.startswith("flat_")}
     tightened = 0
@@ -221,6 +226,11 @@ def verify(saved, sites=11, *, check_conditional_moments=False):
                 result["rejected_basis"] = {"support": len(masses), "violations": failed}
                 if conditional:
                     result["supplementary_conditional_violations"] = audit_conditional_moments(conditional, features)
+                if cauchy:
+                    result["supplementary_cauchy_violations"] = audit_conditional_moments(cauchy, features)
+                    result["supplementary_cauchy_directions"] = cauchy_directions(
+                        sites, order, Q(1, 3**(sites-order)), features
+                    )
             continue
         masses, features = replay_basis(aggregate, record["aggregate_basis"], equalities, bounds, master_terms)
         failed = [list(label) for label, block in blocks.items() if not positive_block(block, features)]
@@ -231,6 +241,11 @@ def verify(saved, sites=11, *, check_conditional_moments=False):
             result["supplementary_spectral_violations"] = audit_reference(features, spectral)
         if conditional:
             result["supplementary_conditional_violations"] = audit_conditional_moments(conditional, features)
+        if cauchy:
+            result["supplementary_cauchy_violations"] = audit_conditional_moments(cauchy, features)
+            result["supplementary_cauchy_directions"] = cauchy_directions(
+                sites, order, Q(1, 3**(sites-order)), features
+            )
         if status in ("inconclusive", "exact_aggregate_linear_feasible"):
             status = "exact_aggregate_linear_feasible" if failed else "exact_aggregate_feasible"
         lift = FixedAggregateModel(detail, aggregate, masses)
@@ -251,17 +266,28 @@ def verify(saved, sites=11, *, check_conditional_moments=False):
             result["detailed"] = {"quotient_support": len(detail_masses),
                                   "expanded_reference_rows": len(expanded.labels)}
             status = "exact_joint_linear_feasible" if failed else "exact_joint_feasible"
-    if status == "inconclusive" or status != saved["status"]:
+    if status != saved["status"] or (status == "inconclusive" and not active_haar):
         raise ValueError(f"Independently replayed status differs: {status}")
-    return {"verified": status, "aggregate_columns": len(aggregate.cells), "detailed_columns": len(detail.cells),
+    checked = {"verified": status, "aggregate_columns": len(aggregate.cells), "detailed_columns": len(detail.cells),
             "covariance_blocks": len(blocks), "supplementary_spectral_bounds": len(spectral),
             "strictly_tightened_spectral_bounds": tightened, "rounds": rounds}
+    if active_haar:
+        checked["active_haar_bounds"] = len(conditional)
+    if cauchy:
+        checked["supplementary_cauchy_bounds"] = len(cauchy)
+    return checked
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("result", type=Path)
     parser.add_argument("--conditional-moments", action="store_true")
+    parser.add_argument("--active-haar", action="store_true",
+                        help="include the conditional Haar inequalities in all archived solve rows")
+    parser.add_argument("--cauchy-moments", action="store_true",
+                        help="also audit the tighter successive Haar increments")
     args = parser.parse_args()
     print(json.dumps(verify(json.loads(args.result.read_text()),
-                            check_conditional_moments=args.conditional_moments), indent=2))
+                            check_conditional_moments=args.conditional_moments,
+                            active_haar=args.active_haar,
+                            check_cauchy_moments=args.cauchy_moments), indent=2))
