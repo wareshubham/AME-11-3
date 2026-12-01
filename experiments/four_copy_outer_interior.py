@@ -11,11 +11,11 @@ from four_copy_postselection import exact_equation_basis, find_law
 from verify_four_copy_harmonic_lift import positive_block, replay_basis, replay_dual
 
 
-def instance():
+def instance(ceiling):
     model, detail, equalities, bounds, blocks, objective = frozen_problem()
     # The upper row coefficients already give the physical objective.
     outer = next(row for row in bounds if row.family == "balanced_outer_fourth_upper")
-    interior = outer._replace(family="outer_test_ceiling", rhs=Q(1, 4))
+    interior = outer._replace(family="outer_test_ceiling", rhs=ceiling)
     return model, detail, equalities, bounds + [interior], blocks, objective
 
 
@@ -23,12 +23,14 @@ def exact_score(model, masses, objective):
     return sum(masses.get(cell, 0) * c for cell, c in zip(model.cells, objective, strict=True))
 
 
-def solve(output, method):
-    model, detail, equalities, bounds, blocks, objective = instance()
+def solve(output, method, ceiling):
+    if not Q(1, 6) <= ceiling < PHYSICAL_UPPER:
+        raise ValueError("The test ceiling must be in the allowed interval")
+    model, detail, equalities, bounds, blocks, objective = instance(ceiling)
     selected = exact_equation_basis(model, equalities, master_terms)
     basis, masses, fit = find_law(model, equalities, bounds, 300, method=method, terms=master_terms,
                                   tolerance=1e-9, equality_rows=selected)
-    report = {"solver": fit, "method": method, "imposed_aggregate_upper": "1/4"}
+    report = {"solver": fit, "method": method, "imposed_aggregate_upper": str(ceiling)}
     if masses is not None:
         masses, audit = audit_master(model, basis, equalities, bounds, blocks)
         score = exact_score(model, masses, objective)
@@ -51,7 +53,7 @@ def solve(output, method):
 
 
 def verify(report):
-    model, detail, equalities, bounds, blocks, objective = instance()
+    model, detail, equalities, bounds, blocks, objective = instance(Q(report["imposed_aggregate_upper"]))
     if "aggregate_dual" in report:
         _, target, minimum = replay_dual(model, report["aggregate_dual"], equalities, bounds, master_terms)
         if target != Q(report["solver"]["dual_target"]):
@@ -84,8 +86,9 @@ if __name__ == "__main__":
     action.add_argument("--output", type=Path)
     action.add_argument("--verify", type=Path)
     parser.add_argument("--method", choices=("highs-ds", "highs-ipm"), default="highs-ds")
+    parser.add_argument("--ceiling", type=Q, default=Q(1, 4))
     args = parser.parse_args()
     if args.verify:
         print(json.dumps(verify(json.loads(args.verify.read_text())), indent=2))
     else:
-        solve(args.output, args.method)
+        solve(args.output, args.method, args.ceiling)

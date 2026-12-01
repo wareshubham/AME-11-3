@@ -1,0 +1,30 @@
+{
+  "id": "four-copy-outer-lower-endpoint-2026-12-01",
+  "utc": "2026-12-01T18:23:16.205971+00:00",
+  "status": "registered",
+  "base_commit": "b6cf9a8222a5ad747a1308bfa84b078c2bd16ebf",
+  "hypothesis": "The lower endpoint v=1/6 is feasible in the frozen 753-column aggregate relaxation.",
+  "scope": "Same restrictions and columns as the endpoint optimization, plus an upper ceiling equal to the existing lower endpoint.",
+  "input_sha256": {
+    "experiments/four_copy_outer_interior.py": "7c3dd4a3a1397d7679a69f66fc153726c17932690e684d9d7596f7955627ac11"
+  },
+  "parameters": {
+    "ceiling": "1/6",
+    "seconds_per_aggregate": 300,
+    "seconds_per_lift": 125,
+    "seed": null
+  },
+  "budget": {
+    "wall_seconds": 1200,
+    "address_space_bytes": 8589934592,
+    "threads": 1
+  },
+  "command": "PYTHONPATH=/tmp/ame-flint:experiments PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 timeout 1200 prlimit --as=8589934592 -- python -B handovers/ame113-local/measure.py experiments/four-copy-outer-lower-endpoint-2026-12-01/resources.txt python -B experiments/four_copy_outer_interior.py --ceiling 1/6 --output experiments/four-copy-outer-lower-endpoint-2026-12-01/result.json",
+  "artifacts": [
+    "experiments/four-copy-outer-lower-endpoint-2026-12-01/result.json",
+    "experiments/four-copy-outer-lower-endpoint-2026-12-01/verification.json",
+    "experiments/four-copy-outer-lower-endpoint-2026-12-01/solver.log",
+    "experiments/four-copy-outer-lower-endpoint-2026-12-01/resources.txt",
+    "experiments/four-copy-outer-lower-endpoint-2026-12-01/exit-code.txt"
+  ]
+}
