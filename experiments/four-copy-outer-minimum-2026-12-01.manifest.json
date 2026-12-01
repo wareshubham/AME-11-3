@@ -1,0 +1,40 @@
+{
+  "id": "four-copy-outer-minimum-2026-12-01",
+  "utc": "2026-12-01T18:12:22.689003+00:00",
+  "status": "registered",
+  "hypothesis": "The exact minimum of v in the frozen 753-column aggregate relaxation is at least the strict physical upper bound.",
+  "scope": "All complex eleven-qutrit pure states through the frozen necessary rows. Feasibility is scoped to the aggregate model.",
+  "base_commit": "85e4b2d73e33816b9247f6a5a64d5a4e7b9d3eda",
+  "input_sha256": {
+    "experiments/four_copy_outer_minimum.py": "e333911e76fda186b33e9616250e40579e1c84d8754ea5bb98de64f5702306f1",
+    "experiments/verify_four_copy_outer_minimum.py": "cca579632f9afa2f4e4c26aa75120edc77b978c1fc5245e3cb8dd31968d77e69",
+    "experiments/four-copy-outer-fourth-retry-2026-12-01/result.json": "6f8d01ba536c3f85dd027d1b2fca63467e12faebb8398f0216c5eb4266d112d6",
+    "experiments/four-copy-haar-active-2026-12-01/independent-verification.json": "d333adc29cbe0b7c0385494f3f6d34d28ce1891e3d66d2d01173cb465c19f9b1"
+  },
+  "parameters": {
+    "method": "highs-ds",
+    "retry": "highs-ipm",
+    "seconds_per_solve": 300,
+    "threads": 1,
+    "tolerance": 1e-09,
+    "seed": null,
+    "strict_physical_upper": "1/3 - 101/19315271749158",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "python_flint": "0.8.0"
+  },
+  "budget": {
+    "search_wall_seconds": 1800,
+    "replay_wall_seconds": 600,
+    "address_space_bytes": 8589934592
+  },
+  "command": "PYTHONPATH=/tmp/ame-flint:experiments PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 timeout 1800 prlimit --as=8589934592 -- /usr/bin/time -v -o experiments/four-copy-outer-minimum-2026-12-01/resources.txt python -B experiments/four_copy_outer_minimum.py --output experiments/four-copy-outer-minimum-2026-12-01/result.json",
+  "artifacts": [
+    "experiments/four-copy-outer-minimum-2026-12-01/result.json",
+    "experiments/four-copy-outer-minimum-2026-12-01/verification.json",
+    "experiments/four-copy-outer-minimum-2026-12-01/solver.log",
+    "experiments/four-copy-outer-minimum-2026-12-01/resources.txt",
+    "experiments/four-copy-outer-minimum-2026-12-01/exit-code.txt"
+  ]
+}
