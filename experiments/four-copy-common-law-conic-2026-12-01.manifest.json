@@ -1,0 +1,32 @@
+{
+  "id": "four-copy-common-law-conic-2026-12-01",
+  "utc": "2026-12-01T18:42:21.174031+00:00",
+  "status": "registered",
+  "base_commit": "2c5f32e6b648371d7d075e1066b51d8f69b1a863",
+  "hypothesis": "Direct sparse conic factorization avoids the linked HiGHS startup and crossover bottlenecks.",
+  "scope": "Same linked rational common-law model. Reuse earlier seed diagnostics and certify the original unlinked rows.",
+  "input_sha256": {
+    "experiments/four_copy_common_law.py": "363c5496d55a2d4e7030f354707cc312069200f3b1d8d233738185c0cbdf00b1",
+    "experiments/four-copy-common-law-linked-2026-12-01/result.json": "949579ecb9ab33dda5607f89538dd18a8b165911e66ea56ac3ea1e40feae4e5c"
+  },
+  "parameters": {
+    "method": "clarabel",
+    "seconds_per_solve": 180,
+    "rounds": 2,
+    "shared_profiles_per_round": 2,
+    "seed": 0
+  },
+  "budget": {
+    "wall_seconds": 1800,
+    "address_space_bytes": 8589934592,
+    "threads": 1
+  },
+  "command": "PYTHONPATH=/tmp/ame-flint:experiments PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 timeout 1800 prlimit --as=8589934592 -- python -B handovers/ame113-local/measure.py experiments/four-copy-common-law-conic-2026-12-01/resources.txt python -B experiments/four_copy_common_law.py --method clarabel --linked-form --cached-diagnostics experiments/four-copy-common-law-linked-2026-12-01/result.json --seconds 180 --rounds 2 --shared-profiles 2 --output experiments/four-copy-common-law-conic-2026-12-01/result.json",
+  "artifacts": [
+    "experiments/four-copy-common-law-conic-2026-12-01/result.json",
+    "experiments/four-copy-common-law-conic-2026-12-01/verification.json",
+    "experiments/four-copy-common-law-conic-2026-12-01/solver.log",
+    "experiments/four-copy-common-law-conic-2026-12-01/resources.txt",
+    "experiments/four-copy-common-law-conic-2026-12-01/exit-code.txt"
+  ]
+}

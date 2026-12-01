@@ -446,6 +446,19 @@ def separate(problem, values, shared_limit):
     return cuts
 
 
+def reconstruct_dual(problem, multipliers):
+    split = len(problem.eq)
+    for denominator in (10**12, 10**17, 10**22):
+        y = [Q(value).limit_denominator(denominator) for value in multipliers[:split]]
+        z = [Q(max(0, value)).limit_denominator(denominator) for value in multipliers[split:]]
+        try:
+            check = problem.certificate_check(y, z, repair=True)
+            return {"equalities": list(map(str, y)), "inequalities": list(map(str, z)), "check": check}
+        except ValueError as error:
+            print(f"Farkas reconstruction {denominator}: {error}", flush=True)
+    return None
+
+
 def numerical(problem, seconds, method, screen=False, linked=False):
     from array import array
     import highspy as hi
@@ -469,6 +482,38 @@ def numerical(problem, seconds, method, screen=False, linked=False):
         offsets.append(len(ids))
     n, m = len(variable_scales), len(problem.eq)
     matrix = csr_matrix((values, ids, offsets), shape=(len(rows), n)).tocsc()
+    if method == "clarabel":
+        import clarabel
+        from scipy.sparse import csc_matrix, vstack
+
+        eq_ids = [j for j, i in enumerate(retained) if i < m or i >= len(original)]
+        ub_ids = [j for j, i in enumerate(retained) if m <= i < len(original)]
+        physical_columns = len(problem.column_scales)
+        nonnegative = list(range(problem.n)) + list(range(physical_columns, n))
+        indexes = range(len(nonnegative))
+        lower = csc_matrix((-np.ones(len(nonnegative)), (indexes, nonnegative)),
+                           shape=(len(nonnegative), n))
+        conic = vstack([matrix[eq_ids], matrix[ub_ids], lower], format="csc")
+        rhs = np.r_[[targets[j] for j in eq_ids + ub_ids], np.zeros(len(nonnegative))]
+        settings = clarabel.DefaultSettings()
+        settings.time_limit = seconds
+        settings.max_threads = 1
+        settings.direct_solve_method = "faer"
+        settings.tol_feas = 1e-9
+        cones = [clarabel.ZeroConeT(len(eq_ids)), clarabel.NonnegativeConeT(len(ub_ids) + len(nonnegative))]
+        fit = clarabel.DefaultSolver(csc_matrix((n, n)), np.zeros(n), conic, rhs, cones, settings).solve()
+        status = str(fit.status)
+        if status in ("Solved", "AlmostSolved"):
+            physical = np.asarray(fit.x[:physical_columns]) * problem.column_scales
+            return status, physical, None, None
+        if status in ("PrimalInfeasible", "AlmostPrimalInfeasible"):
+            multipliers = [0.0] * len(original)
+            for j, weight in zip(eq_ids + ub_ids, fit.z[:len(eq_ids) + len(ub_ids)], strict=True):
+                if retained[j] < len(original):
+                    multipliers[retained[j]] = float(weight) / row_scales[j]
+            certificate = reconstruct_dual(problem, multipliers)
+            return status, None, None, certificate
+        return status, None, None, None
     lp = hi.HighsLp()
     lp.num_col_, lp.num_row_ = n, len(rows)
     lp.col_cost_, lp.col_upper_ = np.zeros(n), np.full(n, hi.kHighsInf)
@@ -499,15 +544,7 @@ def numerical(problem, seconds, method, screen=False, linked=False):
             for i, value, scale in zip(retained, ray, row_scales, strict=True):
                 if i < len(original):
                     multipliers[i] = -float(value) / scale
-            for denominator in (10**12, 10**17, 10**22):
-                y = [Q(value).limit_denominator(denominator) for value in multipliers[:m]]
-                z = [Q(max(0, value)).limit_denominator(denominator) for value in multipliers[m:]]
-                try:
-                    check = problem.certificate_check(y, z, repair=True)
-                    return str(status), None, None, {"equalities": list(map(str, y)), "inequalities": list(map(str, z)),
-                                                     "check": check}
-                except ValueError as error:
-                    print(f"Farkas reconstruction {denominator}: {error}", flush=True)
+            return str(status), None, None, reconstruct_dual(problem, multipliers)
     if status == hi.HighsModelStatus.kOptimal:
         physical = np.asarray(solver.getSolution().col_value[:physical_columns]) * problem.column_scales
         basis_status, basic = solver.getBasicVariables()
@@ -520,11 +557,12 @@ def numerical(problem, seconds, method, screen=False, linked=False):
     return str(status), None, None, None
 
 
-def run(output, seconds, rounds, shared_limit, method, screen=False, linked=False):
+def run(output, seconds, rounds, shared_limit, method, screen=False, linked=False, cached_diagnostics=None):
     problem = CommonLaw()
     report = {"raw_columns": len(problem.counts), "orbit_columns": problem.n, "free_moments": len(problem.free),
               "equalities": len(problem.eq), "certificate_screen": screen, "linked_form": linked,
-              "seed_diagnostics": problem.seed_diagnostics(), "rounds": []}
+              "seed_diagnostics": (problem.seed_diagnostics() if cached_diagnostics is None else
+                                   json.loads(cached_diagnostics.read_text())["seed_diagnostics"]), "rounds": []}
     print(json.dumps({key: value for key, value in report.items() if key != "rounds"}), flush=True)
     for iteration in range(1, rounds + 1):
         record = {"cuts": problem.cut_specs.copy(), "inequalities": len(problem.ub)}
@@ -611,6 +649,14 @@ def control():
         raise ValueError("Linked representation failed the common-law control")
     model.ub.append(("inconsistent", (), {1: -1}, Q(-2)))
     try:
+        import clarabel
+    except ImportError:
+        pass
+    else:
+        status, _, _, dual = numerical(model, 5, "clarabel", linked=True)
+        if status != "PrimalInfeasible" or dual is None or Q(dual["check"]["negative_target"]) >= 0:
+            raise ValueError("The direct conic separator failed its control")
+    try:
         model.exact_primal(basis)
     except ValueError:
         print("Exact common-law primal and dual controls passed.")
@@ -632,7 +678,9 @@ if __name__ == "__main__":
                         help="Factor aggregate and profile masses into linked sparse LP columns")
     parser.add_argument("--certificate-screen", action="store_true",
                         help="Omit per-profile projection caps from the numerical separator search")
-    parser.add_argument("--method", choices=("simplex", "ipm"), default="simplex")
+    parser.add_argument("--method", choices=("simplex", "ipm", "clarabel"), default="simplex")
+    parser.add_argument("--cached-diagnostics", type=Path,
+                        help="Reuse a prior exact seed diagnostic for the same rational model")
     args = parser.parse_args()
     if args.control:
         control()
@@ -640,4 +688,4 @@ if __name__ == "__main__":
         verify(args.verify, args.recover_primal, args.shared_profiles)
     else:
         run(args.output, args.seconds, args.rounds, args.shared_profiles, args.method,
-            args.certificate_screen, args.linked_form)
+            args.certificate_screen, args.linked_form, args.cached_diagnostics)
