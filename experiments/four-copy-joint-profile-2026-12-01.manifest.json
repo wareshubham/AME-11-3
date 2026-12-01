@@ -1,0 +1,45 @@
+{
+  "id": "four-copy-joint-profile-2026-12-01",
+  "status": "registered",
+  "input_commit": "76a9fe138c5bfd98f83c65b19ab35eafc5919fe1",
+  "handover_commit": "a4afb602ede73169ded02ec768d756953744fd45",
+  "hypothesis": "At least one positive-mass profile of the archived rational four-copy witness violates the necessary joint profile purity inequality.",
+  "scope": "All 340 invariant irrep profiles of the pinned witness. Zero-mass profiles are vacuous for the conditional inequality. A violation excludes this witness.",
+  "parameters": {
+    "n": 11,
+    "d": 3,
+    "python": "3.14.4",
+    "seed": null,
+    "expected_profiles": 340,
+    "witness": "certificates/four_copy_profile_gram_sdp.json.gz"
+  },
+  "budget": {
+    "search_processes": 1,
+    "wall_seconds": 3600,
+    "kill_grace_seconds": 15,
+    "address_space_bytes": 8589934592
+  },
+  "command": "bash handovers/four-copy-joint-profile/run.sh",
+  "input_sha256_by_commit": {
+    "a4afb602ede73169ded02ec768d756953744fd45": {
+      "handovers/ame113-local/measure.py": "ccd2ca2302f378b72e6772c9c8065731ac7d3dba687117fb087d2b0560fb6c46",
+      "handovers/four-copy-joint-profile/check.py": "9d4234edb32bca557e9720f84ce6702432dad8987a71958c2a46a0fcacf27f6a"
+    },
+    "76a9fe138c5bfd98f83c65b19ab35eafc5919fe1": {
+      "certificates/four_copy_profile_gram_sdp.json.gz": "900337a9260d4676e1ffd7021b5b8c1ff677263c56a2e7a31c5451a93c072d90",
+      "experiments/four_copy_overlap_grams.py": "6b71080ab8102295e7688007e7e0f66818ee4a61e318cb6e9f33f7a5c77b6a4b",
+      "experiments/four_copy_projection_caps.py": "5d75979ebf04b58afadfede5951cbd3429ccc590f8e781cb3705260d9045d7c0",
+      "experiments/four_copy_pair_moments.py": "b5450f4117e7bf6e821311619313d90b4fc363cccdc3490f3ce0de9e2728af5e",
+      "experiments/four_copy_conditioned_moments.py": "49a647fd5039d9b7671cfd1378bca856587d9760231c362b8c6ea1a6777839c4",
+      "experiments/four_copy_profile_effects.py": "c591d281c609a7591bd8bf8bd0350127d341658dcce8f54e7e3843b9185e6ec8",
+      "experiments/four_copy_full_gram_sdp.py": "43e4dd7d908212d0ca527277a499fdc1c31f7a24ad7e50a06dba8a6034ee5f49",
+      "experiments/four_copy_gram_cuts.py": "f01b157de3e3931c2df22a625832315485eb3a95f3a90b30b0632e6202f6fbaf"
+    }
+  },
+  "acceptance": "Use rational Gram arithmetic. Independently check any violating direction using the original integers and weights. Check all 340 outcomes or explicitly retain a partial run.",
+  "artifacts": {
+    "wsl_run_directory": "/home/shubhubuntu/ame113-joint-profile-20261201/run",
+    "repository_archive_directory": "experiments/four-copy-joint-profile-2026-12-01/",
+    "repository_summary": "results/four-copy-joint-profile-2026-12-01.md"
+  }
+}
