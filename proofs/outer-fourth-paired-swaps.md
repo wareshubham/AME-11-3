@@ -29,4 +29,6 @@ For the global sum, the [antisymmetric reference equation](four-copy-antisymmetr
 \]
 If that law comes from an AME(11,3) state, \(v\) is the site-averaged normalized \(5|5\) fourth moment. The [complementary Choi Gram identity](partial-transpose-fourth-moment.md) and its [bounds](balanced-partial-transpose-coupling.md) give the rational linear interval \(1/6\le v\le1/3\). A violation is an exact exclusion of the aggregate law, even without reconstructing a detailed lift.
 
+The [strict average Fourier gap](three_copy_tripartition_gap.md) sharpens the upper bound to \(v<1/3-59049\cdot10^{-40}\), since \(v=3^{10}e_{1,5,5}\). This strict bound separates the exact endpoint laws even when a numerical solver treats the two upper bounds as equal. [Exact endpoint exclusions](../results/four-copy-outer-fourth-retry-2026-12-01.md)
+
 The [implementation](../experiments/four_copy_outer_fourth.py) uses the displayed finite sum. The [exact control](../experiments/verify_four_copy_balanced_profile.py) independently evaluates the permutation diagonal and compares its lifted outer fourth column against all Gram rows on the priority rank-40 profile \((4,1,2,4)\) and on an eleven-site rank-one profile.
