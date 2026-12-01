@@ -1,0 +1,10 @@
+{
+  "base_commit": "c8680840eb10d1888c4f5edf114c163442d35d18",
+  "hypothesis": "Alternating nearest-flat polar projections improve the unrestricted worst-cut construction incumbent.",
+  "scope": "Full complex amplitudes with one Gaussian start and one perturbed graph-state start.",
+  "parameters": {"seeds": [601, 602], "batch": 12, "max_updates": 12, "graph_noise": 0.02},
+  "budget": {"wall_seconds": 300, "seconds_per_seed": 120, "address_space_bytes": 8589934592, "workers": 1},
+  "command": "PYTHONPATH=.:experiments OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B experiments/unrestricted_polar.py --output /tmp/ame113-polar-20261201/result.json --candidate /tmp/ame113-polar-20261201/candidate.npy",
+  "artifacts": "experiments/unrestricted-polar-2026-12-01/",
+  "candidate_storage": "/tmp/ame113-polar-20261201/candidate.npy"
+}
