@@ -1,0 +1,103 @@
+{
+  "id": "four-copy-outer-fourth-active-2026-12-01",
+  "status": "registered",
+  "input_commit": "375673c714fddb7994a59c3e7d2d3b601d02d58a",
+  "input_sha256": {
+    "experiments/four-copy-haar-active-2026-12-01/independent-verification.json": "d333adc29cbe0b7c0385494f3f6d34d28ce1891e3d66d2d01173cb465c19f9b1",
+    "experiments/four-copy-postselection-scaled-2026-11-30/result.json": "0e4592012615698053545c5edf6da111e6c49f223cf10ed389ce2520998c2e48",
+    "experiments/four_copy_conditional_cauchy.py": "1518b9df91e75b616c9bfd348f54cf202bfc56ec457c89ac673c36f071585dd5",
+    "experiments/four_copy_conditional_moment.py": "7d8f61232db88e80731d1786c3467785c073c127fbf6928934e219297f917119",
+    "experiments/four_copy_harmonic.py": "b7f00e5030a2a34b4587cfb2eb1185ec1cf15c65fb687c58b1144ee51a2d63c0",
+    "experiments/four_copy_harmonic_lift.py": "02fbbe17ea7d71b56611d881b8a94b737a8a9e9f30100261e18656786c9e296a",
+    "experiments/four_copy_outer_fourth.py": "cbe692aeb65fae0ac7403668dfadb9b91cfd4524091b6870f17286102da226d5",
+    "experiments/four_copy_pair_exchange.py": "4f2df0ba53df0e4f4aad0403df97d28c39c4ba5015aacad7b235779b25a380f7",
+    "experiments/four_copy_paired_swaps.py": "2be89dc99aa87dc370d77a7ba9f5a5b691721674130f3543717563be5132d716",
+    "experiments/four_copy_postselection.py": "64990a87291db853073a8cb17951ab1aa128daa169cf995dcf69c027721ad7d1",
+    "experiments/four_copy_projection_overlap.py": "f070637abe5c6a3d58530d939b439f2f384f3aef196fbf860c61309df044df00",
+    "experiments/four_copy_reference_spectral.py": "33093d473f47c2b92f8fc5359150c379fd31edfc2fb78b7f3d1cb933b538a734",
+    "experiments/three_copy_coherences.py": "0ec59ddb0a0b69aa887ce269e187737d53c06c809ac7cc89360a4f42294eb4e9",
+    "experiments/three_copy_factorization.py": "9a783b3e9f33d976eb8c53ff856f4fb90a57fabb914601704e080cf7d9661944",
+    "experiments/three_copy_factorized_sdp.py": "38c67a54ac74e4bdf67f530aba66860e6e79346db123f2da7f1602a4242b4abb",
+    "experiments/three_copy_fine_budget.py": "f321ea57d98ce00987502be0f775c4860c76a861bbf9fe726f10fd2a62d2bce2",
+    "experiments/three_copy_ppt_blocks.py": "95f1e0347dba0cdce00efba3878ca25fbf0a79b90cf599e27d3e77b8457d71cf",
+    "experiments/three_copy_ppt_pricing.py": "def186e475c09de31b916946961a4be6a0a0659fef99e6d4640434a83bbbb63d",
+    "experiments/three_copy_ppt_screen.py": "47a38f72f8f6907f6c83f6669d6532f3721411c032b22ee4bbbe73aa57b6862d",
+    "experiments/three_copy_ppt_sdp.py": "7103399aa5cd4aeaffe1a573ad6ffe08985a4739dee65bccb6f253a6bac0bf26",
+    "experiments/three_copy_realignment.py": "0f3ee21ac9c748fcb0c12a87778de37bcf637267647855cc14e8c3524cd35e33",
+    "experiments/three_copy_relaxation.py": "8145f700b0780f1659425bf90a11cc7edbe69f131e3b79feed905aac2e53ec9e",
+    "experiments/three_copy_swap_budget.py": "eb6d3185859a02366fda480a6c3259f83ad316644fc152f4ba7f6e54dec3ad8f",
+    "experiments/three_copy_swap_realignment.py": "d25f0e408f65b0d022716e9329f78274912eb2546a741793072c707d5cc04d8e",
+    "experiments/verify_four_copy_ame4.py": "60737d12a6728cb77d0959703d637b4a2ad969470d36a20f0b8252bce6594951",
+    "experiments/verify_four_copy_conditional_moment.py": "d0a98af1d0d27688fda4b6e09feb860000cfc227a4b5f6808bff2e75199f835b",
+    "experiments/verify_four_copy_harmonic_lift.py": "c21542b1ff7bfbbd4e66d59afa3e3663baa3f32b2427ff292f2180c1e89acef6",
+    "handovers/ame113-local/measure.py": "ccd2ca2302f378b72e6772c9c8065731ac7d3dba687117fb087d2b0560fb6c46",
+    "handovers/four-copy-haar-search/coupling.py": "a57133997eebf39575a4e45f43b773e62880b999799f8f68387f3cb231a6c3c2",
+    "handovers/four-copy-haar-search/run.sh": "b6ba138cb812f38929e0a5d69ea264fcf70fa39f5ac183b171815717c6445644",
+    "handovers/four-copy-haar-search/search.py": "0b087e9346d8d92074ba080b18dd7015639ae541088a667c91654d2de21146cb",
+    "handovers/four-copy-haar-search/verify_coupled.py": "2876a7383e53a976f9ff756f02f6872903abf645f14d10695f2fe1fe18b9e995"
+  },
+  "handover": "handovers/four-copy-shared-moments/HANDOVER.md",
+  "hypothesis": "The coupled Haar, harmonic covariance, projection cap and outer fourth-moment conditions admit no common aggregate law with a detailed lift.",
+  "scope": "All 27 Haar rows plus two exact outer fourth-moment rows active in the aggregate model, with the original covariance blocks and detailed lift. Begin with coordinate covariance cuts and separate from any recovered exact candidate.",
+  "parameters": {
+    "n": 11,
+    "d": 3,
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "scipy": "1.17.1",
+    "python_flint": "0.8.0",
+    "seed": null,
+    "method": "highs-ds",
+    "tolerance": 1e-09,
+    "coupled_haar": true,
+    "prior": null,
+    "active_directions": [
+      [
+        7,
+        "-11417/1010"
+      ],
+      [
+        7,
+        "-7252/691"
+      ],
+      [
+        7,
+        "-4343/984"
+      ],
+      [
+        8,
+        "-890/1023"
+      ],
+      [
+        8,
+        "-167/253"
+      ]
+    ],
+    "outer_fourth": true,
+    "coordinate_start": true
+  },
+  "budget": {
+    "search_processes": 1,
+    "search_wall_seconds": 1800,
+    "solver_seconds_per_primal_or_dual": 125,
+    "rounds": 3,
+    "control_wall_seconds": 300,
+    "replay_wall_seconds": 300,
+    "address_space_bytes": 8589934592,
+    "kill_grace_seconds": 15
+  },
+  "command": "bash handovers/four-copy-haar-search/run.sh experiments/four-copy-outer-fourth-active-2026-12-01.manifest.json",
+  "linux_environment": {
+    "dependency_prefix": "/home/shubhubuntu/ame113-paired-swaps-20261130/deps",
+    "blas_threads": 1,
+    "omp_threads": 1
+  },
+  "acceptance": "Replay exact candidates and all dual columns with the 27 Haar rows and both fourth-moment rows active. Before any universal refutation, independently audit the physical necessity of every used row.",
+  "artifacts": {
+    "wsl_run_directory": "/home/shubhubuntu/ame113-outer-fourth-active-20261201/run",
+    "repository_archive_directory": "experiments/four-copy-outer-fourth-active-2026-12-01/",
+    "repository_summary": "results/four-copy-outer-fourth-active-2026-12-01.md"
+  },
+  "previous_return": "results/four-copy-outer-fourth-audit-2026-12-01.md",
+  "numerical_change": "Begin with coordinate covariance directions without seeding cuts from a previously rejected law. Acceptance still audits all 212 covariance blocks."
+}
