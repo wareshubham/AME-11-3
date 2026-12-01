@@ -1,0 +1,80 @@
+{"raw_columns": 18651, "orbit_columns": 10282, "free_moments": 680, "equalities": 6944, "certificate_screen": false, "linked_form": true, "seed_diagnostics": {"four_copy_full_gram_sdp": {"mass": "1", "outer_fourth_approx": 1.2588678243680058, "violated_mass_equalities": {"paired_swap": 44, "first_harmonic_zero": 76, "profile_effect_relation": 723}, "violated_mass_bounds": {"moment_upper": 1, "flat_upper": 4, "flat_lower": 4, "conditional_moment_upper": 1, "cauchy_moment_lower": 1, "cauchy_moment_upper": 3, "balanced_outer_fourth_upper": 1, "covariance_cut": 273, "projection_cap": 16, "profile_effect_cap": 16, "physical_upper": 1}}, "four_copy_profile_gram_sdp": {"mass": "1", "outer_fourth_approx": 0.16202386280540376, "violated_mass_equalities": {"paired_swap": 44, "first_harmonic_zero": 76}, "violated_mass_bounds": {"moment_upper": 1, "moment_lower": 2, "martingale": 1, "flat_upper": 6, "flat_lower": 6, "conditional_moment_upper": 1, "conditional_moment_lower": 1, "cauchy_moment_lower": 1, "coupled_haar_direction": 2, "balanced_outer_fourth_upper": 1, "covariance_cut": 233, "balanced_outer_fourth_lower": 1}}}}
+Running HiGHS 1.13.1 (git hash: 1d267d9): Copyright (c) 2026 under MIT licence terms
+WARNING: LP matrix packed vector contains 1 |values| in [1.95749e-13, 1.95749e-13] less than or equal to 1e-12: ignored
+LP has 17330 rows; 12055 cols; 2265551 nonzeros
+Coefficient ranges:
+  Matrix  [2e-12, 1e+00]
+  Cost    [0e+00, 0e+00]
+  Bound   [0e+00, 0e+00]
+  RHS     [1e-09, 1e+00]
+WARNING: Problem has some excessively small row bounds
+Presolving model
+17093 rows, 11964 cols, 2263234 nonzeros  0s
+Dependent equations search running on 7797 equations with time limit of 3.00s
+Dependent equations search terminated after 0.0596s due to expected time exceeding limit
+15310 rows, 11929 cols, 2020056 nonzeros  2s
+Presolve reductions: rows 15310(-2020); columns 11929(-126); nonzeros 2020056(-245495)
+Solving the presolved LP
+IPX model has 15310 rows, 11975 columns and 2020102 nonzeros
+Input
+    Number of variables:                                11975
+    Number of free variables:                           659
+    Number of constraints:                              15310
+    Number of equality constraints:                     7843
+    Number of matrix entries:                           2020102
+    Matrix range:                                       [1e-12, 1e+00]
+    RHS range:                                          [1e-04, 1e+00]
+    Objective range:                                    [0e+00, 0e+00]
+    Bounds range:                                       [1e-05, 1e+02]
+Preprocessing
+    Dualized model:                                     no
+    Number of dense columns:                            0
+    Range of scaling factors:                           [1.00e+00, 1.02e+03]
+    Scaled cost norm:                                   0
+    Scaled bounds norm:                                 32
+IPX version 1.0
+Interior point solve
+ Iter       primal obj         dual obj       pinf       dinf       gap      time
+   0    0.00000000e+00  -7.52372109e+02   5.05e-01   1.36e+01  1.99e+00       2.7
+   1    0.00000000e+00  -4.58203646e+02   2.65e-01   3.91e+00  1.99e+00       4.2
+   2    0.00000000e+00  -5.00224150e+02   1.32e-01   1.37e+00  1.99e+00       6.3
+ Constructing starting basis...
+ Iter       primal obj         dual obj       pinf       dinf       gap      time
+   3    0.00000000e+00  -3.97459856e+02   3.82e-02   5.43e-01  1.99e+00     167.0
+   4    0.00000000e+00  -3.23543800e+02   1.40e-02   2.97e-01  1.99e+00     170.0
+   5    0.00000000e+00  -2.81549407e+02   6.02e-03   1.78e-01  1.99e+00     173.0
+   6    0.00000000e+00  -2.33734420e+02   1.69e-03   9.23e-02  1.98e+00     176.3
+   7    0.00000000e+00  -1.47973602e+02   7.40e-04   1.98e-02  1.97e+00     179.9
+   8    0.00000000e+00  -1.08612617e+02   1.69e-04   5.77e-03  1.96e+00     183.7
+   9    0.00000000e+00  -5.40804778e+01   5.60e-05   1.40e-03  1.93e+00     189.3
+  10    0.00000000e+00  -3.28059669e+01   1.98e-05   4.78e-04  1.89e+00     195.1
+  11    0.00000000e+00  -1.64635254e+01   7.40e-06   1.46e-04  1.78e+00     200.9
+  12    0.00000000e+00  -9.63283025e+00   2.79e-06   6.54e-05  1.66e+00     207.1
+  13    0.00000000e+00  -3.57203846e+00   1.18e-06   1.82e-05  1.28e+00     213.3
+  14    0.00000000e+00  -1.82558420e+00   8.69e-07   5.36e-06  9.54e-01     220.0
+  15    0.00000000e+00  -1.02095099e+00   3.10e-07   1.34e-06  6.76e-01     225.5
+  16    0.00000000e+00  -5.09581492e-01   1.08e-07   4.87e-07  4.06e-01     231.0
+  17    0.00000000e+00  -2.35833800e-01   6.04e-08   1.39e-07  2.11e-01     236.8
+  18    0.00000000e+00  -9.76843224e-02   1.52e-08   6.59e-09  9.31e-02     242.0
+  19    0.00000000e+00  -3.89911252e-02   4.57e-09   2.99e-10  3.82e-02     247.7
+  20    0.00000000e+00  -6.81866228e-03   5.85e-11   2.80e-11  6.80e-03     252.5
+  21    0.00000000e+00  -2.10450390e-03   5.85e-12   8.28e-12  2.10e-03     257.8
+  22    0.00000000e+00  -2.73392743e-04   8.43e-14   2.59e-13  2.73e-04     263.2
+  23    0.00000000e+00  -6.82711655e-05   2.00e-14   7.26e-14  6.83e-05     268.1
+  24    0.00000000e+00  -2.08640545e-05   1.47e-13   9.00e-14  2.09e-05     272.6
+  25    0.00000000e+00  -5.25847351e-06   3.64e-13   6.80e-14  5.26e-06     277.6
+  26    0.00000000e+00  -7.19442174e-07   1.34e-13   7.27e-14  7.19e-07     282.4
+  27    0.00000000e+00  -2.18416955e-07   2.23e-14   6.93e-14  2.18e-07     288.2
+  28    0.00000000e+00  -6.91753564e-08   1.20e-13   8.28e-14  6.92e-08     294.7
+Summary
+    Runtime:                                            300.02s
+    Status interior point solve:                        time limit
+    Status crossover:                                   not run
+WARNING: Ipx: Stopped
+WARNING: Ipx: IPM       reached time limit
+WARNING: Ipx: Crossover not run
+Model status        : Time limit reached
+IPM       iterations: 28
+Objective value     :  0.0000000000e+00
+HiGHS run time      :        300.05
+{"round": 1, "inequalities": 9293, "solver_status": "HighsModelStatus.kTimeLimit"}

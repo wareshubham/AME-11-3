@@ -1,0 +1,266 @@
+{
+  "raw_columns": 18651,
+  "orbit_columns": 10282,
+  "free_moments": 680,
+  "equalities": 6944,
+  "certificate_screen": false,
+  "linked_form": true,
+  "seed_diagnostics": {
+    "four_copy_full_gram_sdp": {
+      "mass": "1",
+      "outer_fourth_approx": 1.2588678243680058,
+      "violated_mass_equalities": {
+        "paired_swap": 44,
+        "first_harmonic_zero": 76,
+        "profile_effect_relation": 723
+      },
+      "violated_mass_bounds": {
+        "moment_upper": 1,
+        "flat_upper": 4,
+        "flat_lower": 4,
+        "conditional_moment_upper": 1,
+        "cauchy_moment_lower": 1,
+        "cauchy_moment_upper": 3,
+        "balanced_outer_fourth_upper": 1,
+        "covariance_cut": 273,
+        "projection_cap": 16,
+        "profile_effect_cap": 16,
+        "physical_upper": 1
+      }
+    },
+    "four_copy_profile_gram_sdp": {
+      "mass": "1",
+      "outer_fourth_approx": 0.16202386280540376,
+      "violated_mass_equalities": {
+        "paired_swap": 44,
+        "first_harmonic_zero": 76
+      },
+      "violated_mass_bounds": {
+        "moment_upper": 1,
+        "moment_lower": 2,
+        "martingale": 1,
+        "flat_upper": 6,
+        "flat_lower": 6,
+        "conditional_moment_upper": 1,
+        "conditional_moment_lower": 1,
+        "cauchy_moment_lower": 1,
+        "coupled_haar_direction": 2,
+        "balanced_outer_fourth_upper": 1,
+        "covariance_cut": 233,
+        "balanced_outer_fourth_lower": 1
+      }
+    }
+  },
+  "rounds": [
+    {
+      "cuts": [
+        [
+          "balanced",
+          [
+            1,
+            "hankel"
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          "balanced",
+          [
+            1,
+            "hankel"
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          "balanced",
+          [
+            1,
+            "hankel"
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          "balanced",
+          [
+            1,
+            "one_plus"
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "balanced",
+          [
+            1,
+            "one_plus"
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "balanced",
+          [
+            1,
+            "one_minus"
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "balanced",
+          [
+            1,
+            "one_minus"
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "balanced",
+          [
+            1,
+            "one_minus_square"
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "balanced",
+          [
+            1,
+            "one_minus_square"
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "balanced",
+          [
+            5,
+            "hankel"
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          "balanced",
+          [
+            5,
+            "hankel"
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          "balanced",
+          [
+            5,
+            "hankel"
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          "balanced",
+          [
+            5,
+            "one_plus"
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "balanced",
+          [
+            5,
+            "one_plus"
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "balanced",
+          [
+            5,
+            "one_minus"
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "balanced",
+          [
+            5,
+            "one_minus"
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "balanced",
+          [
+            5,
+            "one_minus_square"
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "balanced",
+          [
+            5,
+            "one_minus_square"
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "inequalities": 9293,
+      "solver_status": "HighsModelStatus.kTimeLimit"
+    }
+  ]
+}
