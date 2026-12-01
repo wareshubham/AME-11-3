@@ -1,0 +1,11 @@
+{
+  "base_commit": "f4748c338d7602441846d4e1b5605558feb2adff",
+  "hypothesis": "Continued polar projections improve the unrestricted worst-cut incumbent from the first run's best checkpoint.",
+  "scope": "Full complex amplitudes. Reused the perturbed-graph checkpoint selected by all 462 cuts.",
+  "seed": null,
+  "input_sha256": "5ac255c4e76b377ff0bcfe504aa2bdb2a3e9a10a177d9087824f6c42fe4aaf56",
+  "parameters": {"updates": 24, "batch": 12},
+  "budget": {"wall_seconds": 200, "address_space_bytes": 8589934592, "workers": 1},
+  "command": "PYTHONPATH=.:experiments OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B experiments/unrestricted_polar.py --initial /tmp/ame113-polar-20261201/candidate.npy --updates 24 --seconds-per-seed 175 --output /tmp/ame113-polar-resume-20261201/result.json --candidate /tmp/ame113-polar-resume-20261201/candidate.npy",
+  "artifacts": "experiments/unrestricted-polar-resume-2026-12-01/"
+}

@@ -51,10 +51,14 @@ def run(args):
     runs = []
     best = None
     cuts = {}
-    for kind, seed in (("gaussian", 601), ("perturbed_graph", 602)):
+    starts = (("checkpoint", 0),) if args.initial else (("gaussian", 601), ("perturbed_graph", 602))
+    for kind, seed in starts:
         rng = np.random.default_rng(seed)
         state = rng.normal(size=3**11) + 1j*rng.normal(size=3**11)
         state /= np.linalg.norm(state)
+        if kind == "checkpoint":
+            state = np.load(args.initial, allow_pickle=False).reshape(-1)
+            state /= np.linalg.norm(state)
         if kind == "perturbed_graph":
             state = graph_state() + 0.02*state
             state /= np.linalg.norm(state)
@@ -64,7 +68,7 @@ def run(args):
         accepted = None
         stats = None
         step = 1.0
-        for iteration in range(13):
+        for iteration in range(args.updates + 1):
             candidate = evaluate(state)
             score = candidate["max_defect"], candidate["mean_defect"]
             improved = stats is None or score < (stats["max_defect"], stats["mean_defect"])
@@ -86,7 +90,7 @@ def run(args):
                 "candidate_sha256": sha256(args.candidate.read_bytes()).hexdigest(),
                 "runs": runs,
             }, indent=2) + "\n")
-            if iteration == 12 or step < 1e-4 or monotonic()-start >= args.seconds_per_seed:
+            if iteration == args.updates or step < 1e-4 or monotonic()-start >= args.seconds_per_seed:
                 break
             worst = sorted(stats["cuts"], key=lambda row: (-row["defect"], row["sites"]))[:12]
             keys = [tuple(row["sites"]) for row in worst]
@@ -103,4 +107,6 @@ if __name__ == "__main__":
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--candidate", type=Path, required=True)
     cli.add_argument("--seconds-per-seed", type=float, default=120)
+    cli.add_argument("--updates", type=int, default=12)
+    cli.add_argument("--initial", type=Path)
     run(cli.parse_args())
