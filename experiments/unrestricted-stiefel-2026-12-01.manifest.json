@@ -1,0 +1,35 @@
+{
+  "id": "unrestricted-stiefel-2026-12-01",
+  "utc": "2026-12-01T18:19:56.052936+00:00",
+  "status": "registered",
+  "base_commit": "eb90ed7ba9a957f3512bf028f03c116930e3d5d6",
+  "hypothesis": "A fixed-cut Stiefel search lowers the worst marginal defect from an unrestricted complex start.",
+  "scope": "Unrestricted eleven-qutrit pure-state problem; search result alone is exploratory.",
+  "input_sha256": {
+    "experiments/unrestricted_stiefel.py": "976d2ab37593507ce229d08b66dc24404c889f45979008cdb7dcd1942854633e"
+  },
+  "parameters": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "seconds_per_seed": 100,
+    "epochs": 32,
+    "steps_per_epoch": 3,
+    "batch": 12,
+    "step": 0.1
+  },
+  "budget": {
+    "wall_seconds": 420,
+    "address_space_bytes": 8589934592,
+    "threads": 1
+  },
+  "command": "PYTHONPATH=. PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 timeout 420 prlimit --as=8589934592 -- python -B handovers/ame113-local/measure.py experiments/unrestricted-stiefel-2026-12-01/resources.txt python -B experiments/unrestricted_stiefel.py --output experiments/unrestricted-stiefel-2026-12-01/result.json --candidate /workspace/scratch/ame113-stiefel-best.npy",
+  "artifacts": [
+    "experiments/unrestricted-stiefel-2026-12-01/result.json",
+    "experiments/unrestricted-stiefel-2026-12-01/solver.log",
+    "experiments/unrestricted-stiefel-2026-12-01/resources.txt",
+    "experiments/unrestricted-stiefel-2026-12-01/exit-code.txt"
+  ]
+}

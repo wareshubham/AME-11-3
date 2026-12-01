@@ -1,0 +1,30 @@
+{
+  "id": "four-copy-outer-interior-2026-12-01",
+  "utc": "2026-12-01T18:19:56.052605+00:00",
+  "status": "registered",
+  "base_commit": "eb90ed7ba9a957f3512bf028f03c116930e3d5d6",
+  "hypothesis": "The frozen aggregate model admits an exact law with v at most 1/4.",
+  "scope": "Unrestricted eleven-qutrit pure-state problem; search result alone is exploratory.",
+  "input_sha256": {
+    "experiments/four_copy_outer_interior.py": "4d5236c39b61f2e97ae1c1345ea23fd135c8969bbdeda4b097def15330a47daa"
+  },
+  "parameters": {
+    "v_ceiling": "1/4",
+    "method": "highs-ds",
+    "seconds_per_aggregate": 300,
+    "seconds_per_lift": 125,
+    "seed": null
+  },
+  "budget": {
+    "wall_seconds": 1200,
+    "address_space_bytes": 8589934592,
+    "threads": 1
+  },
+  "command": "PYTHONPATH=/tmp/ame-flint:experiments PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 timeout 1200 prlimit --as=8589934592 -- python -B handovers/ame113-local/measure.py experiments/four-copy-outer-interior-2026-12-01/resources.txt python -B experiments/four_copy_outer_interior.py --output experiments/four-copy-outer-interior-2026-12-01/result.json",
+  "artifacts": [
+    "experiments/four-copy-outer-interior-2026-12-01/result.json",
+    "experiments/four-copy-outer-interior-2026-12-01/solver.log",
+    "experiments/four-copy-outer-interior-2026-12-01/resources.txt",
+    "experiments/four-copy-outer-interior-2026-12-01/exit-code.txt"
+  ]
+}
