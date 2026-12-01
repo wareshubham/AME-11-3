@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\shubh\Documents\ChatGPT\maths\AME-11-3\handovers\four-copy-endpoint-minimum\minimize.py", line 88, in <module>
+    main()
+  File "C:\Users\shubh\Documents\ChatGPT\maths\AME-11-3\handovers\four-copy-endpoint-minimum\minimize.py", line 41, in main
+    from scipy.optimize import linprog
+ModuleNotFoundError: No module named 'scipy.optimize'
