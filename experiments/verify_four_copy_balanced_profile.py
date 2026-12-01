@@ -7,9 +7,14 @@ from math import prod
 from flint import fmpq_mat
 
 from four_copy_balanced_profile import (
-    GROUP_INDEX, INVERSE, count_observable_overlap, profile_observable_overlap, profile_observable_trace,
+    CHARACTERS, GROUP_INDEX, INVERSE, PRODUCT, count_observable_overlap, profile_observable_overlap,
+    profile_observable_trace,
 )
+from four_copy_pair_exchange import exchanged, quotient, representative
+from four_copy_paired_swaps import build_model
+from four_copy_postselection import evaluate, negative_direction
 from four_copy_projection_overlap import IRREP_LABELS, LOCAL_MATRICES, NORMS
+from four_copy_shared_profile import BALANCED_WORDS, balanced_conditions, balanced_mass, profile_mass, shared_profile
 from verify_four_copy_projection_overlap import direct_projector
 
 
@@ -41,6 +46,68 @@ def direct_average(profile, word, projector):
     return projector * fmpq_mat(matrix) * projector
 
 
+def check_shared_block(profile, projector, events, observables, matrices):
+    cells = tuple(cell for cell in events if representative(cell) == cell
+                  and sum(projector[j,j] for j in events[cell]))
+    signs = [sorted(set(events[cell]) | set(events[exchanged(cell)])) for cell in cells]
+    words = (*observables, (0,) * sum(profile))
+    labels = tuple(range(len(words)))
+    block = shared_profile(profile, cells, words, labels)
+    operators = [*matrices, projector]
+    effect_traces = tuple(sum(rational(projector[j,j]) for j in indices) for indices in signs)
+    assert block.traces == effect_traces + tuple(trace(matrix) for matrix in operators)
+    for i, indices in enumerate(signs):
+        for j, other in enumerate(signs):
+            expected = sum(rational(projector[a,b] * projector[b,a]) for a in indices for b in other)
+            assert block.gram[i][j] == expected
+        for j, matrix in enumerate(operators, len(cells)):
+            assert block.gram[i][j] == sum(rational(matrix[a,a]) for a in indices)
+    for i, left in enumerate(operators, len(cells)):
+        for j, right in enumerate(operators, len(cells)):
+            assert block.gram[i][j] == trace(left * right)
+
+    mass = Q(13, 17)
+    values = {profile_mass(profile): mass}
+    values.update((key, mass * value / block.rank)
+                  for key, value in zip(block.observables, block.traces, strict=True))
+    assert block.separate(values) is None
+    identity = balanced_mass(profile, labels[-1])
+    values[identity] += Q(1, 1000)
+    cut = block.separate(values)
+    assert cut is not None and evaluate(cut, values) > cut.rhs
+
+
+def check_scalar_blocks():
+    profile = (11, 0, 0, 0)
+    blocks, bounds = balanced_conditions((profile,))
+    for small_fourth, outer_fourth in ((Q(2, 9), Q(2, 9)), (Q(5, 18), Q(13, 54))):
+        values = {profile_mass(profile): Q(1), balanced_mass(profile, (3, 1)): Q(2, 177147),
+                  balanced_mass(profile, (4, 1)): 729*small_fourth/243**4,
+                  balanced_mass(profile, (4, 5)): outer_fourth/243**2}
+        assert all(negative_direction(block, values) is None for block in blocks.values())
+        assert all(evaluate(row, values) <= row.rhs for row in bounds)
+    values[balanced_mass(profile, (4, 5))] = Q(0)
+    assert negative_direction(blocks[5, "hankel"], values) is not None
+    assert evaluate(bounds[0], values) > bounds[0].rhs
+
+
+def check_eleven_site_rank_one_block():
+    model = quotient(build_model(11))
+    profile = (9, 2, 0, 0)
+    cells = tuple(model.cells[i] for i in model.groups[profile])
+    block = shared_profile(profile, cells)
+    assert block.rank == 1
+    expected = []
+    for word in BALANCED_WORDS:
+        # The two nontrivial factors have one invariant maximally entangled vector.
+        total = sum(CHARACTERS[1][PRODUCT[INVERSE[a]][b]] for i, a in enumerate(word)
+                    for j, b in enumerate(word) if i != j)
+        expected.append(Q(total, 3 * 11 * 10))
+    assert block.traces[-3:] == tuple(expected)
+    assert sorted(block.traces[:len(cells)]) == [Q(1, 3), Q(2, 3)]
+    assert block.gram == tuple(tuple(a*b for b in block.traces) for a in block.traces)
+
+
 def main():
     c3 = GROUP_INDEX[(1,2,0,3)]
     c4 = GROUP_INDEX[(1,2,3,0)]
@@ -59,7 +126,11 @@ def main():
         for word,matrix in zip(observables,matrices,strict=True):
             for other,partner in zip(observables,matrices,strict=True):
                 assert profile_observable_overlap(profile,word,other) == trace(matrix*partner)
+        check_shared_block(profile, projector, events, observables, matrices)
+    check_scalar_blocks()
+    check_eleven_site_rank_one_block()
     print(f"Verified eight moment Gram entries and {tested} paired-swap/moment entries by exact matrices.")
+    print("Verified two complete exchange-orbit blocks, the eleven-site rank-one block, exact cuts and both scalar controls.")
 
 
 if __name__ == "__main__":
