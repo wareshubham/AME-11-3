@@ -1,0 +1,2 @@
+/mnt/c/Users/shubh/Documents/ChatGPT/maths/AME-11-3/handovers/four-copy-residual-search/search.py:15: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  result = linprog(np.r_[np.zeros(columns),1.], A_ub=hstack((base,-np.ones((len(active),1))),format="csr"),

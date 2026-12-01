@@ -1,0 +1,1 @@
+The initial Windows quoting attempt exited 1 before Python was launched. mkdir received an empty path. The retry passed the same registered shell script through standard input.
