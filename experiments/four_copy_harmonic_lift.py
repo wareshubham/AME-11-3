@@ -10,7 +10,7 @@ from pathlib import Path
 from four_copy_harmonic import (
     add_cuts, aggregate_class, audit, initial_cuts, make_bounds, old_law, orbit_terms, save, test_model,
 )
-from four_copy_outer_fourth import OUTER_FOURTH, outer_fourth_aggregate_cell
+from four_copy_outer_fourth import OUTER_FOURTH, OUTER_FOURTH_DENOMINATOR, outer_fourth_aggregate_cell
 from four_copy_pair_exchange import (
     AntisymmetricReferenceModel, SIGN_EXCHANGE, collect_masses, quotient, representative, split_masses,
 )
@@ -79,7 +79,11 @@ class FixedAggregateModel(Model):
 def master_terms(count):
     yield from orbit_terms(count)
     yield ("aggregate_mass", aggregate_class(count, True)), 1
-    yield OUTER_FOURTH, outer_fourth_aggregate_cell(count)
+    if sum(count) == 11:
+        coefficient = OUTER_FOURTH_DENOMINATOR * outer_fourth_aggregate_cell(count)
+        if coefficient.denominator != 1:
+            raise ValueError("The aggregate fourth-moment coefficient did not clear to an integer")
+        yield OUTER_FOURTH, coefficient.numerator
 
 
 def no_features(_count):

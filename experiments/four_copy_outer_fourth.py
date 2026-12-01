@@ -8,6 +8,7 @@ from four_copy_postselection import Row
 
 
 OUTER_FOURTH = ("balanced_trace_total", (4, 5))
+OUTER_FOURTH_DENOMINATOR = 3 * 11 * comb(10, 5)
 
 
 def signed_subset_mean(sites, mixed):
@@ -48,7 +49,7 @@ def audit_outer_fourth(masses):
 
 
 def outer_fourth_aggregate_bounds():
-    scale = Q(243**2)
+    scale = Q(243**2, OUTER_FOURTH_DENOMINATOR)
     return [
         Row("balanced_outer_fourth_lower", (), {OUTER_FOURTH: -scale}, -Q(1, 6)),
         Row("balanced_outer_fourth_upper", (), {OUTER_FOURTH: scale}, Q(1, 3)),
