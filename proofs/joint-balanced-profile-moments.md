@@ -49,3 +49,17 @@ This construction supplies the matrix constraints for a common search over the d
 The [coefficient evaluator](../experiments/four_copy_balanced_profile.py) implements the three generating functions. The [direct matrix control](../experiments/verify_four_copy_balanced_profile.py) agrees on eight balanced-observable Gram entries and 96 mixed paired-swap and balanced Gram entries.
 
 The [shared profile block builder](../experiments/four_copy_shared_profile.py) combines the detailed exchange orbits with the three unscaled balanced contributions. It checks that the effect traces sum to the profile rank and that the mixed overlaps sum to the corresponding word trace. It emits exact rational separating rows in the same form as the covariance cuts. The associated global blocks use the shared cubic variable with the separate cut normalizations and enforce the two families of scalar moment matrices, the rational cross-cut bound and each profile's mass bound. Direct controls verify complete blocks on two four-site profiles, an independent rank-one calculation on an eleven-site profile and exact rejection after perturbing a zero-variance observable.
+
+## Exact repair of a rational dual proposal
+
+The caps \(\pm b_{c\ell}\le s_c\) also handle rounding errors on free moment columns in a proposed Farkas certificate. They hold because all three \(T_{c\ell}\) are compressions of averages of Hermitian parts of unitaries, so each has operator norm at most one.
+
+Form a rational combination of the exact equations and inequalities, with nonnegative multipliers on inequalities, and write its result as
+\[
+ \sum_i a_i q_i+\sum_{c,\ell}t_{c\ell} b_{c\ell}\le B.
+\]
+Here \(q_i\) is the detailed orbit mass, \(c(i)\) is its profile, and \(s_c=\sum_{i:c(i)=c}q_i\). For each \(t_{c\ell}\ne0\), add \(|t_{c\ell}|\) times the cap \(-\operatorname{sgn}(t_{c\ell}) b_{c\ell}-s_c\le0\). This eliminates every free moment column and changes the mass coefficients to \(a_i-\sum_\ell|t_{c(i)\ell}|\). Add \(\delta\) times the normalization equation \(\sum_i q_i=1\), where
+\[
+ \delta=\max\left(0,\max_i\Bigl(\sum_\ell|t_{c(i)\ell}|-a_i\Bigr)\right).
+\]
+The resulting mass coefficients are all nonnegative. If \(B+\delta<0\), the repaired combination gives an exact contradiction. The normalization equation is the sum of the paired-swap shape equations. This repair permits independent exact replay of rounded numerical multipliers using only rational arithmetic and the original rows. It requires a strict negative target after repair.
