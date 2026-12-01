@@ -35,3 +35,29 @@ external theorem in this deduction.
 - [Commutator normalization](../proofs/parent-commutator-energy.md)
 - [Physical density theorem](../publications/robust-noncommutation.md)
 - [Danielsen, Section VI](https://arxiv.org/pdf/1106.2428#page=7)
+
+## Independent Windows replays
+
+- The frozen lower row was expanded in physical probability units and matched
+  the negative objective on all 753 columns. The unit-simplex checker recovered
+  one from both bounds and rejected a corrupted mass and a negative inequality
+  multiplier.
+- The full-Gram archive replay checked 4,603 equations, 182 overlap Gram
+  blocks, and 72 centered blocks over 18,651 raw counts.
+- The profile-Gram replay checked 5,359 equations, the same unreduced blocks,
+  756 profile relations and 3,868 operator bounds. The corresponding
+  profile-effect derivation also reproduced its stored report.
+- The four-qubit sum-of-squares control verified the degree-four identity with
+  two square terms and 113 equality terms. Both corruptions were rejected.
+  Direct integer contractions gave fourth moments of one third for GHZ and
+  one sixth for the antisymmetric state.
+- Windows Application Control blocked the FLINT binary extension. The
+  high-level archived minimizer and endpoint basis replays remain the
+  registered Linux replays. The Windows checks above use exact arithmetic
+  independently of that extension.
+
+Replay the integrated certificates with the commands in
+[the profile-effects proof](../proofs/four_copy_profile_effects.md). Replay
+the four-qubit and tensor controls with
+`python research/verify_marginal_sos.py --control` and
+`python handovers/four-copy-endpoint-minimum/check_normalization.py`.
