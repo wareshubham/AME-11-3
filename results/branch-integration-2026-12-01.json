@@ -1,0 +1,404 @@
+{
+  "checked_at_utc": "2026-12-01T17:21:32.688201+00:00",
+  "repository": "wareshubham/AME-11-3",
+  "base_main_commit": "d0e33e25812332d471c257d001c23bb75df9e424",
+  "integrated_main_commit": "1f169033bdf927e8dccda45bfa3fa55e5bb2a473",
+  "non_main_branch_count": 54,
+  "already_integrated_branch_count": 52,
+  "newly_integrated_branches": [
+    {
+      "branch": "ame-11-3-four-copy-profile-effects",
+      "sha": "76a9fe138c5bfd98f83c65b19ab35eafc5919fe1",
+      "already_merged": false,
+      "ahead_commits": 7
+    },
+    {
+      "branch": "research/local-ame113-high-memory",
+      "sha": "abba6a4f725de740a491ff30c449bfb816cb08df",
+      "already_merged": false,
+      "ahead_commits": 1
+    }
+  ],
+  "merge_commits": [
+    {
+      "sha": "1f169033bdf927e8dccda45bfa3fa55e5bb2a473",
+      "branches": [
+        "research/local-ame113-high-memory",
+        "ame-11-3-four-copy-profile-effects"
+      ]
+    }
+  ],
+  "all_observed_branch_heads_are_ancestors": true,
+  "branch_heads": [
+    {
+      "branch": "ame-11-3-four-copy-profile-effects",
+      "sha": "76a9fe138c5bfd98f83c65b19ab35eafc5919fe1",
+      "included_in_main": true
+    },
+    {
+      "branch": "ame-11-3-three-logical-qutrits",
+      "sha": "7fbaefc2531493c1a2569661148d88233805a5e4",
+      "included_in_main": true
+    },
+    {
+      "branch": "ame-11-3-weyl-zero-patterns",
+      "sha": "ecaa43df447c34c27d5d7844d4ff13e8dd188275",
+      "included_in_main": true
+    },
+    {
+      "branch": "formal/five-wise-support-gap",
+      "sha": "50b3b4101d806af817a4ca1c5dca2ffe8a58758d",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-anchor-ppt",
+      "sha": "26f53e8b351f6ede1aaaec3440ded2ce7cd469b4",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-anchored-weyl-grams",
+      "sha": "ec30f27117e46adf91e34e6bfe5efb1a7ea81ac5",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-bell-compression",
+      "sha": "74dd277221912ed1116f133736e30cbf7f275566",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-conditional-antisymmetric-map",
+      "sha": "ecc0691b6ff7a00ee18ef227fb4c9d74fa40b130",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-cross-cut",
+      "sha": "6ccb143fc10662b2264bee8e9a5051aafac7a5d6",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-cubic-phase",
+      "sha": "fdf9429880fef783347c3c9c6ceb8d0297c83905",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-fine-moments",
+      "sha": "dcaf04cfee5a84413efa66c604fb855f4104fef3",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-four-golay",
+      "sha": "4451948d0fdb1a1096334d1db033c25449e84740",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-fourier-cartan-gap",
+      "sha": "605322af060778c517cf7733e0677c3c9e150b6f",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-fourier-choi",
+      "sha": "bd662da2b5fde036b64d72e20d66bc7b70c93e79",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-fourier-endpoint-density",
+      "sha": "420a483a343b8354172c9335cdcacaf65b732e10",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-fourier-robust-density",
+      "sha": "4cf5f42f7efc61205dcf4cfd0b85697b72139810",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-gate-repair",
+      "sha": "9579d65c69c019a9b96a6b7329f6b1e338a6b3b1",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-golay-flag",
+      "sha": "13295360b633955c22f72bfb3f2a396cd059a9be",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-golay-pair",
+      "sha": "2e699d73af9f4756e8a1d7ca1eb4987e2f2e159d",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-golay-short-shifts",
+      "sha": "3e4157a24a1f362e438ed362d8c1882e04ce9655",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-high-trivial-moments",
+      "sha": "74f31a215c91d2fcd8e139b76d06f13532a95720",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-logical-dyadic-linear",
+      "sha": "81b030aeba7d7241b1c1c731bf8040f2f2c8df21",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-logical-dyadic-second",
+      "sha": "0765d5cb7d3fab0b5a5d702d908b13c75d784ae5",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-logical-prime-power-phases",
+      "sha": "a8307ee89c1f835514761f2df75a5349b7b22a7c",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-logical-rational-magnitude-torsion",
+      "sha": "08d36741e524710e42f3877103f8c79a4c37e8e4",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-logical-sixth-root",
+      "sha": "662c1a8c487b9f092437f97e19993344f37c4013",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-logical-ternary-phase-orbits",
+      "sha": "f53ef24919511efb4843825a8664ce28b6c7ec77",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-logical-torsion",
+      "sha": "89e108e43a0321e28e5088fd3912f2c9da949d1f",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-logical-twelfth-final",
+      "sha": "512c36bc1044e2440ac6db132e1faf1ec1b59003",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-logical-twelfth-root",
+      "sha": "5eb1a8852ff2ced73a5e832bea08b15d6ba6a323",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-parent-commutator-energy",
+      "sha": "b867652a3dcd135b8668edf8c4764d9731116d2d",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-parent-ground-algebra",
+      "sha": "557be0465cdfba258eced4d3824519c145d9a6f7",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-parent-positive-gap",
+      "sha": "9c1af6dcecfdb765c78c0ba5b6423c1c0fb20c65",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-parent-projector-twirl",
+      "sha": "467acf78806e41898983ec2bfa0827987584a8a0",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-parent-sector-shadows",
+      "sha": "f48beb11fef6fd6273ec94d8a25b3dcccdff81be",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-pilot-review",
+      "sha": "33f258ab988cb02ffc6b2dc593f1cba669cae5a2",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-product-anchor",
+      "sha": "86096071b18c46222e8c192ad9042bb25414cbec",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-realignment",
+      "sha": "14e1a85fd78073c8f2cf142673bead683170c538",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-small-permutation-symmetry",
+      "sha": "00eb6ea540d4acaba2e6af593353a1284eda3e9b",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-swap-compression",
+      "sha": "6357a079c0f54baef3089cdbfcf01795d5078b02",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-three-site-fourier",
+      "sha": "26531598fe0b905a6ed47864c582d1ffd9cbb982",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-tripartition-energy",
+      "sha": "4599026e291297616152e1f7230618c8cee330e9",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-tripartition-gap",
+      "sha": "2bfa72418929f803c3eaeeda47715fe4ba70a024",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-tripartition-saturation",
+      "sha": "286147f5694a76c71595bcbf68fdc59733dedced",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-two-site-fourier",
+      "sha": "70c990ac45c51f48a44faf7eaaf57174bee80769",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-two-site-half-trace",
+      "sha": "cd47ac4b2fe64d553712cef1493c545787e058bc",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/ame-weyl-gap",
+      "sha": "6b73df9f0d627a64b1eb7cebf3f09e341532adc0",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/lean-results",
+      "sha": "62a6c4c49ad8905e2eb247fd4b4064c591fdeab4",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/local-ame113-high-memory",
+      "sha": "abba6a4f725de740a491ff30c449bfb816cb08df",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/milestone-review",
+      "sha": "53d8a77541c9bc0ee262d68aa428c66af920c582",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/r04-projector-product-moments",
+      "sha": "e8bad4e5cb0320c3a892f9cc7650433bf2ab920a",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/rank-nine-sharper-gap",
+      "sha": "a0edee3818aae0282bf3bdd377cb7ad5fc750378",
+      "included_in_main": true
+    },
+    {
+      "branch": "research/three-logical-weyl",
+      "sha": "11691fe413f0bb1e668dcb4a61cfc626ede9b159",
+      "included_in_main": true
+    },
+    {
+      "branch": "work",
+      "sha": "9fac77cc111c069656ba8d5f715041856222ac62",
+      "included_in_main": true
+    }
+  ],
+  "conflict_resolution": {
+    "experiments_jsonl": "Retained the 384-row main prefix verbatim and appended 37 branch-only records, preserving record multiplicities.",
+    "research_queue": "Retained all 40 main entries; added all 8 incoming entries. Renamed the incoming R07 collision to R07-four-copy-pair-moments and retained branch_original_id=R07.",
+    "final_experiment_rows": 421,
+    "final_queue_entries": 48,
+    "queue_ids_unique": true,
+    "independent_preservation_review": "Passed: branch-specific file contents and modes match their original tips; no prior records or queue entries lost."
+  },
+  "validation": {
+    "unit_tests": {
+      "evaluator": 8,
+      "research_exact_algebraic": 4,
+      "failures": 0
+    },
+    "changed_python_syntax_files": 7,
+    "gzip_json_certificates_parsed": 8,
+    "git_diff_check": "passed",
+    "high_memory_record_artifact_sha256_checks": 6,
+    "profile_effects": {
+      "command": "python -S experiments/four_copy_profile_effects.py certificates/four_copy_profile_effects.json.gz --seed certificates/four_copy_full_gram_sdp.json.gz --verify",
+      "exit_code": 0,
+      "result": {
+        "representation_profiles": 340,
+        "rank_one_profiles": 12,
+        "additional_relations": 756,
+        "violated_relations": 723,
+        "tightened_count_bounds": 3868,
+        "violated_orbit_bounds": 16,
+        "four_standard_verified": true
+      },
+      "interpretation": "Violation counts describe the older seed witness; the stored profile analysis replay matched exactly."
+    },
+    "strongest_gram_certificate": {
+      "command": "python -S experiments/four_copy_full_gram_sdp.py certificates/four_copy_profile_gram_sdp.json.gz --profiles certificates/four_copy_profile_effects.json.gz --verify",
+      "exit_code": 0,
+      "result": {
+        "certificate": "feasible",
+        "equations": 5359,
+        "counts": 18651,
+        "positive_weights": 9344,
+        "projection_cap_violations": 0,
+        "singleton_example": null,
+        "overlap_inequalities_verified": 1973,
+        "gram_blocks_checked": 182,
+        "direct_block_formula_checks": 182,
+        "non_psd_blocks": 0,
+        "first_non_psd": null,
+        "marginal_equal_rows_verified": 91,
+        "marginal_upper_rows_checked": 91,
+        "marginal_upper_violations": 0,
+        "first_marginal_upper_violation": null,
+        "centered_degree_zero_blocks": 72,
+        "non_psd_centered_degree_zero_blocks": 0,
+        "polynomial_kernel_vectors_verified": 126,
+        "block_directions_removed": 126,
+        "remaining_psd_blocks": 171,
+        "four_standard_sector_probabilities_equal": true,
+        "all_positive_sector_has_zero_mass": false,
+        "all_negative_sector_has_positive_mass": true,
+        "all_negative_sector_mass_approx": 8.380734597232751e-07,
+        "pair_exchange_symmetry": true,
+        "profile_relations_checked": 756,
+        "operator_bounds_checked": 3868
+      }
+    },
+    "latest_existing_research_lean_ci": {
+      "run_url": "https://github.com/wareshubham/AME-11-3/actions/runs/46527469081",
+      "source_commit": "2db464d57b5e6fe0c6972305d970be57af9df4bb",
+      "conclusion": "success",
+      "project_source_files_scanned": 225,
+      "selected_declarations_audited": 208,
+      "lean_sources_unchanged_in_integration": true,
+      "fresh_build_during_integration": false
+    },
+    "new_four_copy_lean_modules": {
+      "files": [
+        {
+          "path": "formalization/Ame11_3/FourCopyPairMoments.lean",
+          "sha256": "e8fc14e8cedeee818b2529eeb3fcce46c336a351ddcddcec17cb01b7883b6c39"
+        },
+        {
+          "path": "formalization/Ame11_3/FourCopyPairOverlaps.lean",
+          "sha256": "7601ce4f16637b83d3e157369bb7d70e712b3490771df658b4c8f35127fd3822"
+        }
+      ],
+      "new_theorems": 16,
+      "source_review": "passed",
+      "proof_shortcut_scan": "passed",
+      "fresh_compiler_build": false,
+      "limitation": "No local Lean toolchain; no automatic workflow covers formalization/. These files are not included in the existing successful lean/ research workflow."
+    }
+  },
+  "research_scope": {
+    "unrestricted_ame_11_3": "open",
+    "four_copy_result": "Exact feasibility of the stated relaxation; not an AME construction.",
+    "high_memory_solver": "unknown: out of memory; no model or refutation.",
+    "tp08_full_physical_lean_proof": false
+  },
+  "verified_integration_tree": "e9d57717904c99a69be46e6626c6d2dce06b7a22",
+  "publication_method": "GitHub Git Data API with a non-force, expected-head ref update; the published integration tree matches the tested local tree exactly."
+}
