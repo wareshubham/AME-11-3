@@ -1,0 +1,11 @@
+{
+  "base_commit": "0996e7c658395c4596cd8be612945fd4e521a986",
+  "hypothesis": "Conditioning and finite Hamming-shell polynomials give a positive simultaneous impurity lower bound for extensions of a five-site measurement.",
+  "scope": "Necessary for unrestricted AME(11,3), in every product basis of the common five-site block.",
+  "seed": null,
+  "parameters": {"extensions": [1, 6], "conditioning_strength": [1, 5]},
+  "budget": {"wall_seconds": 30, "workers": 1},
+  "command": "python -B experiments/five_site_prediction.py experiments/five-site-prediction.output.json",
+  "replay": "python -B experiments/five_site_prediction.py experiments/five-site-prediction.output.json --verify",
+  "artifact": "experiments/five-site-prediction.output.json"
+}
