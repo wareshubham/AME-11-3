@@ -344,7 +344,7 @@ class CommonLaw:
                     raise ValueError(f"Exact {sense} fails at {family} {label}")
         return values
 
-    def exact_psd_audit(self, values, shared_limit):
+    def exact_psd_audit(self, values):
         from four_copy_overlap_grams import is_psd
         from verify_four_copy_harmonic_lift import positive_block
 
@@ -364,7 +364,7 @@ class CommonLaw:
                 if not is_psd(centered):
                     failures["centered_gram"].append(key)
         feature_values = {feature: row_value(row, values) for feature, row in self.features.items()}
-        profiles = prioritized_profiles(self, values)[:shared_limit]
+        profiles = self.profiles
         blocks_by_kind = (("harmonic", self.harmonic), ("balanced", self.balanced),
                           ("shared", {key: self.shared_block(key).matrix() for key in profiles}))
         for kind, blocks in blocks_by_kind:
@@ -594,14 +594,14 @@ def run(output, seconds, rounds, shared_limit, method, screen=False, linked=Fals
             break
 
 
-def verify(path, recover_primal, shared_limit):
+def verify(path, recover_primal):
     report = json.loads(path.read_text())
     problem = CommonLaw()
     final = report["rounds"][-1]
     problem.add_cuts(final["cuts"])
     if recover_primal:
         values = problem.exact_primal(final["numerical_basis"], report.get("linked_form", False))
-        check = problem.exact_psd_audit(values, shared_limit)
+        check = problem.exact_psd_audit(values)
         check.update(verified_linear_feasibility=True,
                      support=sum(bool(x) for x in values[:problem.n]))
         print(json.dumps(check, indent=2))
@@ -685,7 +685,7 @@ if __name__ == "__main__":
     if args.control:
         control()
     elif args.verify:
-        verify(args.verify, args.recover_primal, args.shared_profiles)
+        verify(args.verify, args.recover_primal)
     else:
         run(args.output, args.seconds, args.rounds, args.shared_profiles, args.method,
             args.certificate_screen, args.linked_form, args.cached_diagnostics)
