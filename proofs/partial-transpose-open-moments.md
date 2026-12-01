@@ -45,3 +45,20 @@ is the partial trace of the operator Gram matrix for \(I\) and \(X\) weighted by
 In particular normalized trace of the upper bound contains the term \(-\tfrac32\tau_m[(C_J-\tau_m(C_J)I)^2]\) in addition to the scalar-moment bound. The [fourth-moment identity](partial-transpose-fourth-moment.md) identifies \(\tau_m(D_J)\) with one ninth of the squared Gram trace for this same partition. The new block inequality links that quantity to the matrix-valued cubic contraction on the six-site reduction. It is necessary for arbitrary AME candidates.
 
 Direct multiplication on a complex integer \(3|4|5\) tensor verifies (1) exactly for each of the three retained blocks. The identity itself uses pure-state copy symmetry and requires no numerical approximation.
+
+## Computing the fourth-moment matrix from the six-site reduction
+
+In the [Choi Gram eigenbasis](partial-transpose-fourth-moment.md), write \(\rho_{iJ}=(3m)^{-1}\sum_{a=0}^8Y_a\otimes A_a\) with \(\lambda_0=1\), \(Y_0=A_0=I\) on their respective blocks, and \(\tau_m(A_aA_b)=\lambda_a\delta_{ab}\). Then the full operator \(D_J\), rather than just its trace, is determined by the six-site marginal:
+\[
+ D_J=\frac19\sum_{a=0}^8 \lambda_a A_a^2.
+ \tag{2}
+\]
+To see this, insert an arbitrary matrix on one \(J\)-copy into the fourth-moment contraction \((1,c,c^{-1})\) on \(i,J,K\), with \(c=(1234)\). Shift the word to \((c,c^2,1)\) as in the trace calculation. The \(J\)-double transposition now has one open cycle and one closed cycle. The open cycle produces \(A_a A_{a'}\) and the closed one gives \(m\lambda_b\). Including the normalization of \(D_J\) gives
+\[
+ 27 D_J=\sum_{a,a',b}\lambda_b\,\tau_3(Y_aY_bY_{a'}Y_b)A_a A_{a'}.
+\]
+Reversing the cycle convention yields the same expression since the coefficient is symmetric in \(a,a'\).
+
+Define \(L(Y)=\sum_{b=0}^8\lambda_bY_b Y Y_b\). The projector identity gives \(L(I)=3I\). For traceless \(Y\), apply the linearized qutrit Cayley–Hamilton identity from the [commutator analysis](parent-commutator-energy.md#two-exact-local-operator-identities) to each \(Y_b\), \(b\ge1\), with perturbation \(Y\). The two terms containing \(Y_b^2\) sum to \(4Y\) on the left. The first term on the right sums to \(3Y\), the second to \(3\sum_{b=1}^8\lambda_b\tau_3(Y_bY)Y_b\), and the last vanishes because \(\sum_{b=1}^8\lambda_bY_b^2=2I\). Including the \(b=0\) term then gives \(L(Y_a)=3\lambda_aY_a\) for every \(a\). Hence the coefficient in the double sum is \(3\lambda_a\delta_{aa'}\), proving (2).
+
+The cubic transfer (1) and the fourth-moment transfer (2) put both sides of the block inequality on the same six-site reduction. The formulas before and after transfer were compared numerically in dimensions \(3|m|m\) for \(m=3,4,5\), using the identity, shift and clock matrices as the three flag slices. The operator entries agreed within \(10^{-12}\).
