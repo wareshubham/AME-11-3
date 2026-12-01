@@ -1,0 +1,53 @@
+{"raw_columns": 18651, "orbit_columns": 10282, "free_moments": 680, "equalities": 6944, "certificate_screen": true, "seed_diagnostics": {"four_copy_full_gram_sdp": {"mass": "1", "outer_fourth_approx": 1.2588678243680058, "violated_mass_equalities": {"paired_swap": 44, "first_harmonic_zero": 76, "profile_effect_relation": 723}, "violated_mass_bounds": {"moment_upper": 1, "flat_upper": 4, "flat_lower": 4, "conditional_moment_upper": 1, "cauchy_moment_lower": 1, "cauchy_moment_upper": 3, "balanced_outer_fourth_upper": 1, "covariance_cut": 273, "projection_cap": 16, "profile_effect_cap": 16, "physical_upper": 1}}, "four_copy_profile_gram_sdp": {"mass": "1", "outer_fourth_approx": 0.16202386280540376, "violated_mass_equalities": {"paired_swap": 44, "first_harmonic_zero": 76}, "violated_mass_bounds": {"moment_upper": 1, "moment_lower": 2, "martingale": 1, "flat_upper": 6, "flat_lower": 6, "conditional_moment_upper": 1, "conditional_moment_lower": 1, "cauchy_moment_lower": 1, "coupled_haar_direction": 2, "balanced_outer_fourth_upper": 1, "covariance_cut": 233, "balanced_outer_fourth_lower": 1}}}}
+Running HiGHS 1.13.1 (git hash: 1d267d9): Copyright (c) 2026 under MIT licence terms
+WARNING: LP matrix packed vector contains 13 |values| in [9.78746e-14, 9.78746e-13] less than or equal to 1e-12: ignored
+LP has 11142 rows; 10962 cols; 4061226 nonzeros
+Coefficient ranges:
+  Matrix  [1e-12, 1e+00]
+  Cost    [0e+00, 0e+00]
+  Bound   [0e+00, 0e+00]
+  RHS     [5e-09, 1e+00]
+WARNING: Problem has some excessively small row bounds
+Presolving model
+11032 rows, 10943 cols, 4056670 nonzeros  1s
+Dependent equations search running on 6791 equations with time limit of 1.20s
+Dependent equations search terminated after 0.0383s due to expected time exceeding limit
+10011 rows, 10933 cols, 3784044 nonzeros  3s
+Presolve reductions: rows 10011(-1131); columns 10933(-29); nonzeros 3784044(-277182)
+Solving the presolved LP
+IPX model has 10011 rows, 10991 columns and 3784102 nonzeros
+Input
+    Number of variables:                                10991
+    Number of free variables:                           668
+    Number of constraints:                              10011
+    Number of equality constraints:                     6849
+    Number of matrix entries:                           3784102
+    Matrix range:                                       [4e-13, 9e+01]
+    RHS range:                                          [1e-04, 1e+00]
+    Objective range:                                    [0e+00, 0e+00]
+    Bounds range:                                       [4e-05, 1e+02]
+Preprocessing
+    Dualized model:                                     no
+    Number of dense columns:                            0
+    Range of scaling factors:                           [2.50e-01, 4.10e+03]
+    Scaled cost norm:                                   0
+    Scaled bounds norm:                                 32
+IPX version 1.0
+Interior point solve
+ Iter       primal obj         dual obj       pinf       dinf       gap      time
+   0    0.00000000e+00  -7.30437871e+02   5.03e-01   1.34e+01  1.99e+00       4.4
+   1    0.00000000e+00  -4.64079670e+02   2.45e-01   4.19e+00  1.99e+00       8.1
+ Constructing starting basis...
+ Iter       primal obj         dual obj       pinf       dinf       gap      time
+Summary
+    Runtime:                                            120.01s
+    Status interior point solve:                        time limit
+    Status crossover:                                   not run
+WARNING: Ipx: Stopped
+WARNING: Ipx: IPM       reached time limit
+WARNING: Ipx: Crossover not run
+Model status        : Time limit reached
+IPM       iterations: 1
+Objective value     :  0.0000000000e+00
+HiGHS run time      :        120.05
+{"round": 1, "inequalities": 9293, "solver_status": "HighsModelStatus.kTimeLimit"}

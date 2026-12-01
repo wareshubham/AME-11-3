@@ -1,0 +1,10 @@
+{
+  "original_rows": 16237,
+  "original_columns": 10962,
+  "original_nonzeros": 4290923,
+  "linked_rows": 17330,
+  "linked_columns": 12055,
+  "linked_nonzeros": 2265552,
+  "exact_rewritten_rows": 7941,
+  "substitution_verified": true
+}

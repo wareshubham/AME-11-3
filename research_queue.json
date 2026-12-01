@@ -384,5 +384,14 @@
     "status": "open",
     "path": "proofs/four_copy_profile_effects.md",
     "hypothesis": "Test simultaneous profile realization through the centered Hilbert-Schmidt Gram and purity bound. Recover an exact witness or exact separating inequalities."
+  },
+  {
+    "id": "AME113-unrestricted",
+    "priority": 0,
+    "status": "open",
+    "path": "experiments/four_copy_common_law.py",
+    "hypothesis": "Resolve unrestricted AME(11,3) with an exact all-cut construction or a universally valid infeasibility certificate.",
+    "progress": "The original aggregate objective has exact minimum 1/6 and that minimizing law has no detailed lift. The common probability and balanced-moment model remains the active proof search.",
+    "evidence": "results/four-copy-outer-lower-endpoint-2026-12-01.md"
   }
 ]

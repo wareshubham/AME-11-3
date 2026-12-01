@@ -254,13 +254,14 @@ class CommonLaw:
         groups = defaultdict(list)
         for j, cell in enumerate(self.cells):
             groups[aggregate_class(cell, True)].append(j)
-        slots, links = {}, []
+        slots, links, members = {}, [], {}
 
         def allocate(sets):
             indices = {}
             for key, group in sets.items():
                 index = len(scales)
                 indices[key] = index
+                members[index] = group
                 scales.append(sum(self.column_scales[j] for j in group))
                 row = {j: -1 for j in group}
                 row[index] = 1
@@ -301,6 +302,13 @@ class CommonLaw:
                 else:
                     if all(counts[j] == group_sizes[j] for j in terms):
                         replacement = terms
+            if replacement is not row:
+                expanded = defaultdict(Q)
+                for j, coefficient in replacement.items():
+                    for index in members.get(j, (j,)):
+                        expanded[index] += coefficient
+                if clean(expanded) != row:
+                    raise ValueError(f"Exact linked substitution differs at {family} {label}")
             reduced.append((family, label, replacement, rhs))
         return reduced + links, scales
 
