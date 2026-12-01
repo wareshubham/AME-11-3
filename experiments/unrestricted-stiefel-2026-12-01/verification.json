@@ -1,0 +1,8 @@
+{
+  "max_defect": 0.24884123161629532,
+  "mean_defect": 0.2229784206534549,
+  "cut_count": 462,
+  "input_norm": 1.0000000000000009,
+  "certified": false,
+  "sample_sha256": "ae176828c7cbd67d1c10c2ab9f62525c926804432cbd1d215189950ef6e06fc7"
+}

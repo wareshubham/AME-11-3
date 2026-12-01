@@ -1,0 +1,30 @@
+{
+  "id": "four-copy-common-law-screen-2026-12-01",
+  "utc": "2026-12-01T18:28:55.182515+00:00",
+  "status": "registered",
+  "base_commit": "19d9572de26b6165b39b5a2032717b2439f5d47e",
+  "hypothesis": "A sparser necessary subsystem of the combined four-copy rows already admits an exact universal separator.",
+  "scope": "All original probability and balanced-moment columns; projection caps omitted from the numerical separator proposal only.",
+  "input_sha256": {
+    "experiments/four_copy_common_law.py": "f3114cc07217fe5ad29ea395f94984ceb7656aba07ab458624c02c7c09312664"
+  },
+  "parameters": {
+    "method": "ipm",
+    "seconds_per_solve": 120,
+    "rounds": 1,
+    "seed": 0
+  },
+  "budget": {
+    "wall_seconds": 600,
+    "address_space_bytes": 8589934592,
+    "threads": 1
+  },
+  "command": "PYTHONPATH=/tmp/ame-flint:experiments PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 timeout 600 prlimit --as=8589934592 -- python -B handovers/ame113-local/measure.py experiments/four-copy-common-law-screen-2026-12-01/resources.txt python -B experiments/four_copy_common_law.py --method ipm --seconds 120 --rounds 1 --certificate-screen --output experiments/four-copy-common-law-screen-2026-12-01/result.json",
+  "artifacts": [
+    "experiments/four-copy-common-law-screen-2026-12-01/result.json",
+    "experiments/four-copy-common-law-screen-2026-12-01/verification.json",
+    "experiments/four-copy-common-law-screen-2026-12-01/solver.log",
+    "experiments/four-copy-common-law-screen-2026-12-01/resources.txt",
+    "experiments/four-copy-common-law-screen-2026-12-01/exit-code.txt"
+  ]
+}

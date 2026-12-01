@@ -377,14 +377,17 @@ def separate(problem, values, shared_limit):
     return cuts
 
 
-def numerical(problem, seconds, method):
+def numerical(problem, seconds, method, screen=False):
     from array import array
     import highspy as hi
     import numpy as np
     from scipy.sparse import csr_matrix
 
     ids, values, offsets = array("i"), array("d"), array("i", [0])
-    rows = problem.eq + problem.ub
+    original = problem.eq + problem.ub
+    omitted = {"projection_cap", "profile_effect_cap"} if screen else set()
+    retained = [i for i, (family, _, _, _) in enumerate(original) if family not in omitted]
+    rows = [original[i] for i in retained]
     row_scales, targets = [], []
     for _, _, row, rhs in rows:
         dense = [(j, float(value) * problem.column_scales[j]) for j, value in row.items()]
@@ -419,7 +422,9 @@ def numerical(problem, seconds, method):
     if status == hi.HighsModelStatus.kInfeasible:
         _, present, ray = solver.getDualRay()
         if present:
-            multipliers = [-float(value) / scale for value, scale in zip(ray, row_scales, strict=True)]
+            multipliers = [0.0] * len(original)
+            for i, value, scale in zip(retained, ray, row_scales, strict=True):
+                multipliers[i] = -float(value) / scale
             for denominator in (10**12, 10**17, 10**22):
                 y = [Q(value).limit_denominator(denominator) for value in multipliers[:m]]
                 z = [Q(max(0, value)).limit_denominator(denominator) for value in multipliers[m:]]
@@ -433,7 +438,7 @@ def numerical(problem, seconds, method):
         physical = np.asarray(solver.getSolution().col_value) * problem.column_scales
         basis_status, basic = solver.getBasicVariables()
         basis = None
-        if basis_status == hi.HighsStatus.kOk:
+        if basis_status == hi.HighsStatus.kOk and not screen:
             basic_slacks = {-int(i) - 1 for i in basic if i < 0}
             basis = {"active_rows": [i for i in range(len(rows)) if i not in basic_slacks],
                      "support": sorted(int(i) for i in basic if i >= 0)}
@@ -441,20 +446,26 @@ def numerical(problem, seconds, method):
     return str(status), None, None, None
 
 
-def run(output, seconds, rounds, shared_limit, method):
+def run(output, seconds, rounds, shared_limit, method, screen=False):
     problem = CommonLaw()
     report = {"raw_columns": len(problem.counts), "orbit_columns": problem.n, "free_moments": len(problem.free),
-              "equalities": len(problem.eq), "seed_diagnostics": problem.seed_diagnostics(), "rounds": []}
+              "equalities": len(problem.eq), "certificate_screen": screen,
+              "seed_diagnostics": problem.seed_diagnostics(), "rounds": []}
     print(json.dumps({key: value for key, value in report.items() if key != "rounds"}), flush=True)
     for iteration in range(1, rounds + 1):
         record = {"cuts": problem.cut_specs.copy(), "inequalities": len(problem.ub)}
         report["rounds"].append(record)
         output.write_text(json.dumps(report, indent=2) + "\n")
-        status, values, basis, dual = numerical(problem, seconds, method)
+        status, values, basis, dual = numerical(problem, seconds, method, screen)
         record["solver_status"] = status
         if dual:
             record["farkas"] = dual
         if values is not None:
+            if screen:
+                output.write_text(json.dumps(report, indent=2) + "\n")
+                print(json.dumps({"round": iteration, "solver_status": status, "certificate_screen": True}),
+                      flush=True)
+                break
             if basis:
                 record["numerical_basis"] = basis
                 output.write_text(json.dumps(report, indent=2) + "\n")
@@ -540,6 +551,8 @@ if __name__ == "__main__":
     parser.add_argument("--rounds", type=int, default=4)
     parser.add_argument("--shared-profiles", type=int, default=8)
     parser.add_argument("--recover-primal", action="store_true")
+    parser.add_argument("--certificate-screen", action="store_true",
+                        help="Omit per-profile projection caps from the numerical separator search")
     parser.add_argument("--method", choices=("simplex", "ipm"), default="simplex")
     args = parser.parse_args()
     if args.control:
@@ -547,4 +560,4 @@ if __name__ == "__main__":
     elif args.verify:
         verify(args.verify, args.recover_primal, args.shared_profiles)
     else:
-        run(args.output, args.seconds, args.rounds, args.shared_profiles, args.method)
+        run(args.output, args.seconds, args.rounds, args.shared_profiles, args.method, args.certificate_screen)
