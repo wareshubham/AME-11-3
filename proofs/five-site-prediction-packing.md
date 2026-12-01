@@ -1,119 +1,128 @@
 # Product-measurement prediction and quantum Hamming packing
 
-For a hypothetical pure AME(11,3), fix a five-site block (B) and any
-product basis on that block. For an outside site (j), let
-(P_j=243ho_{Bj}) be the rank-243 support projector and let
-(Delta_B) dephase (B) in the chosen basis. Define the normalized loss
-[
- ell_j=1-rac{operatorname{Tr}[(Delta_B P_j)^2]}{243}.
-]
-This is also (|P_j-Delta_B P_j|_F^2/243). The partial trace
-(operatorname{Tr}_j P_j=I_B) makes each diagonal block (eta_{j,b})
-a trace-one conditional qutrit state. If (lambda_{j,b}) is its largest
-eigenvalue, then
-[
- ell_j ge 243^{-1}sum_b (1-lambda_{j,b})
-]
-because (operatorname{Tr}eta_{j,b}^2lelambda_{j,b}).
+For a hypothetical pure AME(11,3), fix a five-site block \(B\) and any
+product basis on it. For an outside site \(j\), let \(P_j=243\rho_{Bj}\)
+and let \(\Delta_B\) dephase \(B\) in the chosen basis. Define the loss
+\[
+ \ell_j=1-\operatorname{Tr}[(\Delta_B P_j)^2]/243
+       =\|P_j-\Delta_B P_j\|_F^2/243.
+\]
+The projectors have rank 243 and \(\operatorname{Tr}_j P_j=I_B\).
+Thus the diagonal blocks \(\eta_{j,b}\) are trace-one conditional states.
+Writing \(\lambda_{j,b}\) for their largest eigenvalues, we have
+\(\ell_j\ge 243^{-1}\sum_b(1-\lambda_{j,b})\) because
+\(\operatorname{Tr}(\eta_{j,b}^2)\le\lambda_{j,b}\).
 
-For **every pair** of outside sites (j,k), the same measurement basis
-satisfies
-[
-  ell_j+ell_k ge rac{5}{15309}.
-]
-In particular at most one extension can be diagonal on (B), even if
-its qutrit is left in an outcome-dependent state. This strengthens the
-earlier [three-diagonal-extension obstruction](two-copy-projectors.md#three-overlapping-diagonal-projectors-are-impossible).
+For **every pair** of outside sites \(j,k\), the common measurement basis satisfies
+\[
+ \ell_j+\ell_k\ \ge\ 11/810.
+\]
+At most one extension can be diagonal on \(B\), where the outside
+qutrit may be left in an outcome-dependent state. This strengthens the
+[three-diagonal-extension obstruction](two-copy-projectors.md#three-overlapping-diagonal-projectors-are-impossible).
 
 ## Packing the radius-one product subspaces
 
-Set (M=243) and use the seven sites (B,j,k). Dephase (B) in the
-actual seven-site reduced state to get (ho'=M^{-1}sum_b
-|banglelangle b|otimeseta_{jk,b}). Every five-site reduction of
-(ho') is still (I/M). Choose top eigenvectors of (eta_{j,b})
-and (eta_{k,b}), and denote their product with (|bangle) by
-(|v_bangle). Let (s_b) be the probability that the two corresponding
-rank-one tests both succeed in (eta_{jk,b}).
-Set (epsilon=1-M^{-1}sum_b s_b). The two tests commute, so their
-failure union bound gives (epsilonleell_j+ell_k).
+Condition on any outcome on two sites of \(B\). Work within that outcome,
+on the remaining three sites \(C\) of \(B\) and the two extension sites
+\(j,k\). All three-site marginals of this conditional state are maximally
+mixed. Dephase \(C\), so the density is
+\(\rho'=M^{-1}\sum_b|b\rangle\langle b|\otimes\eta_{jk,b}\), with \(M=27\).
+Let \(v_b\) be the tensor product of \(b\) and top eigenvectors of the
+two conditional one-site states. Let \(s_b\) be the probability that
+both rank-one predictions succeed, and set
+\(\epsilon=1-M^{-1}\sum_b s_b\). The tests commute, so the union bound
+shows that the average of these conditional \(\epsilon\)'s over the first
+two measured sites is at most \(\ell_j+\ell_k\).
 
-The predicted mixture is (omega=M^{-1}sum_b |v_banglelangle v_b|).
-For a pure projector (V) and density operator (eta), the trace
-distance in trace-norm units is at most (2sqrt{1-operatorname{Tr}Veta}).
-This follows from the rank-two difference formula for pure states,
-a decomposition of (eta) into pure states, and concavity of the square
-root. Applying the same concavity to the blocks and contracting to any
-five-set (A) gives (|omega_A-I/M|_1le 2sqrt{epsilon}).
-A traceless Hermitian matrix with trace norm (2t) has squared
-Hilbert–Schmidt norm at most (2t^2), by bounding the sums of squared
-positive and negative eigenvalues separately. Consequently
-[
- sum_{b
-e c}|langle v_{b,A},v_{c,A}angle|^2
-  = M^2|omega_A-I/M|_F^2 le 2M^2epsilon .
-]
+The predicted mixture is \(\omega=M^{-1}\sum_b|v_b\rangle\langle v_b|\).
+Fix any three-site set \(A\) and put \(r=|A\cap C|\). Both \(\omega_A\)
+and \(\rho'_A=I/M\) are block diagonal on the measured \(r\) sites, with
+each block of weight \(3^{-r}\). For a pure projector \(V\) and density
+\(\eta\), the trace norm of their difference is at most
+\(2\sqrt{1-\operatorname{Tr}(V\eta)}\). This follows from the rank-two
+difference formula for pure states, a pure-state decomposition of \(\eta\),
+and concavity of the square root. Applying these bounds before tracing
+into each normalized block of \(A\) gives trace norm at most
+\(2\sqrt{\epsilon_u}\) for block \(u\), where \(\epsilon_u\) is the mean
+failure over its completions. A traceless Hermitian matrix of trace norm
+\(2t\) has squared Hilbert–Schmidt norm at most \(2t^2\), by bounding
+the sums of squared positive and negative eigenvalues separately.
+Summing over the blocks with squared weights \(3^{-2r}\) gives
+\[
+ \sum_{b\ne c} |\langle v_{b,A},v_{c,A}\rangle|^2
+   = M^2\|\omega_A-I/M\|_F^2 \le 2M^2\epsilon/3^r .
+\]
+For \(A=C\), the left side vanishes.
 
-Let (H_b) be the projection onto the span of (v_b) and its single-site
-replacements by vectors orthogonal to its local factor. It has rank
-(1+7(3-1)=15), since those eight summands are mutually orthogonal.
-The dimension is (3^7=9M), so trace Cauchy–Schwarz gives
-[
- sum_{b
-e c}operatorname{Tr}(H_bH_c)
- ge rac{(15M)^2}{9M}-15M = 10M.
-]
-To upper bound the same sum, let (T_{b,i}) be the projection with
-identity at site (i) and rank-one factors of (v_b) elsewhere. Then
-(H_blesum_i T_{b,i}). For distinct (i,h), (operatorname{Tr}(T_{b,i}T_{c,h}))
-is the product of squared local overlaps on the five remaining sites.
-For (i=h) it is three times the product on six sites. Bound this latter
-product by the average of the six five-site products obtained by
-omitting another site, since each squared local overlap is at most one.
-Over all (i,h) each five-set then has total coefficient (2+2(3/6)=3).
-Positivity of the trace pairing with positive matrices gives
-[
- sum_{b
-e c}operatorname{Tr}(H_bH_c)
- le 3inom75,2M^2epsilon.
-]
-Hence (epsilonge 10/(126M)=5/15309). The dimension argument requires
-only the flat five-site marginals of the seven-site density and applies
-without any common eigenbasis on the two extension qutrits.
+Let \(H_b\) be the projection onto the span of \(v_b\) and all single-site
+replacements of its local factor by an orthogonal vector. Its rank is
+\(1+5(3-1)=11\), since the six contributions are orthogonal. The ambient
+dimension is \(3^5=9M\), so trace Cauchy–Schwarz gives
+\[
+ \sum_{b\ne c}\operatorname{Tr}(H_bH_c)
+   \ge (11M)^2/(9M)-11M = (22/9)M .
+\]
 
-## Stronger aggregate losses for three or more extensions
+For \(b\ne c\), write \(x,y\) for the squared overlaps at \(j,k\). If the
+inputs differ on all three sites, the trace overlap is zero, since two
+replacements cannot remove three orthogonal factors. If they differ on
+two, only the two opposite assignments of replacements to those sites
+contribute. The trace is \(2xy\), twice the product overlap on the three
+unaffected sites. If the inputs differ on just \(i\), replacing at \(i\)
+on both sides contributes \(xy\), since the two single-site orthogonal
+complements have intersection dimension one. Replacing at \(i\) on one
+side and nowhere on the other contributes \(2xy\). Replacing at \(i\) on
+one side and an extension site on the other contributes
+\(2[(1-x)y+(1-y)x]\). A replacement on either common input gives zero
+because the local factors there coincide. Thus the trace is
+\(2x+2y-xy\le 2(x+y)\), twice the sum of the overlaps on the triples
+formed by the two common inputs and either extension. These cases prove
+\[
+ \operatorname{Tr}(H_bH_c)\le
+   2\sum_{\substack{|A|=3\\ A\ne C}}|\langle v_{b,A},v_{c,A}\rangle|^2.
+\]
+There are three triples with \(r=1\) and six with \(r=2\). The summed
+upper bound is \(4M^2\epsilon(3/3+6/9)=20M^2\epsilon/3\).
+Together with the lower bound this gives \(\epsilon\ge 11/(30M)=11/810\)
+for each conditioned outcome. Averaging proves the stated loss bound.
+The proof uses only flat five-site marginals on the original seven
+sites. The prediction on each extension may depend on all five inputs.
 
-Take (t) extensions and condition on any (5-s) sites of (B). The
-state on the (s+t) retained sites has every (s)-site reduction
+## Aggregate losses for three or more extensions
+
+Take \(t\) extensions and condition on any \(5-s\) sites of \(B\). The
+state on the \(s+t\) retained sites has every \(s\)-site reduction
 maximally mixed. Each possible successful joint prediction is a
-rank-one product projector, using the product-basis outcome on the
-remaining (s) sites of (B) and the top eigenvectors on the (t)
-extension sites. For any one such projector, extend its local vectors
-to product bases and let (L) count the misses. Then
-(mathbb Einom{L}{r}=inom{s+t}{r}(2/3)^r) for (rle s).
-Any polynomial (p) of degree at most (s), with (p(0)=1) and
-(p(L)ge0) on the distance grid, bounds this projector's probability
-by (mathbb E p(L)). The bases for distinct predictions may differ.
-The (3^s) success terms are still orthogonal on their retained sites
-of (B), so summing the bounds and using the failure union bound gives
-(sum_jell_jge 1-3^smathbb E p(L)).
+rank-one product projector using the product-basis outcome on the
+remaining \(s\) inputs and the top eigenvectors on the \(t\) extensions.
+For any one such projector, extend its local vectors to product bases.
+If \(L\) counts the misses, then
+\(\mathbb E\binom{L}{r}=\binom{s+t}{r}(2/3)^r\) for \(r\le s\).
+Any polynomial \(p\) of degree at most \(s\), with \(p(0)=1\) and
+\(p(L)\ge0\) on the distance grid, bounds this projector's probability
+by \(\mathbb E p(L)\). The bases for distinct predictions may differ.
+The \(3^s\) success terms are still orthogonal on the retained inputs.
+Summing the bounds and using the failure union bound gives
+\(\sum_j\ell_j\ge 1-3^s\mathbb E p(L)\).
 
-The elementary polynomial ((L-3)(L-4)/12) gives point cap (2/27)
-for (t=3,s=2). The other rows below were verified over the rationals
+The polynomial \((L-3)(L-4)/12\) gives point cap \(2/27\) for \(t=3,s=2\).
+The other polynomial rows below were verified over the rationals
 by a forward-difference reconstruction of the binomial moments.
 
-| Extensions | Retained sites of (B) | Lower bound on total loss |
+| Extensions | Retained inputs | Lower bound on total loss |
 |---:|---:|---:|
-| 2 | 5 | (5/15309) from packing |
-| 3 | 2 | (1/3) |
-| 4 | 4 | (16/35) |
-| 5 | 4 | (43/70) |
-| 6 | 4 | (2/3) |
+| 2 | 3 | \(11/810\) from packing |
+| 3 | 2 | \(1/3\) |
+| 4 | 4 | \(16/35\) |
+| 5 | 4 | \(43/70\) |
+| 6 | 4 | \(2/3\) |
 
-In particular the average for the six extensions is at least (1/9)
-for every product basis of (B). These inequalities constrain a single
-common seven-site or larger density. They exclude low-loss families of
-marginals. The proof does not give an upper bound on the loss from the
-unrestricted AME equations that contradicts them.
+The average of the losses over the six extensions is at least \(1/9\)
+for every product basis of \(B\). These inequalities constrain families
+of marginals arising from common seven-site or larger densities.
+An upper bound forced by unrestricted AME that contradicts these lower
+bounds is open.
 
 [Registered computation](../experiments/five-site-prediction.manifest.json)
 · [Exact polynomial certificates](../experiments/five-site-prediction.output.json)
