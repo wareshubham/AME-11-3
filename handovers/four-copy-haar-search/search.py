@@ -15,6 +15,7 @@ def main():
     mode = cli.add_mutually_exclusive_group(required=True)
     mode.add_argument("--output", type=Path)
     mode.add_argument("--verify", type=Path)
+    cli.add_argument("--coupled-haar", action="store_true")
     args = cli.parse_args()
     cap = Fraction(1, 729)
     base = build_model(11)
@@ -25,6 +26,9 @@ def main():
     if len(haar) != 12 or {row.label for row in haar} != {(k,) for k in range(6, 12)}:
         raise ValueError("Incomplete conditional Haar constraints")
     bounds = [*bounds, *haar]
+    if args.coupled_haar:
+        from coupling import additional_rows
+        bounds.extend(additional_rows())
     if args.verify:
         report = json.loads(args.verify.read_text())
         print(verify(base, detailed, aggregate, eq, bounds, blocks, report))
