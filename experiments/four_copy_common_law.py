@@ -246,6 +246,65 @@ class CommonLaw:
         return {"negative_target": str(rhs), "minimum_mass_coefficient": str(minimum),
                 "checked_mass_columns": self.n, "checked_free_columns": len(self.free)}
 
+    def exact_primal(self, basis):
+        from flint import fmpq, fmpq_mat
+
+        rows = self.eq + self.ub
+        chosen, support = basis["active_rows"], basis["support"]
+        if (len(chosen) != len(support) or not support
+                or len(set(chosen)) != len(chosen) or len(set(support)) != len(support)
+                or any(type(i) is not int or not 0 <= i < len(rows) for i in chosen)
+                or any(type(i) is not int or not 0 <= i < len(self.column_scales) for i in support)):
+            raise ValueError("Invalid common-law basis")
+
+        def convert(value):
+            return fmpq(value.numerator, value.denominator)
+
+        matrix = fmpq_mat([[convert(rows[i][2].get(j, 0)) for j in support] for i in chosen])
+        rhs = fmpq_mat([[convert(rows[i][3])] for i in chosen])
+        solution = matrix.solve(rhs)
+        values = [Q(0)] * len(self.column_scales)
+        for k, j in enumerate(support):
+            values[j] = Q(int(solution[k, 0].p), int(solution[k, 0].q))
+        if min(values[:self.n]) < 0 or sum(values[:self.n]) != 1:
+            raise ValueError("The recovered mass vector is not a probability law")
+        for sense, original in (("eq", self.eq), ("ub", self.ub)):
+            for family, label, row, rhs in original:
+                residual = row_value(row, values) - rhs
+                if residual > 0 or (sense == "eq" and residual):
+                    raise ValueError(f"Exact {sense} fails at {family} {label}")
+        return values
+
+    def exact_psd_audit(self, values, shared_limit):
+        from four_copy_overlap_grams import is_psd
+        from verify_four_copy_harmonic_lift import positive_block
+
+        failures = defaultdict(list)
+        overlap_values = {key: row_value(self.raw_row(row), values) / denominator
+                          for key, (row, denominator) in self.overlaps.items()}
+        for key, (sizes, block) in self.gram_blocks.items():
+            plus, minus, degree = key
+            actual = [[sum(coef * overlap_values[label] for label, coef in entry.items())
+                       for entry in row] for row in block]
+            if not is_psd(actual):
+                failures["gram"].append(key)
+            if degree == 0:
+                outside = 11 - plus - minus
+                centered = [[value - Q(comb(outside, sizes[i]) * comb(outside, sizes[j]), 6**plus * 3**minus)
+                             for j, value in enumerate(row)] for i, row in enumerate(actual)]
+                if not is_psd(centered):
+                    failures["centered_gram"].append(key)
+        feature_values = {feature: row_value(row, values) for feature, row in self.features.items()}
+        profiles = prioritized_profiles(self, values)[:shared_limit]
+        blocks_by_kind = (("harmonic", self.harmonic), ("balanced", self.balanced),
+                          ("shared", {key: self.shared_block(key).matrix() for key in profiles}))
+        for kind, blocks in blocks_by_kind:
+            for key, block in blocks.items():
+                if not positive_block(block, feature_values):
+                    failures[kind].append(key)
+        return {"failed_blocks": dict(failures), "shared_profiles_checked": len(profiles),
+                "all_shared_profiles_checked": len(profiles) == len(self.profiles)}
+
     def seed_diagnostics(self):
         diagnostics = {}
         for name in ("four_copy_full_gram_sdp", "four_copy_profile_gram_sdp"):
@@ -275,6 +334,11 @@ def primitive(values):
     return [value // common for value in integers]
 
 
+def prioritized_profiles(problem, values):
+    return sorted(problem.profiles, key=lambda group: (
+        group != (4, 1, 2, 4), -sum(values[i] for i in problem.detail.groups[group]), group))
+
+
 def separate(problem, values, shared_limit):
     def violated_direction(matrix):
         import numpy as np
@@ -299,8 +363,7 @@ def separate(problem, values, shared_limit):
                            for j, value in enumerate(row)] for i, row in enumerate(actual)]
             if direction := violated_direction(actual):
                 cuts.append((kind, key, direction))
-    groups = sorted(problem.profiles, key=lambda group: (
-        group != (4, 1, 2, 4), -sum(values[i] for i in problem.detail.groups[group]), group))
+    groups = prioritized_profiles(problem, values)
     sources = [("harmonic", problem.harmonic), ("balanced", problem.balanced),
                ("shared", {key: problem.shared_block(key).matrix() for key in groups[:shared_limit]})]
     for kind, blocks in sources:
@@ -362,14 +425,20 @@ def numerical(problem, seconds, method):
                 z = [Q(max(0, value)).limit_denominator(denominator) for value in multipliers[m:]]
                 try:
                     check = problem.certificate_check(y, z, repair=True)
-                    return str(status), None, {"equalities": list(map(str, y)), "inequalities": list(map(str, z)),
-                                               "check": check}
+                    return str(status), None, None, {"equalities": list(map(str, y)), "inequalities": list(map(str, z)),
+                                                     "check": check}
                 except ValueError as error:
                     print(f"Farkas reconstruction {denominator}: {error}", flush=True)
     if status == hi.HighsModelStatus.kOptimal:
         physical = np.asarray(solver.getSolution().col_value) * problem.column_scales
-        return str(status), physical, None
-    return str(status), None, None
+        basis_status, basic = solver.getBasicVariables()
+        basis = None
+        if basis_status == hi.HighsStatus.kOk:
+            basic_slacks = {-int(i) - 1 for i in basic if i < 0}
+            basis = {"active_rows": [i for i in range(len(rows)) if i not in basic_slacks],
+                     "support": sorted(int(i) for i in basic if i >= 0)}
+        return str(status), physical, basis, None
+    return str(status), None, None, None
 
 
 def run(output, seconds, rounds, shared_limit, method):
@@ -381,11 +450,14 @@ def run(output, seconds, rounds, shared_limit, method):
         record = {"cuts": problem.cut_specs.copy(), "inequalities": len(problem.ub)}
         report["rounds"].append(record)
         output.write_text(json.dumps(report, indent=2) + "\n")
-        status, values, dual = numerical(problem, seconds, method)
+        status, values, basis, dual = numerical(problem, seconds, method)
         record["solver_status"] = status
         if dual:
             record["farkas"] = dual
         if values is not None:
+            if basis:
+                record["numerical_basis"] = basis
+                output.write_text(json.dumps(report, indent=2) + "\n")
             record["outer_fourth_approx"] = float(row_value(
                 next(row for family, _, row, _ in problem.ub if family == "physical_upper"), values))
             old = len(problem.cut_specs)
@@ -393,17 +465,24 @@ def run(output, seconds, rounds, shared_limit, method):
             record["added_cuts"] = len(problem.cut_specs) - old
             record["added_by_kind"] = dict(Counter(kind for kind, _, _ in problem.cut_specs[old:]))
         output.write_text(json.dumps(report, indent=2) + "\n")
-        print(json.dumps({"round": iteration, **{k: v for k, v in record.items() if k not in ("cuts", "farkas")}}),
+        print(json.dumps({"round": iteration, **{k: v for k, v in record.items() if k not in ("cuts", "farkas", "numerical_basis")}}),
               flush=True)
         if values is None or not record["added_cuts"]:
             break
 
 
-def verify(path):
+def verify(path, recover_primal, shared_limit):
     report = json.loads(path.read_text())
     problem = CommonLaw()
     final = report["rounds"][-1]
     problem.add_cuts(final["cuts"])
+    if recover_primal:
+        values = problem.exact_primal(final["numerical_basis"])
+        check = problem.exact_psd_audit(values, shared_limit)
+        check.update(verified_linear_feasibility=True,
+                     support=sum(bool(x) for x in values[:problem.n]))
+        print(json.dumps(check, indent=2))
+        return
     certificate = final["farkas"]
     check = problem.certificate_check(list(map(Q, certificate["equalities"])),
                                       list(map(Q, certificate["inequalities"])))
@@ -412,17 +491,60 @@ def verify(path):
     print(json.dumps(check, indent=2))
 
 
+def control():
+    from types import SimpleNamespace
+
+    model = CommonLaw.__new__(CommonLaw)
+    cell = (11, 0, 0, 0, 0, 0, 0, 0, 0)
+    profile = collapse(cell, 0)
+    label = BALANCED_LABELS[0]
+    model.cells, model.n = [cell], 1
+    model.detail = SimpleNamespace(shapes={(): 0})
+    model.free = {balanced_mass(profile, label): 1}
+    model.profile_by_free = {1: profile}
+    model.column_scales = [1, 1]
+    model.eq = [("shape", (), {0: 1}, Q(1))]
+    model.ub = [("balanced_profile_cap", (profile, label, 1), {0: -1, 1: 1}, Q(0)),
+                ("balanced_profile_cap", (profile, label, -1), {0: -1, 1: -1}, Q(0)),
+                ("inconsistent", (), {1: -1}, Q(-2))]
+    y, z = [Q(0)], [Q(0), Q(0), Q(1)]
+    checked = model.certificate_check(y, z, repair=True)
+    if checked["negative_target"] != "-1" or model.certificate_check(y, z) != checked:
+        raise ValueError("The exact common-law dual repair failed its control")
+    try:
+        model.certificate_check(y, [Q(-1), *z[1:]])
+    except ValueError:
+        pass
+    else:
+        raise ValueError("A bad inequality multiplier passed")
+    model.ub.pop()
+    basis = {"active_rows": [0, 1], "support": [0, 1]}
+    if model.exact_primal(basis) != [1, 1]:
+        raise ValueError("Common-law basis control failed")
+    model.ub.append(("inconsistent", (), {1: -1}, Q(-2)))
+    try:
+        model.exact_primal(basis)
+    except ValueError:
+        print("Exact common-law primal and dual controls passed.")
+    else:
+        raise ValueError("A basis violating an unselected row passed")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--output", type=Path)
     action.add_argument("--verify", type=Path)
+    action.add_argument("--control", action="store_true")
     parser.add_argument("--seconds", type=int, default=300)
     parser.add_argument("--rounds", type=int, default=4)
     parser.add_argument("--shared-profiles", type=int, default=8)
+    parser.add_argument("--recover-primal", action="store_true")
     parser.add_argument("--method", choices=("simplex", "ipm"), default="simplex")
     args = parser.parse_args()
-    if args.verify:
-        verify(args.verify)
+    if args.control:
+        control()
+    elif args.verify:
+        verify(args.verify, args.recover_primal, args.shared_profiles)
     else:
         run(args.output, args.seconds, args.rounds, args.shared_profiles, args.method)

@@ -65,7 +65,14 @@ def verify(report):
     if (score != Q(report["exact_objective"]) or not score < PHYSICAL_UPPER
             or report["covariance_failures"] != failed):
         raise ValueError("Aggregate witness did not replay")
-    result = {"exact_upper_bound": str(score), "physical_upper": str(PHYSICAL_UPPER),
+    lower, = (row for row in bounds if row.family == "balanced_outer_fourth_lower")
+    for cell, cost in zip(model.cells, objective, strict=True):
+        if sum(lower.coefficients.get(key, 0) * value for key, value in master_terms(cell)) != -cost:
+            raise ValueError("The exact lower row does not match the objective")
+    exact_lower = -lower.rhs
+    result = {"exact_lower_bound": str(exact_lower), "exact_upper_bound": str(score),
+              "exact_minimum": str(score) if exact_lower == score else None,
+              "physical_upper": str(PHYSICAL_UPPER), "lower_bound_columns_checked": len(model.cells),
               "primal_columns": len(masses), "failed_covariance_blocks": len(failed)}
     lift = FixedAggregateModel(detail, model, masses)
     if "lift_dual" in report:

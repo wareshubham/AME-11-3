@@ -1,0 +1,161 @@
+/workspace/AME-11-3/experiments/four_copy_outer_minimum.py:176: OptimizeWarning: Unrecognized options detected: {'small_matrix_value': 1e-12, 'threads': 1}. These will be passed to HiGHS verbatim.
+  fit = linprog(cost * objective_scale, A_eq=eq[keep], b_eq=b_eq[keep], A_ub=ub, b_ub=b_ub,
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+Coefficient ranges:
+  Matrix [1e-12, 1e+00]
+  Cost   [3e-06, 1e+00]
+  Bound  [0e+00, 0e+00]
+  RHS    [1e-07, 1e+00]
+Presolving model
+1153 rows, 744 cols, 148936 nonzeros  0s
+1058 rows, 744 cols, 146541 nonzeros  0s
+Presolve : Reductions: rows 1058(-177); columns 744(-9); elements 146541(-2667)
+Solving the presolved LP
+IPX model has 1058 rows, 787 columns and 146584 nonzeros
+Input
+    Number of variables:                                787
+    Number of free variables:                           0
+    Number of constraints:                              1058
+    Number of equality constraints:                     425
+    Number of matrix entries:                           146584
+    Matrix range:                                       [1e-12, 1e+00]
+    RHS range:                                          [5e-03, 1e+00]
+    Objective range:                                    [3e-06, 1e+00]
+    Bounds range:                                       [5e-04, 8e-01]
+Preprocessing
+    Dualized model:                                     no
+    Number of dense columns:                            0
+    Range of scaling factors:                           [1.00e+00, 1.60e+01]
+IPX version 1.0
+Interior point solve
+ Iter     P.res    D.res            P.obj           D.obj        mu     Time
+   0   2.77e+00 2.34e+00   2.79431903e-02 -6.32034901e+00  6.53e+00       0s
+   1   1.43e+00 5.78e-01   4.55805262e-01 -1.17359532e+02  3.56e+00       0s
+   2   4.60e-01 5.78e-07   1.98935058e-01 -1.55142052e+02  1.33e+00       0s
+   3   1.05e-01 1.49e-07   3.60507081e-02 -1.17504331e+02  3.27e-01       0s
+ Constructing starting basis...
+   4   2.65e-02 2.91e-08   2.40205187e-02 -5.91319619e+01  9.08e-02       0s
+   5   5.14e-03 5.70e-09  -4.72430369e-03 -2.75973400e+01  2.66e-02       0s
+   6   7.86e-04 1.28e-09  -6.04312217e-03 -7.56544795e+00  5.76e-03       0s
+   7   1.37e-04 7.83e-10  -6.17310940e-03 -1.50468029e+00  1.06e-03       0s
+   8   6.90e-06 4.01e-10  -6.30044017e-03 -2.66414944e-01  1.78e-04       0s
+   9   6.03e-07 4.61e-10  -6.62326953e-03 -5.56704578e-02  3.33e-05       1s
+  10   1.02e-07 7.10e-10  -6.92156638e-03 -1.18987436e-02  3.39e-06       1s
+  11   3.94e-09 1.13e-09  -6.98240278e-03 -7.63550820e-03  4.43e-07       1s
+  12   2.81e-09 2.27e-09  -6.98364904e-03 -7.53884368e-03  3.77e-07       1s
+ LU pivot tolerance tightened to 0.3
+  13   3.72e-10 2.25e-09  -6.98918640e-03 -7.13225130e-03  9.71e-08       1s
+  14   4.37e-11 2.99e-09  -6.99001414e-03 -7.02360854e-03  2.31e-08       1s
+  15   6.88e-15 2.06e-09  -6.99010199e-03 -6.99583975e-03  3.98e-09       1s
+  16   4.88e-15 2.01e-09  -6.99014970e-03 -6.99188991e-03  1.21e-09       1s
+  17   6.22e-15 3.71e-09  -6.99015077e-03 -6.99057267e-03  3.08e-10       1s
+  18   2.89e-15 2.08e-09  -6.99015085e-03 -6.99027036e-03  8.37e-11       1s
+  19   9.55e-15 1.97e-09  -6.99015112e-03 -6.99019523e-03  2.44e-11       1s
+  20   5.88e-15 1.40e-09  -6.99015118e-03 -6.99018026e-03  1.03e-11       1s
+  21*  1.22e-14 1.96e-09  -6.99015100e-03 -6.99014850e-03  2.34e-12       2s
+  22*  7.11e-15 1.65e-09  -6.99015107e-03 -6.99015893e-03  1.50e-12       2s
+  23*  2.44e-15 1.35e-09  -6.99015120e-03 -6.99015138e-03  9.70e-13       2s
+  24   1.18e-14 2.53e-09  -6.99015117e-03 -6.99015292e-03  4.13e-13       2s
+  25*  4.22e-15 1.64e-09  -6.99015120e-03 -6.99014938e-03  3.27e-13       2s
+  26*  7.33e-15 1.40e-09  -6.99015128e-03 -6.99015049e-03  2.58e-13       2s
+  27*  5.55e-15 1.49e-09  -6.99015128e-03 -6.99015462e-03  2.27e-13       2s
+  28*  1.10e-14 1.44e-09  -6.99015131e-03 -6.99015063e-03  1.14e-13       2s
+  29   1.31e-14 1.20e-09  -6.99015116e-03 -6.99016431e-03  9.19e-14       2s
+  30*  3.33e-15 1.55e-09  -6.99015115e-03 -6.99015802e-03  8.90e-14       2s
+  31*  2.66e-15 1.64e-09  -6.99015120e-03 -6.99015026e-03  6.89e-14       2s
+  32*  8.44e-15 1.54e-09  -6.99015118e-03 -6.99015281e-03  6.30e-14       2s
+  33*  1.65e-14 1.16e-09  -6.99015118e-03 -6.99014848e-03  4.65e-14       2s
+  34*  1.05e-14 1.65e-09  -6.99015118e-03 -6.99015549e-03  4.79e-14       2s
+  35*  7.88e-15 1.79e-09  -6.99015117e-03 -6.99014314e-03  1.25e-14       2s
+Running crossover as requested
+    Primal residual before push phase:                  7.51e-10
+    Dual residual before push phase:                    1.25e-08
+    Number of dual pushes required:                     57
+    Number of primal pushes required:                   359
+Summary
+    Runtime:                                            2.54s
+    Status interior point solve:                        imprecise
+    Status crossover:                                   imprecise
+    objective value:                                    -6.99015117e-03
+    interior solution primal residual (abs/rel):        7.51e-10 / 3.68e-10
+    interior solution dual residual (abs/rel):          2.51e-09 / 1.25e-09
+    interior solution objective gap (abs/rel):          -6.10e-09 / -6.06e-09
+    basic solution primal infeasibility:                1.41e-07
+    basic solution dual infeasibility:                  1.77e-08
+WARNING: Ipx: IPM       imprecise
+WARNING: Ipx: Crossover imprecise
+WARNING: LP solver residuals: primal = 2.57352e-07; dual = 1.07378e-08 yield num/max/sum primal (2/2.57352e-07/4.11187e-07) and dual (0/0/0) corrections
+ERROR:   getKktFailures: Row    181 status-value error: [                   -inf; 2.57351908803347962e-07;                       0] has residual 2.57352e-07
+ERROR:   getKktFailures: Row    212 status-value error: [                   -inf; -1.53835302749844027e-07;                       0] has residual 1.53835e-07
+WARNING: Unwelcome IPX status of Unknown: basis is valid; solution is valid; run_crossover is "on"
+WARNING: IPX solution is imprecise, so clean up with simplex
+Using EKK dual simplex solver - serial
+  Iteration        Objective     Infeasibilities num(sum)
+          0    -5.7469026260e-01 Ph1: 939(9.22756e+06); Du: 174(0.57469) 3s
+WARNING:    Increasing Markowitz threshold to 0.5
+       2733     1.5099649388e-03 Pr: 290(121.623) 8s
+       4684     1.4727274494e-03 Pr: 0(0); Du: 170(0.000196239) 13s
+       5400     1.4727283501e-03 Pr: 0(0); Du: 157(5.48859e-05) 18s
+       5928     1.4727272144e-03 Pr: 0(0); Du: 155(6.72371e-05) 23s
+       6738     1.4727270102e-03 Pr: 0(0); Du: 157(0.000180779) 29s
+       7716     1.4727289429e-03 Pr: 0(0); Du: 148(5.49632e-05) 34s
+       8281     1.4727274139e-03 Pr: 0(0); Du: 146(1.9537e-05) 39s
+       8923     1.4727283096e-03 Pr: 0(0); Du: 159(3.35799e-05) 44s
+       9673     1.4727270319e-03 Pr: 0(0); Du: 174(0.000377717) 49s
+      10321     1.4727268564e-03 Pr: 0(0); Du: 166(0.000235408) 54s
+      10831     1.4727258777e-03 Pr: 0(0); Du: 146(2.47326e-05) 60s
+      11435     1.4727281016e-03 Pr: 0(0); Du: 146(8.20213e-05) 65s
+      11969     1.4727278340e-03 Pr: 0(0); Du: 147(4.01977e-05) 70s
+      12543     1.4727257054e-03 Pr: 0(0); Du: 139(2.39422e-05) 75s
+      13231     1.4727258678e-03 Pr: 0(0); Du: 149(4.48734e-05) 80s
+      14063     1.4727290070e-03 Pr: 0(0); Du: 164(4.85334e-05) 86s
+      14686     1.4727290455e-03 Pr: 0(0); Du: 140(1.83387e-05) 91s
+      15606     1.4727265635e-03 Pr: 0(0); Du: 162(0.000145883) 96s
+      16362     1.4727275625e-03 Pr: 0(0); Du: 161(0.000130583) 101s
+      17158     1.4727264906e-03 Pr: 0(0); Du: 127(2.01372e-05) 106s
+      18127     1.4727257612e-03 Pr: 0(0); Du: 174(0.000159642) 111s
+      18920     1.4727294657e-03 Pr: 0(0); Du: 177(0.000251784) 117s
+      19730     1.4727265340e-03 Pr: 0(0); Du: 149(2.22888e-05) 122s
+      20396     1.4727269947e-03 Pr: 0(0); Du: 187(0.000301675) 127s
+      21020     1.4727279338e-03 Pr: 0(0); Du: 145(0.000119491) 132s
+      21820     1.4727285899e-03 Pr: 0(0); Du: 158(0.000143023) 137s
+      22638     1.4727283038e-03 Pr: 0(0); Du: 156(4.38133e-05) 142s
+      23370     1.4727277516e-03 Pr: 0(0); Du: 171(0.000614797) 147s
+      23956     1.4727263202e-03 Pr: 0(0); Du: 166(7.10155e-05) 152s
+      24697     1.4727278677e-03 Pr: 0(0); Du: 152(9.46231e-05) 157s
+      25346     1.4727267805e-03 Pr: 0(0); Du: 152(8.56782e-06) 162s
+      26234     1.4727277041e-03 Pr: 0(0); Du: 153(6.43093e-05) 167s
+      27003     1.4727255543e-03 Pr: 0(0); Du: 160(3.90234e-05) 173s
+      27591     1.4727282925e-03 Pr: 0(0); Du: 151(1.45538e-05) 178s
+      28209     1.4727269638e-03 Pr: 0(0); Du: 146(5.7566e-05) 183s
+      29041     1.4727273835e-03 Pr: 0(0); Du: 144(2.28809e-05) 188s
+      29790     1.4727264539e-03 Pr: 0(0); Du: 154(6.39518e-05) 193s
+      30599     1.4727273167e-03 Pr: 0(0); Du: 153(0.000123351) 198s
+      31469     1.4727264447e-03 Pr: 0(0); Du: 155(8.24796e-05) 203s
+      32315     1.4727275839e-03 Pr: 0(0); Du: 167(7.3795e-05) 208s
+      32939     1.4727265565e-03 Pr: 0(0); Du: 156(5.50785e-05) 214s
+      33549     1.4727286583e-03 Pr: 0(0); Du: 150(0.00017316) 219s
+      34109     1.4727278797e-03 Pr: 0(0); Du: 146(2.57522e-05) 224s
+      34876     1.4727270167e-03 Pr: 0(0); Du: 150(8.47974e-05) 229s
+      35700     1.4727265550e-03 Pr: 0(0); Du: 149(4.10052e-05) 234s
+      36326     1.4727279497e-03 Pr: 0(0); Du: 148(1.98312e-05) 239s
+      36896     1.4727279330e-03 Pr: 0(0); Du: 144(7.77423e-05) 245s
+      37627     1.4727272586e-03 Pr: 0(0); Du: 173(0.00188317) 250s
+      38573     1.4727279409e-03 Pr: 0(0); Du: 169(0.000202247) 255s
+      39208     1.4727269474e-03 Pr: 0(0); Du: 150(0.000134667) 260s
+      39985     1.4727279286e-03 Pr: 0(0); Du: 133(1.58205e-05) 265s
+      40778     1.4727268592e-03 Pr: 0(0); Du: 161(0.000161207) 270s
+      41244     1.4727273452e-03 Pr: 0(0); Du: 145(2.82813e-05) 276s
+      42032     1.4727282558e-03 Pr: 0(0); Du: 137(1.60741e-05) 281s
+      42626     1.4727269520e-03 Pr: 0(0); Du: 145(0.000197051) 286s
+      43303     1.4727265831e-03 Pr: 0(0); Du: 166(0.000294165) 291s
+      44249     1.4727271400e-03 Pr: 0(0); Du: 150(4.97953e-05) 296s
+      44940     1.4727278770e-03 Pr: 0(0); Du: 156(1.65157e-05) 300s
+      44940     1.4727278770e-03 Pr: 0(0); Du: 156(1.65157e-05) 300s
+Model status        : Time limit reached
+Simplex   iterations: 44940
+IPM       iterations: 35
+Crossover iterations: 284
+Objective value     :  1.4727265639e-03
+HiGHS run time      :        300.13
+{"method": "highs-ipm", "solver_status": 1, "solver_message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)", "physical_upper": "6438423916285/19315271749158", "columns": 753, "equalities": 864, "inequalities": 844, "equality_rank": 391, "model_sha256": "5eb483af4943a976ad965995ccbb715f9b406330c1287bd7b2698acad6564e32"}
