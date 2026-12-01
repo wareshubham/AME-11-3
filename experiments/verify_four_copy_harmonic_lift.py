@@ -156,7 +156,8 @@ def positive_block(block, features):
     return True
 
 
-def verify(saved, sites=11, *, check_conditional_moments=False, active_haar=False, check_cauchy_moments=False):
+def verify(saved, sites=11, *, check_conditional_moments=False, active_haar=False, check_cauchy_moments=False,
+           extra_bounds=()):
     base = build_model(sites)
     expanded = AntisymmetricReferenceModel(base)
     detail = AntisymmetricReferenceModel(quotient(base))
@@ -172,6 +173,7 @@ def verify(saved, sites=11, *, check_conditional_moments=False, active_haar=Fals
                    if check_conditional_moments or active_haar else ())
     if active_haar:
         base_bounds += list(conditional)
+    base_bounds += list(extra_bounds)
     cauchy = (tuple(cauchy_moment_bounds(sites, order, Q(1, 3**(sites-order))))
               if check_cauchy_moments else ())
     spectral = tuple(reference_bounds()) if sites == 11 else ()
@@ -273,6 +275,8 @@ def verify(saved, sites=11, *, check_conditional_moments=False, active_haar=Fals
             "strictly_tightened_spectral_bounds": tightened, "rounds": rounds}
     if active_haar:
         checked["active_haar_bounds"] = len(conditional)
+    if extra_bounds:
+        checked["additional_active_bounds"] = len(extra_bounds)
     if cauchy:
         checked["supplementary_cauchy_bounds"] = len(cauchy)
     return checked
