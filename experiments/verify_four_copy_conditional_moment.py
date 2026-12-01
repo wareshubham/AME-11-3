@@ -3,6 +3,7 @@
 from fractions import Fraction as Q
 from math import factorial, prod
 
+from four_copy_conditional_cauchy import cauchy_directions, cauchy_moment_bounds
 from four_copy_conditional_moment import audit_conditional_moments, conditional_moment_bounds, first_increment_bounds
 from four_copy_harmonic import orbit_terms
 from four_copy_pair_exchange import collect_masses
@@ -29,6 +30,10 @@ def main():
     rows = tuple(conditional_moment_bounds(4, 2, Q(1, 9)))
     law = features(collect_masses(ame4_count_law()), terms=orbit_terms)
     assert audit_conditional_moments(rows, law) == []
+    tighter = tuple(cauchy_moment_bounds(4, 2, Q(1, 9)))
+    assert audit_conditional_moments(tighter, law) == []
+    assert cauchy_directions(4, 2, Q(1, 9), law) == []
+    print(f"Verified the {len(tighter)} coupled increment rows on the AME(4,3) control.")
     print(f"Verified the sharp one-site constants and all {len(rows)} exact AME(4,3) control rows.")
     print(f"Six-site fourth-moment interval [{1+lower}, {1+upper}].")
 
