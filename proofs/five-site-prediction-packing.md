@@ -160,3 +160,19 @@ different six-site marginals through a single product measurement.
 The radius-one calculation was [independently replayed](../experiments/five-site-prediction-packing-replay.log)
 by enumerating tensor-factor traces at the 28 overlap corners.
 That replay also checks a tight four-qutrit radius-one packing.
+
+## A global bound in a fixed product basis
+
+Fix one product basis on all eleven qutrits. At most 66 of the
+462 six-site support projectors can have full normalized dephasing
+loss strictly below \(11/1620\). In fact full dephasing loses at
+least as much squared Hilbert–Schmidt norm as dephasing on a
+five-site subblock. If two qualifying supports shared five sites,
+their respective losses on the common block would sum to strictly
+less than \(11/810\), a contradiction. For a fixed four-set, the
+two extra sites of any qualifying six-set containing it are
+therefore disjoint from the two extra sites in each other such
+six-set. At most three disjoint pairs fit in the seven remaining
+sites. Counting all incidences of qualifying six-sets and their
+four-subsets gives an upper bound \(3\binom{11}{4}/\binom64=66\).
+The statement includes exact diagonal projectors as a special case.

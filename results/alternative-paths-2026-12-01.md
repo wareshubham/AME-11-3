@@ -43,3 +43,9 @@ The graph start improved from a maximum defect near 2 while increasing
 its mean defect. The Gaussian start improved both its maximum and mean
 defects. [Registration](../experiments/unrestricted-polar-2026-12-01.manifest.json)
 · [Checkpoints](../experiments/unrestricted-polar-2026-12-01/result.json)
+
+The Linux balanced-profile control also passed. It independently
+checked eight balanced Gram entries, 96 mixed entries, two complete
+exchange-orbit blocks, the eleven-site rank-one block, and exact
+outer fourth-moment substitutions.
+[Control output](../experiments/four-copy-elastic-2026-12-01/balanced-profile-replay.log)
