@@ -1,0 +1,37 @@
+{
+  "id": "four-copy-common-law-2026-12-01",
+  "utc": "2026-12-01T18:18:09.420539+00:00",
+  "status": "registered",
+  "hypothesis": "The union of the integrated conditioned and harmonic/shared four-copy constraints admits no common probability law.",
+  "scope": "Necessary for unrestricted pure AME(11,3); includes prior exact cuts and the closed physical outer-moment bound.",
+  "base_commit": "ed8ef25e7693b4f13bc4a0cb6231562fab4b68c7",
+  "input_sha256": {
+    "experiments/four_copy_common_law.py": "bbb9d7d6477b74ca90100b789a730e36f3f6ff6d694f1f200da3c0741f599c96",
+    "experiments/four_copy_outer_minimum.py": "e333911e76fda186b33e9616250e40579e1c84d8754ea5bb98de64f5702306f1",
+    "certificates/four_copy_profile_effects.json.gz": "b3f710f544f656c8f22d376c33c7f247913a1f6475e012befd811f52fe7aee84",
+    "certificates/four_copy_profile_gram_sdp.json.gz": "900337a9260d4676e1ffd7021b5b8c1ff677263c56a2e7a31c5451a93c072d90",
+    "certificates/four_copy_full_gram_sdp.json.gz": "920d6a4c073afd6df6528af9fa52b82bbeadeac1e891a02591100c44b4eae089"
+  },
+  "parameters": {
+    "threads": 1,
+    "highspy": "1.13.1",
+    "python_flint": "0.8.0",
+    "method": "simplex",
+    "seconds_per_solve": 300,
+    "rounds": 4,
+    "shared_profiles_per_round": 8,
+    "seed": 0
+  },
+  "budget": {
+    "wall_seconds": 3600,
+    "address_space_bytes": 8589934592
+  },
+  "command": "PYTHONPATH=/tmp/ame-flint:experiments PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 timeout 3600 prlimit --as=8589934592 -- python -B handovers/ame113-local/measure.py experiments/four-copy-common-law-2026-12-01/resources.txt python -B experiments/four_copy_common_law.py --output experiments/four-copy-common-law-2026-12-01/result.json",
+  "artifacts": [
+    "experiments/four-copy-common-law-2026-12-01/result.json",
+    "experiments/four-copy-common-law-2026-12-01/verification.json",
+    "experiments/four-copy-common-law-2026-12-01/solver.log",
+    "experiments/four-copy-common-law-2026-12-01/resources.txt",
+    "experiments/four-copy-common-law-2026-12-01/exit-code.txt"
+  ]
+}
