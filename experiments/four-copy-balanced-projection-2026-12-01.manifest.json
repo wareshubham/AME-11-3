@@ -1,0 +1,40 @@
+{
+  "id": "four-copy-balanced-projection-2026-12-01",
+  "status": "registered",
+  "input_commit": "ee84041a3c559360dade5da2afee723b8e1ca0f9",
+  "handover": "handovers/four-copy-balanced-cuts/HANDOVER.md",
+  "hypothesis": "The projected full four-copy contraction equations and balanced partial-transpose moment positivity are incompatible with every unrestricted pure AME(11,3) state.",
+  "scope": "All ten-site background orbits. Retain the cubic and fourth partial-transpose moments for the 1|5 and 5|5 cuts of a 1+5+5 partition. Check the shared cubic, Hankel and localizing PSD conditions and exact affine compatibility.",
+  "parameters": {
+    "n": 11,
+    "d": 3,
+    "python": "3.14.4",
+    "compiler": "Zig C++ 0.15.2",
+    "seed": null,
+    "background_support": 10,
+    "expected_distinct_orbits": 165690,
+    "expected_rank": 49400
+  },
+  "budget": {
+    "generator_processes": 1,
+    "elimination_processes": 1,
+    "wall_seconds": 3600,
+    "kill_grace_seconds": 15,
+    "address_space_bytes_per_process": 6442450944
+  },
+  "command": "bash handovers/four-copy-balanced-cuts/run.sh",
+  "input_sha256": {
+    "handovers/four-copy-balanced-cuts/project.py": "6e9bbd9d1abb1a302a65d24a34134499e9a64329fcf4febb465481147a73bc7f",
+    "experiments/four_copy_contraction_rows.cpp": "d5c0b5ff796efe7ee11e5acfe5482941daa312c252b21f530a86837012763184",
+    "handovers/four-copy-contractions/search.py": "270a1370e56a4cf8d0dee6c67d7537322bb9ec8f7633bf9b70c36d497efa4b52",
+    "experiments/verify_four_copy_contractions.py": "0113d270b0a7cec6968fea182bebecfb16a8796a6dfc3c7eef73ee199120e03d",
+    "experiments/verify_four_copy_background_count.py": "b5b83d6cb945a11858cffabc031cd33f3b9cfa6ea0c91d4bdaa14c81acd13c54",
+    "handovers/ame113-local/measure.py": "ccd2ca2302f378b72e6772c9c8065731ac7d3dba687117fb087d2b0560fb6c46"
+  },
+  "acceptance": "Confirm the original raw-word keys independently. Exact elimination or independent rank certificates must justify the projected constraints. Recheck all moment inequalities and the shared cubic before accepting a trial. Exclusion requires a checkable contradiction for the full projected system.",
+  "artifacts": {
+    "wsl_run_directory": "/home/shubhubuntu/ame113-balanced-projection-20261201/run",
+    "repository_archive_directory": "experiments/four-copy-balanced-projection-2026-12-01/",
+    "repository_summary": "results/four-copy-balanced-projection-2026-12-01.md"
+  }
+}
