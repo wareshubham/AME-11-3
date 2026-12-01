@@ -8,6 +8,7 @@ from pathlib import Path
 
 from flint import fmpq, fmpq_mat
 
+from four_copy_conditional_moment import audit_conditional_moments, conditional_moment_bounds
 from four_copy_harmonic import test_model
 from four_copy_harmonic_lift import AggregateModel, FixedAggregateModel, first_model_round, master_terms, no_features
 from four_copy_pair_exchange import AntisymmetricReferenceModel, quotient, split_masses
@@ -51,7 +52,7 @@ def audit_model(model, masses):
             raise ValueError("Replay violated an irrep projection bound")
 
 
-def replay_basis(model, certificate, equalities, bounds, terms):
+def basis_masses(model, certificate, equalities, bounds, terms):
     support = indexed(certificate["support_indices"], len(model.cells))
     active = indexed(certificate["selected_active_bounds"], len(bounds))
     caps = indexed(certificate["cap_cells"], len(model.cells))
@@ -84,6 +85,11 @@ def replay_basis(model, certificate, equalities, bounds, terms):
     masses = {model.cells[i]: Q(int(solution[j, 0].p), int(solution[j, 0].q))
               for j, i in enumerate(support) if solution[j, 0]}
     audit_model(model, masses)
+    return masses
+
+
+def replay_basis(model, certificate, equalities, bounds, terms):
+    masses = basis_masses(model, certificate, equalities, bounds, terms)
     features = measure(masses, terms)
     if any(dot(row.coefficients, features) != row.rhs for row in equalities):
         raise ValueError("Replay violated an additional equality")
@@ -149,7 +155,7 @@ def positive_block(block, features):
     return True
 
 
-def verify(saved, sites=11):
+def verify(saved, sites=11, *, check_conditional_moments=False):
     base = build_model(sites)
     expanded = AntisymmetricReferenceModel(base)
     detail = AntisymmetricReferenceModel(quotient(base))
@@ -161,6 +167,8 @@ def verify(saved, sites=11):
         sites, order, Q(1, 3**(sites-order)), pair_exchange=True, flat=True
     )
     blocks = dict(block_list)
+    conditional = (tuple(conditional_moment_bounds(sites, order, Q(1, 3**(sites-order))))
+                   if check_conditional_moments else ())
     spectral = tuple(reference_bounds()) if sites == 11 else ()
     original_reference = {(row.family, row.label): row for row in base_bounds if row.family.startswith("flat_")}
     tightened = 0
@@ -197,6 +205,22 @@ def verify(saved, sites=11):
             status = "exact_infeasible"
             break
         if "aggregate_basis" not in record:
+            if "master_recovery_error" in record:
+                attempt = record["master_info"]["attempted_basis"]
+                masses = basis_masses(aggregate, attempt, equalities, bounds, master_terms)
+                features = measure(masses, master_terms)
+                failed = []
+                for rows, one_sided in ((equalities, False), (bounds, True)):
+                    for row in rows:
+                        difference = dot(row.coefficients, features) - row.rhs
+                        if difference > 0 or (difference < 0 and not one_sided):
+                            failed.append({"family": row.family, "label": row.label, "rhs": str(row.rhs),
+                                           "lhs_minus_rhs": str(difference)})
+                if not failed:
+                    raise ValueError("Archived basis rejection did not replay")
+                result["rejected_basis"] = {"support": len(masses), "violations": failed}
+                if conditional:
+                    result["supplementary_conditional_violations"] = audit_conditional_moments(conditional, features)
             continue
         masses, features = replay_basis(aggregate, record["aggregate_basis"], equalities, bounds, master_terms)
         failed = [list(label) for label, block in blocks.items() if not positive_block(block, features)]
@@ -205,6 +229,8 @@ def verify(saved, sites=11):
         result["aggregate"] = {"support": len(masses), "failed_blocks": failed}
         if spectral:
             result["supplementary_spectral_violations"] = audit_reference(features, spectral)
+        if conditional:
+            result["supplementary_conditional_violations"] = audit_conditional_moments(conditional, features)
         if status in ("inconclusive", "exact_aggregate_linear_feasible"):
             status = "exact_aggregate_linear_feasible" if failed else "exact_aggregate_feasible"
         lift = FixedAggregateModel(detail, aggregate, masses)
@@ -235,5 +261,7 @@ def verify(saved, sites=11):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("result", type=Path)
+    parser.add_argument("--conditional-moments", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(verify(json.loads(args.result.read_text())), indent=2))
+    print(json.dumps(verify(json.loads(args.result.read_text()),
+                            check_conditional_moments=args.conditional_moments), indent=2))
