@@ -49,3 +49,17 @@ checked eight balanced Gram entries, 96 mixed entries, two complete
 exchange-orbit blocks, the eleven-site rank-one block, and exact
 outer fourth-moment substitutions.
 [Control output](../experiments/four-copy-elastic-2026-12-01/balanced-profile-replay.log)
+
+## Polar checkpoint continuation and replay
+
+Continuing the best polar checkpoint for 24 further updates reduced
+its maximum defect to \(0.25935914518140374\) and its mean defect to
+\(0.2487384556388228\). The WSL temporary directory disappeared
+before replay. A deterministic rerun in a persistent directory
+reproduced the baseline hash and continuation scores. The saved
+tensor's hash and both scores then replayed on all 462 cuts.
+The earlier fixed-cut incumbent still has the lower maximum
+defect, \(0.24884123161629532\). None of the tested tensors qualified
+for exact reconstruction.
+[Continuation](../experiments/unrestricted-polar-resume-2026-12-01/result.json)
+· [Candidate replay](../experiments/unrestricted-polar-resume-2026-12-01/verification.json)
