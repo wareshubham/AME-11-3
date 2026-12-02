@@ -205,3 +205,24 @@ import AME113Results
 #print axioms AME113Results.RoundedWeylRankCaps.rankCapped_span_of_errors
 #print axioms AME113Results.ParentNoncommutationComplete.low_cut_count_le
 #print axioms AME113Results.ParentNoncommutationComplete.physical_parent_noncommutation_density
+
+-- December 2 finite spectral and Hamming-shell cores
+#print axioms AME113Results.CubicEndpointSpectrum.defect_nonneg
+#print axioms AME113Results.CubicEndpointSpectrum.rounding_sq_le
+#print axioms AME113Results.CubicEndpointSpectrum.indicator_error_le
+#print axioms AME113Results.CubicEndpointSpectrum.defect_sum_eq
+#print axioms AME113Results.CubicEndpointSpectrum.indicator_sum_eq
+#print axioms AME113Results.CubicEndpointSpectrum.cubic_nonneg
+#print axioms AME113Results.CubicEndpointSpectrum.endpoint_spectrum
+#print axioms AME113Results.CubicEndpointSpectrum.spectral_rounding_bound
+#print axioms AME113Results.CubicEndpointSpectrum.rounded_sum_eq
+#print axioms AME113Results.CubicEndpointSpectrum.rounded_rank_deviation
+#print axioms AME113Results.CubicEndpointSpectrum.rounded_rank_eq
+#print axioms AME113Results.PredictionPackingBounds.three_extension_point_cap
+#print axioms AME113Results.PredictionPackingBounds.four_extension_point_cap
+#print axioms AME113Results.PredictionPackingBounds.five_extension_point_cap
+#print axioms AME113Results.PredictionPackingBounds.six_extension_point_cap
+#print axioms AME113Results.PredictionPackingBounds.pair_packing_loss
+#print axioms AME113Results.PredictionPackingBounds.aggregate_prediction_losses
+#print axioms AME113Results.PredictionPackingBounds.erasure_fidelity_bound
+#print axioms AME113Results.PredictionPackingBounds.neighboring_fourth_bound
