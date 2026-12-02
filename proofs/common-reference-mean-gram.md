@@ -47,3 +47,14 @@ The covariance identity gives the variance of the average purity defect as \(\|K
  \ \ge\ 9\left(\frac1{252}\sum_J v_J-\frac16\right)-\frac5{294}.
 \]
 It follows by expanding the squared norms around the mean and using the [outer fourth identity](partial-transpose-fourth-moment.md) on each cut. Thus a higher outer fourth-moment average requires the labeled Grams to vary more among the cuts, while their mean stays close to \(I_8/4\). The bound holds separately at every reference of an unrestricted candidate.
+
+The same identity also gives the operator interval
+\[
+ \frac3{14}I_8\preceq\bar G\preceq\frac{13}{42}I_8.
+\]
+In fact, for unit traceless Hermitian \(H\) with \(\tau_3(H^2)=1\), the coefficient pairing with \(K\) is
+\[
+ \langle H,KH\rangle_{\tau_3}
+ =\frac1{63}\left(\frac34-\operatorname{Tr}[M(H\otimes H)]\right).
+\]
+Here the \(3/4\) comes from \(\operatorname{Tr}[Q_+(H\otimes H)]=\operatorname{Tr}(H^2)/2=3/2\). Cauchy–Schwarz under the positive functional \(\operatorname{Tr}(M\,\cdot)\) bounds the absolute value of \(\operatorname{Tr}[M(H\otimes H)]\) by three, since both marginals of \(M\) are \(I_3\). Thus the quadratic form for \(K\) lies in \([-1/28,5/84]\), giving the interval after adding \(I_8/4\).
