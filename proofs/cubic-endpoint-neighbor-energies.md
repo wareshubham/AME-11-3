@@ -52,3 +52,22 @@ Finally \(\|H'\|_\infty\le\sqrt2\) by tracelessness and \(\|R+Q\|_F\le2\sqrt r\)
  \le \|R-Q\|_F\,\|H'_j(R+Q)H'_j\|_F\le4b\sqrt r.
 \]
 The second trace in the difference is \(\|QH'_jQ\|_F^2\). Equation (2) therefore bounds the absolute Gram deviation by \(36\varepsilon_i+4\sqrt3\sqrt{\varepsilon_i}\le8\sqrt{\varepsilon_i}\), using \(\varepsilon_i<3/(16m)=1/1296\). Taking the supremum over unit \(H\) bounds the operator norm. The [balanced moment identity](balanced-partial-transpose-coupling.md) gives \(v_j-1/6=\|G_j-I_8/4\|_{\rm HS}^2/9\), so the resulting outer fourth bound has coefficient \(8\cdot 8^2/9\). These implications apply to arbitrary AME candidates.
+
+## A bound without rank rounding
+
+For all \(\varepsilon_i\ge0\), without the small-moment hypothesis, the exact quadratic form (2) yields
+\[
+ 0\le v_j-\tfrac16\le \tfrac{448}{3}\varepsilon_i
+ \qquad (j\in D).
+\]
+This uses the negative part of \(R\) directly. Write \(R=R_+-R_-\) with \(R_\pm\succeq0\). The spectral formula for the cubic moment gives
+\[
+ \varepsilon_i=\tfrac{27}{8}\tau_{3m}[R^2(I-R)].
+\]
+Indeed \(Z=(I-3R)/2\) and the positive polynomial \((1+z)(z-1/2)^2\) becomes \((27/8)r^2(1-r)\) on an eigenvalue \(r\) of \(R\). The eigenvalues of \(R\) are at most one. On its negative spectrum \(r^2(1-r)\ge r^2\), so \(\|R_-\|_F^2\le 8m\varepsilon_i/9\). Also \(\|R_+\|_F^2\le\operatorname{Tr}R^2=m/3\).
+
+The two same-sign terms in \(\operatorname{Tr}(RH'_jRH'_j)\) are nonnegative, since for \(A\succeq0\), \(\operatorname{Tr}(AH'_jAH'_j)=\|A^{1/2}H'_jA^{1/2}\|_F^2\). The two cross terms agree by cyclicity and each is bounded above by \(2\|R_+\|_F\|R_-\|_F\), using Cauchy–Schwarz and \(\|H'\|_\infty^2\le2\). Equation (2) therefore gives
+\[
+ \widetilde G_j-I_8/4\succeq -2\sqrt{6\varepsilon_i}\,I_8.
+\]
+The deviation has trace zero. For any eight real eigenvalues \(x_a\ge-h\) summing to zero, the shifted numbers \(x_a+h\) are nonnegative and sum to \(8h\). Consequently \(\sum_a x_a^2=\sum_a(x_a+h)^2-8h^2\le56h^2\). Apply this with \(h=2\sqrt{6\varepsilon_i}\) and divide by nine in the outer fourth-moment identity. This proves the bound over the whole cubic range, while the rank-preserving argument gives the smaller coefficient when its hypothesis holds.
