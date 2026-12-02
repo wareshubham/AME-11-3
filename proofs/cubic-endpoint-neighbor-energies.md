@@ -6,7 +6,7 @@ For a six-site set \(D\) of a hypothetical AME(11,3), let \(P=m\rho_D\), where \
 \]
 In particular all six neighboring projector pairs at \(D\) are noncommuting. If instead the cubic moment \(\varepsilon_i=\tau_{3m}[(P^{\mathsf T_i})^3]\) is below \(3/(16m)\), then
 \[
- 0\le v_j-\tfrac16\le \tfrac{12800}{9}\,\varepsilon_i\qquad\text{for every }j\in D.
+ 0\le v_j-\tfrac16\le \tfrac{512}{9}\,\varepsilon_i\qquad\text{for every }j\in D.
 \]
 The key feature is that the right-hand side concerns site \(i\) and bounds the Fourier energies for all six choices of \(j\).
 
@@ -28,16 +28,27 @@ At the exact endpoint, \(R=(I-2P^{\mathsf T_i})/3\) is the [erasure-code project
 \]
 For \(j\ne i\), transposing \(i\) commutes with taking the commutator on \(j\). For \(j=i\), it reverses that commutator and transposes \(H\). Frobenius norm is invariant under the partial transpose, and transposing \(H\) preserves its squared norm. Therefore \(P=(I-3R^{\mathsf T_i})/2\) gives \(\|[P,H_j]\|_{2,\tau_{3m}}^2=\tau_3(H^2)/2\) at every \(j\). Substitution in (1) proves the Gram claim. The linked [outer fourth identity](partial-transpose-fourth-moment.md) gives \(v_j=1/6\). The commuting endpoint requires \(v_j=1/3\), by the shared-qutrit commutator identity.
 
-For the near-zero case, the [erasure rounding argument](near-zero-cubic-erasure-recovery.md) constructs, for each \(j\), a rank-\(m/3\) projection \(Q_{j,0}\) that exactly corrects erasure at \(j\) and satisfies \(\|R-Q_{j,0}\|_F\le(1+3\sqrt2)(4/3)\sqrt{m\varepsilon_i}\). The residual projector norm bound follows from the polar-aligned encoding isometries, using that the squared difference of two equal-rank projections is at most twice the squared difference of their isometries. The comparison projection \(Q_{j,0}\) has the same single-site norm identity at \(j\) as \(R\) did at the exact endpoint.
+## A direct bound in the near-zero case
 
-Normalize \(H\) by \(\tau_3(H^2)=1\). Its traceless spectrum gives \(\|H\|_\infty\le\sqrt2\), since the other two eigenvalues sum to minus any given eigenvalue. Let \(a=\|[P,H_j]\|_{2,\tau_{3m}}\). Comparing with \(Q_{j,0}\), using the same commutator transpose rule and \(\|[B,H_j]\|_F\le 2\|H\|_\infty\|B\|_F\), gives
+The one-site partial trace of \(R^2\) agrees with that of \(R\) on each \(j\in D\), even when \(R\) is not a projection. To see this, write \(Z=P^{\mathsf T_i}\) and use \(R^2-R=(-2I+2Z+4Z^2)/9\). The [square partial-trace identity](partial-transpose-open-moments.md#positive-cubic-block-marginals) gives the same partial traces for \(Z^2\) and \(Z\) both on \(i\) and on its five-site complement, since \(P^2=P\). After further tracing onto any \(j\), both normalized partial traces are \(I_j/3\). Thus the one-site normalized partial trace of \(R^2-R\) vanishes. Also \(\operatorname{Tr}R^2=m/3=r\).
+
+For traceless Hermitian \(H\) with \(\tau_3(H^2)=1\), write \(H'=H\) if \(j\ne i\) and \(H'=H^{\mathsf T}\) if \(j=i\). Expanding the squared commutator with \(R\), and then using (1) and the commutator transpose rule, yields the exact formula
 \[
- |a-1/\sqrt2|\le 4\sqrt{2/3}(1+3\sqrt2)\sqrt{\varepsilon_i}.
+ \langle H,(\widetilde G_j-I_8/4)H\rangle_{\tau_3}
+   =\frac{9}{4m}\operatorname{Tr}(R H'_j R H'_j).
+ \tag{2}
 \]
-By (1) and positivity of the Gram, \(a\le\sqrt{2/3}\). Consequently
+Indeed \(\tau_{3m}(R^2(H'_j)^2)=1/9\), so the commutator with \(P\) has normalized squared norm \(1/2-(9/2)\tau_{3m}(R H'_j R H'_j)\).
+
+Use the [rank-preserving spectral rounding](partial-transpose-zero-stability.md#rounding-the-partial-transpose) to obtain \(Q\) of rank \(r\) with \(b=\|R-Q\|_F\le(4/3)\sqrt{m\varepsilon_i}\). Choose an orthonormal basis of its range and form the square column matrix \(W_j\) as in the [erasure recovery proof](near-zero-cubic-erasure-recovery.md). The matrix of the compression of \(H'_j\) in that basis is a contraction of \(W_j^\dagger W_j-I\) against \((H')^{\mathsf T}\) on the three-dimensional column label, divided by three. This follows by writing the compressed entries as \(\sum_{\ell,\ell'} H'_{\ell\ell'}\langle w_{\ell a},w_{\ell' b}\rangle\); the identity part vanishes since \(H'\) is traceless. Cauchy–Schwarz and \(\|H'\|_F=\sqrt3\) give
 \[
- \left|\langle H,(\widetilde G_j-I_8/4)H\rangle_{\tau_3}\right|
- \le \tfrac32(\sqrt{2/3}+1/\sqrt2)\,4\sqrt{2/3}(1+3\sqrt2)\sqrt{\varepsilon_i}
- \le40\sqrt{\varepsilon_i}.
+ \|QH'_jQ\|_F\le \|W_j^\dagger W_j-I\|_F/\sqrt3\le3b.
 \]
-Taking the supremum over unit \(H\) bounds the operator norm of the Gram deviation. The relation \(v_j-1/6=\|G_j-I_8/4\|_{\rm HS}^2/9\) from the [balanced moment coupling](balanced-partial-transpose-coupling.md) then gives the claimed factor \(8\cdot 40^2/9\). These implications hold for arbitrary candidates, without imposing any stabilizer or encoding model on the eleven-qutrit state.
+The last inequality uses that \(W_j\) is square, so the Frobenius distance of its two Gram matrices from identity is the same, and \(\|W_jW_j^\dagger-I\|_F\le3\sqrt3\,b\).
+
+Finally \(\|H'\|_\infty\le\sqrt2\) by tracelessness and \(\|R+Q\|_F\le2\sqrt r\). By cyclicity of trace and Cauchy–Schwarz,
+\[
+ \left|\operatorname{Tr}(R H'_j R H'_j)-\operatorname{Tr}(Q H'_j Q H'_j)\right|
+ \le \|R-Q\|_F\,\|H'_j(R+Q)H'_j\|_F\le4b\sqrt r.
+\]
+The second trace in the difference is \(\|QH'_jQ\|_F^2\). Equation (2) therefore bounds the absolute Gram deviation by \(36\varepsilon_i+4\sqrt3\sqrt{\varepsilon_i}\le8\sqrt{\varepsilon_i}\), using \(\varepsilon_i<3/(16m)=1/1296\). Taking the supremum over unit \(H\) bounds the operator norm. The [balanced moment identity](balanced-partial-transpose-coupling.md) gives \(v_j-1/6=\|G_j-I_8/4\|_{\rm HS}^2/9\), so the resulting outer fourth bound has coefficient \(8\cdot 8^2/9\). These implications apply to arbitrary AME candidates.
