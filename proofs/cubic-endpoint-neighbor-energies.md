@@ -38,6 +38,6 @@ By (1) and positivity of the Gram, \(a\le\sqrt{2/3}\). Consequently
 \[
  \left|\langle H,(\widetilde G_j-I_8/4)H\rangle_{\tau_3}\right|
  \le \tfrac32(\sqrt{2/3}+1/\sqrt2)\,4\sqrt{2/3}(1+3\sqrt2)\sqrt{\varepsilon_i}
- <40\sqrt{\varepsilon_i}.
+ \le40\sqrt{\varepsilon_i}.
 \]
 Taking the supremum over unit \(H\) bounds the operator norm of the Gram deviation. The relation \(v_j-1/6=\|G_j-I_8/4\|_{\rm HS}^2/9\) from the [balanced moment coupling](balanced-partial-transpose-coupling.md) then gives the claimed factor \(8\cdot 40^2/9\). These implications hold for arbitrary candidates, without imposing any stabilizer or encoding model on the eleven-qutrit state.
