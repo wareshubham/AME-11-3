@@ -57,3 +57,9 @@ print((residual > 0) - (residual < 0))
 ```
 
 Run the snippet with `PYTHONPATH=experiments`, from the pinned repository root. Store the sign and input checksums in the proof note after replay.
+
+## Exact replay result
+
+The archived witness fails (1). Its left-hand side is approximately (0.32872808392956343), the target is approximately (0.10953614794492710), and their exact rational difference is positive. An independent replay computed the signs by enumerating all 252 labeled five-subsets, accumulated the Haar and partial-transpose observables separately, and confirmed the positive residual. The SHA-256 of the reduced rational residual in Python Fraction string format is `0dcf20127e3b5b09cc39829b8cc444d6ddbeeff76b1f1abf71ccd0d2fccdc5da`.
+
+The certificate and count-order implementation had SHA-256 digests `920d6a4c073afd6df6528af9fa52b82bbeadeac1e891a02591100c44b4eae089` and `b5450f4117e7bf6e821311619313d90b4fc363cccdc3490f3ce0de9e2728af5e`, respectively. Both replays exited successfully. The separately accumulated outer fourth observable for this witness is negative, so it also fails the earlier balanced moment bound. This audit rules out the archived point under the new equality. Feasibility after adding (1) to the full Gram model remains open.
