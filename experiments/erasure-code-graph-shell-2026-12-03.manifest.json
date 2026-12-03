@@ -1,0 +1,34 @@
+{
+  "id": "erasure-code-graph-shell-2026-12-03",
+  "base_commit": "d83b49b51be4bad270f05a6ac83736ef2451bbcb",
+  "hypothesis": "At least one graph within two changed edge weights of the Dahbi seed has an exact pure four-erasure reference.",
+  "scope": "All radius-zero to radius-two symmetric loopless ternary adjacencies around the seed, all eleven reference choices.",
+  "input_sha256": {
+    "experiments/erasure_code_graph_shell.cpp": "216c358f3b6cd57435a43a539536ef7f271229b9d89b931707ab111c6e7d6943",
+    "experiments/erasure-code-graph-shell-2026-12-03/seed.txt": "3e99b445d990d28120be862e25fa3d88da8a1b1925ab42455b31684b519ac2ba"
+  },
+  "parameters": {
+    "seed": null,
+    "shells": [
+      0,
+      1,
+      2
+    ],
+    "sites": 11,
+    "dimension": 3
+  },
+  "budget": {
+    "seconds": 120,
+    "bytes": 1073741824
+  },
+  "commands": [
+    "c++ -std=c++20 -O3 -Wall -Wextra -Wpedantic experiments/erasure_code_graph_shell.cpp -o /tmp/ame-erasure-graph",
+    "timeout 120 prlimit --as=1073741824 -- python -B handovers/ame113-local/measure.py experiments/erasure-code-graph-shell-2026-12-03/resources.txt /tmp/ame-erasure-graph experiments/erasure-code-graph-shell-2026-12-03/seed.txt"
+  ],
+  "artifacts": [
+    "experiments/erasure-code-graph-shell-2026-12-03/result.json",
+    "experiments/erasure-code-graph-shell-2026-12-03/resources.txt",
+    "experiments/erasure-code-graph-shell-2026-12-03/exit-code.txt",
+    "experiments/erasure-code-graph-shell-2026-12-03/solver.log"
+  ]
+}
