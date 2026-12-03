@@ -1,0 +1,27 @@
+{
+  "id": "erasure-reference-edge-shell-2026-12-03",
+  "base_commit": "dfd0a0d81802a77e094fa43323fe3849b876c144",
+  "hypothesis": "A single physical edge change and an arbitrary reference neighborhood suffice to give a pure four-erasure graph-code seed.",
+  "scope": "Exactly one changed physical edge in each of the eleven Dahbi induced graphs and all 3^10 reference couplings.",
+  "input_sha256": {
+    "experiments/erasure_reference_neighborhood.py": "abbf8a02b2bc693eb7c436f2e0750046824077abea314ea857342a5436e508cf",
+    "experiments/gate_repair.py": "828ef61d7d2c2b79893eedd12c1313785343be30f0e4e185326dbdbed8d2fa9a"
+  },
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 120 prlimit --as=1073741824 -- python -B handovers/ame113-local/measure.py experiments/erasure-reference-edge-shell-2026-12-03/resources.txt python -B experiments/erasure_reference_neighborhood.py --physical-edge-change --output experiments/erasure-reference-edge-shell-2026-12-03/result.json",
+  "parameters": {
+    "seed": null,
+    "physical_graphs": 990,
+    "logical_couplings_each": 59049
+  },
+  "budget": {
+    "wall_seconds": 120,
+    "address_space_bytes": 1073741824,
+    "threads": 1
+  },
+  "artifacts": [
+    "experiments/erasure-reference-edge-shell-2026-12-03/result.json",
+    "experiments/erasure-reference-edge-shell-2026-12-03/solver.log",
+    "experiments/erasure-reference-edge-shell-2026-12-03/exit-code.txt",
+    "experiments/erasure-reference-edge-shell-2026-12-03/resources.txt"
+  ]
+}

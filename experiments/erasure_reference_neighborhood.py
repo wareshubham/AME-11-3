@@ -43,13 +43,56 @@ def controls():
             raise ValueError("Row-span membership does not match exact rank")
 
 
-def search():
+def valid_couplings(physical_graph, erased, kept, patterns, lookup):
+    alive = np.arange(3**10)
+    for sites, other, projected in zip(erased, kept, lookup, strict=True):
+        crossing = physical_graph[np.ix_(sites, other)]
+        words = project_words((patterns @ crossing) % 3, list(range(6)))
+        if np.unique(words).size < 81:
+            return alive[:0]
+        blocked = np.zeros(729, dtype=bool)
+        blocked[words] = True
+        alive = alive[~blocked[projected[alive]]]
+        if len(alive) == 0:
+            break
+    return alive
+
+
+def search(physical_edge_changes):
     seed = np.array(DAHBI, dtype=np.int16)
     candidates = np.array(list(product(range(3), repeat=10)), dtype=np.int16)
     patterns = np.array(list(product(range(3), repeat=4)), dtype=np.int16)
     erased = list(combinations(range(10), 4))
     kept = [tuple(i for i in range(10) if i not in cut) for cut in erased]
     lookup = [project_words(candidates, list(indices)).astype(np.int16) for indices in kept]
+    if physical_edge_changes:
+        exact = []
+        graphs_with_code = 0
+        candidates_checked = 0
+        for reference in range(11):
+            physical = [i for i in range(11) if i != reference]
+            graph = seed[np.ix_(physical, physical)]
+            for i, j in combinations(range(10), 2):
+                old = graph[i, j]
+                for delta in (1, 2):
+                    graph[i, j] = graph[j, i] = (old + delta) % 3
+                    options = valid_couplings(graph, erased, kept, patterns, lookup)
+                    candidates_checked += len(candidates)
+                    if len(options):
+                        # Every survivor gets an independent rank check.
+                        graphs_with_code += 1
+                        for index in options:
+                            logical = candidates[index]
+                            if any(rank_mod3([*graph[np.ix_(sites, other)], logical[list(other)]]) != 5
+                                   for sites, other in zip(erased, kept, strict=True)):
+                                raise ValueError("Surviving reference coupling failed rank replay")
+                        exact.append({"reference_zero_based": reference, "physical_edge_zero_based": [physical[i], physical[j]],
+                                      "edge_increment": delta, "couplings": candidates[options].tolist()})
+                graph[i, j] = graph[j, i] = old
+        return {"physical_graphs_checked": 11 * 90, "couplings_checked": candidates_checked,
+                "physical_graphs_with_code": graphs_with_code,
+                "exact_code_couplings": sum(len(c["couplings"]) for c in exact), "survivors": exact}
+
     trials = []
     best = None
     for reference in range(11):
@@ -82,9 +125,10 @@ def search():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--physical-edge-change", action="store_true")
     args = parser.parse_args()
     controls()
     if args.output:
-        args.output.write_text(json.dumps(search(), indent=2) + "\n")
+        args.output.write_text(json.dumps(search(args.physical_edge_change), indent=2) + "\n")
     else:
         print("Exact GF(3) row-span membership control passed.")

@@ -1,0 +1,8 @@
+{
+  "verified": true,
+  "graphs_checked": 6051,
+  "reference_choices_checked": 66561,
+  "cuts_per_graph": 462,
+  "minimum_failed_erasures": 2,
+  "exact_code_references": 0
+}
