@@ -1,0 +1,38 @@
+{
+  "id": "unrestricted-erasure-code-2026-12-03",
+  "base_commit": "52b57db80c44e9cbc674cafc591a3bea714140d5",
+  "hypothesis": "Erasure-aware full-amplitude optimization improves the recorded all-cut worst defect while retaining a rank-three encoding.",
+  "scope": "Any complex rank-three encoding of ten qutrits can be represented. The numerical starts are the exact graph screen incumbent, the archived gate fit, and the prior unrestricted checkpoint.",
+  "input_sha256": {
+    "experiments/unrestricted_erasure_code.py": "64fda010075638fd313913bf1f9a8e3581468bbb86708537157d7262f8364df8",
+    "experiments/erasure-code-graph-shell-2026-12-03/result.json": "2ab02ce1c5bf5fdc322e1557dc0095d1afdb2e9032d58f5645603cdc89334681",
+    "experiments/r06-gate-repair-fit.output.json": "9fe3c453fcfee5b3b8562b56a98d9ff555fe46639638c3d6fe0366efc1e8c49c",
+    "/workspace/scratch/ame113-stiefel-best.npy": "ae176828c7cbd67d1c10c2ab9f62525c926804432cbd1d215189950ef6e06fc7",
+    "evaluator/numerical.py": "5771cc0373bef89cd075ce396f96a9a7ab4f9384c33687f6d7fbcf3d39cde61b"
+  },
+  "command": "PYTHONPATH=.:experiments OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300 prlimit --as=8589934592 -- python -B handovers/ame113-local/measure.py experiments/unrestricted-erasure-code-2026-12-03/resources.txt python -B experiments/unrestricted_erasure_code.py --graph experiments/erasure-code-graph-shell-2026-12-03/result.json --incumbent /workspace/scratch/ame113-stiefel-best.npy --candidate /workspace/scratch/ame113-erasure-code-best.npy --output experiments/unrestricted-erasure-code-2026-12-03/result.json",
+  "parameters": {
+    "logical_dimension": 3,
+    "physical_sites": 10,
+    "seconds_per_start": 77,
+    "epochs": 26,
+    "erasure_emphasis_epochs": 6,
+    "worst_batch_per_group": 10,
+    "random_seed": null,
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  },
+  "budget": {
+    "wall_seconds": 300,
+    "address_space_bytes": 8589934592,
+    "threads": 1
+  },
+  "artifacts": [
+    "experiments/unrestricted-erasure-code-2026-12-03/result.json",
+    "experiments/unrestricted-erasure-code-2026-12-03/verification.json",
+    "experiments/unrestricted-erasure-code-2026-12-03/resources.txt",
+    "experiments/unrestricted-erasure-code-2026-12-03/exit-code.txt",
+    "experiments/unrestricted-erasure-code-2026-12-03/solver.log",
+    "/workspace/scratch/ame113-erasure-code-best.npy"
+  ]
+}
