@@ -29,6 +29,17 @@ For every physical six-set \(F\), its purifying complement is \(R\) and four phy
 \]
 In particular \(D_S\le2\) and \(A_5\le84\), since each five-set lies in five of the 210 six-sets. If a five-set attains \(D_S=2\), every other five-set contained in one of its six-site supersets has zero defect.
 
+## A variational target on code projectors
+
+Write \(A_j=\sum_{\mathrm{wt}(W)=j}|\operatorname{Tr}(\rho W)|^2\), so \(A_0=1\). For any rank-three encoding projector, the physical five-site defect sum and the reference-containing five-site defect sum are respectively
+\[
+ \sum_{j=1}^{5}\binom{10-j}{5-j} A_j,\qquad
+ \frac13\left(\sum_{j=1}^{6}\binom{10-j}{6-j} A_j-420\right).
+\]
+For the first identity, count the five-sets containing each Weyl support. For the second, use the equality of purities on the two sides of each pure-state cut and count the six-sets of physical sites containing each support. The change from \(3^6\) to \(243\) in the normalization gives the factor \(1/3\).
+
+Both sums are nonnegative on rank-three projectors. Each five-site defect is nonnegative by Hilbert–Schmidt Cauchy–Schwarz. Every physical six-site reduction has rank at most 243 because its purifying complement has dimension 243, so its purity is at least \(1/243\). Therefore an exact construction is equivalent to achieving \(A_1=\cdots=A_5=0\) and \(A_6=420\) on an actual rank-three projector. This formulation uses only the code subspace and is invariant under changes of the logical basis.
+
 ## Linear CSS encodings fail already at the pure erasure equations
 
 For a linear ternary CSS stabilizer code of dimension three, write \(C_X,C_Z\subseteq\mathbb F_3^{10}\) for its pure-\(X\) and pure-\(Z\) stabilizer subspaces. Their dimensions sum to nine. Every nonzero vector in \(C_Z^\perp\) defines a normalizer \(X\) operator acting unitarily on the code. The pure erasure equations force its weight to be at least five. The same holds for \(C_X^\perp\) using \(Z\). Since the dimensions of these dual codes sum to eleven, one contains a six-dimensional ternary subcode of minimum distance at least five.
