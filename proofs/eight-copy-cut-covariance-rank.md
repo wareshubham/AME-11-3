@@ -47,3 +47,22 @@ For each \(s\), let \(B_s\) be the average of \(\operatorname{Tr}[(P_s C P_s)^2]
 Each \(C_{JK}\) is an affine linear four-copy expectation by the [mixed paired-swap calculation](paired-swap-mixed-covariance-rows.md). Products of two entries are affine linear in expectations on eight copies, using identity on unused copies for terms of degree less than eight. Hence \(B_s\) is accessible in an eight-copy relaxation, while \(T_s\) uses four copies. No rank bound on the averaged covariance is needed.
 
 The rank condition in isolation cannot restrict the convex cone of averaged positive invariant matrices. To see this, a rank-one positive matrix supported in any one of the three invariant spaces averages to the normalized projection onto that space, scaled by its trace. Nonnegative combinations give every positive matrix in the span of \(I,A,\mathbf J\). The second-moment inequality retains information that would be lost by imposing rank only before a convex average. The new constraints have not been tested in an eight-copy feasibility model.
+
+## Joint sector constraint
+
+The three sector tests can be coupled by retaining the off-diagonal block norms. For each reference let
+\[
+ B_{st}(C)=\operatorname{Tr}(P_s C P_t C)=\|P_s C P_t\|_F^2,
+ \qquad t_s(C)=\operatorname{Tr}(P_sC).
+\]
+Here \(s,t\) range over \(0,7,-3\). Let \(\mathcal B_{st}\) and \(\mathcal T_s\) be their respective averages over the eleven references. Then the following joint constraint is necessary:
+\[
+ \begin{pmatrix}
+ 27 & \mathcal T^{\mathsf T}\\
+ \mathcal T & \mathcal B
+ \end{pmatrix}\succeq0.
+ \tag{2}
+\]
+To prove it, for any real coefficients \(a_s\) put \(D=\sum_s a_s P_s\) and \(Y=C^{1/2}D C^{1/2}\). Even when some \(a_s\) are negative, \(Y\) is Hermitian of rank at most 27. Its trace is \(\sum_s a_s t_s(C)\) and its squared Hilbert–Schmidt norm is \(\operatorname{Tr}(Y^2)=\sum_{s,t}a_s B_{st}(C)a_t\). Cauchy–Schwarz on the at most 27 nonzero eigenvalues gives \(\operatorname{Tr}(Y^2)\ge(\operatorname{Tr}Y)^2/27\). Averaging this inequality and using Jensen gives (2) by Schur complement. The entries of \(\mathcal B\) are again eight-copy expectations and the entries of \(\mathcal T\) are four-copy expectations. The scalar bound at \(s=0\), which uses its rank one, can be retained alongside (2).
+
+In particular separate sector tests do not imply (2). For example, two nonconstant sectors with trace one each, squared block norms \(1/27\) each and cross-block norm zero pass their individual lower bounds. The sum of their squared block norms is \(2/27\), which violates the joint lower bound \(4/27\) in the direction that adds the two sectors. This captures the shared rank budget across different spaces even after averaging.
