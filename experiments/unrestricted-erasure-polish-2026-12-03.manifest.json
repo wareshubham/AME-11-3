@@ -1,0 +1,34 @@
+{
+  "id": "unrestricted-erasure-polish-2026-12-03",
+  "base_commit": "56e2e1c0e1ec502a496124bebdceefe24fc43da0",
+  "hypothesis": "Joint minimax polishing of the erasure-code incumbent improves its worst five-cut defect.",
+  "scope": "Full complex amplitudes with an isometric logical encoding; independent rescoring over all 462 cuts.",
+  "input_sha256": {
+    "experiments/unrestricted_erasure_code.py": "e36074e907ef1441ca7f09a7bd0c8b155fad20c26a1c191d32229f0d5697a0bb",
+    "/workspace/scratch/ame113-erasure-code-best.npy": "72bf1b221bc28bae5d3f45ff882cf592eab21d72f1706cce2fca62b82f738c41",
+    "experiments/unrestricted-erasure-code-2026-12-03/result.json": "e0ce7d234d02433d4657d2bce52c222a302031a11e26292cdf77acdf81f2f351",
+    "evaluator/numerical.py": "5771cc0373bef89cd075ce396f96a9a7ab4f9384c33687f6d7fbcf3d39cde61b"
+  },
+  "command": "PYTHONPATH=.:experiments OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 300 prlimit --as=8589934592 -- python -B handovers/ame113-local/measure.py experiments/unrestricted-erasure-polish-2026-12-03/resources.txt python -B experiments/unrestricted_erasure_code.py --restart-only --reference 4 --incumbent /workspace/scratch/ame113-erasure-code-best.npy --candidate /workspace/scratch/ame113-erasure-polished.npy --output experiments/unrestricted-erasure-polish-2026-12-03/result.json --erasure-epochs 0 --epochs 50 --batch 18 --seconds-per-seed 220",
+  "parameters": {
+    "seed": null,
+    "reference_zero_based": 4,
+    "epochs": 50,
+    "batch": 18,
+    "erasure_emphasis_epochs": 0,
+    "seconds_per_seed": 220
+  },
+  "budget": {
+    "wall_seconds": 300,
+    "address_space_bytes": 8589934592,
+    "threads": 1
+  },
+  "artifacts": [
+    "experiments/unrestricted-erasure-polish-2026-12-03/result.json",
+    "experiments/unrestricted-erasure-polish-2026-12-03/verification.json",
+    "experiments/unrestricted-erasure-polish-2026-12-03/resources.txt",
+    "experiments/unrestricted-erasure-polish-2026-12-03/solver.log",
+    "experiments/unrestricted-erasure-polish-2026-12-03/exit-code.txt",
+    "/workspace/scratch/ame113-erasure-polished.npy"
+  ]
+}

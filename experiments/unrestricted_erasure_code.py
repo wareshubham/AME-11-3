@@ -44,7 +44,7 @@ def search_axes(reference):
     return axes, cuts
 
 
-def nearest_code(state, axes):
+def retract_code(state, axes):
     return retract(state.transpose(axes).reshape(3, -1), 3)
 
 
@@ -58,10 +58,9 @@ def selected_group(group, batch, temperature):
 def fit(initial, reference, name, args, register):
     axes, cuts = search_axes(reference)
     inverse = np.argsort(axes)
-    state = nearest_code(initial, axes)
+    state = retract_code(initial, axes)
     started = monotonic()
     summary, erasures, physical = diagnostics(state.reshape((3,) * 11).transpose(inverse), reference)
-    initial_summary = summary.copy()
     step = 0.16
     for epoch in range(args.epochs + 1):
         register(name, reference, epoch, state.reshape((3,) * 11).transpose(inverse), summary)
@@ -93,7 +92,6 @@ def fit(initial, reference, name, args, register):
         else:
             state = old
             step = max(0.01, step * 0.55)
-    return initial_summary
 
 
 def controls():
@@ -131,6 +129,8 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--candidate", type=Path)
     parser.add_argument("--incumbent", type=Path)
+    parser.add_argument("--restart-only", action="store_true")
+    parser.add_argument("--reference", type=int, choices=range(11))
     parser.add_argument("--graph", type=Path)
     parser.add_argument("--gate", type=Path, default=Path("experiments/r06-gate-repair-fit.output.json"))
     parser.add_argument("--seconds-per-seed", type=float, default=77)
@@ -142,20 +142,27 @@ def main():
     if args.control:
         print("Four-qutrit encoding, erasure flattenings and logical-axis gradient controls passed.")
         return
-    if not all((args.output, args.candidate, args.graph)) or min(args.epochs, args.batch) < 1:
-        parser.error("Provide the output, graph and candidate paths and positive epochs and batch size.")
-    frozen_graph = json.loads(args.graph.read_text())
-    gate = min(json.loads(args.gate.read_text())["candidate_reports"], key=lambda item: item["best"]["score"])
-    unitary = np.array(gate["best"]["unitary_real"]) + 1j * np.array(gate["best"]["unitary_imag"])
-    gate_seed = global_state(unitary, tuple(i - 1 for i in gate["support"]))
+    if not all((args.output, args.candidate)) or min(args.epochs, args.batch) < 1:
+        parser.error("Provide the output and candidate paths and positive epochs and batch size.")
     incumbent = np.load(args.incumbent, allow_pickle=False) if args.incumbent else None
-    starts = [("graph", graph_state(frozen_graph["adjacency"]), frozen_graph["reference_zero_based"]),
-              ("gate", gate_seed, None)]
-    if incumbent is not None:
-        starts.append(("prior_unrestricted_incumbent", incumbent, None))
+    if args.restart_only:
+        if incumbent is None:
+            parser.error("--restart-only requires --incumbent.")
+        starts = [("prior_unrestricted_incumbent", incumbent, args.reference)]
     else:
-        rng = np.random.default_rng(113)
-        starts.append(("complex_gaussian", rng.normal(size=(3,) * 11) + 1j * rng.normal(size=(3,) * 11), 2))
+        if args.graph is None:
+            parser.error("Provide --graph for the three-start experiment.")
+        frozen_graph = json.loads(args.graph.read_text())
+        gate = min(json.loads(args.gate.read_text())["candidate_reports"], key=lambda item: item["best"]["score"])
+        unitary = np.array(gate["best"]["unitary_real"]) + 1j * np.array(gate["best"]["unitary_imag"])
+        gate_seed = global_state(unitary, tuple(i - 1 for i in gate["support"]))
+        starts = [("graph", graph_state(frozen_graph["adjacency"]), frozen_graph["reference_zero_based"]),
+                  ("gate", gate_seed, None)]
+        if incumbent is not None:
+            starts.append(("prior_unrestricted_incumbent", incumbent, None))
+        else:
+            rng = np.random.default_rng(113)
+            starts.append(("complex_gaussian", rng.normal(size=(3,) * 11) + 1j * rng.normal(size=(3,) * 11), 2))
     checkpoints = []
     best = None
 
