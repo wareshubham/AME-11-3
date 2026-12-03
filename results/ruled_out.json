@@ -233,5 +233,19 @@
     "certificate": "https://github.com/wareshubham/AME-11-3/blob/512c36bc1044e2440ac6db132e1faf1ec1b59003/experiments/r05k-logical-twelfth-root-final.output.json",
     "audit": "https://github.com/wareshubham/AME-11-3/blob/512c36bc1044e2440ac6db132e1faf1ec1b59003/experiments/r05k-logical-twelfth-root-final.audit.json",
     "status": "review_pending"
+  },
+  {
+    "id": "AME113-pure-css-erasure",
+    "family": "Pure linear ternary CSS encodings of one logical qutrit into ten physical qutrits",
+    "assumptions": "The compression of every nonidentity Weyl operator of weight at most four vanishes on the code.",
+    "proof": "proofs/ten-qutrit-erasure-encoding.md",
+    "status": "review_pending"
+  },
+  {
+    "id": "AME113-Dahbi-reference-neighborhood",
+    "family": "Dahbi induced ten-site adjacency graphs with up to two changed physical edge weights and arbitrary logical reference couplings",
+    "assumptions": "Symmetric loopless ternary graph-state purification and one specified reference site.",
+    "proof": "results/ten-qutrit-erasure-code-2026-12-03.md",
+    "status": "exact_certificate_verified"
   }
 ]

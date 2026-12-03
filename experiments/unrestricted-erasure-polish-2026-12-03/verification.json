@@ -1,0 +1,27 @@
+{
+  "sha256": "2c0e31e6ab1a9f593412696153db071a53b8edad2dce3ca0d25325e5bb340a87",
+  "reference_zero_based": 4,
+  "cut_count": 462,
+  "erasure_cuts": 210,
+  "physical_cuts": 252,
+  "isometry_frobenius_residual": 8.083627329148158e-16,
+  "max_defect": 0.19961532273519708,
+  "mean_defect": 0.1978968833107655,
+  "erasure_max": 0.19961532273519708,
+  "physical_max": 0.1995278223295368,
+  "erasure_mean": 0.19778670523427605,
+  "physical_mean": 0.19798869837450667,
+  "erased_marginal_flatness_mean": 0.00834540826633775,
+  "reference_leakage_mean": 0.18944129696793832,
+  "decomposition_max_disagreement": 9.645062526431047e-16,
+  "physical_projector_weyl_weights_0_through_6": [
+    1.0,
+    1.0640235075243254e-06,
+    0.00016273248956366615,
+    0.020285811439322288,
+    1.6058891681732632,
+    39.82256785473277,
+    320.6829187597235
+  ],
+  "certified": false
+}

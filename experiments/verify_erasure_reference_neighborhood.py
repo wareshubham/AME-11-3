@@ -75,8 +75,11 @@ def verify(radius, report):
                 count += 1
                 graphs_with_code += bool(len(alive))
                 survivors += len(alive)
-    if (report["physical_graphs_checked"] != count or report["couplings_checked"] != count * len(ten_words)
-            or report["physical_graphs_with_code"] != graphs_with_code or report["exact_code_couplings"] != survivors):
+    expected_graphs = report["physical_graphs_checked"] if radius else len(report["references"])
+    expected_graphs_with_code = (report["physical_graphs_with_code"] if radius else
+                                 sum(row["exact_code_couplings"] > 0 for row in report["references"]))
+    if (expected_graphs != count or report["couplings_checked"] != count * len(ten_words)
+            or expected_graphs_with_code != graphs_with_code or report["exact_code_couplings"] != survivors):
         raise ValueError("Parity-check replay of the coupling screen disagrees")
     return {"verified": True, "physical_graphs_checked": count, "couplings_checked": count * len(ten_words),
             "physical_graphs_with_code": graphs_with_code, "exact_code_couplings": survivors}
@@ -84,7 +87,7 @@ def verify(radius, report):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("radius", type=int, choices=(1, 2))
+    parser.add_argument("radius", type=int, choices=(0, 1, 2))
     parser.add_argument("result", type=Path)
     args = parser.parse_args()
     print(json.dumps(verify(args.radius, json.loads(args.result.read_text())), indent=2))

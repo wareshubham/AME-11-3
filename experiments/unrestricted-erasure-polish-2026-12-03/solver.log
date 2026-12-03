@@ -1,0 +1,1 @@
+{"finished": "prior_unrestricted_incumbent", "best": {"seed": "prior_unrestricted_incumbent", "reference_zero_based": 4, "epoch": 45, "max_defect": 0.199615322735198, "mean_defect": 0.19789688331076635, "erasure_max": 0.199615322735198, "erasure_mean": 0.19778670523427694, "physical_max": 0.1995278223295376, "physical_mean": 0.19798869837450753, "cut_count": 462}}

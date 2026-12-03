@@ -14,5 +14,14 @@
   "erased_marginal_flatness_mean": 0.009889281481547656,
   "reference_leakage_mean": 0.1972554424867399,
   "decomposition_max_disagreement": 1.2281842209915794e-15,
+  "physical_projector_weyl_weights_0_through_6": [
+    1.0,
+    6.694970938525557e-06,
+    0.00046845515892357525,
+    0.031011274310230874,
+    1.8459910689446986,
+    40.54727542190864,
+    318.9559029279866
+  ],
   "certified": false
 }
