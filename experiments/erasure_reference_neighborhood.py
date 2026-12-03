@@ -69,27 +69,32 @@ def search(physical_edge_changes):
         exact = []
         graphs_with_code = 0
         candidates_checked = 0
+        physical_graphs_checked = 0
+        edges = list(combinations(range(10), 2))
         for reference in range(11):
             physical = [i for i in range(11) if i != reference]
             graph = seed[np.ix_(physical, physical)]
-            for i, j in combinations(range(10), 2):
-                old = graph[i, j]
-                for delta in (1, 2):
-                    graph[i, j] = graph[j, i] = (old + delta) % 3
+            for changed in combinations(edges, physical_edge_changes):
+                original = [int(graph[i, j]) for i, j in changed]
+                for increments in product((1, 2), repeat=physical_edge_changes):
+                    for (i, j), value, delta in zip(changed, original, increments, strict=True):
+                        graph[i, j] = graph[j, i] = (value + delta) % 3
                     options = valid_couplings(graph, erased, kept, patterns, lookup)
+                    physical_graphs_checked += 1
                     candidates_checked += len(candidates)
                     if len(options):
-                        # Every survivor gets an independent rank check.
                         graphs_with_code += 1
                         for index in options:
                             logical = candidates[index]
                             if any(rank_mod3([*graph[np.ix_(sites, other)], logical[list(other)]]) != 5
                                    for sites, other in zip(erased, kept, strict=True)):
                                 raise ValueError("Surviving reference coupling failed rank replay")
-                        exact.append({"reference_zero_based": reference, "physical_edge_zero_based": [physical[i], physical[j]],
-                                      "edge_increment": delta, "couplings": candidates[options].tolist()})
-                graph[i, j] = graph[j, i] = old
-        return {"physical_graphs_checked": 11 * 90, "couplings_checked": candidates_checked,
+                        exact.append({"reference_zero_based": reference,
+                                      "physical_edges_zero_based": [[physical[i], physical[j]] for i, j in changed],
+                                      "edge_increments": list(increments), "couplings": candidates[options].tolist()})
+                for (i, j), value in zip(changed, original, strict=True):
+                    graph[i, j] = graph[j, i] = value
+        return {"physical_graphs_checked": physical_graphs_checked, "couplings_checked": candidates_checked,
                 "physical_graphs_with_code": graphs_with_code,
                 "exact_code_couplings": sum(len(c["couplings"]) for c in exact), "survivors": exact}
 
@@ -125,10 +130,12 @@ def search(physical_edge_changes):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--physical-edge-change", action="store_true")
+    radius = parser.add_mutually_exclusive_group()
+    radius.add_argument("--physical-edge-change", dest="physical_edge_changes", action="store_const", const=1)
+    radius.add_argument("--physical-edge-changes", choices=(1, 2), type=int)
     args = parser.parse_args()
     controls()
     if args.output:
-        args.output.write_text(json.dumps(search(args.physical_edge_change), indent=2) + "\n")
+        args.output.write_text(json.dumps(search(args.physical_edge_changes), indent=2) + "\n")
     else:
         print("Exact GF(3) row-span membership control passed.")

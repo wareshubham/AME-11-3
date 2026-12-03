@@ -1,0 +1,27 @@
+{
+  "id": "erasure-reference-two-physical-edges-2026-12-03",
+  "base_commit": "d39a23f2699c3eb6611ecc34f9c27ce906c3dffb",
+  "hypothesis": "Two changed physical edges and arbitrary reference couplings admit an exact pure four-erasure graph seed.",
+  "scope": "Exactly two changed physical edges in each of eleven Dahbi induced graphs, every weighting and all logical couplings.",
+  "input_sha256": {
+    "experiments/erasure_reference_neighborhood.py": "602fc683a53a22bb8ac023bec18d60e3013eb6d52010d3be741537c9482025bc",
+    "experiments/gate_repair.py": "828ef61d7d2c2b79893eedd12c1313785343be30f0e4e185326dbdbed8d2fa9a"
+  },
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 240 prlimit --as=1073741824 -- python -B handovers/ame113-local/measure.py experiments/erasure-reference-two-physical-edges-2026-12-03/resources.txt python -B experiments/erasure_reference_neighborhood.py --physical-edge-changes 2 --output experiments/erasure-reference-two-physical-edges-2026-12-03/result.json",
+  "parameters": {
+    "seed": null,
+    "physical_graphs": 43560,
+    "couplings_per_graph": 59049
+  },
+  "budget": {
+    "wall_seconds": 240,
+    "address_space_bytes": 1073741824,
+    "threads": 1
+  },
+  "artifacts": [
+    "experiments/erasure-reference-two-physical-edges-2026-12-03/result.json",
+    "experiments/erasure-reference-two-physical-edges-2026-12-03/resources.txt",
+    "experiments/erasure-reference-two-physical-edges-2026-12-03/exit-code.txt",
+    "experiments/erasure-reference-two-physical-edges-2026-12-03/solver.log"
+  ]
+}
