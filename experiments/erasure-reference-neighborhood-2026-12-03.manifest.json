@@ -1,0 +1,27 @@
+{
+  "id": "erasure-reference-neighborhood-2026-12-03",
+  "base_commit": "d118c7bdcc486f62f323b1f490b566ae76fed182",
+  "hypothesis": "A Dahbi physical graph admits an exact four-erasure code when its reference couplings are chosen freely.",
+  "scope": "The eleven physical graphs obtained by deleting one site of Dahbi. Check all 3^10 labeled reference coupling vectors for each.",
+  "input_sha256": {
+    "experiments/erasure_reference_neighborhood.py": "26a34dcf0654d611b34d8ca6d83b02130cd78089c39e7491e1084883f9dabff3",
+    "experiments/gate_repair.py": "828ef61d7d2c2b79893eedd12c1313785343be30f0e4e185326dbdbed8d2fa9a"
+  },
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 120 prlimit --as=1073741824 -- python -B handovers/ame113-local/measure.py experiments/erasure-reference-neighborhood-2026-12-03/resources.txt python -B experiments/erasure_reference_neighborhood.py --output experiments/erasure-reference-neighborhood-2026-12-03/result.json",
+  "parameters": {
+    "seed": null,
+    "references": 11,
+    "couplings_per_graph": 59049
+  },
+  "budget": {
+    "wall_seconds": 120,
+    "address_space_bytes": 1073741824,
+    "threads": 1
+  },
+  "artifacts": [
+    "experiments/erasure-reference-neighborhood-2026-12-03/result.json",
+    "experiments/erasure-reference-neighborhood-2026-12-03/resources.txt",
+    "experiments/erasure-reference-neighborhood-2026-12-03/exit-code.txt",
+    "experiments/erasure-reference-neighborhood-2026-12-03/solver.log"
+  ]
+}
