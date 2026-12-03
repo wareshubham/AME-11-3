@@ -1,0 +1,188 @@
+{
+  "best_max_defect": 0.25935914518140374,
+  "best_mean_defect": 0.2487384556388228,
+  "candidate_sha256": "64c07156384a9134ce0232e4becadb4a3db422782d5be7f128f8652ca65f4f32",
+  "runs": [
+    {
+      "start": "checkpoint",
+      "seed": 0,
+      "checkpoints": [
+        {
+          "iteration": 0,
+          "accepted": true,
+          "max_defect": 0.2642745921932252,
+          "mean_defect": 0.2506752221552211,
+          "cuts": 462
+        },
+        {
+          "iteration": 1,
+          "accepted": false,
+          "max_defect": 0.28698832915925715,
+          "mean_defect": 0.24281871772462502,
+          "cuts": 462
+        },
+        {
+          "iteration": 2,
+          "accepted": false,
+          "max_defect": 0.274309189503098,
+          "mean_defect": 0.24636658255673086,
+          "cuts": 462
+        },
+        {
+          "iteration": 3,
+          "accepted": false,
+          "max_defect": 0.26832782240807973,
+          "mean_defect": 0.24843612685436936,
+          "cuts": 462
+        },
+        {
+          "iteration": 4,
+          "accepted": false,
+          "max_defect": 0.2654383367524672,
+          "mean_defect": 0.2495357922154884,
+          "cuts": 462
+        },
+        {
+          "iteration": 5,
+          "accepted": true,
+          "max_defect": 0.26402011852636714,
+          "mean_defect": 0.25010070099355364,
+          "cuts": 462
+        },
+        {
+          "iteration": 6,
+          "accepted": true,
+          "max_defect": 0.26261536348514763,
+          "mean_defect": 0.24987119510159977,
+          "cuts": 462
+        },
+        {
+          "iteration": 7,
+          "accepted": false,
+          "max_defect": 0.2644340350058562,
+          "mean_defect": 0.24871119564460126,
+          "cuts": 462
+        },
+        {
+          "iteration": 8,
+          "accepted": false,
+          "max_defect": 0.2628704030399292,
+          "mean_defect": 0.2492888474227759,
+          "cuts": 462
+        },
+        {
+          "iteration": 9,
+          "accepted": true,
+          "max_defect": 0.2620966975092913,
+          "mean_defect": 0.24957944538482899,
+          "cuts": 462
+        },
+        {
+          "iteration": 10,
+          "accepted": true,
+          "max_defect": 0.2613369266594186,
+          "mean_defect": 0.2494888697232238,
+          "cuts": 462
+        },
+        {
+          "iteration": 11,
+          "accepted": false,
+          "max_defect": 0.26151598662732756,
+          "mean_defect": 0.2491372377670284,
+          "cuts": 462
+        },
+        {
+          "iteration": 12,
+          "accepted": true,
+          "max_defect": 0.2611145665555191,
+          "mean_defect": 0.24931269915630686,
+          "cuts": 462
+        },
+        {
+          "iteration": 13,
+          "accepted": true,
+          "max_defect": 0.2605735192940423,
+          "mean_defect": 0.24924060553090985,
+          "cuts": 462
+        },
+        {
+          "iteration": 14,
+          "accepted": false,
+          "max_defect": 0.2612905902965848,
+          "mean_defect": 0.248886352526176,
+          "cuts": 462
+        },
+        {
+          "iteration": 15,
+          "accepted": false,
+          "max_defect": 0.2608098136490355,
+          "mean_defect": 0.24906327992689875,
+          "cuts": 462
+        },
+        {
+          "iteration": 16,
+          "accepted": true,
+          "max_defect": 0.26057015712954656,
+          "mean_defect": 0.249151893256929,
+          "cuts": 462
+        },
+        {
+          "iteration": 17,
+          "accepted": true,
+          "max_defect": 0.2602529972447415,
+          "mean_defect": 0.24912505576023777,
+          "cuts": 462
+        },
+        {
+          "iteration": 18,
+          "accepted": true,
+          "max_defect": 0.26022027831445455,
+          "mean_defect": 0.24902313444472254,
+          "cuts": 462
+        },
+        {
+          "iteration": 19,
+          "accepted": true,
+          "max_defect": 0.2598435445969753,
+          "mean_defect": 0.24897763878789153,
+          "cuts": 462
+        },
+        {
+          "iteration": 20,
+          "accepted": true,
+          "max_defect": 0.25981295105242846,
+          "mean_defect": 0.2488752427392189,
+          "cuts": 462
+        },
+        {
+          "iteration": 21,
+          "accepted": false,
+          "max_defect": 0.25983050372157507,
+          "mean_defect": 0.24867503199761637,
+          "cuts": 462
+        },
+        {
+          "iteration": 22,
+          "accepted": true,
+          "max_defect": 0.2596757929666564,
+          "mean_defect": 0.24877501049967374,
+          "cuts": 462
+        },
+        {
+          "iteration": 23,
+          "accepted": true,
+          "max_defect": 0.25935914518140374,
+          "mean_defect": 0.2487384556388228,
+          "cuts": 462
+        },
+        {
+          "iteration": 24,
+          "accepted": false,
+          "max_defect": 0.2597698558776157,
+          "mean_defect": 0.2485282615304186,
+          "cuts": 462
+        }
+      ]
+    }
+  ]
+}

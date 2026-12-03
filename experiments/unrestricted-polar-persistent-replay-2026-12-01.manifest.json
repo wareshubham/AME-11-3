@@ -1,0 +1,10 @@
+{
+  "base_commit": "1aa9b6f2dd7382099e690b83ed88604f4a773e31",
+  "hypothesis": "The deterministic polar search reproduces both checkpoint hashes after the WSL temporary files were cleared.",
+  "scope": "Replay of the full-amplitude baseline and continuation using unchanged numerical methods.",
+  "seeds": [601, 602],
+  "budget": {"wall_seconds": 500, "address_space_bytes": 8589934592, "workers": 1},
+  "command": "bash handovers/replay-polar-checkpoint.sh",
+  "artifacts": "experiments/unrestricted-polar-resume-2026-12-01/",
+  "candidate_storage": "WSL home, ame113-polar-replay-20261201"
+}

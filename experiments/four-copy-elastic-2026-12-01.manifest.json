@@ -1,0 +1,11 @@
+{
+  "base_commit": "d0c58077a8de2cb2cc27730d9e9a559a68c75eb3",
+  "hypothesis": "Elastic separation finds a positive residual that rationalizes to an original-row Farkas certificate.",
+  "scope": "Unrestricted AME(11,3) through the common four-copy necessary rows.",
+  "parameters": {"initial_rows": 128, "new_rows_per_round": 256, "rounds": 12, "seconds_per_round": 75, "seed": null},
+  "budget": {"wall_seconds": 1200, "address_space_bytes": 8589934592, "workers": 1},
+  "dependencies": {"python": "3.14.4", "scipy": "1.17.1", "python_flint": "0.8.0", "highspy": "1.13.1"},
+  "environment": "Run in Ubuntu WSL with repository experiments and installed dependencies on PYTHONPATH. Set OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, PYTHONHASHSEED=0.",
+  "command": "python3 -B handovers/ame113-local/measure.py /tmp/ame113-elastic-20261201/resources.txt timeout -k 15s 1200s prlimit --as=8589934592 python3 -uB handovers/four-copy-residual-search/search.py --output /tmp/ame113-elastic-20261201/result.json",
+  "artifacts": "experiments/four-copy-elastic-2026-12-01/"
+}

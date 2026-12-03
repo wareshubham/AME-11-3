@@ -1,0 +1,10 @@
+{
+  "base_commit": "e68471e0bb1bb9c13617fa9f48ce73c22b2acfc5",
+  "hypothesis": "An independent product-trace enumeration reproduces the new pair-packing inequality.",
+  "scope": "Exact arithmetic replay of the five-site conditional packing calculation and a four-qutrit tight control.",
+  "seed": null,
+  "parameters": {"extension_overlap_corners": [0, 1], "measured_sites": 3},
+  "budget": {"wall_seconds": 30, "workers": 1},
+  "command": "python -B experiments/verify_five_site_prediction_packing.py",
+  "artifact": "experiments/five-site-prediction-packing-replay.log"
+}
