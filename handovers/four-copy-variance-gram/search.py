@@ -1,7 +1,7 @@
 """Attach the exact paired-swap variance equation to the full Gram model."""
 from fractions import Fraction
 from hashlib import sha256
-from itertools import combinations
+from itertools import combinations, permutations
 from math import comb
 from pathlib import Path
 import gzip
@@ -11,7 +11,7 @@ import sys
 
 import four_copy_full_gram_sdp as gram
 from four_copy_conditioned_moments import conditioned_model
-from four_copy_pair_moments import model
+from four_copy_pair_moments import model, sectors
 
 TARGET = Fraction(7 * 11 * comb(10, 5), 3 * 243**2)
 
@@ -25,7 +25,7 @@ def kernel(r):
 
 def coefficient(count):
     n, (_, mp, pm, _) = count
-    return kernel(mp+pm) * (5*n[0]+n[1]-n[4]+n[5]-n[6])
+    return kernel(mp+pm) * (5*n[0]+n[1]-n[4]+n[5]-n[8])
 
 
 def augmented():
@@ -37,6 +37,8 @@ def augmented():
 
 
 def control():
+    cycle = list(permutations(range(4))).index((2,3,1,0))
+    assert [row[3][cycle] for row in sectors()] == [4,-4,0,0,4,-4,0,0,4]
     for r in range(11):
         direct = sum((-1)**sum(i < r for i in cut)
                      for cut in combinations(range(10), 5))
@@ -45,7 +47,7 @@ def control():
     weights = gram.read_weights(Path("certificates/four_copy_full_gram_sdp.json.gz"))
     residual = sum(w*coefficient(counts[i]) for i,w in weights.items()) - TARGET
     digest = sha256(str(residual).encode()).hexdigest()
-    assert digest == "0dcf20127e3b5b09cc39829b8cc444d6ddbeeff76b1f1abf71ccd0d2fccdc5da"
+    assert digest == "e84e9dba449e91b6953f4e881f9e7acd9c058e0df020daa0cdf818082f046a7a"
     print("Exact archived residual verified:", digest, flush=True)
 
 
