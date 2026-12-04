@@ -17,3 +17,17 @@ The transpose is in the basis used for the Levi-Civita symbol. The complement ha
 ## Registered replay
 
 Audit (1) for \(k=6,\ldots,11\) on the archived [factorized PPT witness](../certificates/three_copy_factorized_ppt_extension.json). Use the inputs at commit 59c8112, one process, standard exact arithmetic for the sums, no random seed, a 30-second wall limit and a 1 GiB address-space budget. The three-copy modeled trace contributions are the signed diagonal orbit weights divided by four, by the convention in the [PPT model](three_copy_ppt_sdp.md). The labeled \(k\)-site probability is obtained by multiplying each diagonal weight by \(\binom ak/\binom{11}k\), where \(a\) is its number of antisymmetric sites. For the two-copy probability sum the [fixed full-word probabilities](two-copy-projectors.md) over extensions of the specified \(k\) antisymmetric sites. Record all six exact comparisons with (1), as well as whether the two-copy probability vanishes.
+
+## Exact replay result
+
+The archived point passes all six comparisons. The diagonal orbit weights sum to one. For \(k=6,7,8,9,10\), the exact ratios \(3^{11}p^{(3)}_S/p^{(2)}_S\) in increasing order of \(k\) are
+
+| \(k\) | Ratio |
+| ---: | ---: |
+| 6 | \(28115431297200108/47194970918046875\) |
+| 7 | \(16985008750536/122584340046875\) |
+| 8 | \(41879757932064/858090380328125\) |
+| 9 | \(522794056896/122584340046875\) |
+| 10 | \(19535162688/24516868009375\) |
+
+Both probabilities vanish for \(k=11\). The ten-site replay also gives \(p^{(3)}_S=1256119/5790786156342337500\), agreeing with the separate [ten-site audit](cubic-antisymmetric-variance-tradeoff.md#archived-three-copy-replay). All sums used exact fractions. These comparisons add necessary conditions to the joint moment model but leave this archived three-copy point feasible under the new rows.
