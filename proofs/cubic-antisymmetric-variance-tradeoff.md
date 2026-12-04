@@ -50,3 +50,23 @@ Write \(D=9-\operatorname{Tr}(M^2)\). We show \(D\ge(9/5)s\).
 - If \(19/8\le\lambda\le3\), the symmetric projection estimate in the first part gives \(s\le3\lambda(3-\lambda)/(2(\lambda-1))\). Combined with \(D\ge2\lambda(3-\lambda)\), it gives \(D\ge(4/3)(\lambda-1)s\ge(11/6)s\).
 
 Substituting \(D\ge(9/5)s\) into the exact variance formula proves (2), since \(4410\cdot5/9=2450\). This is still a linear inequality in the three- and four-copy statistics. The quadratic bound on \(\operatorname{Tr}(M^2)\) can be kept as an additional constraint when \(s\) is large.
+
+## Archived three-copy replay
+
+The positive contraction also gives \(0\le s\le3\) from \(N\preceq M\). This upper bound can be audited against the archived [factorized PPT certificate](../certificates/three_copy_factorized_ppt_extension.json). Register a single exact arithmetic replay at repository commit 59c8112, one process, no random seed, at most 30 seconds and 1 GiB address space. The inputs are that certificate and the signed-orbit ordering in the [three-copy SDP model](../experiments/three_copy_ppt_sdp.py).
+
+The event in question has ten antisymmetric physical labels. The remaining reference label must be trivial: a charge label violates global cycle invariance, and a further antisymmetric label would give odd total parity. For the fixed reference this is diagonal count \((1,10,0,0,0,0)\), whose per-word weight is \(x/(4\cdot11)\) in the archived normalization. Apply the following to that count under the registered budget and record the exact result.
+
+```python
+import json
+from fractions import Fraction
+from pathlib import Path
+from three_copy_ppt_sdp import signed_orbits
+
+_, lookup = signed_orbits()
+weight_index, sign = lookup[(1, 10, 0, 0, 0, 0)]
+data = json.loads(Path("certificates/three_copy_factorized_ppt_extension.json").read_text())
+p = sign * Fraction(data["weights"][weight_index]) / 44
+s = 6912 * 3**13 * p
+print("p =", p, "; s =", s, "; exceeds three:", s > 3)
+```
