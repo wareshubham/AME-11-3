@@ -25,3 +25,28 @@ Indeed the identity and the swap on the two slots of \(u\) act as identity in th
 By \(N\preceq M\), one also has \(s-\langle u|N|u\rangle\le3-\lambda\). For \(\lambda\ge2\), the preceding upper bound on \(\langle u|N|u\rangle\) makes the left side at least \(s/3\), so \(s\le3(3-\lambda)\). For \(\lambda<2\), the same inequality follows from \(s\le\operatorname{Tr}M=3\). Therefore \(\operatorname{Tr}(M^2)\le3\lambda\le9-s\).
 
 Finally the mean Gram and covariance identities give \(\operatorname{Var}[\bar d]=(\operatorname{Tr}(M^2)-3/2)/4410\). Substitution proves (1). In particular a positive three-copy probability forces a strict improvement over the standalone upper variance bound. The bound applies to arbitrary pure AME candidates; whether it cuts the linked moment relaxation remains to be checked.
+
+## Using the purity of the compressed cubic tensor
+
+The linear coefficient in (1) can be improved:
+\[
+ \operatorname{Var}_{x}[\bar d(x)]\le \frac1{588}-\frac{s}{2450}.
+ \tag{2}
+\]
+The additional information is that \(N\) comes from a single symmetric vector. Because \(N\preceq M\) and \(\operatorname{Tr}_2 M=I_3\), its one-site marginal is at most \(I_3\). Its two-site marginal \(N\) has the same nonzero eigenvalues as the complementary one-site marginal of \(|f\rangle\langle f|\), by Schmidt decomposition. Symmetry makes this one-site marginal equal to \(\operatorname{Tr}_2N\), up to the labeling of the copies. Consequently \(N\preceq I\).
+
+Put \(Q=M-N\succeq0\), of trace \(3-s\), and let \(\lambda=\lambda_{\max}(M)\). Then
+\[
+ \lambda\le 4-s,\qquad
+ \operatorname{Tr}(M^2)
+ \le s+2(3-s)+(3-s)^2=15-7s+s^2 .
+\]
+The second bound expands \(\operatorname{Tr}(N+Q)^2\) and uses \(N\preceq I\) and \(\operatorname{Tr}Q^2\le(\operatorname{Tr}Q)^2\). It is useful at large \(s\); at \(s=3\), it gives \(\operatorname{Tr}M^2\le3\).
+
+Write \(D=9-\operatorname{Tr}(M^2)\). We show \(D\ge(9/5)s\).
+
+- If \(\lambda\le2\) and \(s\le2\), the eigenvalue sum is three and every eigenvalue is at most two. The largest possible sum of squares is \(2^2+1^2=5\): transferring mass from a smaller positive eigenvalue to a larger one increases the squared sum until one reaches a bound. Hence \(D\ge4\ge2s\). For \(2\le s\le3\), the preceding bound gives \(D\ge2s\) since \((s-2)(s-3)\le0\).
+- If \(2\le\lambda\le19/8\), the eigenvalues other than \(\lambda\) sum to \(3-\lambda\), so \(D\ge2\lambda(3-\lambda)\). On this interval \(2\lambda(3-\lambda)\ge(9/5)(4-\lambda)\), since the difference is concave and positive at both endpoints. The bound \(s\le4-\lambda\) finishes this case.
+- If \(19/8\le\lambda\le3\), the symmetric projection estimate in the first part gives \(s\le3\lambda(3-\lambda)/(2(\lambda-1))\). Combined with \(D\ge2\lambda(3-\lambda)\), it gives \(D\ge(4/3)(\lambda-1)s\ge(11/6)s\).
+
+Substituting \(D\ge(9/5)s\) into the exact variance formula proves (2), since \(4410\cdot5/9=2450\). This is still a linear inequality in the three- and four-copy statistics. The quadratic bound on \(\operatorname{Tr}(M^2)\) can be kept as an additional constraint when \(s\) is large.
