@@ -70,3 +70,5 @@ p = sign * Fraction(data["weights"][weight_index]) / 44
 s = 6912 * 3**13 * p
 print("p =", p, "; s =", s, "; exceeds three:", s > 3)
 ```
+
+The exact replay gives \(p_3=1256119/5790786156342337500\) and \(s=58605488064/24516868009375\), approximately \(0.002390415\). The signed lookup and direct indexing of the ordered representatives both gave the same weight at index 71. Thus the archived three-copy point passes \(s\le3\). Any four-copy law that can be paired with this particular three-copy point and satisfies (2) must have mean conditional variance at most approximately \(0.001699704593\), with the exact bound given by \(1/588-s/2450\). This replay does not impose that value of \(s\) on other points of the three-copy relaxation.
