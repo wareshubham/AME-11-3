@@ -30,3 +30,21 @@ The denominator counts all ordered pairs of extras with the prescribed intersect
 ## Registered replay
 
 Test all five matrices with the archived four-copy full Gram witness at aa50fb86 and the factorized PPT witness at 59c8112. Use the original count orderings, resolving the two equal-minus local coefficients by the character trace of \((13)(24)\) on paired sign 3. Compare the mean of each size block with the previously checked pooled entry. Use exact arithmetic, no seed, one process, a 120-second wall limit and 1 GiB address-space limit. Verify PSD by exact symmetric elimination, including a zero-pivot check of the rest of that row. Report exact negative directions or confirm the blocks pass. The test pertains to the archived pair of witnesses.
+
+## Exact parity reduction
+
+Let \(E_B\) be the output operator on \(U\) when the signs on \(L\) are specified exactly, with minus set \(B\). The global two-copy swap fixes the tensor, so \(E_B=0\) unless \(|B|\equiv k\pmod2\). Requiring minus on the extra set \(A\) sums over all sign completions \(B\supseteq A\). Thus \(D_{U\cup A,U}=\sum_{B\supseteq A}E_B\); the same linear identity holds for their centered versions, by taking traces. The exact-word vectors span at most \(2^{l-1}\) directions. Moreover, taking only extras \(A\) of the required parity spans the same space, because the sum over same-parity supersets is triangular with unit diagonal when ordered by decreasing size. This gives a fixed rank bound on the averaged matrix as well: the relations use the same coefficients for every labeling of \(U,L\). The full extra set has the wrong parity, since \(k+l=11\).
+
+## Exact replay result
+
+Both the four-copy-only and the joint matrices pass. Exact rational elimination and independent fraction-free integer elimination agree. The latter cleared a common positive denominator and used exact division at each nonzero pivot. All zero pivots had zero residual rows. The intersection counts also agreed with explicit subset enumeration on small control words, and averaging each size block recovered the earlier pooled entry exactly.
+
+| Shared sites \(k\) | Four-copy dimension | Four-copy rank | Joint rank |
+| ---: | ---: | ---: | ---: |
+| 6 | 31 | 16 | 17 |
+| 7 | 15 | 8 | 9 |
+| 8 | 7 | 4 | 5 |
+| 9 | 3 | 2 | 3 |
+| 10 | 1 | 1 | 2 |
+
+The four-copy witness attains the parity rank bound at every \(k\). It still fails the separate [paired-swap variance equality](paired-swap-variance-row.md#exact-replay-result), so these tests establish compatibility with the unpooled Gram conditions alone.
