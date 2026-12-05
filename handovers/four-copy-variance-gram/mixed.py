@@ -1,12 +1,15 @@
 """Six extra mixed Haar identities in the full count-law Gram search."""
+from fractions import Fraction
 from functools import cache
+from hashlib import sha256
+from pathlib import Path
 from itertools import combinations, permutations
 from math import comb
 import os
 import sys
 
 from search import TARGET, augmented, control, gram, retain_dual
-from four_copy_pair_moments import sectors
+from four_copy_pair_moments import model, sectors
 
 SECTORS = sectors()
 EXCHANGE = list(permutations(range(4))).index((2, 3, 0, 1))
@@ -47,8 +50,35 @@ def mixed_model():
     return counts, rhs + [TARGET*comb(5,t)**2 for t in range(6)], extended, groups, partition
 
 
+@cache
+def antisymmetric_rows():
+    counts, _, _ = model()
+    diagonal = [traces[EXCHANGE] // 4 if sign == 3 else 0
+                for _, sign, _, traces in SECTORS]
+    plus, minus = diagonal.index(1), diagonal.index(-1)
+    assert diagonal.count(1) == diagonal.count(-1) == 1
+    rows = []
+    for k in range(6, 11):
+        p2 = sum(Fraction((-1)**j * comb(k,j), 3**min(j,11-j))
+                 for j in range(k+1)) / 2**k
+        row = {}
+        for i, (n, _) in enumerate(counts):
+            coefficient = sum((-1)**j * comb(n[minus], j) * comb(n[plus], k-j)
+                              for j in range(k+1))
+            if coefficient:
+                row[i] = coefficient
+        rows.append((row, comb(11,k) * p2**2 / 3**k))
+    return rows
+
+
 def checks():
     control()
+    weights = gram.read_weights(Path("certificates/four_copy_full_gram_sdp.json.gz"))
+    row, bound = antisymmetric_rows()[2]
+    value = sum(weights.get(i, 0)*c for i,c in row.items()) / comb(11,8)
+    assert value > bound / comb(11,8) > 0
+    assert sha256(str(value).encode()).hexdigest() == "d4d867f38d357ecf8b0bec766deb8d6956f2fcbeb3613af08842928a6298b4ee"
+    print("Eight-site signed purity verified:", float(value))
     assert FACTORS == [5,1,0,0,-1,-1,0,0,1]
     cuts = [sum(1 << i for i in c) for c in combinations(range(10),5)]
     for counts in ((10,0,0,0), (2,3,4,1), (0,0,0,10)):
@@ -68,5 +98,9 @@ if __name__ == "__main__":
     else:
         if os.environ.get("AME_VARIANCE_DUAL"):
             retain_dual(os.environ["AME_VARIANCE_DUAL"])
+        original_inequalities = gram.marginal_inequalities
+        def strengthened(overlaps):
+            return original_inequalities(overlaps) + antisymmetric_rows()
+        gram.marginal_inequalities = strengthened
         gram.conditioned_model = mixed_model
         gram.main()
