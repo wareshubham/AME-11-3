@@ -31,4 +31,20 @@ There is also a joint extension of (1) with a three-copy row. Add the Gram vecto
 
 ## Registered replay
 
-Test (1) on the archived [full Gram certificate](../certificates/four_copy_full_gram_sdp.json.gz) from aa50fb86, using its original count ordering. Use one process, exact fraction arithmetic, no seed, a 120-second wall limit and a 1 GiB address-space limit. Test each \(k=6,\ldots,10\), omitting the identically zero row \(a=11-k\). Report the first negative principal pivot after exact elimination, or confirm positive semidefiniteness, and retain failures. The eight-site first diagonal entry is a previously verified negative control. The replay does not test the enlarged three-copy Gram.
+Test (1) on the archived [full Gram certificate](../certificates/four_copy_full_gram_sdp.json.gz) from aa50fb86, using its original count ordering. Use one process, exact fraction arithmetic, no seed, a 120-second wall limit and a 1 GiB address-space limit. Test each \(k=6,\ldots,10\), omitting the identically zero row \(a=11-k\). Report the first negative principal pivot after exact elimination, or confirm positive semidefiniteness, and retain failures. For the eight-site control use the corrected positive purity from the earlier single-subset replay. The replay does not test the enlarged three-copy Gram.
+
+## Exact replay result
+
+All five centered matrices pass. The replay used raw certificate indices 5 and 8 for the two minus-minus lines. These are the proof-order indices 5 and 6 in (1). The initial replay exposed the mismatch because the raw index 6 can have an unequal sign. The [corrected single-subset audit](joint-antisymmetric-copy-gram.md#exact-replay-result) independently records the same mapping and retracts the earlier negative eight-site value.
+
+Exact elimination found no negative pivot. A separate principal-minor calculation verified every nonempty principal minor, including zeros:
+
+| Sites \(k\) | Matrix dimension | Nonnegative principal minors | Zero minors |
+| ---: | ---: | ---: | ---: |
+| 6 | 5 | 31 | 12 |
+| 7 | 4 | 15 | 6 |
+| 8 | 3 | 7 | 2 |
+| 9 | 2 | 3 | 1 |
+| 10 | 1 | 1 | 0 |
+
+The input certificate blob was `a84db1822b548af4e49cb5417734cb6fd70ba7fe` and the count-order source blob was `5ae07dc0147bc985326cafbdd6e923a8c3693817`. The four-copy point still fails the separate [variance equality](paired-swap-variance-row.md#exact-replay-result). These five tests do not resolve feasibility with the enlarged three-copy blocks.
