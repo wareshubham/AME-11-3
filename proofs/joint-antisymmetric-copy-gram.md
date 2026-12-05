@@ -30,3 +30,9 @@ The counts \(n_5,n_6\) are the two \(--\) irrep counts. For instance, (1) requir
 ## Registered replay
 
 Audit the fixed fourth-coordinate bound \(u\ge p_2^2/d\) on the archived [full Gram certificate](../certificates/four_copy_full_gram_sdp.json.gz), using the input and count-order implementation at aa50fb86. Also test the determinant using the exact three-copy probabilities of the [large-subset replay](large-subset-antisymmetric-copy-bound.md#exact-replay-result) with this specific archived pair of witnesses. Use one process, exact rational arithmetic, no seed, a 120-second wall bound and a 1 GiB address-space cap. A failing determinant excludes the two particular witnesses jointly unless \(u\ge p_2^2/d\) already fails, in which case the four-copy witness alone is excluded. Neither outcome decides the strengthened relaxation.
+
+## Exact replay result
+
+For \(k=6,7,9,10\), the archived pair of witnesses gives a positive lower-right entry and a positive determinant in (1). At \(k=8\) both are negative. In fact the four-copy witness fails even \(u\ge0\): the exact rational \(u\) is negative and approximately \(-2.6016039649048535\cdot10^{-9}\). The SHA-256 digest of its reduced rational Python Fraction string is `f936c51078eecd008d99396bec6f1e38e9e84b43d420acccfaa6cb8d95bba384`. The certificate blob is `a84db1822b548af4e49cb5417734cb6fd70ba7fe` and the count-order source blob is `5ae07dc0147bc985326cafbdd6e923a8c3693817`. An independent exact replay enumerated the eight-subsets of the equal negative paired-sign sites before taking their sign product, and matched the negative rational value.
+
+The joint test on this archived pair is therefore excluded already by the four-copy coordinate alone. This gives an additional exact row for a new feasibility run. The archived four-copy point also fails the separate [variance equality](paired-swap-variance-row.md#exact-replay-result).
