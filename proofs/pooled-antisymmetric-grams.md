@@ -48,3 +48,17 @@ Exact elimination found no negative pivot. A separate principal-minor calculatio
 | 10 | 1 | 1 | 0 |
 
 The input certificate blob was `a84db1822b548af4e49cb5417734cb6fd70ba7fe` and the count-order source blob was `5ae07dc0147bc985326cafbdd6e923a8c3693817`. The four-copy point still fails the separate [variance equality](paired-swap-variance-row.md#exact-replay-result). These five tests do not resolve feasibility with the enlarged three-copy blocks.
+
+## Computing the joint three-copy row
+
+In the [three-copy signed-count basis](three_copy_ppt_sdp.md), let \((t,A,p,q,r,s)\) denote the counts of the trivial, antisymmetric and four ordered charge types. For a specified \(U\), its \(k\) completely antisymmetric positions must be chosen from the \(A\) entries. The \(q+r\) off-diagonal positions must all be chosen among the \(a\) extra sites, since the identity has no off-diagonal entries on the sites left unmeasured. On an extra site the pair-minus projector \((I-(12))/2\) takes the values \(1\) on the antisymmetric type, \(1/2\) on the charge diagonal types, \(-1/2\) on the charge off-diagonal types, and zero on the trivial type. This uses the convention in which \((12)\) exchanges the two charge labels and has eigenvalue \(-1\) on the antisymmetric line.
+
+Consequently the coefficient multiplying \(x_{(t,A,p,q,r,s)}/4\) in the averaged \(b_a\) is
+\[
+ \frac{\binom Ak(-1/2)^{q+r}}
+      {\binom{11}k\binom{11-k}a}
+ \sum_z\binom{A-k}{z}\binom{p+s}{a-q-r-z}\,2^{-(a-q-r-z)} .
+\]
+The sum includes only valid binomial terms. This counts the remaining extra sites taken from the antisymmetric and charge-diagonal types. For \(a=0\) it reduces to the earlier [large-subset replay](large-subset-antisymmetric-copy-bound.md#exact-replay-result).
+
+Register the joint replay of all five enlarged blocks on the same four-copy witness and the factorized PPT three-copy witness at 59c8112. Use the two pinned count orderings, standard-library rational arithmetic after model construction, one process, no seed, a 120-second wall bound and a 1 GiB address-space limit. Test every principal minor of each enlarged block. Keep the distinct outcomes of the four-copy-only and joint tests. An exact negative minor excludes this pair of archived witnesses under the joint conditions.
