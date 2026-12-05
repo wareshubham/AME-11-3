@@ -59,7 +59,7 @@ def replay(weights):
     return zeros_per_size
 
 
-def install(gram):
+def install(gram, make_entries=entries, verify=replay, field="pooled_zero_minors"):
     original_blocks = gram.conic_blocks
     original_report = gram.exact_report
 
@@ -67,7 +67,7 @@ def install(gram):
         from scipy.sparse import vstack
         base, targets, margins, orders = original_blocks(overlaps, seed, columns, **kwargs)
         rows = []
-        for m, block in entries():
+        for m, block in make_entries():
             orders.append(m)
             scale = float(block[0][3])
             for a,b,row,center in block:
@@ -80,7 +80,7 @@ def install(gram):
     def with_replay(certificate, *args, **kwargs):
         report = original_report(certificate,*args,**kwargs)
         weights = {int(i):Fraction(w) for i,w in certificate["weights"]}
-        report["pooled_zero_minors"] = replay(weights)
+        report[field] = verify(weights)
         return report
 
     gram.conic_blocks = with_pooled
