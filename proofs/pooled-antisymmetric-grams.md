@@ -62,3 +62,17 @@ Consequently the coefficient multiplying \(x_{(t,A,p,q,r,s)}/4\) in the averaged
 The sum includes only valid binomial terms. This counts the remaining extra sites taken from the antisymmetric and charge-diagonal types. For \(a=0\) it reduces to the earlier [large-subset replay](large-subset-antisymmetric-copy-bound.md#exact-replay-result).
 
 Register the joint replay of all five enlarged blocks on the same four-copy witness and the factorized PPT three-copy witness at 59c8112. Use the two pinned count orderings, standard-library rational arithmetic after model construction, one process, no seed, a 120-second wall bound and a 1 GiB address-space limit. Test every principal minor of each enlarged block. Keep the distinct outcomes of the four-copy-only and joint tests. An exact negative minor excludes this pair of archived witnesses under the joint conditions.
+
+## Joint replay result
+
+The two archived witnesses pass all five enlarged blocks. Exact principal-minor calculation gives:
+
+| Sites \(k\) | Matrix dimension | Nonnegative principal minors | Zero minors |
+| ---: | ---: | ---: | ---: |
+| 6 | 6 | 63 | 24 |
+| 7 | 5 | 31 | 12 |
+| 8 | 4 | 15 | 4 |
+| 9 | 3 | 7 | 2 |
+| 10 | 2 | 3 | 0 |
+
+The replay reproduced the independently computed ten-site probability \(1256119/5790786156342337500\) in the added row. The four-copy input and its count ordering were the same as in the earlier pooled audit. The four-copy point still fails the separate variance equality, so passing these joint blocks does not certify the full linked relaxation.
