@@ -8,6 +8,7 @@ from math import comb
 import os
 import sys
 
+import pooled
 from search import TARGET, augmented, control, gram, retain_dual
 from four_copy_pair_moments import model, sectors
 
@@ -74,6 +75,7 @@ def antisymmetric_rows():
 def checks():
     control()
     weights = gram.read_weights(Path("certificates/four_copy_full_gram_sdp.json.gz"))
+    assert pooled.replay(weights) == [12,6,2,1,0]
     row, bound = antisymmetric_rows()[2]
     value = sum(weights.get(i, 0)*c for i,c in row.items()) / comb(11,8)
     assert value > bound / comb(11,8) > 0
@@ -102,5 +104,6 @@ if __name__ == "__main__":
         def strengthened(overlaps):
             return original_inequalities(overlaps) + antisymmetric_rows()
         gram.marginal_inequalities = strengthened
+        pooled.install(gram)
         gram.conditioned_model = mixed_model
         gram.main()
