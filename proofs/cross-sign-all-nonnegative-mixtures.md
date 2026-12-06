@@ -19,3 +19,7 @@ Thus a check of this scalar for all distinct even outside masks, together with t
 ## Registered exact replay
 
 Use the four-copy count law and explicit completion pinned by the [previous degree audit](cross-sign-degree-inequalities.md#registered-exact-test). Compute the unnormalized overlaps with the same raw count ordering and exchange characters. Check overlap nonnegativity and the weight-two inequality for every distinct even outside pair. The labeled unit-vector tests were already checked by the [exact retained-word control](cross-sign-retained-word-gram.md#removing-the-known-projector-components). Use one process, no seed, exact fraction arithmetic, a 120-second wall bound and a 1 GiB address-space cap. Retain all failed coefficient patterns. A pass certifies these mixture tests for this completion alone.
+
+## Exact replay result
+
+Every one of the 840 required off-diagonal overlap signs is nonnegative. All 120 distinct pairs of even outside masks satisfy the weight-two coefficient inequality. The four-copy certificate blob was a84db1822b548af4e49cb5417734cb6fd70ba7fe, and the exchange characters were reconstructed from the original count model. Together with the pinned unit-vector results, this proves that the archived explicit completion passes the centered retained-word Gram and all pair purity caps for every nonnegative outside mixture. This is stronger than the unit and two-word control. The archived diagonal law still fails the separate variance equality, and the result does not produce a common resolved four-copy state.
