@@ -19,3 +19,9 @@ There is an analogous test before averaging over \(B\). For any nonnegative weig
 ## Registered audit of the explicit completion
 
 Audit (1) for the [explicit rational completion of the archived seed](cross-sign-degree-inequalities.md#exact-degree-result-and-a-constructive-follow-up). Use the same pinned inputs and normalization, one process, exact rational arithmetic, no seed, a 120-second wall limit and a 1 GiB address-space limit. Recover each \(u_i(B)\) by subtracting the residual diagonal from its flat-spectrum target, and test all outside coordinates of the seven nonzero edge types. A violation excludes that particular completion under (1). The archived diagonal law may admit a different completion.
+
+## Exact replay result
+
+All 112 diagonal coordinates of the seven nonzero edge types pass (1). The calculation used exact fractions and reduced the outside masks by their size, counting each size with its binomial multiplicity. It independently identified the four retained exchange signs from the raw sector character traces. The certificate blob was a84db1822b548af4e49cb5417734cb6fd70ba7fe and the original count-order source blob was 5ae07dc0147bc985326cafbdd6e923a8c3693817.
+
+The diagonal-cap replay leaves the explicit completion feasible for these coordinate tests. It does not test arbitrary nonnegative mixtures \(z\) or the existence of a common resolved four-copy operator. The archived diagonal law still fails the separate [variance equality](paired-swap-variance-row.md#exact-replay-result).
