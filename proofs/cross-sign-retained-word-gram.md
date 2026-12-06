@@ -1,0 +1,9 @@
+# Joint purity Gram on the retained sign words
+
+Use the six-site split and the variables of [the cross-sign assignment](../handovers/four-copy-cross-sign/HANDOVER.md). For any nonnegative outside coefficients z, put R = sum_B z_B R_B. The Hilbert–Schmidt Gram of the positive operators R^(1/2) P_alpha R^(1/2) has entry Tr(P_alpha R P_beta R). Its diagonal is the purity u_i = z^T U_i z. Its off-diagonal after the prescribed layer averaging is x_ij = z^T X_ij z. Averaging permuted Grams preserves positivity. This imposes positivity on all 32 retained words of each parity simultaneously. The previously imposed pair caps are its order-two principal submatrices.
+
+Write n_i = binom(6,i). For a repeated weight, differences inside the layer have eigenvalue u_i - x_ii. In the remaining space use unnormalized indicator vectors of the weight layers. Their Gram has diagonal n_i u_i + n_i(n_i-1)x_ii and off-diagonal n_i n_j x_ij. At singleton layers omit the same-layer term. These tests together are equivalent to positivity of the averaged 32-word matrix. All constraints are linear matrix inequalities in the free-law and completion variables for fixed z.
+
+## Registered control
+
+On the rational seed and completion pinned at 528979e, test every unit outside vector and every sum of two different units, with both parity classes. Use direct raw exchange signs from 037a43f, exact arithmetic, and enumeration by outside mask size and intersection with labeled multiplicities. Check the layer differences and all principal minors of the three- or four-layer matrix. One process, no random seed, at most 120 seconds and 1 GiB. Run experiments/cross_sign_retained_word_check.py from the repository root. An exact negative minor rejects this explicit completion only. A pass is a control for the free-law solver.
