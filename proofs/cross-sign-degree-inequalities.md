@@ -30,3 +30,11 @@ This uses **raw certificate indices**. Among equal-plus signs, pair exchange is 
 ## Registered exact test
 
 Evaluate the two matrices in (1) on the archived [full four-copy Gram point](../certificates/four_copy_full_gram_sdp.json.gz) at aa50fb86. Use the original count source from that revision and identify the exchange signs from the character trace at \((13)(24)\). Use one process, exact integer or rational symmetric elimination, no seed, a 120-second wall bound and a 1 GiB address-space cap. Retain any zero pivot, negative direction or exact pass. This is a fixed-seed audit and does not duplicate the full feasibility run.
+
+## Exact degree result and a constructive follow-up
+
+Both degree matrices are positive definite at the archived point, each with 16 positive pivots after exact fraction-free elimination. The input certificate blob was a84db1822b548af4e49cb5417734cb6fd70ba7fe and the count-order source blob was 5ae07dc0147bc985326cafbdd6e923a8c3693817.
+
+A sufficient condition for the even completion can be checked with one further matrix. If all four \(D_i\) are positive and \(15D_2-D_0-D_6\succeq0\), assign \(X_{02}=D_0/15\), \(X_{26}=D_6/15\), \(X_{22}=(D_2-(D_0+D_6)/15)/14\), and \(X_{44}=D_4/14\). Set all other even edges to zero. The degree rule then holds at every layer, since weights two and four each have 15 words and each singleton has one. The odd completion always exists if its residuals are positive: each odd layer has more than one word and can use only its own same-layer edges, dividing its residual by the layer size minus one. These are exact sufficient conditions for the completion with no shared four-copy representation claim.
+
+Register the additional sufficient-condition check on the same pinned inputs with the same budget. Check all seven residual matrices and the weight-two surplus by exact elimination, then verify the constructed edge row equations if it passes. Failure of the surplus test alone does not exclude another completion.
