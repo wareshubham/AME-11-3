@@ -1,0 +1,17 @@
+# A simplex construction for a shared six-copy moment table
+
+The [shared cubic-table model](../handovers/six-copy-layer-moments/HANDOVER.md) adds six-copy moments to the cross-sign overlaps for retained weight layers. This note gives a direct rational construction of the auxiliary table for a fixed four-copy point when the layer Gram is sufficiently diagonally dominant.
+
+For a fixed outside weight, let \(t_i\) be the retained layer traces and \(G_{ij}\) their Gram in the unscaled projector units of the handover. Assume \(G_{ij}\ge0\), \(\sum_jG_{ij}=t_i\), and \(2\sum_{j\ne i}G_{ij}\le t_i\). On the simplex of retained layers, place mass \(4G_{ij}\) at \((e_i+e_j)/2\) for \(i<j\), and mass \(t_i-2\sum_{j\ne i}G_{ij}\) at \(e_i\). The measure has total mass \(\sum_i t_i\). Its first and second moments are \(t_i\) and \(G_{ij}\). Its third moments
+\[
+ T_{ijk}=\int x_i x_j x_k\,d\mu(x)
+\]
+are nonnegative, symmetric, satisfy \(\sum_k T_{ijk}=G_{ij}\), and give a positive matrix \((T_{ijk})_{ij}\) for each \(k\). Indeed each integrand for that matrix is \(x_k xx^{\mathsf T}\succeq0\). These are the table conditions other than the integer-count rows.
+
+For any union of layers, write \(t,u,v\) for the sums of the first, second and third moments on that union. The indicator sum \(\sum_{i\in I}x_i\) is \(0,1/2\), or \(1\) on this measure. Since \(a^3=(3/2)a^2-(1/2)a\) at all three values, \(v=(3u-t)/2\). The raw-count third centered moment in the [integer constraints](cross-sign-six-copy-count-constraints.md) is consequently zero. This need not be allowed by the integer rows, so those rows still require exact verification.
+
+Each cubic count expression is a quadratic in the integer parameter \(j\). Its leading coefficient is \(t-\ell\) or \(b-t\), for lower and upper endpoint \(\ell,b\), respectively. When this coefficient is positive, testing the two integers adjacent to the rational vertex suffices for every \(j\). If it vanishes, check that the linear coefficient vanishes and test the constant; a nonconstant linear expression fails on some integer. This provides an exact alternative to a finite window of \(j\)'s.
+
+## Registered fixed-point check
+
+Test the construction on the [fractional-cut perturbation of the archived completion](cross-sign-fractional-cut-perturbation.md), using the four-copy count input and ordering at aa50fb86. For each of the six outside sizes, recover the layer Gram using the perturbed edge diagonals and the exact row sums. Verify the measure weights, the reconstructed first and second moments, the third-table identities and positivity, and both count polynomials for every integer \(j\) and every nonempty proper layer union. Use one process, exact rational arithmetic, no seed, a 120-second wall bound and 1 GiB address-space cap. Record a failing union and \(j\) or confirm passage. This checks an auxiliary table at a fixed law only and does not rerun the free-law solver.
