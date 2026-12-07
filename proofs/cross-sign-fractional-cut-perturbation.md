@@ -15,3 +15,9 @@ If these tests pass, all fractional-trace cuts pass, including arbitrary outside
 ## Registered test
 
 Evaluate the modified completion on the same pinned inputs, raw exchange signs and normalization as the [degree replay](cross-sign-degree-inequalities.md#registered-exact-test). Use one process, exact rational arithmetic, no seed, a 120-second wall bound and a 1 GiB address-space limit. Test all matrix floors in the first condition and the centered label Gram for each of the 32 outside mask coordinates across the two parity classes. Verify the degree equations after the perturbation. Record every failed test. Failure of a matrix floor alone does not exclude the modified completion, and a pass does not produce a common resolved four-copy operator.
+
+## Exact result
+
+All ten matrix floors pass by exact fraction-free elimination after clearing positive denominators. All 32 unit outside masks pass the centered Gram and within-layer tests. Each centered layer matrix has zero row sum exactly. The perturbed edges satisfy every degree equation by direct rational substitution. The replay used the same certificate blob a84db1822b548af4e49cb5417734cb6fd70ba7fe as the degree audit.
+
+Therefore the archived diagonal law has a rational cross-sign completion satisfying all fractional-trace cuts on outside indicators, including arbitrary partial-layer selections. It also satisfies the centered Gram and pair caps for all nonnegative outside mixtures by the unchanged mixed coefficients. The earlier completion's failure is repaired at the level of these constraints. The diagonal law itself still fails the [variance equality](paired-swap-variance-row.md#exact-replay-result). A common realization of all the four-copy observables and feasibility for a free diagonal law remain open.
