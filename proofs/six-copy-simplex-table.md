@@ -25,3 +25,20 @@ Register this follow-up with the same inputs and budget. Check positivity and th
 The first tree order reproduces all Gram entries and shared-table identities. It fails four integer rows, constituting two complementary pairs. Their outside weights and retained layer unions are \(2:\{4\},\{0,2,6\}\) and \(3:\{5\},\{1,3\}\). The lower-row violations for the singleton unions have \(j=327,28\) and approximate residuals \(-0.1344600,-0.2416865\), respectively, with exact negative signs.
 
 Register enumeration of all leaf-removal orders on each of the two small layer trees and all six outside weights, under the same exact arithmetic and resource budget. Select the first passing table at each outside weight, if any, and retain the counts of failed orders. This tests finitely many explicit tables. A failure does not exclude a table outside this construction.
+
+## Exact result
+
+A tree order passes at every outside weight. The exact enumeration gives:
+
+| Outside weight | Orders tested | Orders passing all integer rows | First passing order |
+| ---: | ---: | ---: | --- |
+| 0 | 12 | 12 | \(0,4,2,6\) |
+| 1 | 4 | 4 | \(1,3,5\) |
+| 2 | 12 | 2 | \(0,6,2,4\) |
+| 3 | 4 | 1 | \(1,3,5\) |
+| 4 | 12 | 12 | \(0,4,2,6\) |
+| 5 | 4 | 4 | \(1,3,5\) |
+
+All reconstructed first and second moments and the shared-table row sums agreed exactly. Nonnegative rational masses certify the six-copy PSD slices. Checking the two vertex-adjacent integers for each polynomial used 2,304 evaluations across the 48 attempted tables, including 26 negative values on the rejected orders.
+
+The selected orders and leaf rule specify an exact rational auxiliary table for each weight. Thus the perturbed archived completion passes the linked cubic-table conditions and the integer rows for every integer \(j\) in this reduced model. The archived four-copy law still fails the separate variance equality. The table does not certify feasibility of a common six-copy moment operator or of the full free-law system.
