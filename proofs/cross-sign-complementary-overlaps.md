@@ -12,3 +12,5 @@ For outside weight h, retained weights i,j and intersection t, take full sign sh
 ## Registered check
 
 Use the point and revision of d02a16b. Test the odd weight pair (1,5) for a single outside minus. The perturbed completion assigns this edge zero. Reconstruct its required value from the five-site count formula. Independently check all layer degree sums by explicit enumeration of retained partners, with the six-site diagonal overlaps as controls. Use exact fractions, one process, no seed, 120 seconds and 1 GiB. Save the replay as experiments/cross_sign_complementary_overlaps.py.
+
+The required averaged (1,5) edge diagonal is strictly positive, approximately 3.370051698902741e-10. The replay prints its exact fraction. The perturbed completion has a zero matrix on that edge, so it violates complementary-cut consistency despite passing every fractional-trace cut. The degree sums agreed for all 192 outside-weight and labeled retained-word choices. These sums leave the possibility of a different completion with the required diagonals open.

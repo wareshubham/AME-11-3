@@ -10,7 +10,7 @@ from four_copy_pair_moments import model, multinomial, swap_probability
 from four_copy_conditioned_moments import signed_subset_count
 
 
-def overlap_table():
+def overlap_table(retained=6):
     counts = model()[0]
     with gzip.open("certificates/four_copy_full_gram_sdp.json.gz") as stream:
         weights = json.load(stream)["certificate"]["weights"]
@@ -18,10 +18,10 @@ def overlap_table():
     for index, weight in weights:
         n, shape = counts[int(index)]
         plus, _, _, minus = shape
-        for i in range(max(0, 6-plus), min(6, minus)+1):
-            numerator = (signed_subset_count(plus, n[1], 6-i)
+        for i in range(max(0, retained-plus), min(retained, minus)+1):
+            numerator = (signed_subset_count(plus, n[1], retained-i)
                          * signed_subset_count(minus, n[8], i))
-            denominator = multinomial(shape)*comb(plus, 6-i)*comb(minus, i)
+            denominator = multinomial(shape)*comb(plus, retained-i)*comb(minus, i)
             table[tuple(shape), i] += Fraction(weight)*numerator/denominator
     return table
 
