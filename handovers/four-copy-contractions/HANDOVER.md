@@ -1,8 +1,10 @@
 # Local assignment — four-copy contraction identities for AME(11,3)
 
-**Completed for backgrounds with up to four distinct permutations.** The local run returned `consistent_in_tested_system` with 2,042 distinct backgrounds and rank 201. [Local result and verification](../../results/four-copy-contractions-local-2026-11-30.md)
+**Completed and independently replayed.** All 165,690 ten-site background orbits were covered. The four-copy equations are consistent over the rationals with rank 49,400. Unrestricted AME(11,3) remains open. [Full result and independent replay](../../results/four-copy-contractions-completion-2026-11-30.md)
 
-The later all-background search reached its wall limit after logging 160,009 of 165,690 distinct orbits. [Full-scope attempt](../../results/four-copy-contractions-full-2026-11-30.md)
+The earlier run for backgrounds with up to four distinct permutations returned `consistent_in_tested_system` with 2,042 distinct backgrounds and rank 201. [Local result and verification](../../results/four-copy-contractions-local-2026-11-30.md)
+
+The first all-background attempt reached its wall limit after logging 160,009 of 165,690 distinct orbits. [Full-scope attempt](../../results/four-copy-contractions-full-2026-11-30.md)
 
 The previous amplitude search returned `unknown` from memory exhaustion. This job seeks a short rational contradiction valid for every eleven-qutrit pure state. It uses standard-library Python. Its 12 GiB cap fits below the previous WSL address-space budget. For a new run, check main for a newer claim or return, then record the commit, host budget and run directory before starting.
 

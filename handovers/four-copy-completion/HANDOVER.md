@@ -1,6 +1,8 @@
 # Local job — finish the interrupted four-copy enumeration
 
-Ready for the 64 GB local agent after the registered antisymmetric-reference job. Check for a later full return before starting. The preceding 30-minute job reached 160,009 of 165,690 background orbits. Its last line records counts only. This assignment restarts the unchanged evaluator once with a two-hour wall budget and a 12 GiB address-space cap. Use one local process and no random seed. Any unrestricted AME state must satisfy all the equations in this run.
+**Completed and independently replayed.** All 165,690 ten-site background orbits were covered. The four-copy equations are consistent over the rationals with rank 49,400. Unrestricted AME(11,3) remains open. [Full result and independent replay](../../results/four-copy-contractions-completion-2026-11-30.md)
+
+The preceding 30-minute job reached 160,009 of 165,690 background orbits. Its last line records counts only. The completion run restarted the unchanged evaluator with a two-hour wall budget and a 12 GiB address-space cap. Use one local process and no random seed. Any unrestricted AME state must satisfy all the equations in this run.
 
 Run the following in Bash from the repository root at the commit containing this handover. The evaluator is pinned to the version registered at cc23da8. The command checks both input hashes, runs the existing exact tensor controls and verifies the four-qubit contradiction before starting. Save the actual return status even on timeout.
 
