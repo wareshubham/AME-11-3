@@ -1,0 +1,27 @@
+2 [((-9, -2), '2489773/2985984'), ((-2, -2, -2, -2, 1, 1, 1), '12377/995328'), ((-2, -2, -2, -1, -1, -1, -1, -1), '11/10368'), ((-2, -2, 1, 1, 1, 1, 1, 1, 1), '67/648'), ((-2, -1, -1, -1, -1, -1, -1, -1, -1, -1), '1331/2985984'), ((1, 1, 1, 1, 1, 1, 2, 3), '16205/331776')]
+3 [((-9, -2), '2489773/2985984'), ((-2, -2, -2, -2, 1, 1, 1), '12377/995328'), ((-2, -2, -2, -1, -1, -1, -1, -1), '11/10368'), ((-2, -2, 1, 1, 1, 1, 1, 1, 1), '67/648'), ((-2, -1, -1, -1, -1, -1, -1, -1, -1, -1), '1331/2985984'), ((1, 1, 1, 1, 1, 1, 2, 3), '16205/331776')]
+4 [((-9, -2), '3751005401/6403691520'), ((-3, -3, 1, 1, 1, 2), '12655620263/54644834304'), ((-2, -2, -2, -2, 3), '235985057/5122953216'), ((-2, -2, 1, 6), '3552153209/54644834304'), ((1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), '3588049/266820480'), ('GHZ/AME4 (2, 2, 7)', '430837/7411680')]
+9 [((-9, -2), '3751005401/6403691520'), ((-3, -3, 1, 1, 1, 2), '12655620263/54644834304'), ((-2, -2, -2, -2, 3), '235985057/5122953216'), ((-2, -2, 1, 6), '3552153209/54644834304'), ((1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), '3588049/266820480'), ('GHZ/AME4 (2, 2, 7)', '430837/7411680')]
+27 [((-6, -5), '3592624640113489981/15006476146160369664'), ((-3, -3, 1, 1, 1, 1, 1), '1862049153155009/78158729927918592'), ((-3, -3, 1, 4), '780452674523815397/5002158715386789888'), ('rectangle 2', '1362448396690560725/3751619036540092416'), ('GHZ/AME4 (-4, -4, 3)', '62254975243585/361845971888512'), ('GHZ/AME4 (2, 2, 7)', '1029833569947/22615373243032')]
+81 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+243 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+486 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+729 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+972 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+1215 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+1458 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+1701 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+1944 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+2187 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+2430 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+2673 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+2916 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+3159 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+3402 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+3645 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+3888 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+4131 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+4374 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+4617 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+4860 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+Five-site moment for two alternating blocks: -4091/195657

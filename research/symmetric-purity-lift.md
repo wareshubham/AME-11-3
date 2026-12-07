@@ -11,3 +11,30 @@ Register an additional direct test using a normalized symmetric occupation vecto
 The enlarged numerical hull still missed the full target. Include tensor powers of pure products of ternary GHZ blocks for every integer partition of eleven, allowing any four-site GHZ block to be replaced by the uniform state on (x,y,x+y,x+2y). Every pair of these four coordinates determines x,y, so its two-site marginals are flat. The GHZ block has purity 1/3 on each nonempty proper subset. Neither construction restricts the AME state in the spectral test: these vectors test positivity of the proposed certificate. Use the same budget and exact checks.
 
 Finally test the full target at t=2,3,4,9,27,81 as well as the registered multiples of 243. At the smaller orders allow every even number of sufficiently large alternating blocks. Include rectangular bipartite trials only when the height divides t. Partial tracing a feasible symmetric extension supplies all smaller levels. No infeasibility conclusion will be drawn from failure of the trial hull.
+
+## Exact result
+
+Let H be the eleven-qutrit space. There exists a trace-one positive operator on Sym^27(H) whose two-copy marginal reproduces the locally twirled two-copy data of a hypothetical AME(11,3). Write F_S for the swap of two copies on the sites in S. The AME equations and purity give tr(F_S rho^⊗2) = 3^(-min(|S|,11-|S|)) for every S. An average over site relabelings and independent single-site unitaries acting identically on every copy preserves these values. The local two-copy commutant is spanned by tensor products of identities and swaps. Consequently these 2048 numbers determine the entire locally twirled two-copy marginal.
+
+The certificate mixes six positive trace-one states. For a signed block take the normalized projector onto the symmetric (+) or alternating (−) power of the block space on 27 copies. Each alternating block below has dimension at least 27. The paired minus signs make the product invariant under simultaneous copy permutations on its support. A normalized power projector has the normalized two-copy projector of the same sign as its two-copy reduction, by unitary invariance and swap parity. This gives partial-swap expectation (3^(m-j) ± 3^j)/(3^m ± 1) on j of the m block sites.
+
+| Blocks on eleven sites | Exact mixture weight |
+|---|---:|
+| Alternating 6, alternating 5 | 3592624640113489981/15006476146160369664 |
+| Alternating 3 twice, symmetric 1 five times | 1862049153155009/78158729927918592 |
+| Alternating 3 twice, symmetric 1 and 4 | 780452674523815397/5002158715386789888 |
+| Rectangular irrep on a 2 by 9 site split, height 9 and width 3 | 1362448396690560725/3751619036540092416 |
+| Tensor power of AME(4,3), AME(4,3), GHZ(3,3) | 62254975243585/361845971888512 |
+| Tensor power of GHZ blocks of sizes 2, 2 and 7 | 1029833569947/22615373243032 |
+
+For the rectangular trial, Schur–Weyl duality places an S_t module of the indicated shape in each side's tensor power whenever its height fits both block dimensions. Choose one occurrence on each side, take the maximally entangled vector in a common real orthonormal basis of these equivalent modules, then average independent block unitaries. The diagonal action of S_t fixes that vector. The expectation of a transposition on either side is its normalized character c. The diagonal copy swap has eigenvalue +1, so only joint signs ++ and −− occur, with weights (1+c)/2 and (1−c)/2. For the 27-copy trial c = −3/13. For the pure products in the table the four-site AME block is the normalized uniform state on (x,y,x+y,x+2y) over the ternary field. The final site and local-unitary averages apply to all six states.
+
+The independent standard-library replay computes reduced matrices of the pure code blocks directly, enumerates all 2048 subsets, and verifies the mixture using rational arithmetic. Partial trace supplies the same two-copy data on every symmetric-copy level from 2 through 27. A positivity certificate using only these twirled two-copy data and global symmetric support therefore cannot separate the AME target at those levels. Such a mixture need satisfy neither separability across copies nor the higher-copy identities of a single pure state.
+
+The single scalar objective has a higher obstruction. On the 5 by 6 site split take the rectangle of height 243 and width k. It has t = 243k copies and c = (k−243)/(243k−1). Among all 462 five-site cuts, the ++ and −− mean partial swaps are respectively 162499/5143215 and −4091/195657. The resulting mean minus 1/243 is
+
+    2(7758423k − 152513773) / (47806605(243k − 1)).
+
+At k = 19 this equals −115994/2507673735. Thus the unmodified lifted sum of five-site purities minus its AME value has a negative expectation even at 4617 copies, and at every smaller level down to two by partial trace. This scalar conclusion leaves open whether other two-copy linear inequalities work beyond 27 copies. The physical pure-state sum of squared marginal defects is always nonnegative.
+
+Replay both exact claims with `python -B experiments/verify_symmetric_purity_lift.py` (Python 3.10+). The separate exploration script `experiments/symmetric_purity_lift.py` uses SciPy to select candidate supports. Its search transcript is in `results/symmetric-purity-lift-2026-12-07.txt`. At 81 and the tested multiples of 243 the solver did not find the full target in the finite trial hull.
