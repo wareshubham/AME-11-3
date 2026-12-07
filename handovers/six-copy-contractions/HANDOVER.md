@@ -6,16 +6,15 @@ Register against the repository version containing search.py below. Use the CPU 
 
 A row inserts the signed sum over permutations of four out of six ket labels at one site, multiplied on the left by a fixed local permutation. Any four qutrit indices antisymmetrize to zero. Whenever a ket and bra share at least six sites, use the exact marginal I/3^(11-m) on their other 11-m sites to splice their wires and remove them. Remove all such pairs. Sort the sites after taking a common site average. Independent global reindexing of kets and bras, and complex conjugation after taking real parts, preserve the unknowns. The local dimension identities remain valid without any physical permutation-symmetry assumption on the state. A row with no unknowns and a nonzero constant is a candidate contradiction. Any rational linear combination with that property is equally decisive.
 
-Local commands from the repository root:
+On the 64 GB Linux or WSL machine, run the following command from the repository root. The runner uses Python 3 with NumPy, GNU time and timeout, and util-linux prlimit. It records the input revision, any driver changes, seed, output, peak RSS and exit status in the run directory it prints. Results belong in a compact return on main identifying that input revision.
 
-    out=$(mktemp -d)
-    job=handovers/six-copy-contractions/search.py
-    git rev-parse HEAD > "$out/revision.txt"
-    sha256sum "$job" > "$out/hash.txt"
-    OPENBLAS_NUM_THREADS=1 python -B "$job" --control
-    /usr/bin/time -v -o "$out/resources" timeout -k 15s 2400s prlimit --as=17179869184 python -uB "$job" --rows 30000 --out "$out/return.json" > "$out/stdout" 2> "$out/stderr"
-    rc=$?; echo "$rc" > "$out/exit"
+    bash handovers/six-copy-contractions/run-local.sh
+
+For independent replay, site permutations are indexed from zero in lexicographic order on images of 0 through 5. Row insertion right-composes the distinguished permutation with the signed permutation of the first four images' domain. For each original row, the exporter clears denominators by multiplying by 3 raised to the largest total splice exponent among its 24 terms, before like terms cancel. The coefficients in a candidate refer to these scaled rows.
 
 If a candidate is saved, rerun with --verify on that file. Independently expand its original signed permutations using a separate implementation, verify every coefficient and the remaining constant exactly, and audit each contraction before declaring nonexistence. The replay in the driver only checks arithmetic with its own conventions. A clean run without a certificate, a timeout, truncation, or an out-of-memory result is inconclusive. Retain logs for such returns; do not treat them as evidence of a construction. A reduced cloud smoke run checks plumbing only.
 
 The first 96 independent random backgrounds (seed 113006) gave 18 nonzero rows and 18 pivots. To increase overlap, alternate independent rows with families of rows through a shared full diagram. For each family sample two to five site types, a common eleven-site background, and distinguish each type in turn. At the distinguished site antisymmetrize four of the six ket labels, retaining the other two. Relabel the diagram to put the chosen quartet first. Use all 15 quartets, in seeded order. Every such row includes the original diagram before cancellations. Use both generic site permutations and permutations close to a common one. Record nonzero, constant-bearing and unreduced six-wire row counts together with pivots. Register a second 96-row cloud plumbing check under one minute and 1 GiB before local pickup.
+
+
+The updated 96-row cloud pilot produced 20 nonzero equations and 14 independent pivots. Twelve rows contained a constant and five retained a six-wire term. The tested span yielded no contradiction. The controls compared contractions to exact values for a three-qutrit GHZ tensor and the four-qutrit ternary code tensor, checked relabelings, and recovered the known four-qubit contradiction −3/16 with three spectator wires. The 30000-row run is awaiting a local return.
