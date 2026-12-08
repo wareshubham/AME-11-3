@@ -16,3 +16,20 @@ Save the compact outcome in result.json in this directory. The exact verifier re
 ## Independent witness replay
 
 Register a solver-free replay of any recovered assignment, storing its nonzero coordinates in keys' lexicographic order (zero-based column indices). Check every raw row by substitution and every radius with rational arithmetic. Recompute each order optimum by tracking the number of edges crossing the set of processed vertices. If the open-edge count changes from b to c at an insertion, then |c−b| = |11−2r|. For 2k vertices the optimal exponent is 11k minus one half of the least total absolute change of the open-edge count along a complete ordering. Use a separate subset recurrence and independently enumerate the permutation images. Use the same per-pass resource limits as above.
+
+## Result
+
+The substitution witness from the preceding experiment violates 671 of the diagram bounds. For example, take the four-copy diagram with site permutations numbered
+
+    0, 0, 0, 0, 1, 7, 8, 22, 22, 22, 22
+
+in zero-based lexicographic order on the image tuples. Number the kets 0 through 3 and the bras 4 through 7. The vertex order (6,1,5,3,7,2,4,0) gives incoming degrees (0,5,5,6,5,6,6,11). Its exponent is 30. This is optimal since only the six interior vertices can contribute and each contributes at most five. The former assignment gives −277607/23245229340, exceeding the allowed magnitude 1/14348907 by a factor of 277607/1620. This rules out that assignment as data from an AME state.
+
+The replacement rational assignment satisfies all 30,000 original rows and the optimized bounds on all 64,293 terminal coordinates. Over all coordinates the largest squared ratio of magnitude to bound is exactly 1583714020849/56250000000000, so every coordinate uses less than 16.8% of its allowed magnitude. One common coordinate is used each time the same reduced diagram appears. The bounds and equations together therefore admit a rational solution. Realizability of all these coordinates by powers of a single pure state remains open.
+
+The compressed certificate lists the nonzero rational values by sorted column index. Omitted columns have value zero and the constant coordinate is one. The solver-free verifier regenerates the equations, substitutes all coordinates, and computes the exponents from the site permutations using cut-width variation. [Exact assignment](assignment.json.gz) · [Search result](result.json) · [Replay](replay.json)
+
+    c++ -std=c++17 -O2 experiments/six-copy-order-bounds/widths.cpp -o /tmp/ame113-width-bounds
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 180s prlimit --as=1073741824 python3 -B experiments/six-copy-order-bounds/verify.py /tmp/ame113-width-bounds
+
+Pass the optional argument `--witness PATH` to check.py to save a fresh optimizer-assisted assignment. The saved rational witness can be checked independently of the optimizer version.

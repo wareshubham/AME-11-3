@@ -393,6 +393,7 @@
     "hypothesis": "Resolve unrestricted AME(11,3) with an exact all-cut construction or a universally valid infeasibility certificate.",
     "progress": "The original aggregate objective has exact minimum 1/6 and that minimizing law has no detailed lift. The common probability and balanced-moment model remains the active proof search. The bounded expanded, linked, and direct conic runs ended before exact common-law feasibility or infeasibility was certified.",
     "evidence": "results/four-copy-common-law-2026-12-01.md",
-    "six_copy_contraction_check": "experiments/six-copy-contractions-2026-12-08/README.md"
+    "six_copy_contraction_check": "experiments/six-copy-contractions-2026-12-08/README.md",
+    "six_copy_order_bounds": "experiments/six-copy-order-bounds/README.md"
   }
 ]
