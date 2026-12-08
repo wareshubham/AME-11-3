@@ -9,7 +9,7 @@ import sys
 
 import numpy as np
 from scipy.optimize import linprog
-from scipy.sparse import coo_matrix
+from scipy.sparse import coo_matrix, hstack, vstack
 
 HERE=Path(__file__).resolve().parent
 SHARED=HERE.parent/'four-copy-shared-boundary'
@@ -100,7 +100,7 @@ def sector_conditions(unique,fixed,step,incumbent):
                 yield row,-low*high
 
 
-def solve(mode,rows,cones,signs,order,exp,old,fourier,extra,unique):
+def solve(mode,rows,cones,signs,order,exp,old,fourier,extra,unique,linear=(),anchor=False):
     nums={k for nodes in unique for k,e in nodes[:2] if k}
     diags={k for nodes in unique for k,e in nodes[2:] if k}
     touched=nums|diags
@@ -115,6 +115,7 @@ def solve(mode,rows,cones,signs,order,exp,old,fourier,extra,unique):
     def conditions():
         yield from previous_conditions(cones,exp,legacy,steps)
         yield from sector_conditions(unique,fixed,steps,old)
+        yield from linear
     def matrix(lines,equality):
         rr,cc,dd,bs=[],[],[],[]
         pinned_bad=0
@@ -140,8 +141,19 @@ def solve(mode,rows,cones,signs,order,exp,old,fourier,extra,unique):
     for k in free:
         rad=Q(57735,100000) if exp[k]%2 else Q(1)
         bounds.append((0 if k in signs else -rad,rad))
-    res=linprog(np.zeros(len(free)),A_eq=A,b_eq=b,A_ub=U,b_ub=ub,
-                bounds=[(float(lo),float(hi)) for lo,hi in bounds],method='highs',
+    near=sorted(set(free)&nums) if anchor else []
+    if near:
+        U=hstack([U,coo_matrix((U.shape[0],len(near)))]).tocsr()
+        A=hstack([A,coo_matrix((A.shape[0],len(near)))]).tocsr()
+        r,c,v,dist=[],[],[],[]
+        for j,k in enumerate(near):
+            for sign in (-1,1):
+                r.extend([len(dist)]*2);c.extend([pos[k],len(free)+j]);v.extend([sign,-1])
+                dist.append(float(sign*old.get(k,0)/steps[k]))
+        U=vstack([U,coo_matrix((v,(r,c)),shape=(len(dist),U.shape[1]))]).tocsr()
+        ub=ub+dist
+    res=linprog(np.r_[np.zeros(len(free)),np.ones(len(near))],A_eq=A,b_eq=b,A_ub=U,b_ub=ub,
+                bounds=[(float(lo),float(hi)) for lo,hi in bounds]+[(0,None)]*len(near),method='highs',
                 options=dict(time_limit=45,primal_feasibility_tolerance=1e-10,dual_feasibility_tolerance=1e-10))
     info['status']=res.message
     if not res.success: return None,info
@@ -158,6 +170,7 @@ def main():
     p.add_argument('mirrors')
     p.add_argument('orders')
     p.add_argument('--output',type=Path,default=HERE/'result.json')
+    p.add_argument('--collective',action='store_true')
     args=p.parse_args()
     controls()
     rows,base,cones,signs,order,fourier,exp,extra=lift.problem(args.mirrors,args.orders,json.loads((SHARED/'fit.json').read_text()))
@@ -175,17 +188,54 @@ def main():
                 new_coordinates=len(new),columns=len(order),new_by_order=dict(Counter(k for k,w in new)),
                 attempts=[])
     assert len(cases)==1980
-    for mode in ('local','all_rows','secants'):
-        answer,info=solve(mode,rows,cones,signs,order,exp,old,set(fourier),extra,unique)
+    if args.collective:
+        if args.output.resolve()==(HERE/'result.json').resolve():
+            p.error('--collective requires a separate --output file')
+        old=split.ref.load_assignment(HERE/'assignment.json.gz',order)
+        import projection
+        groups=list(projection.cuts(cases))
+    else:
+        groups=[]
+    linear=[]
+    def add_cuts(v):
+        seen=set()
+        failed=0
+        for _,g,hs,d in groups:
+            identity=g,tuple(sorted(hs)),d
+            delta=projection.gap(v,g,hs,d)
+            if delta>=0: continue
+            failed+=1
+            if identity in seen: continue
+            seen.add(identity)
+            a=value(v,g)
+            row=Counter({d[0]:-Q(1,3**d[1])})
+            row[g[0]]+=2*a/3**g[1]
+            offset=-a*a-delta/16
+            for h in hs:
+                t=value(v,h)-a/3
+                row[h[0]]+=Q(9,4)*t/3**h[1]
+                row[g[0]]-=Q(3,4)*t/3**g[1]
+                offset-=Q(9,8)*t*t
+            linear.append((row,offset))
+        return failed
+    if groups: add_cuts(old)
+    modes=['local','all_rows','secants']+(['secants']*9 if groups else [])
+    for mode in modes:
+        answer,info=solve(mode,rows,cones,signs,order,exp,old,set(fourier),extra,unique,linear,bool(groups))
         report['attempts'].append(info)
         print(info,flush=True)
+        if answer is not None and groups:
+            info['cuts_before']=len(linear)
+            info['failed_collective']=add_cuts(answer)
+            if info['failed_collective']:
+                answer=None
         if answer is not None:
             assert not sector_audit(cases,answer)
             assert all(answer.get(k,0)==old.get(k,0) for k in fourier)
-            lift.save(args.output.with_name('assignment.json.gz'),order,answer)
+            lift.save(args.output.with_name('collective-assignment.json.gz' if groups else 'assignment.json.gz'),order,answer)
             report['exact_joint']=True
         args.output.write_text(json.dumps(report,indent=2)+'\n')
-        if answer is not None: break
+        if answer is not None or (mode=='secants' and not info.get('failed_collective') and groups): break
 
 
 if __name__=='__main__': main()
