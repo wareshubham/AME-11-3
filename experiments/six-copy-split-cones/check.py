@@ -261,7 +261,7 @@ def recover_faces(rows, keys, exp, constraints, signs, fixed, steps, conditions,
                     if k in pinned:
                         const += v*pinned[k]
                     elif v:
-                        row[k] = v
+                        row[k] = F(v)
                 if const:
                     row[()] = const
                 if row:
@@ -273,10 +273,11 @@ def recover_faces(rows, keys, exp, constraints, signs, fixed, steps, conditions,
         except ValueError:
             log.append(dict(tolerance=tolerance,status='inconsistent active set'))
             continue
+        assert all(isinstance(v,(int,F)) for v in point.values())
         sign,det = audit(point,signs,constraints)
         radii = sum(v>1 for v in ref.order.ratios(point,exp).values())
         equalities = ref.order.residuals(rows,point)
-        log.append(dict(tolerance=tolerance,pinned=len(pinned),extra_equalities=len(reduced),
+        log.append(dict(tolerance=tolerance,pinned=len(pinned),reduced_rows=len(reduced),
                         failed_signs=sign,failed_cones=det,failed_radii=radii,failed_rows=equalities))
         if not (sign or det or radii or equalities) and point[()]==1:
             return point,log
