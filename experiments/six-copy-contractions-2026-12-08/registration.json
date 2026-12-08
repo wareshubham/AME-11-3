@@ -1,0 +1,14 @@
+{
+  "hypothesis": "The rational span of these sampled six-copy identities contains a nonzero constant, contradicting the unrestricted AME equations.",
+  "source_revision": "a44e2b9744ee46a586d9f2107985c520ec8a333a",
+  "driver": "handovers/six-copy-contractions/search.py",
+  "rows": 30000,
+  "seed": 113006,
+  "threads": 1,
+  "wall_seconds": 120,
+  "address_space_bytes": 1073741824,
+  "controls": "Run the pinned driver's --control first, under the same limits.",
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 120s prlimit --as=1073741824 python3 -uB handovers/six-copy-contractions/search.py --rows 30000 --seed 113006 --out experiments/six-copy-contractions-2026-12-08/result.json",
+  "acceptance": "Replay any candidate constant exactly, independently expand its signed equations and audit the arbitrary-state reduction. A time or memory cap or a search without a certificate leaves existence open.",
+  "artifacts": ["result.json when emitted", "observed.json for controls, exit status, resource use and last progress"]
+}
