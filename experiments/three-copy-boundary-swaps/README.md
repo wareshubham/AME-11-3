@@ -11,3 +11,7 @@ Use all partitions deterministically, with the original seed 113006 for the arch
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 240s prlimit --as=1073741824 python3 -B experiments/three-copy-boundary-swaps/check.py
 
 Record the results in result.json and the independent check in replay.json in this directory.
+
+## Shared completion test
+
+At `6e8e164`, two partitions exclude the incumbent, although both have positive Schur slack when only AME-forced entries are used. Test the four nontrivial partitions together, using a single variable for each reduced terminal wherever it appears. Try a common constant for the terminal values and a weighted least-squares fit of the four normalized projection norms, with rational recovery. If the exact Schur tests pass, pin the resulting values in the previous six-copy fit, keeping all its rows, norm bounds, signs, closure and split constraints. Check all of them again from the resulting coordinates. A fit for the four new blocks alone has narrower scope. Use the same resource budget per run and save the joint-search outcome, any witness, and the separate Walsh-transform replay here.
