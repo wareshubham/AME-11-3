@@ -15,3 +15,11 @@ One may use the projector \((I\pm T)/2\) and multiply its Gram by two. Real part
 ## Registered audit
 
 Audit the exact assignment in experiments/six-copy-split-cones at the snapshot containing this registration. Regenerate the original terminal ordering and append its 275 additional doubled coordinates using the existing split convention. For each of the first 20 sorted nonzero \(k=3,4\) coordinates of the original magnitude-bounded assignment, use every pair of ket vertices and every site for the swap. Apply (1) when the four reduced diagrams are determined by the archived assignment. Do not assume a value for a diagram absent from its terminal order. Zero is available only for listed terminal coordinates omitted by the sparse assignment. Use one process, one numerical-library thread, exact rational checks, no new seed, a 240-second wall bound and a 1 GiB address-space cap. Confirm the projection normalizations on small diagram controls. Retain all failure counts and the first exact diagnostic. This is a fixed-witness test, not a free-law solve.
+
+## Exact result
+
+The archived split-cone witness violates the swap-resolved condition. Of 1,980 candidate cuts and site choices, 1,597 determined all four entries from that assignment. All 648 complete three-copy cases passed. Among the 949 complete four-copy cases, 58 symmetric and 103 antisymmetric determinants were strictly negative. The respective negative diagonal counts were 28 and 85. Counts are over the sampled cut and site choices, so repeated diagrams can contribute multiple times. The two first failures were also reconstructed using separate graph wiring, reverse-order Schmidt elimination, and exact Schur complements. [Audit and replay instructions](../experiments/six-copy-swap-resolved/README.md) · [Exact result](../experiments/six-copy-swap-resolved/result.json)
+
+For example, at the first antisymmetric failure the lower diagonal is
+`4374572889336799/103860626432694884438952600 - 1/10460353203`,
+which is strictly negative. This excludes the archived assignment as an AME moment vector despite its success on the earlier split constraints. Feasibility of the strengthened constraints with free coordinates and the existence of unrestricted AME(11,3) remain open.
