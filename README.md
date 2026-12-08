@@ -41,7 +41,7 @@ $$
 \operatorname{Tr}_{S^c}(|\psi\rangle\langle\psi|)=\frac{I_{243}}{243}.
 $$
 
-There are $\binom{11}{5}=462$ cuts and $3^{11}=177147$ complex coefficients. The aim is to construct such a state or prove that none exists.
+Does a single pure state satisfy all $\binom{11}{5}=462$ identities simultaneously? The question ranges over every normalized vector of $3^{11}=177147$ complex amplitudes. [Full problem definition](PROBLEM.md)
 
 ## 3. Principal results
 
