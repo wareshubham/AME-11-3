@@ -11,3 +11,5 @@ One process and numerical-library thread, 1 GiB of address space, 240 seconds pe
 Use the existing small width/order helpers and Clarabel 0.11.1 for numerical proposals. Accept final signs, assignments or separating weights only in exact arithmetic.
 
 If the two boundary relaxations have a common rational point, also test the archived PPT moments against the 30,000 six-copy equations at seed 113006. First seek an exact separator using only the 24 three-copy variables and dyadic outer bounds on other coordinates. Also project the previous six-copy equations and split-cone directions onto the 818 shared Fourier coordinates and try a pinned extension. Record which extra conditions can be verified on a common assignment. Keep the same per-pass budget.
+
+For a PPT point passing the projected rows, test a simultaneous lift to the original six-copy equations and split Grams. Run the previous sum-distance Fourier search with its 24 third moments fixed exactly, at most twelve LP iterations with the existing 135-second iteration cutoff and 240-second process timeout. A failed sufficient LP has no consequence for unrestricted existence.

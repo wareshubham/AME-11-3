@@ -21,9 +21,13 @@ def main():
     p.add_argument('center',type=Path)
     p.add_argument('out',type=Path)
     p.add_argument('--distance',choices=['max','sum'],default='max')
+    p.add_argument('--pin-third', action='store_true',
+                   help='impose the exact third moments from the supplied center')
     args=p.parse_args()
     rows,base,cones,signs,order,target,exp,extra=lift.problem(args.mirrors,args.orders,
                                                         json.loads(args.center.read_text()))
+    if args.pin_third:
+        rows = rows + [{key: Q(1), (): -value} for key,value in target.items() if key[0] == 3]
     keys=list(base)+sorted(set(target)-set(base))
     fixed={():Q(1),**{k:v for k,v in extra.items() if k not in target}}
     step={k:Q(1,3**(exp[k]//2)) for k in keys}
