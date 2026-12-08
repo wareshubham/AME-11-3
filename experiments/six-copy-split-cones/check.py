@@ -153,7 +153,7 @@ def simplified(z, a, b, h, fixed, step, margin):
             for lo,hi in zip(knots,knots[1:])]
 
 
-def fit(rows, keys, exp, constraints, signs, extra, refinement, margin, outer=False, reduce=False):
+def fit(rows, keys, exp, constraints, signs, extra, refinement, margin, outer=False, reduce=False, faces=False):
     import numpy as np
     from scipy.optimize import linprog
     from scipy.sparse import coo_matrix
@@ -204,13 +204,25 @@ def fit(rows, keys, exp, constraints, signs, extra, refinement, margin, outer=Fa
                 yield coeff,shift
     U,ub = sparse(conditions())
     bounds=[]
+    exact_bounds=[]
     for k in keys:
+        if faces:
+            radius = F(57735,100000) if exp[k]%2 else F(1)
+            lower = 0 if k in signs else -radius
+            exact_bounds.append((lower,radius))
+            bounds.append((float(lower),float(radius)))
+            continue
         radius=3**(-0.5*(exp[k]%2))
         lo=float(margin)*radius if k in signs else -(1-float(margin))*radius
         bounds.append((lo,(1-float(margin))*radius))
     res=linprog(np.zeros(len(keys)),A_ub=U,b_ub=ub,A_eq=A,b_eq=rhs,bounds=bounds,
-                method='highs',options={'time_limit':45})
+                method='highs',options={'time_limit':45,**(
+                    {'primal_feasibility_tolerance':1e-10,'dual_feasibility_tolerance':1e-10}
+                    if faces else {})})
     if not res.success: return None,res.message
+    if faces:
+        return recover_faces(rows, keys, exp, constraints, signs, fixed, step, conditions,
+                             res, exact_bounds)
     stats = {}
     pivots,_=ref.order.solve(rows)
     for denominator in (10**10,10**15):
@@ -228,12 +240,56 @@ def fit(rows, keys, exp, constraints, signs, extra, refinement, margin, outer=Fa
     return None,('fit did not recover an exact feasible point' if not reduce else stats)
 
 
+def recover_faces(rows, keys, exp, constraints, signs, fixed, steps, conditions, result, bounds):
+    from itertools import chain
+    log = []
+    # HiGHS returns residuals in the same scaled row order as conditions().
+    for tolerance in (1e-9,1e-11,1e-13):
+        pinned = dict(fixed)
+        for k,x,(lo,hi) in zip(keys,result.x,bounds):
+            if abs(x-float(lo))<=tolerance:
+                pinned[k] = steps[k]*lo
+            elif abs(x-float(hi))<=tolerance:
+                pinned[k] = steps[k]*hi
+        active_cuts = (line for line,residual in zip(conditions(),result.ineqlin.residual)
+                       if abs(residual)<=tolerance)
+        reduced = []
+        try:
+            for coeff,const in chain(((row,F()) for row in rows),active_cuts):
+                row = {}
+                for k,v in coeff.items():
+                    if k in pinned:
+                        const += v*pinned[k]
+                    elif v:
+                        row[k] = v
+                if const:
+                    row[()] = const
+                if row:
+                    reduced.append(row)
+            pivots,_ = ref.order.solve(reduced)
+            free = {k:steps[k]*F(round(float(x)*10**14),10**14)
+                    for k,x in zip(keys,result.x) if k not in pinned and k not in pivots and x}
+            point = {**ref.order.repair(reduced,free),**pinned}
+        except ValueError:
+            log.append(dict(tolerance=tolerance,status='inconsistent active set'))
+            continue
+        sign,det = audit(point,signs,constraints)
+        radii = sum(v>1 for v in ref.order.ratios(point,exp).values())
+        equalities = ref.order.residuals(rows,point)
+        log.append(dict(tolerance=tolerance,pinned=len(pinned),extra_equalities=len(reduced),
+                        failed_signs=sign,failed_cones=det,failed_radii=radii,failed_rows=equalities))
+        if not (sign or det or radii or equalities) and point[()]==1:
+            return point,log
+    return None,log
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('mirrors')
     parser.add_argument('orders')
     parser.add_argument('--witness',type=Path)
     parser.add_argument('--recovery',action='store_true')
+    parser.add_argument('--faces',action='store_true')
     args=parser.parse_args()
     controls()
     rows,keys,cuts,terms=ref.get_problem(args.mirrors)
@@ -251,12 +307,14 @@ def main():
     attempts=[]
     trial={**current,**extra}
     if audit(trial,signs,cones)!=(0,0):
-        if args.recovery:
+        if args.faces:
+            configs = [(8,F(),False)]
+        elif args.recovery:
             configs = [(4,F(1,10000),False),(12,F(1,10**6),False),(8,F(),False)]
         else:
             configs = [(4,F(1,10000),False),(12,F(1,10**6),False),(4,F(),True)]
         for refinement,margin,outer in configs:
-            trial,status=fit(rows,keys,exponents,cones,signs,extra,refinement,margin,outer,args.recovery)
+            trial,status=fit(rows,keys,exponents,cones,signs,extra,refinement,margin,outer,(args.recovery or args.faces),args.faces)
             attempts.append(dict(grid=refinement,margin=str(margin),outer=outer,status=status))
             if trial is not None: break
     result['attempts']=attempts
