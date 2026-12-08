@@ -1,0 +1,11 @@
+# Four complementary vectors on a common two-ket boundary
+
+At main revision `9668414`, each of the 16 three-part partitions passes separately. The four partitions of 11 with largest part at most five have positive residual norm. Couple their complementary vectors to one another and to the original two-ket vector. For each partition use consecutive site blocks in ascending order of size and route the two free slots to the two unoccupied bras in increasing order. Include every site-wise partial swap of every vector. This gives five families of 2,048 vectors. Simultaneous boundary swaps translate the two mask labels by the same element of (Z/2)^11. Walsh transformation reduces positivity to one five-by-five real matrix for each frequency mask. A negative quadratic form derived using AME identities alone would exclude every pure state.
+
+Each off-diagonal overlap of two complementary vectors, including an independent swap mask, is a contraction on four copies. Use the previous row generator and terminal reducer pinned at the input revision. Keep a single variable per reduced real, site-averaged terminal. Mark absent coordinates unknown. First check the wiring and positivity against an exact four-qutrit AME. Audit the previous assignment using only determined entries or certified bounds. Search the joint Fourier blocks for a rational completion or an exact separating inequality. Try zero and constant choices for free fourth moments, followed if necessary by sparse linear constraints from rational vectors in the Fourier blocks. Distinguish a section with pinned third moments from the unrestricted claim. Check new constraints against the old six-copy system if a common assignment can be recovered. Reproduce key conclusions via a separately coded gluing and character evaluation.
+
+Use one CPU, one numerical-library thread, a 1 GiB address-space cap and 240 seconds per pass. Enumeration uses no sampling. The old coordinate order uses seed 113006. From the root run:
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 240s prlimit --as=1073741824 python3 -B experiments/four-copy-shared-boundary/check.py
+
+Save the audit and independent replay in result.json and replay.json in this directory. Preserve exact witnesses or separating weights alongside the results.
