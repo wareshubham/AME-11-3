@@ -100,7 +100,7 @@ def sector_conditions(unique,fixed,step,incumbent):
                 yield row,-low*high
 
 
-def solve(mode,rows,cones,signs,order,exp,old,fourier,extra,unique,linear=(),anchor=False):
+def solve(mode,rows,cones,signs,order,exp,old,fourier,extra,unique,linear=(),anchor=False,anchor_keys=()):
     nums={k for nodes in unique for k,e in nodes[:2] if k}
     diags={k for nodes in unique for k,e in nodes[2:] if k}
     touched=nums|diags
@@ -141,7 +141,7 @@ def solve(mode,rows,cones,signs,order,exp,old,fourier,extra,unique,linear=(),anc
     for k in free:
         rad=Q(57735,100000) if exp[k]%2 else Q(1)
         bounds.append((0 if k in signs else -rad,rad))
-    near=sorted(set(free)&nums) if anchor else []
+    near=sorted(set(free)&(nums|set(anchor_keys))) if anchor else []
     if near:
         U=hstack([U,coo_matrix((U.shape[0],len(near)))]).tocsr()
         A=hstack([A,coo_matrix((A.shape[0],len(near)))]).tocsr()
