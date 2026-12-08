@@ -75,6 +75,10 @@ def schur(matrix, indices, values, b):
     table.append([values[i] for i in indices]+[b])
     for i in range(len(indices)):
         pivot=table[i][i]
+        if not pivot:
+            # A zero-norm residual vector must have zero overlap with v.
+            assert all(entry==0 for entry in table[i][i:])
+            continue
         assert pivot>0
         for j in range(i+1,len(table)):
             multiple=table[j][i]/pivot
