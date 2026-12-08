@@ -83,3 +83,7 @@ The independent replay reconstructs the full column order and checks every retai
 The previous 64,569 columns are followed by the lexicographically sorted new terminals from the shared Fourier blocks. Replay from the repository root with the command defined above:
 
     run_ame "$d/replay.py" /tmp/ame113-split-widths --joint "$d/assignment.json.gz"
+
+## Cross-check of the concurrent swap-sector audit
+
+Main advanced to `585e18c` during publication. It adds a distinct test splitting two kets from sampled three- and four-copy diagrams and twisting the open wires at one site. Reuse its exact sector audit on the new 64,947-coordinate witness and the same selected centers. Include the new known terminals, and check any first negative sector independently with that revision's wire-rebuilding checker. Use the same single-CPU 240-second/1 GiB limit. Save the result in sector-crosscheck.json. These additional inequalities were outside the joint fit.
