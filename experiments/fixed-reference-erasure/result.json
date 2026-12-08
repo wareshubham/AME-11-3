@@ -1,0 +1,154 @@
+{
+  "graph": {
+    "direct_cuts": 462,
+    "physical_flat": 252,
+    "reference_failed": 6,
+    "all_erasures": {
+      "0": 1224,
+      "2": 36
+    },
+    "chosen_erasures": {
+      "0": 246,
+      "2": 6
+    },
+    "first_power_radical_dimension_one": 1260,
+    "failed_reference_cuts": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        6,
+        10
+      ],
+      [
+        1,
+        2,
+        4,
+        8,
+        9
+      ],
+      [
+        1,
+        2,
+        5,
+        7,
+        11
+      ],
+      [
+        1,
+        2,
+        6,
+        7,
+        8
+      ],
+      [
+        1,
+        2,
+        9,
+        10,
+        11
+      ]
+    ]
+  },
+  "five_qutrit_graph_controls": [
+    {
+      "direct_bad_cuts": [],
+      "exact_dense_losses": {
+        "0": 12
+      }
+    },
+    {
+      "direct_bad_cuts": [
+        [
+          1,
+          2
+        ]
+      ],
+      "exact_dense_losses": {
+        "0": 9,
+        "2": 3
+      }
+    }
+  ],
+  "complex_controls": [
+    {
+      "shifts": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "reference_defect": "2/9",
+      "gram_square": "22/2187",
+      "erasure_loss": "22/243"
+    },
+    {
+      "shifts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "reference_defect": "0",
+      "gram_square": "0",
+      "erasure_loss": "0"
+    },
+    {
+      "shifts": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reference_defect": "2/27",
+      "gram_square": "2/729",
+      "erasure_loss": "2/81"
+    }
+  ],
+  "graph_segment": {
+    "boundary_polynomial": [
+      29444,
+      80,
+      -9841
+    ],
+    "bracket": [
+      "72/125",
+      "577/1000"
+    ],
+    "feasible_t": "72/125",
+    "feasible_max_erased_eigenvalue": "306731017/307546875",
+    "feasible_purity": "102047113/102515625",
+    "upper_purity_on_segment": "364094921/364500000"
+  }
+}
