@@ -19,3 +19,9 @@ From the repository root run:
     timeout 20s prlimit --as=134217728 python3 -B experiments/six-copy-fractional-mass/replay.py experiments/six-copy-spectral-moments/spectra.json experiments/six-copy-spectral-moments/replay.json /tmp/ame-fractional-mass.json
 
 Save the reproducible results in experiments/six-copy-fractional-mass/result.json.
+
+## Exact replay result
+
+The replay rebuilt Shub Ware's nine scalar measures from their 46 rational atoms. It reproduced all 18 previous cubic increments, verified all 324 principal minors and found that all 36 stronger cubic and fifth-moment bounds pass. Fifteen of the 18 directional gaps strictly improve, affecting both odd degrees. On the (2,4,5) lower endpoint, for example, the fractional part is 5/17 and the new normalized residual threshold is 5/17 − (5/17)^(3/2).
+
+The strengthened inequalities are necessary for every unrestricted candidate. The audit concerns the standalone scalar measures. Compatibility of the sharpened bounds with the full joint contraction assignment was outside this replay. [Exact comparisons](../experiments/six-copy-fractional-mass/result.json)

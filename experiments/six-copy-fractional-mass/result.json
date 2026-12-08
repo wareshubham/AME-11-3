@@ -1,0 +1,478 @@
+{
+  "cuts": [
+    {
+      "cut": [
+        1,
+        5,
+        5
+      ],
+      "atom_count": 5,
+      "endpoints": [
+        {
+          "direction": 1,
+          "alpha": "0",
+          "old_cubic_gain": "0",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "983911465888601633/4942600590690000000",
+              "base": "0",
+              "scale": "1/216",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "854265765977572855404504973/4744896567062400000000000000",
+              "base": "-1/12",
+              "scale": "1/288",
+              "passes": true
+            }
+          ]
+        },
+        {
+          "direction": -1,
+          "alpha": "0",
+          "old_cubic_gain": "0",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "-983911465888601633/4942600590690000000",
+              "base": "-1/3",
+              "scale": "1/729",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "-854265765977572855404504973/4744896567062400000000000000",
+              "base": "-1/3",
+              "scale": "1/972",
+              "passes": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cut": [
+        2,
+        4,
+        5
+      ],
+      "atom_count": 5,
+      "endpoints": [
+        {
+          "direction": 1,
+          "alpha": "5/17",
+          "old_cubic_gain": "1156/7381125",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "921932873747702597/83406384967893750000",
+              "base": "-7/405",
+              "scale": "4913/2460375",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "18566393257347424240163376521/2594272198041367200000000000000",
+              "base": "-1783/91125",
+              "scale": "2883931/2214337500",
+              "passes": true
+            }
+          ]
+        },
+        {
+          "direction": -1,
+          "alpha": "1/11",
+          "old_cubic_gain": "121/4723920",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "-921932873747702597/83406384967893750000",
+              "base": "-5/162",
+              "scale": "1331/1259712",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "-18566393257347424240163376521/2594272198041367200000000000000",
+              "base": "-707/23328",
+              "scale": "81191/90699264",
+              "passes": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cut": [
+        2,
+        5,
+        4
+      ],
+      "atom_count": 5,
+      "endpoints": [
+        {
+          "direction": 1,
+          "alpha": "2/7",
+          "old_cubic_gain": "392/4100625",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "921932873747702597/9267376107543750000",
+              "base": "-7/45",
+              "scale": "343/273375",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "249473453664784229600588053/3431576981536200000000000000",
+              "base": "-223/1125",
+              "scale": "22981/27337500",
+              "passes": true
+            }
+          ]
+        },
+        {
+          "direction": -1,
+          "alpha": "4/5",
+          "old_cubic_gain": "5/104976",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "-921932873747702597/9267376107543750000",
+              "base": "-5/18",
+              "scale": "125/139968",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "-249473453664784229600588053/3431576981536200000000000000",
+              "base": "-83/288",
+              "scale": "625/1119744",
+              "passes": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cut": [
+        3,
+        3,
+        5
+      ],
+      "atom_count": 5,
+      "endpoints": [
+        {
+          "direction": 1,
+          "alpha": "112/131",
+          "old_cubic_gain": "326059/5468527890",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "2619523076241394891/6005259717688350000000",
+              "base": "-38/15309",
+              "scale": "2248091/1458274104",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "21350632647790017020185424519/131335030025844214500000000000000",
+              "base": "-618413/243045684",
+              "scale": "25464126757/23151559675104",
+              "passes": true
+            }
+          ]
+        },
+        {
+          "direction": -1,
+          "alpha": "17/113",
+          "old_cubic_gain": "868292/17513638155",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "-2619523076241394891/6005259717688350000000",
+              "base": "-85/28431",
+              "scale": "1442897/1167575877",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "-21350632647790017020185424519/131335030025844214500000000000000",
+              "base": "-1148077/389191959",
+              "scale": "62141245099/63931784721012",
+              "passes": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cut": [
+        3,
+        4,
+        4
+      ],
+      "atom_count": 5,
+      "endpoints": [
+        {
+          "direction": 1,
+          "alpha": "1/5",
+          "old_cubic_gain": "5/166698",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "2256514373114771051/417031924839468750000",
+              "base": "-2/63",
+              "scale": "125/222264",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "584924337416739652783620161/155656331882482032000000000000",
+              "base": "-1189/37044",
+              "scale": "625/1613472",
+              "passes": true
+            }
+          ]
+        },
+        {
+          "direction": -1,
+          "alpha": "0",
+          "old_cubic_gain": "0",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "-2256514373114771051/417031924839468750000",
+              "base": "-1/27",
+              "scale": "1/2187",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "-584924337416739652783620161/155656331882482032000000000000",
+              "base": "-1/27",
+              "scale": "1/2916",
+              "passes": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cut": [
+        3,
+        5,
+        3
+      ],
+      "atom_count": 5,
+      "endpoints": [
+        {
+          "direction": 1,
+          "alpha": "10/19",
+          "old_cubic_gain": "361/7501410",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "2619523076241394891/74139008860350000000",
+              "base": "-38/189",
+              "scale": "6859/18003384",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "3064899298061256125657309/118622414176560000000000000",
+              "base": "-8573/37044",
+              "scale": "871093/3528663264",
+              "passes": true
+            }
+          ]
+        },
+        {
+          "direction": -1,
+          "alpha": "10/17",
+          "old_cubic_gain": "8092/216217755",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "-2619523076241394891/74139008860350000000",
+              "base": "-85/351",
+              "scale": "4913/14414517",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "-3064899298061256125657309/118622414176560000000000000",
+              "base": "-15517/59319",
+              "scale": "2097851/9744213492",
+              "passes": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cut": [
+        4,
+        4,
+        3
+      ],
+      "atom_count": 5,
+      "endpoints": [
+        {
+          "direction": 1,
+          "alpha": "40/43",
+          "old_cubic_gain": "7396/2260953405",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "2256514373114771051/1251095774518406250000",
+              "base": "-115/3321",
+              "scale": "79507/452190681",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "1374410879598693684939011/7686732438641088000000000000",
+              "base": "-193939/5582601",
+              "scale": "377419729/3040530139044",
+              "passes": true
+            }
+          ]
+        },
+        {
+          "direction": -1,
+          "alpha": "2/41",
+          "old_cubic_gain": "1681/787320000",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "-2256514373114771051/1251095774518406250000",
+              "base": "-59/1620",
+              "scale": "68921/419904000",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "-1374410879598693684939011/7686732438641088000000000000",
+              "base": "-94439/2592000",
+              "scale": "40043101/335923200000",
+              "passes": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cut": [
+        4,
+        5,
+        2
+      ],
+      "atom_count": 5,
+      "endpoints": [
+        {
+          "direction": 1,
+          "alpha": "4/55",
+          "old_cubic_gain": "9680/4069716129",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "921932873747702597/83406384967893750000",
+              "base": "-715/3321",
+              "scale": "166375/1356572043",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "-944852514639017086981/48042077741506800000000",
+              "base": "-1350091/5582601",
+              "scale": "717908125/9121590417132",
+              "passes": true
+            }
+          ]
+        },
+        {
+          "direction": -1,
+          "alpha": "16/53",
+          "old_cubic_gain": "2809/295245000",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "-921932873747702597/83406384967893750000",
+              "base": "-371/1620",
+              "scale": "148877/1259712000",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "944852514639017086981/48042077741506800000000",
+              "base": "-652919/2592000",
+              "scale": "75778393/1007769600000",
+              "passes": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cut": [
+        5,
+        5,
+        1
+      ],
+      "atom_count": 6,
+      "endpoints": [
+        {
+          "direction": 1,
+          "alpha": "153/163",
+          "old_cubic_gain": "26569/40209003207",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "983911465888601633/400350647845890000000",
+              "base": "-3260/14823",
+              "scale": "4330747/107224008552",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "-1/243",
+              "base": "-54104441/220625532",
+              "scale": "41241703681/1595922143287968",
+              "passes": true
+            }
+          ]
+        },
+        {
+          "direction": -1,
+          "alpha": "30/161",
+          "old_cubic_gain": "207368/104608905489",
+          "checks": [
+            {
+              "degree": 3,
+              "signed_moment": "-983911465888601633/400350647845890000000",
+              "base": "-6601/29403",
+              "scale": "4173281/104608905489",
+              "passes": true
+            },
+            {
+              "degree": 5,
+              "signed_moment": "1/243",
+              "base": "-107013241/430489323",
+              "scale": "155926298003/6126315941057796",
+              "passes": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atoms": 46,
+  "spectral_minors": 324,
+  "strictly_improved_endpoints": 15,
+  "old_endpoint_reproduction": 18,
+  "new_endpoint_checks": 36,
+  "new_endpoint_failures": 0
+}
