@@ -87,3 +87,8 @@ The previous 64,569 columns are followed by the lexicographically sorted new ter
 ## Cross-check of the concurrent swap-sector audit
 
 Main advanced to `585e18c` during publication. It adds a distinct test splitting two kets from sampled three- and four-copy diagrams and twisting the open wires at one site. Reuse its exact sector audit on the new 64,947-coordinate witness and the same selected centers. Include the new known terminals, and check any first negative sector independently with that revision's wire-rebuilding checker. Use the same single-CPU 240-second/1 GiB limit. Save the result in sector-crosscheck.json. These additional inequalities were outside the joint fit.
+
+All 660 three-copy configurations in the additional audit have fully determined entries here, and both swap sectors pass in every case. Of 1,320 four-copy configurations, 959 have fully determined entries. There are 114 negative antisymmetric-sector determinants and 12 negative symmetric-sector determinants among those configurations. These are sector occurrences and may share a configuration. A separate checker rebuilt the first failed diagram in each sector and verified its negative determinant. The new rational assignment therefore cannot be the moments of an actual AME tensor. Joint feasibility after imposing these additional conditions on variable moments remains unresolved. [Counts and exact failures](sector-crosscheck.json)
+
+    run_ame "$d/sector_crosscheck.py" > /tmp/ame113-sector-crosscheck.json
+    run_ame experiments/six-copy-swap-resolved/check_examples.py /tmp/ame113-sector-crosscheck.json
