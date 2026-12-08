@@ -1,0 +1,15 @@
+{
+  "controls": [
+    "Four-qutrit tensor controls passed; recovered four-qubit constant -3/16.",
+    "GHZ contractions, signed sums and relabeling controls passed."
+  ],
+  "exit_status": 0,
+  "elapsed_seconds": 27.965,
+  "peak_rss_KiB": 94356,
+  "last_progress": [
+    "30000 rows, 4357 pivots, 1810 with constants, 2543 with six-wire terms"
+  ],
+  "stderr_tail": [],
+  "python": "3.12.14",
+  "launch_note": "The first launch stopped before the search because GNU time was unavailable. This run used the same search command with resource.getrusage for measurement."
+}
