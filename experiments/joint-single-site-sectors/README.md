@@ -17,3 +17,5 @@ The sector fit returned a rational candidate. Its newly assigned one-site exchan
     d ≥ g² + (9/8) Σ_i (h_i − g/3)².
 
 Use the same input and limits. Compute exact slack for each cut from the archived joint point, and check it by a separate Gram elimination. If this collective bound fails, try including rational secants or supporting cuts in the joint search. A contradiction for one assignment has scope only on that assignment.
+
+Eight of the first assignment's 120 four-copy cuts violate the twelve-vector check. To search their simultaneous completion, retain the first sector solution as a reference. For each failed cut add a rational tangent to its sum of squares; impose a small buffer of one-sixteenth the observed violation on this search cut. First try fixed numerators, then let the sector numerators move and minimize their total scaled displacement from the reference. Recheck every exact quadratic after each fit; stop at the first common point or after ten repair rounds. Use the same limits per pass. The search cuts alone are insufficient for acceptance.
