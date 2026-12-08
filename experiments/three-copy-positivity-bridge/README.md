@@ -1,5 +1,7 @@
 # Three-copy moment positivity across the four-copy boundary
 
+The candidate at `6dd00d3` assigns a negative probability to a product of local three-copy projectors. A replacement rational assignment satisfies the 303 three-copy positivity blocks, the 2,048 four-copy Fourier blocks and the sampled six-copy tests simultaneously. The existence of an unrestricted AME(11,3) state remains open. [Exact projector check](replay.json) · [Simultaneous assignment](collective-assignment.json.gz) · [Independent verification](joint-replay.json)
+
 Start at `6dd00d3`. A hypothetical AME(11,3) supplies both the factorized three-copy PPT operator and the four-copy shared-boundary moment blocks. Their 24 independent real three-copy contractions must agree. The earlier 303-block PPT witness and the Fourier boundary witnesses were obtained in separate coordinates. Test the joint necessary conditions on their common variables.
 
 Construct an exact affine change of coordinates from the 24 irreducible permutation contractions to the 151 signed-orbit weights of the factorized PPT model. Evaluate the local symmetric, alternating and standard matrix units in the site permutation algebra, then reduce each product contraction using the frozen Schmidt rules. Check the inverse through local permutation traces and verify the original affine factorization equations. Use the pinned three-copy entries of the latest joint single-site witness and the archived factorized PPT witness as cross-checks. Test every original and partially transposed PSD block by rational arithmetic. Search the shared four-copy boundary with the PPT witness's exact third moments, and, if necessary, couple the free three-copy block positivity conditions to the boundary search. A contradiction must hold with unrestricted three-copy coordinates and be independently replayed with exact PSD dual weights. A feasible moment point supplies no pure-state construction.
@@ -44,3 +46,14 @@ run_ame experiments/four-copy-shared-boundary/coupled.py /tmp/ame113-mirrors /tm
 ```
 
 The exact six-copy lift succeeded in one LP pass. Test its 818 fixed Fourier coordinates with the same 3,960 single-site sector tests and 180 collective projections used at the input revision. Use the existing sector search and its limits from this new starting assignment. Verify recovered coordinates by independently regenerated wiring and Gram elimination as well as the three-copy PPT checks.
+
+## Simultaneous lift to higher moments
+
+Allowing the fourth moments to move while keeping all 24 third moments fixed gave an exact assignment on 64,947 coordinates after the first sum-distance LP. No additional Fourier cuts were needed. The sector search then introduced its 43 additional coordinates. Keeping every numerator at its reference value left three failed constant constraints. Releasing those numerators and adding the collective constraints produced the [64,990-coordinate rational assignment](collective-assignment.json.gz). The old sector and collective tests and the new PPT test now apply to the same third moments.
+
+```sh
+run_ame experiments/joint-single-site-sectors/search_joint.py /tmp/ame113-mirrors /tmp/ame113-order-bounds --start "$d/lift.json.gz" --collective --output "$d/collective.json"
+run_ame "$d/joint_replay.py" /tmp/ame113-split-widths "$d/collective-assignment.json.gz" --sectors
+```
+
+The earlier search outputs and the final replay are retained for comparison. The 30,000 sampled antisymmetrizer equations include 5,940 nonempty rows after reduction. The replay reconstructs all terminal indices and checks the equations, width bounds, 284 reflection signs, 445 closure inequalities, 18,960 split Gram tests, 16 boundary partitions, 3,960 signed determinants and 180 collective projections. It extracts the actual 818 shared coordinates from the same assignment and passes them through the exact PPT and four-copy principal-minor checks. The [full replay](joint-replay.json) records the counts and minimum collective slacks. No state amplitudes enter the certificate.

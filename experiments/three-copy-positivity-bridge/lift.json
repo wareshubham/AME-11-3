@@ -1,0 +1,24 @@
+[
+  {
+    "iteration": 1,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "cuts": 0,
+    "distance": 0.02695483315554853,
+    "worst_eigenvalue": 0.007615571709143457,
+    "recovery": [
+      {
+        "tolerance": 1e-09,
+        "pinned": 59804,
+        "reduced_rows": 5944,
+        "failed_signs": 0,
+        "failed_cones": 0,
+        "failed_radii": 0,
+        "failed_rows": 0
+      }
+    ],
+    "exact_fourier": {
+      "complete": 2048
+    },
+    "exact_joint": true
+  }
+]

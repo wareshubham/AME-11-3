@@ -1,0 +1,81 @@
+{
+  "cases": 1980,
+  "signed_tests": 3960,
+  "unique_quadruples": 340,
+  "new_coordinates": 43,
+  "columns": 64990,
+  "new_by_order": {
+    "4": 12,
+    "5": 20,
+    "6": 11
+  },
+  "attempts": [
+    {
+      "mode": "local",
+      "variables": 56,
+      "constant_failures": [
+        0,
+        3
+      ],
+      "inequalities": 76912
+    },
+    {
+      "mode": "all_rows",
+      "variables": 63847,
+      "constant_failures": [
+        0,
+        3
+      ],
+      "inequalities": 76912
+    },
+    {
+      "mode": "secants",
+      "variables": 63899,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 82754,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60633,
+          "reduced_rows": 5873,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {},
+      "cuts_before": 2,
+      "failed_collective": 1
+    },
+    {
+      "mode": "secants",
+      "variables": 63899,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 82755,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60641,
+          "reduced_rows": 5870,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {},
+      "cuts_before": 3,
+      "failed_collective": 0
+    }
+  ],
+  "exact_joint": true
+}

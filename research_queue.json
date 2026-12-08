@@ -399,6 +399,7 @@
     "six_copy_split_cones": "experiments/six-copy-split-cones/README.md",
     "three_copy_boundary_swaps": "experiments/three-copy-boundary-swaps/README.md",
     "four_copy_shared_boundary": "experiments/four-copy-shared-boundary/README.md",
-    "single_site_sectors_and_shared_boundary": "experiments/joint-single-site-sectors/README.md"
+    "single_site_sectors_and_shared_boundary": "experiments/joint-single-site-sectors/README.md",
+    "three_copy_positivity_and_shared_boundary": "experiments/three-copy-positivity-bridge/README.md"
   }
 ]
