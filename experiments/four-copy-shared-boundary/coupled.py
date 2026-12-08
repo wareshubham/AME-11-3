@@ -98,6 +98,7 @@ def main():
         if not res.success: break
         cur=np.r_[res.x[xy],1.]
         worst=1.
+        proposed=[]
         for G in pencil:
             eig,V=np.linalg.eigh(G@cur)
             worst=min(worst,eig[0])
@@ -105,8 +106,10 @@ def main():
                 v=V[:,j]
                 lin=np.einsum('i,ijz,j->z',v,G,v)
                 # These buffered cuts guide the search only. Final checks use raw PSD.
-                row={k:-Q(float(x))/step[k] for k,x in zip(small_keys,lin) if x}
-                cutlines.append((row,Q(1,500)-Q(float(lin[-1]))))
+                proposed.append((float(eig[j]),lin))
+        for _,lin in sorted(proposed,key=lambda item:item[0])[:24]:
+            row={k:-Q(float(x))/step[k] for k,x in zip(small_keys,lin) if x}
+            cutlines.append((row,Q(1,500)-Q(float(lin[-1]))))
         record.update(distance=float(res.fun),worst_eigenvalue=float(worst))
         if worst>=-1e-9:
             # Restore the exact old faces. Coordinates absent from those faces
