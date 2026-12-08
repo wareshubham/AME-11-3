@@ -12,3 +12,7 @@ Use one thread, at most 1 GiB address space and 180 seconds per bounded pass. Fi
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 180s prlimit --as=1073741824 python3 -B experiments/six-copy-order-bounds/check.py /tmp/ame113-order-bounds
 
 Save the compact outcome in result.json in this directory. The exact verifier reuses the registered row generator. No random row substitution or larger search is part of this test.
+
+## Independent witness replay
+
+Register a solver-free replay of any recovered assignment, storing its nonzero coordinates in keys' lexicographic order (zero-based column indices). Check every raw row by substitution and every radius with rational arithmetic. Recompute each order optimum by tracking the number of edges crossing the set of processed vertices. If the open-edge count changes from b to c at an insertion, then |c−b| = |11−2r|. For 2k vertices the optimal exponent is 11k minus one half of the least total absolute change of the open-edge count along a complete ordering. Use a separate subset recurrence and independently enumerate the permutation images. Use the same per-pass resource limits as above.
