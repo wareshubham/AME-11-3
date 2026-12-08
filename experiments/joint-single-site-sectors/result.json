@@ -1,0 +1,55 @@
+{
+  "cases": 1980,
+  "signed_tests": 3960,
+  "unique_quadruples": 340,
+  "new_coordinates": 43,
+  "columns": 64990,
+  "new_by_order": {
+    "4": 12,
+    "5": 20,
+    "6": 11
+  },
+  "attempts": [
+    {
+      "mode": "local",
+      "variables": 56,
+      "constant_failures": [
+        0,
+        1
+      ],
+      "inequalities": 76910
+    },
+    {
+      "mode": "all_rows",
+      "variables": 63847,
+      "constant_failures": [
+        0,
+        1
+      ],
+      "inequalities": 76910
+    },
+    {
+      "mode": "secants",
+      "variables": 63899,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 82752,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60625,
+          "reduced_rows": 5903,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {}
+    }
+  ],
+  "exact_joint": true
+}
