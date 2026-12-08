@@ -1,0 +1,126 @@
+{
+  "seed": 113006,
+  "counts": {
+    "splits": 18960,
+    "available_diagonals": 37068,
+    "old_negative_diagonal": 1402,
+    "current_negative_diagonal": 0,
+    "available_determinants": 18160,
+    "old_negative_determinant": 1411,
+    "current_negative_determinant": 292
+  },
+  "first_failure": {
+    "center": [
+      3,
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4
+      ]
+    ],
+    "mask": 9,
+    "left": [
+      [],
+      5
+    ],
+    "right": [
+      [
+        4,
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          9,
+          9,
+          9,
+          18,
+          18,
+          23
+        ]
+      ],
+      0
+    ],
+    "determinant": "-17034570385300007203/94143178827000000000000000000"
+  },
+  "distinct_split_blocks": 1040,
+  "merged_constraints": 1370,
+  "extra_coordinates": 275,
+  "attempts": {
+    "polygon": [
+      {
+        "grid": 4,
+        "margin": "1/10000",
+        "outer": false,
+        "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      {
+        "grid": 12,
+        "margin": "1/1000000",
+        "outer": false,
+        "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      {
+        "grid": 4,
+        "margin": "0",
+        "outer": true,
+        "status": "fit did not recover an exact feasible point"
+      }
+    ],
+    "simplified": [
+      {
+        "grid": 4,
+        "margin": "1/10000",
+        "outer": false,
+        "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      {
+        "grid": 12,
+        "margin": "1/1000000",
+        "outer": false,
+        "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      {
+        "grid": 8,
+        "margin": "0",
+        "outer": false,
+        "status": {
+          "failed_radii": 24375,
+          "failed_signs_and_cones": [
+            0,
+            116
+          ]
+        }
+      }
+    ],
+    "rational_faces": [
+      {
+        "grid": 8,
+        "margin": "0",
+        "outer": false,
+        "status": [
+          {
+            "tolerance": 1e-09,
+            "pinned": 60282,
+            "reduced_rows": 5883,
+            "failed_signs": 0,
+            "failed_cones": 0,
+            "failed_radii": 0,
+            "failed_rows": 0
+          }
+        ]
+      }
+    ]
+  },
+  "exact_feasible": true,
+  "witness_sha256": "a0392d8b3cf9ea2b1697ff1ff21274614bb98bc97fbaf5560002e0e3144efb6e"
+}

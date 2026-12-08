@@ -1,0 +1,23 @@
+{
+  "splits": 18960,
+  "baseline_audit": {
+    "available_diagonals": 37068,
+    "old_negative_diagonal": 1402,
+    "current_negative_diagonal": 0,
+    "available_determinants": 18160,
+    "old_negative_determinant": 1411,
+    "current_negative_determinant": 292
+  },
+  "example_determinant": "-17034570385300007203/94143178827000000000000000000",
+  "example_entries": [
+    "1/243",
+    "-983333317/59049000000000",
+    "45364643737/1937102445000000000"
+  ],
+  "checked_equations": 30000,
+  "checked_radii": 64568,
+  "checked_squares": 284,
+  "checked_closures": 445,
+  "negative_diagonals": 0,
+  "negative_determinants": 0
+}
