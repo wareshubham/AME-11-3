@@ -171,7 +171,11 @@ def main():
     p.add_argument('orders')
     p.add_argument('--output',type=Path,default=HERE/'result.json')
     p.add_argument('--collective',action='store_true')
+    p.add_argument('--start', type=Path,
+                   help='use a supplied rational joint point as the sector-search reference')
     args=p.parse_args()
+    if args.start and args.output.parent.resolve()==HERE:
+        p.error('--start requires an output directory separate from the archived sector experiment')
     controls()
     rows,base,cones,signs,order,fourier,exp,extra=lift.problem(args.mirrors,args.orders,json.loads((SHARED/'fit.json').read_text()))
     old=split.ref.load_assignment(SHARED/'assignment.json.gz',order)
@@ -196,6 +200,8 @@ def main():
         groups=list(projection.cuts(cases))
     else:
         groups=[]
+    if args.start:
+        old=split.ref.load_assignment(args.start,order)
     linear=[]
     def add_cuts(v):
         seen=set()
