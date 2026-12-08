@@ -48,7 +48,7 @@ def exact_block(model,m):
     return out
 
 
-def solve(model,keys,exp,pin,solver):
+def solve(model,keys,exp,pin,solver,side=None):
     import clarabel
     free=[k for k in keys if k not in pin]
     ix={k:i for i,k in enumerate(free)}
@@ -72,6 +72,19 @@ def solve(model,keys,exp,pin,solver):
             if diag:
                 rr.append(row); cc.append(len(free)); dd.append(1.)
             targets.append(float(constant)*scale)
+    weights=[]
+    for rows,ctype in zip(side or ([],[]),(clarabel.ZeroConeT,clarabel.NonnegativeConeT)):
+        if rows:
+            cones.append(ctype(len(rows)))
+        for coeff in rows:
+            const=sum(a*fixed[k] for k,a in coeff.items() if k in fixed)
+            norm=max([abs(const)]+[abs(a*steps[k]) for k,a in coeff.items() if k not in fixed])
+            if not norm: norm=Q(1)
+            weights.append(norm)
+            for k,a in coeff.items():
+                if k not in fixed:
+                    rr.append(len(targets)); cc.append(ix[k]); dd.append(float(-a*steps[k]/norm))
+            targets.append(float(const/norm))
     for i,k in enumerate(free):
         for sign in (-1,1):
             rr.append(len(targets)); cc.append(i); dd.append(sign)
@@ -87,6 +100,7 @@ def solve(model,keys,exp,pin,solver):
         x,z=sol.x,sol.z
         status=str(sol.status)
     else:
+        assert side is None
         import scs
         # SCS orders the lower triangle by columns. Reorder within each PSD block.
         idx=[]; start=0
@@ -112,14 +126,14 @@ def solve(model,keys,exp,pin,solver):
             if not ok.get('excluded_masks') and not norm_bad:
                 return info,values,None
     else:
-        cert=dual(model,masks,z,exp,fixed)
+        cert=dual(model,masks,z,exp,fixed,side,weights)
         info['exact_separation_bound']=cert[0]
         if Q(cert[0])<0:
             return info,None,cert
     return info,None,None
 
 
-def dual(model,masks,mult,exp,fixed):
+def dual(model,masks,mult,exp,fixed,side,weights):
     form=Counter()
     start=0
     factors=[]
@@ -140,6 +154,16 @@ def dual(model,masks,mult,exp,fixed):
             a=int(W[i,j])*(1 if diag else 2)
             for k,c in coeff.items():
                 form[k]+=a*c
+    linear=[]
+    if side:
+        for j,coeff in enumerate(side[0]+side[1]):
+            y=Q(round(mult[start+j]*denominator),denominator)
+            if j>=len(side[0]): y=max(Q(),y)
+            y/=weights[j]
+            if y:
+                linear.append((j,str(y)))
+                for k,c in coeff.items():
+                    form[k]+=denominator**2*y*c
     upper=Q()
     for k,c in form.items():
         if k in fixed:
@@ -147,7 +171,7 @@ def dual(model,masks,mult,exp,fixed):
         else:
             radius=Q(1,3**(exp[k]//2))*(Q(577350270,10**9) if exp[k]%2 else 1)
             upper+=abs(c)*radius
-    return str(upper/denominator**2),factors
+    return (str(upper/denominator**2),factors,linear) if side else (str(upper/denominator**2),factors)
 
 
 def main():
