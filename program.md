@@ -10,4 +10,4 @@
 Numerical near-solutions are candidates only. Exact candidates require full normalization and all 462 marginal identities. Nonexistence claims require proof for the stated family; universal nonexistence requires coverage of every pure state. Mark literature claims pending until theorem and hypotheses have been checked.
 
 ## Initial budget
-One experiment per invocation; default timeout 300 seconds. No unbounded background jobs or model calls. Human coordinator assigns branches and reviews certificates. 
+One experiment per invocation; default timeout 300 seconds. No unbounded background jobs or model calls. Carry out the selected experiment directly on main and verify any candidate certificate with a separate calculation.

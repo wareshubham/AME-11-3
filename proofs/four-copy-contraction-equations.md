@@ -1,6 +1,6 @@
 # Scope of the four-copy contraction equations
 
-The [four-copy search](../handovers/four-copy-contractions/HANDOVER.md) uses exact linear equations on real permutation moments. Two facts clarify what a complete enumeration tests. The one-site antisymmetrizer generates every local operator relation, and the AME pair-deletion rule has a unique reduced diagram at odd site count.
+The [four-copy search](https://github.com/wareshubham/AME-11-3/blob/a44e2b9744ee46a586d9f2107985c520ec8a333a/handovers/four-copy-contractions/HANDOVER.md) uses exact linear equations on real permutation moments. Two facts clarify what a complete enumeration tests. The one-site antisymmetrizer generates every local operator relation, and the AME pair-deletion rule has a unique reduced diagram at odd site count.
 
 ## Linear identities of the permutation operators
 

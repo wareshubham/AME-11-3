@@ -2,7 +2,7 @@
 
 The search returned `consistent_in_tested_system`. It generated 49,451 normalized backgrounds before orbit deduplication. The 2,042 distinct backgrounds gave 201 independent rational equations and no contradiction. The run produced no state. The existence of an unrestricted AME(11,3) state remains unresolved. [Result JSON](../experiments/four-copy-contractions-local-2026-11-30/result.json)
 
-Each background was a multiset of ten permutations from \(S_4\), with at most four distinct permutations. The equation for each background sums over the remaining site's permutation with its sign and uses AME marginal flatness to reduce diagrams that share at least six sites between a ket and a bra. The support limit bounds the backgrounds enumerated while the amplitudes of the hypothetical state remain unrestricted. [Search handover](../handovers/four-copy-contractions/HANDOVER.md)
+Each background was a multiset of ten permutations from \(S_4\), with at most four distinct permutations. The equation for each background sums over the remaining site's permutation with its sign and uses AME marginal flatness to reduce diagrams that share at least six sites between a ket and a bra. The support limit bounds the backgrounds enumerated while the amplitudes of the hypothetical state remain unrestricted. [Search handover](https://github.com/wareshubham/AME-11-3/blob/a44e2b9744ee46a586d9f2107985c520ec8a333a/handovers/four-copy-contractions/HANDOVER.md)
 
 ## Verification
 

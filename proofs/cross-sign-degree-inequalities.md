@@ -1,6 +1,6 @@
 # Exact degree inequalities for six-site cross-sign completion
 
-In the [six-site completion problem](../handovers/four-copy-cross-sign/HANDOVER.md), let \(D_i\) be the residual matrix on the sixteen even-parity outside words for a retained sign word of weight \(i\in\{0,2,4,6\}\). Then
+In the [six-site completion problem](https://github.com/wareshubham/AME-11-3/blob/a44e2b9744ee46a586d9f2107985c520ec8a333a/handovers/four-copy-cross-sign/HANDOVER.md), let \(D_i\) be the residual matrix on the sixteen even-parity outside words for a retained sign word of weight \(i\in\{0,2,4,6\}\). Then
 \[
  D_0\preceq D_6+15D_2+15D_4,\qquad
  D_6\preceq D_0+15D_2+15D_4 .

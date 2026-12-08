@@ -1,6 +1,6 @@
 # Purity caps for six-site cross-sign completion
 
-A physical cross-sign edge obeys an additional bound from positivity of the conditioned two-copy operator. For one outside word \(B\), let \(u_i(B)=W^{BB}_{\alpha\alpha}\) be the diagonal-word purity, averaged over retained words \(\alpha\) of weight \(i\) and the site relabelings used in the [six-site completion](../handovers/four-copy-cross-sign/HANDOVER.md). Let \(x_{ij}(B)=(X_{ij})_{BB}\) be the corresponding edge diagonal. Then
+A physical cross-sign edge obeys an additional bound from positivity of the conditioned two-copy operator. For one outside word \(B\), let \(u_i(B)=W^{BB}_{\alpha\alpha}\) be the diagonal-word purity, averaged over retained words \(\alpha\) of weight \(i\) and the site relabelings used in the [six-site completion](https://github.com/wareshubham/AME-11-3/blob/a44e2b9744ee46a586d9f2107985c520ec8a333a/handovers/four-copy-cross-sign/HANDOVER.md). Let \(x_{ij}(B)=(X_{ij})_{BB}\) be the corresponding edge diagonal. Then
 \[
  \begin{pmatrix}u_i(B)&x_{ij}(B)\\x_{ij}(B)&u_j(B)\end{pmatrix}\succeq0.
  \tag{1}

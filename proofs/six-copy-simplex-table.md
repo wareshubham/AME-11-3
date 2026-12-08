@@ -1,6 +1,6 @@
 # A simplex construction for a shared six-copy moment table
 
-The [shared cubic-table model](../handovers/six-copy-layer-moments/HANDOVER.md) adds six-copy moments to the cross-sign overlaps for retained weight layers. This note gives a direct rational construction of the auxiliary table for a fixed four-copy point when the layer Gram is sufficiently diagonally dominant.
+The [shared cubic-table model](https://github.com/wareshubham/AME-11-3/blob/a44e2b9744ee46a586d9f2107985c520ec8a333a/handovers/six-copy-layer-moments/HANDOVER.md) adds six-copy moments to the cross-sign overlaps for retained weight layers. This note gives a direct rational construction of the auxiliary table for a fixed four-copy point when the layer Gram is sufficiently diagonally dominant.
 
 For a fixed outside weight, let \(t_i\) be the retained layer traces and \(G_{ij}\) their Gram in the unscaled projector units of the handover. Assume \(G_{ij}\ge0\), \(\sum_jG_{ij}=t_i\), and \(2\sum_{j\ne i}G_{ij}\le t_i\). On the simplex of retained layers, place mass \(4G_{ij}\) at \((e_i+e_j)/2\) for \(i<j\), and mass \(t_i-2\sum_{j\ne i}G_{ij}\) at \(e_i\). The measure has total mass \(\sum_i t_i\). Its first and second moments are \(t_i\) and \(G_{ij}\). Its third moments
 \[
