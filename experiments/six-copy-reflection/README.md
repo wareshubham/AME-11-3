@@ -11,3 +11,22 @@ Use all mirror bijections and all eligible side partitions to detect squares, re
 ## Coupled feasibility test
 
 The first exact check found 284 squares and 445 distinct tested closure constraints, all within the existing coordinates. The fixed assignment has 81 negative squares. Solving only the nonnegative and constant lower bounds left 48 closure failures in the buffered rational trial. Record that attempt in initial.json. Test the actual quadratic coupling in the same registered system. Scale each moment by the rational power of three used in the order-bounds search. For each variable closure use a piecewise linear upper bound for its square on [-1,1], given by the maximum of the chord lines between consecutive rational grid points. Use zero, the signed powers of two from 1 to 2^(-16), and their signed midpoints. Also allow supporting tangent lines as necessary inequalities if the sufficient fit fails. This changes the numerical recovery method, while the final rational test remains the exact quadratic inequality and all original bounds. For any infeasible outer system seek an exact dual and independently audit before an unrestricted conclusion. Use the same 180-second, 1-GiB, one-CPU budget per pass.
+
+## Result and scope
+
+Of the 64,293 stored coordinates, 284 have a literal reflection square under this test (125 four-copy, 46 five-copy and 113 six-copy coordinates). The selected cuts give 445 distinct closure inequalities, with 249 squares receiving a strictly positive constant lower bound. All the surviving variable closures refer to coordinates already in the system. The input assignment gives negative values to 81 squares and fails 337 closure inequalities. Of those failures, 219 have a nonnegative diagonal.
+
+For an explicit stricter-than-sign test, use the four-copy word with local permutation indices (0,0,0,0,1,6,7,7,7,7,17), lexicographically indexed from zero. The mirror bijection has index 1 and the first side contains ket labels 0 and 2. One closure has ten identity vectors and reduces to one-site purity 1/3. The square is at least 1/531441. The previous assignment gives 3838201/4782969000000, below this lower bound by 5161799/4782969000000.
+
+The final rational assignment satisfies the 30,000 equations, all 64,293 optimized absolute bounds, the 284 nonnegativity constraints and all 445 tested quadratic inequalities simultaneously. The chord constraints guided recovery; the certificate checks the actual squared inequalities. The independent replay finds the mirror cuts by graph coloring, splices a closing diagram in reverse vertex order, and canonicalizes its remaining copies by exhaustive relabeling. It shares the frozen generator of the 30,000 rows and uses the earlier independent cut-width program for the absolute bounds. A common rational assignment is insufficient to establish realization by a single pure eleven-qutrit tensor. [Assignment](assignment.json.gz) · [Result](result.json) · [Replay](replay.json)
+
+To reproduce, compile the three small C++ programs and run from the repository root with a single CPU, 1 GiB of address space and a 180-second wall limit for each Python command. Python requires NumPy and the search also uses SciPy.
+
+    c++ -std=c++17 -O2 experiments/six-copy-reflection/mirrors.cpp -o /tmp/ame113-mirrors
+    c++ -std=c++17 -O2 experiments/six-copy-order-bounds/orders.cpp -o /tmp/ame113-order-bounds
+    c++ -std=c++17 -O2 experiments/six-copy-order-bounds/widths.cpp -o /tmp/ame113-width-bounds
+    export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+    timeout 180s prlimit --as=1073741824 python3 -B experiments/six-copy-reflection/check_reflection.py /tmp/ame113-mirrors /tmp/ame113-order-bounds
+    timeout 180s prlimit --as=1073741824 python3 -B experiments/six-copy-reflection/verify.py /tmp/ame113-width-bounds
+
+The archived run used CPU 0 via taskset. The optional search argument `--witness PATH` saves a recovered assignment in the same sorted-column format as the order-bounds certificate. The replay reads the archived assignment.
