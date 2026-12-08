@@ -1,0 +1,9 @@
+# Fixed-reference test for a pure eleven-qutrit tensor
+
+## Registered question
+
+Starting from main `248c9b1`, test whether erasing a site from a balanced partial transpose at one fixed omitted qutrit can detect all 210 reference-containing marginal defects as well as the 252 physical defects. The earlier argument used one test per target set with an adjustable omitted site. The input for the new implication is a single pure tensor. Use the equality of the two qutrit-input channel Grams on a balanced partition and the exact erasure contraction. Seek an exact implication, a bound on the squared defect, or a counterexample.
+
+Construct a fixed covering of four-site erasures by five-site sets, with one erased site per oriented physical five-site cut. Check the covering combinatorially. As a near-solution trial, apply the criterion to the eleven-qutrit Dahbi graph with site 1 omitted. Compute erased squares from finite-field symplectic radicals independently of ordinary cut ranks, and verify the defect locations against every one of the 462 direct flattenings. Check normalization and the proposed bounds independently on an exact positive small AME control and on complex nonstabilizer tensors with balanced block marginals. The graph input and the earlier frame comparison are at [the cross-cut experiment](../cross_cut_frames.py). An exclusion for this tensor permits inference only about this tensor and equivalent purifications.
+
+Use one CPU, 256 MiB address space and 60 seconds per control. No random search. Run from the repository root with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 60s prlimit --as=268435456 python3 -B experiments/fixed-reference-erasure/check.py`. Save the exact counts and bounds in `result.json` beside the script, and the proof in `proofs/fixed-reference-erasure.md`.
