@@ -34,3 +34,5 @@ The archived run used CPU 0 via taskset. The optional search argument `--witness
 ## Cross-check against the concurrent split audit
 
 The [split Gram audit](../../proofs/six-copy-reflection-gram.md) on main at `bbae815` splits different diagrams to obtain two-by-two Gram determinants. Its explicit example isolates a single ket of the labeled three-copy word with five identities, five copies of (1,2,0) and one (2,0,1). Use the same seed and coordinate order to evaluate this specific block on the new witness. The first diagonal is one. The opposite doubled coordinate is given explicitly in that audit. Verify the determinant by exact arithmetic under the preceding per-pass budget. This cross-check covers one of the split blocks.
+
+The old determinant is −145833666667/2615088300750000000000. The replacement has positive second diagonal and determinant 3598108846206827573/41841412812000000000000000000. It passes this particular split. The other determinants in the concurrent audit have not been tested on the replacement by this cross-check. [Exact block entries](split-example.json) · [Replay code](split_example.py)
