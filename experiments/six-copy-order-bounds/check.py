@@ -1,4 +1,6 @@
 """Exact row and tensor-order bound checks. Run from the repository root."""
+import argparse
+import gzip
 import json
 import subprocess
 import sys
@@ -7,9 +9,6 @@ from fractions import Fraction
 from itertools import islice, permutations
 from pathlib import Path
 
-import numpy as np
-from scipy.optimize import linprog
-from scipy.sparse import coo_matrix, eye, hstack, vstack
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "handovers/six-copy-contractions"))
@@ -91,6 +90,10 @@ def repair(rows, free):
 
 
 def fit(rows, keys, exponents, basis, result):
+    import numpy as np
+    from scipy.optimize import linprog
+    from scipy.sparse import coo_matrix, eye, hstack, vstack
+
     positions = {k:i for i,k in enumerate(keys)}
     # Multiply each variable by 3^floor(E/2). Its radius is now 1 or 1/sqrt(3).
     steps = {k: Fraction(1, 3**(exponents[k]//2)) for k in keys}
@@ -141,13 +144,17 @@ def fit(rows, keys, exponents, basis, result):
         if all(v <= 1 for v in ratios(solution,exponents).values()):
             assert solution[()] == 1 and residuals(rows,solution) == 0
             result["verified_bounded_assignment"] = True
-            result["free_coordinates"] = [[positions[k],str(x)] for k,x in free.items() if x]
+            result["nonzero_free_coordinates"] = sum(bool(x) for x in free.values())
             result["max_squared_ratio"] = str(max(ratios(solution,exponents).values()))
-            return
+            return solution
 
 
 def main():
-    exe = sys.argv[1]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("orders")
+    parser.add_argument("--witness", type=Path)
+    args = parser.parse_args()
+    exe = args.orders
     controls(exe)
     rows = [relation(bg, base) for bg,base in islice(backgrounds(113006),30000)]
     active = [r for r in rows if r]
@@ -167,9 +174,15 @@ def main():
     if violations:
         k = max(violations, key=violations.get)
         result["baseline_counterexample"] = dict(key=k, value=str(values[k]), exponent=exponents[k])
-        fit(active, keys, exponents, values, result)
+        solution = fit(active, keys, exponents, values, result)
     else:
+        solution = values
         result["verified_bounded_assignment"] = True
+    if solution is not None and args.witness:
+        entries = [[i, str(solution[k])] for i,k in enumerate(keys) if solution.get(k, 0)]
+        witness = json.dumps(entries, separators=(",", ":")).encode()
+        args.witness.write_bytes(gzip.compress(witness, mtime=0))
+        result["nonzero_witness_coordinates"] = len(entries)
     print(json.dumps(result))
 
 
