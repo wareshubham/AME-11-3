@@ -4,6 +4,7 @@ from collections import Counter
 from fractions import Fraction as Q
 from itertools import combinations,islice
 import json
+from pathlib import Path
 import sys
 import sympy as sp
 
@@ -98,7 +99,11 @@ def main():
     p.add_argument('widths')
     p.add_argument('--rounds',type=int,default=8,choices=range(1,9))
     p.add_argument('--baseline',action='store_true',help='repeat the first fit without the dimension corrections')
+    p.add_argument('--extra-pins',type=Path,help='fix additional keyed terminal values')
+    p.add_argument('--outdir',type=Path,default=HERE)
     args=p.parse_args()
+    if args.extra_pins and args.outdir.resolve()==HERE:
+        p.error('extra pins require a separate output directory to preserve the archived witness')
     rows,base,cones,signs,order,fourier,exp,extra=sj.lift.problem(
         args.mirrors,args.orders,json.loads((sj.SHARED/'fit.json').read_text()))
     first=sj.split.ref.load_assignment(sj.split.ref.ORDER/'assignment.json.gz',base)
@@ -127,6 +132,13 @@ def main():
     pinned=set(fourier)|{k for k in spectral_keys if k[0]<=4}
     assert pinned<=set(order)
     order+=sorted((spectral_keys|touched)-set(order))
+    if args.extra_pins:
+        additions={(k,tuple(w)):Q(v) for (k,w),v in json.loads(args.extra_pins.read_text())['assignment']}
+        for k in pinned & additions.keys():
+            assert old.get(k,0)==additions[k]
+        order+=sorted(additions.keys()-set(order))
+        old.update(additions)
+        pinned.update(additions)
     exp.update(widths(args.widths,sorted(set(order)-set(exp))))
     extra={k:v for k,v in extra.items() if k not in touched|spectral_keys}
     linear=[line for nodes in spectra for line in spectral_rows(nodes,old)]
@@ -140,7 +152,7 @@ def main():
     initial=propose(old,groups,linear,buffer)
     log=dict(initial_complete_pair_failures=initial[0],columns=len(order),
              pair_terminals=len(touched),spectral_terminals=len(spectral_keys),rounds=[])
-    outcome=HERE/('first-fit.json' if args.baseline else 'joint.json')
+    outcome=args.outdir/('first-fit.json' if args.baseline else 'joint.json')
     for j in range(args.rounds):
         answer,info=sj.solve('secants',rows,cones,signs,order,exp,old,pinned,extra,unique,
                              linear,True,touched|spectral_keys)
@@ -155,7 +167,7 @@ def main():
             if not (bad or spec_bad):
                 assert all(answer.get(k,0)==old.get(k,0) for k in pinned)
                 name='baseline-assignment.json.gz' if args.baseline else 'assignment.json.gz'
-                sj.lift.save(HERE/name,order,answer)
+                sj.lift.save(args.outdir/name,order,answer)
                 log['exact_joint']=True
         outcome.write_text(json.dumps(log,indent=2)+'\n')
         print(j+1,info.get('status'),info.get('failed_pair_projections'),info.get('spectral_failures'),flush=True)
