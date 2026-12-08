@@ -43,3 +43,5 @@ With the third moments free, a rational assignment passes all 2,048 new five-fam
 [Integer PSD factors](fixed-dual.json) · [Rational Fourier assignment and solve](fit.json) · [Independent exact replay](replay.json) · [Incumbent audit](result.json) · [Direct lift attempt](lift.json)
 
 The projected fit satisfies 1 projected equality and 2,566 projected inequalities exactly. Pinning its individual coordinates also fails the inner six-copy LP. Allow the overlapping coordinates to move during one joint LP run. Minimize the scaled distance to the projected Fourier point, adding separating eigenvector cuts with a positive search buffer for any failing frequency blocks. Use at most 12 LP iterations and the same per-pass limit. Reconstruct candidate old coordinates exactly and check all original tests and new Fourier blocks to accept a shared witness.
+
+If the maximum-distance fit exhausts its cut budget, try the same 12-iteration search minimizing the sum of coordinate displacements. This allows unconstrained moments to stay at their Fourier-feasible center when a separate moment sets the largest unavoidable displacement. Both objectives only guide the search.

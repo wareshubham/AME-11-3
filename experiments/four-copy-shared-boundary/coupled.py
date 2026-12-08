@@ -20,6 +20,7 @@ def main():
     p.add_argument('orders')
     p.add_argument('center',type=Path)
     p.add_argument('out',type=Path)
+    p.add_argument('--distance',choices=['max','sum'],default='max')
     args=p.parse_args()
     rows,base,cones,signs,order,target,exp,extra=lift.problem(args.mirrors,args.orders,
                                                         json.loads(args.center.read_text()))
@@ -28,6 +29,8 @@ def main():
     step={k:Q(1,3**(exp[k]//2)) for k in keys}
     ix={k:i for i,k in enumerate(keys)}
     n=len(keys)
+    deviation_count=1 if args.distance=='max' else len(target)
+    variable_count=n+deviation_count
     def sparse(lines):
         r,c,d,targets=[],[],[],[]
         for coeff,constant in lines:
@@ -39,7 +42,7 @@ def main():
             for j,v in vals.items():
                 r.append(len(targets)); c.append(j); d.append(float(v/scale))
             targets.append(float(-constant/scale))
-        return coo_matrix((d,(r,c)),shape=(len(targets),n+1)).tocsr(),np.array(targets)
+        return coo_matrix((d,(r,c)),shape=(len(targets),variable_count)).tocsr(),np.array(targets)
     shape=split.facets(8,False)
     def old_conditions():
         for (z,a,b),h in cones.items():
@@ -61,11 +64,11 @@ def main():
     A,b=sparse((r,Q()) for r in rows)
     U,ub=sparse(old_conditions())
     rr,cc,dd,yy=[],[],[],[]
-    for k,x in target.items():
+    for j,(k,x) in enumerate(target.items()):
         for sign in (1,-1):
-            rr.extend([len(yy)]*2); cc.extend([ix[k],n]); dd.extend([sign,-1])
+            rr.extend([len(yy)]*2); cc.extend([ix[k],n+(0 if deviation_count==1 else j)]); dd.extend([sign,-1])
             yy.append(float(sign*x/step[k]))
-    D=coo_matrix((dd,(rr,cc)),shape=(len(yy),n+1)).tocsr()
+    D=coo_matrix((dd,(rr,cc)),shape=(len(yy),variable_count)).tocsr()
     U=vstack([U,D]).tocsr(); ub=np.r_[ub,yy]
     model=fit.common.compile_model(fit.common.kernels(fit.common.SIZES))
     masks=fit.representatives(fit.common.SIZES)
@@ -86,8 +89,8 @@ def main():
     xy=np.array([ix[k] for k in small_keys]); start=monotonic()
     for iteration in range(12):
         W,wb=sparse(cutlines)
-        res=linprog(np.r_[np.zeros(n),1],A_ub=vstack([U,W]).tocsr(),b_ub=np.r_[ub,wb],
-                    A_eq=A,b_eq=b,bounds=[(float(a),float(b)) for a,b in bounds]+[(0,None)],
+        res=linprog(np.r_[np.zeros(n),np.ones(deviation_count)],A_ub=vstack([U,W]).tocsr(),b_ub=np.r_[ub,wb],
+                    A_eq=A,b_eq=b,bounds=[(float(a),float(b)) for a,b in bounds]+[(0,None)]*deviation_count,
                     method='highs',options={'time_limit':25,'primal_feasibility_tolerance':1e-10,
                                             'dual_feasibility_tolerance':1e-10})
         record=dict(iteration=iteration+1,status=res.message,cuts=len(cutlines))
