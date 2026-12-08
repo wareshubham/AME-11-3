@@ -19,3 +19,27 @@ The first audit at `2dda992` finds 564 frequency masks with a failing fully spec
 The isolated conic solve at `8cdea80` returned a strict exact dual for the uniform third-moment choice, and a rational feasible assignment with free third moments. Test a direct lift by pinning that assignment in the previous 30,000-row model. If necessary use a bounded alternating or joint fit that keeps both sets of constraints. Verify any proposed common point against all earlier and current blocks. Independently reconstruct the dual using the conjugate pair of open diagrams, signed binomial sums on each equal-site type, and rational positive-semidefinite factors. Inspect whether the separator also works on unrestricted third moments with outward order bounds.
 
 The direct pin failed. The proposed free-third assignment already violates 71 fully specified sampled row occurrences. Project each original row onto the 818 tested moments by bounding each missing term with its outward order radius and any known nonnegative sign. Add the directly applicable signs and rational tangent tests of the old two-vector cones. These are necessary linear conditions on the unrestricted problem. Retain a rational derivation for every projected inequality used in any claim of separation. Try a simultaneous conic fit before attempting another six-copy lift. A new isolated witness cannot resolve the joint problem by itself.
+
+## Necessary inequality for every unrestricted AME candidate
+
+Write m₁,…,m₂₄ for the real, site-averaged irreducible three-copy permutation contractions in the previous coordinate convention. Every unrestricted AME(11,3) state must satisfy
+
+    max_j |3^11 m_j − 1| ≥ 3838221658316628171604466917 / 7236558707946795784120000000 > 0.53039.
+
+In particular no choice of fourth moments can extend the common value m_j = 3^(-11) used by the previous six-copy assignment. This rules out a whole neighborhood around that assignment's third moments. It leaves asymmetric moment values available to a possible state.
+
+To obtain the bound, write the full real Gram matrix at frequency B as M_B. Its five vector families consist of the two-ket family and the four complementary families ordered as in the registration. These are Gram matrices after taking real parts and averaging the *same* site relabeling over all rows and columns. Thus each M_B is positive semidefinite. For an odd frequency the first row and column vanish, since swapping the two entire ket copies fixes their product. Use D = diag(1,243,243,243,243), restricted to the retained rows. The certificate gives integer factors R_B for 320 representative masks and proves the linear inequality
+
+    0 ≤ Σ_B Tr(R_B R_Bᵀ D M_B D) / 10^20.
+
+The sum uses each listed mask once. The coefficients of the 794 fourth moments can be bounded in absolute value using their independently verified contraction-order bounds. After setting all 24 third moments to 3^(-11), the resulting upper bound for the sum is
+
+    −65249768191382678917275937589 / 729000000000000000000000000000.
+
+Changing all third moments by at most δ can increase this upper bound by at most δ times the sum of the absolute third-moment coefficients. Dividing the deficit by that coefficient sum gives the stated normalized deviation. The replay independently glues the two open diagrams, sums the signed mask counts in each site type, recomputes every radius by the cut-width recurrence and checks the separation in rational arithmetic.
+
+With the third moments free, a rational assignment passes all 2,048 new five-family blocks and all 818 individual moment bounds. The independent replay checks all 31 nonempty principal minors per frequency class. The classes cover every labeled frequency. A direct attempt to pin this particular assignment in the earlier six-copy feasibility search failed. An exact assignment to the common Fourier blocks alone gives no pure tensor.
+
+[Integer PSD factors](fixed-dual.json) · [Rational Fourier assignment and solve](fit.json) · [Independent exact replay](replay.json) · [Incumbent audit](result.json) · [Direct lift attempt](lift.json)
+
+The projected fit satisfies 1 projected equality and 2,566 projected inequalities exactly. Pinning its individual coordinates also fails the inner six-copy LP. Allow the overlapping coordinates to move during one joint LP run. Minimize the scaled distance to the projected Fourier point, adding separating eigenvector cuts with a positive search buffer for any failing frequency blocks. Use at most 12 LP iterations and the same per-pass limit. Reconstruct candidate old coordinates exactly and check all original tests and new Fourier blocks to accept a shared witness.
