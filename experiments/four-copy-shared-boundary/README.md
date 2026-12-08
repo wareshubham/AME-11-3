@@ -1,5 +1,7 @@
 # Four complementary vectors on a common two-ket boundary
 
+**Result.** Any unrestricted AME(11,3) state must have at least one of its 24 real, site-averaged irreducible three-copy contraction values differ from 3^(-11) by more than 53% of that value. A common rational assignment to the tested third-, fourth-, fifth- and sixth-order moments satisfies this bound and all the tested Gram constraints. Existence of a pure state with these moments remains open. [Exact separation](#necessary-inequality-for-every-unrestricted-ame-candidate) · [Common assignment](#joint-result)
+
 At main revision `9668414`, each of the 16 three-part partitions passes separately. The four partitions of 11 with largest part at most five have positive residual norm. Couple their complementary vectors to one another and to the original two-ket vector. For each partition use consecutive site blocks in ascending order of size and route the two free slots to the two unoccupied bras in increasing order. Include every site-wise partial swap of every vector. This gives five families of 2,048 vectors. Simultaneous boundary swaps translate the two mask labels by the same element of (Z/2)^11. Walsh transformation reduces positivity to one five-by-five real matrix for each frequency mask. A negative quadratic form derived using AME identities alone would exclude every pure state.
 
 Each off-diagonal overlap of two complementary vectors, including an independent swap mask, is a contraction on four copies. Use the previous row generator and terminal reducer pinned at the input revision. Keep a single variable per reduced real, site-averaged terminal. Mark absent coordinates unknown. First check the wiring and positivity against an exact four-qutrit AME. Audit the previous assignment using only determined entries or certified bounds. Search the joint Fourier blocks for a rational completion or an exact separating inequality. Try zero and constant choices for free fourth moments, followed if necessary by sparse linear constraints from rational vectors in the Fourier blocks. Distinguish a section with pinned third moments from the unrestricted claim. Check new constraints against the old six-copy system if a common assignment can be recovered. Reproduce key conclusions via a separately coded gluing and character evaluation.
@@ -47,3 +49,37 @@ The projected fit satisfies 1 projected equality and 2,566 projected inequalitie
 If the maximum-distance fit exhausts its cut budget, try the same 12-iteration search minimizing the sum of coordinate displacements. This allows unconstrained moments to stay at their Fourier-feasible center when a separate moment sets the largest unavoidable displacement. Both objectives only guide the search.
 
 The maximum-distance run retained its first four LP solutions. HiGHS reached the 1 GiB address-space limit in the next solve. Cap each subsequent separation round at the 24 most negative directions and retain the original resource limits.
+
+### Reproduction
+
+From the repository root, compile the three small programs and run each Python command on one available CPU. Python requires NumPy and SciPy. The conic search uses Clarabel 0.11.1. The independent Fourier and dual replay uses only the standard library and the width executable.
+
+    d=experiments/four-copy-shared-boundary
+    c++ -std=c++17 -O2 experiments/six-copy-reflection/mirrors.cpp -o /tmp/ame113-mirrors
+    c++ -std=c++17 -O2 experiments/six-copy-order-bounds/orders.cpp -o /tmp/ame113-order-bounds
+    c++ -std=c++17 -O2 experiments/six-copy-order-bounds/widths.cpp -o /tmp/ame113-split-widths
+    export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+    run_ame() { taskset -c 0 timeout 240s prlimit --as=1073741824 python3 -B "$@"; }
+    run_ame "$d/check.py"
+    run_ame "$d/fit.py" /tmp/ame113-order-bounds /tmp/ame113-shared-fit.json
+    run_ame "$d/replay.py" /tmp/ame113-split-widths
+    run_ame "$d/project.py" /tmp/ame113-mirrors /tmp/ame113-order-bounds "$d/fit.json" /tmp/ame113-shared-projected.json
+    run_ame "$d/replay.py" /tmp/ame113-split-widths --moments "$d/projected.json"
+    run_ame "$d/lift.py" /tmp/ame113-mirrors /tmp/ame113-order-bounds "$d/projected.json" /tmp/ame113-shared-projected-lift.json
+    run_ame "$d/coupled.py" /tmp/ame113-mirrors /tmp/ame113-order-bounds "$d/projected.json" /tmp/ame113-shared-sum.json --distance sum
+
+The audit of the previous assignment found 564 labeled frequencies with a negative, fully specified principal submatrix. Some other entries are unavailable in that assignment. For a four-qutrit AME control the program forms the open vectors explicitly from the nine ternary codewords and matches 160 direct integer tensor overlaps to the reduced permutation diagrams.
+
+The [projected assignment](projected.json) also passes all 2,048 Fourier blocks and the individual radii under independent replay. Its own exact substitution passed the projected linear constraints. The two fixed-coordinate lift attempts returned numerical infeasibility for their sufficient LP restrictions. [Original lift](lift.json) · [Projected lift](projected-lift.json) · [Maximum-distance run](max-distance.json)
+
+## Joint result
+
+Allowing the shared coordinates to move gave a single exact assignment on 64,947 terminal coordinates. The sum-distance search reached a positive numerical Fourier margin in its sixth LP, after 65 buffered linear cuts. Rational elimination restored the tight faces of the earlier system. The exact acceptance tests use the original quadratic conditions.
+
+The independent replay reconstructs the full column order and checks every retained condition: 30,000 sampled equations, 64,947 optimized norm bounds, 284 reflection signs, 445 closure inequalities, 18,960 earlier split Grams, all 16 prior swap-boundary partitions, and all 2,048 shared frequency Grams. Consequently this collection of necessary conditions admits a common solution. A contradiction will require additional conditions on a single physical tensor. The four chosen partitions have consecutive site blocks in a fixed relative alignment. Changing the relative assignments of sites between partitions gives further joint Gram matrices involving the same moments.
+
+[Full rational assignment](assignment.json.gz) · [Bounded search log](coupled.json) · [Independent joint replay](joint-replay.json)
+
+The previous 64,569 columns are followed by the lexicographically sorted new terminals from the shared Fourier blocks. Replay from the repository root with the command defined above:
+
+    run_ame "$d/replay.py" /tmp/ame113-split-widths --joint "$d/assignment.json.gz"

@@ -48,7 +48,7 @@ def exact_block(model,m):
     return out
 
 
-def solve(model,keys,exp,pin,solver,side=None):
+def solve(model,keys,exp,pin,side=None):
     import clarabel
     free=[k for k in keys if k not in pin]
     ix={k:i for i,k in enumerate(free)}
@@ -92,30 +92,12 @@ def solve(model,keys,exp,pin,solver,side=None):
     cones.append(clarabel.NonnegativeConeT(2*len(free)))
     A=coo_matrix((dd,(rr,cc)),shape=(len(targets),len(free)+1)).tocsc()
     obj=np.zeros(A.shape[1]); obj[-1]=-1
-    if solver=='clarabel':
-        st=clarabel.DefaultSettings()
-        st.verbose=False; st.max_threads=1; st.time_limit=70; st.max_iter=100
-        st.chordal_decomposition_enable=False
-        sol=clarabel.DefaultSolver(csc_matrix((len(obj),len(obj))),obj,A,np.array(targets),cones,st).solve()
-        x,z=sol.x,sol.z
-        status=str(sol.status)
-    else:
-        assert side is None
-        import scs
-        # SCS orders the lower triangle by columns. Reorder within each PSD block.
-        idx=[]; start=0
-        for m in masks:
-            d=4 if m.bit_count()%2 else 5
-            for i in range(d):
-                for j in range(i,d):
-                    idx.append(start+j*(j+1)//2+i)
-            start+=d*(d+1)//2
-        order=list(range(start,len(targets)))+idx
-        sol=scs.solve(dict(A=A[order,:].tocsc(),b=np.array(targets)[order],c=obj),
-                      dict(l=2*len(free),s=[4 if m.bit_count()%2 else 5 for m in masks]),
-                      verbose=False,time_limit_secs=70,max_iters=12000,eps_abs=1e-7,eps_rel=1e-7)
-        x=sol['x']; z=np.zeros(len(order)); z[order]=sol['y']
-        status=sol['info']['status']
+    st=clarabel.DefaultSettings()
+    st.verbose=False; st.max_threads=1; st.time_limit=70; st.max_iter=100
+    st.chordal_decomposition_enable=False
+    sol=clarabel.DefaultSolver(csc_matrix((len(obj),len(obj))),obj,A,np.array(targets),cones,st).solve()
+    x,z=sol.x,sol.z
+    status=str(sol.status)
     info=dict(status=status,margin=float(x[-1]),columns=len(free),frequency_classes=len(masks))
     if x[-1]>=-1e-6:
         for den in (10**8,10**12):
@@ -178,7 +160,6 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('orders')
     parser.add_argument('output',type=Path)
-    parser.add_argument('--solver',default='clarabel',choices=['clarabel','scs'])
     args=parser.parse_args()
     model=common.compile_model(common.kernels(common.SIZES))
     keys=sorted({z for symbols,A in model.values() for z,e in symbols if z})
@@ -188,7 +169,7 @@ def main():
     exp={k:scores[g] for k,g in graphs.items()}
     attempts=[]
     for pin in [{k:Q(1,3**11) for k in keys if k[0]==3},{}]:
-        info,values,cert=solve(model,keys,exp,pin,args.solver)
+        info,values,cert=solve(model,keys,exp,pin)
         info['pinned_third']=bool(pin)
         attempts.append(info)
         out=dict(attempts=attempts)

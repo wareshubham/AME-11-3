@@ -1,0 +1,6 @@
+{
+  "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+  "columns": 64947,
+  "pinned_in_rows": 439,
+  "exact": false
+}

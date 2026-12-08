@@ -19,8 +19,7 @@ def linear_model(rows,cones,signs,exp,keep):
     def add(row,equality=False):
         row={k:Q(c) for k,c in row.items() if c}
         if not row: return
-        if not equality and sum(span(k,c)[0] if k!=() and k not in signs else
-                     (c if not k else -abs(c)*radius[k]) for k,c in row.items())>=0:
+        if not equality and sum(-abs(c)*radius[k] if k else c for k,c in row.items())>=0:
             return
         first=min(row)
         scale=row[first] if equality else abs(row[first])
@@ -73,7 +72,7 @@ def main():
     keep=sorted(targets)
     side=linear_model(rows,cones,signs,exp,set(keep))
     model=fit.common.compile_model(fit.common.kernels(fit.common.SIZES))
-    info,values,cert=fit.solve(model,keep,exp,{},'clarabel',side)
+    info,values,cert=fit.solve(model,keep,exp,{},side)
     out=dict(equality_rows=len(side[0]),inequality_rows=len(side[1]),status=info)
     if values:
         out['assignment']=[[k,str(values[k])] for k in keep]

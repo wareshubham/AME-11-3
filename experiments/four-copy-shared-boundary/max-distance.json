@@ -1,0 +1,33 @@
+{
+  "attempts": [
+    {
+      "iteration": 1,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "cuts": 0,
+      "distance": 0.03139404839743592,
+      "worst_eigenvalue": -0.6316318852303583
+    },
+    {
+      "iteration": 2,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "cuts": 234,
+      "distance": 0.03139404839743592,
+      "worst_eigenvalue": -0.563146091218736
+    },
+    {
+      "iteration": 3,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "cuts": 487,
+      "distance": 0.03139404839743595,
+      "worst_eigenvalue": -0.15508757472812382
+    },
+    {
+      "iteration": 4,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "cuts": 729,
+      "distance": 0.03139404839743591,
+      "worst_eigenvalue": -0.14098939037284533
+    }
+  ],
+  "termination": "HiGHS raised MemoryError during the fifth solve under the 1 GiB address-space limit."
+}

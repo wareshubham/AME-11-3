@@ -1,0 +1,59 @@
+[
+  {
+    "iteration": 1,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "cuts": 0,
+    "distance": 0.3090962889583334,
+    "worst_eigenvalue": -0.05068123388661806
+  },
+  {
+    "iteration": 2,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "cuts": 24,
+    "distance": 0.3449308057076173,
+    "worst_eigenvalue": -0.07173493702935302
+  },
+  {
+    "iteration": 3,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "cuts": 48,
+    "distance": 0.3932364565648097,
+    "worst_eigenvalue": -0.004040777109729497
+  },
+  {
+    "iteration": 4,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "cuts": 54,
+    "distance": 0.3977695751639711,
+    "worst_eigenvalue": -0.0017139465277170329
+  },
+  {
+    "iteration": 5,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "cuts": 63,
+    "distance": 0.399604330999035,
+    "worst_eigenvalue": -0.0005566693489515047
+  },
+  {
+    "iteration": 6,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "cuts": 65,
+    "distance": 0.39987541464663456,
+    "worst_eigenvalue": 0.0005190148521805797,
+    "recovery": [
+      {
+        "tolerance": 1e-09,
+        "pinned": 59828,
+        "reduced_rows": 5902,
+        "failed_signs": 0,
+        "failed_cones": 0,
+        "failed_radii": 0,
+        "failed_rows": 0
+      }
+    ],
+    "exact_fourier": {
+      "complete": 2048
+    },
+    "exact_joint": true
+  }
+]
