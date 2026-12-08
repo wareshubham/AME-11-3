@@ -97,7 +97,19 @@ def audit(values, pairs):
     return bad_sign,failed
 
 
-def fit(rows, keys, exponents, lower, buffer):
+def square_lines(mode):
+    positive = [Fraction(1,2**i) for i in range(17)]
+    midpoints = [(a+b)/2 for a,b in zip(positive,positive[1:])]
+    positive += midpoints
+    grid = sorted({Fraction(), *positive, *(-x for x in positive)})
+    if mode == "chords":
+        return [(a+b, -a*b) for a,b in zip(grid, grid[1:])]
+    if mode == "tangents":
+        return [(2*a, -a*a) for a in grid]
+    return []
+
+
+def fit(rows, keys, exponents, lower, buffer, pairs, mode):
     import numpy as np
     from scipy.optimize import linprog
     from scipy.sparse import coo_matrix
@@ -120,7 +132,23 @@ def fit(rows, keys, exponents, lower, buffer):
             return None, 'empty buffered interval'
         bounds.append((lo,hi))
     matrix=coo_matrix((d,(r,c)),shape=(len(rows),len(keys))).tocsr()
-    res=linprog(np.zeros(len(keys)),A_eq=matrix,b_eq=rhs,bounds=bounds,
+    sr,sc,sd,br = [],[],[],[]
+    lines = square_lines(mode)
+    for k,reqs in pairs.items():
+        for t,e,L in reqs:
+            if not t or t not in steps: continue
+            # y_k >= alpha*y_t^2 on the scaled coordinates.
+            alpha = steps[t]**2/(steps[k]*3**(L+2*e))
+            for slope, intercept in lines:
+                coefficient = alpha*slope
+                scale = max(1,abs(coefficient))
+                row_index = len(br)
+                sr.extend([row_index,row_index])
+                sc.extend([index[k],index[t]])
+                sd.extend([float(-1/scale),float(coefficient/scale)])
+                br.append(float((-alpha*intercept-buffer)/scale))
+    ub = coo_matrix((sd,(sr,sc)),shape=(len(br),len(keys))).tocsr() if br else None
+    res=linprog(np.zeros(len(keys)),A_eq=matrix,b_eq=rhs,A_ub=ub,b_ub=br or None,bounds=bounds,
                 method='highs',options={'time_limit':40})
     if not res.success:
         return None,res.message
@@ -154,8 +182,6 @@ def main():
     bad,failed=audit(prior,pairs)
     necessary={k:max((Fraction(1,3**(L+2*e)) for t,e,L in reqs if not t),default=Fraction())
                for k,reqs in pairs.items()}
-    sufficient={k:max((Fraction(1,3**(L+2*e+exp.get(t,0))) for t,e,L in reqs),default=Fraction())
-                for k,reqs in pairs.items()}
     independent_failures=[f for f in failed if not f[1] or f[1] in keyset]
     stronger=[f for f in independent_failures if f[4]>0 and prior.get(f[0],0)>=0]
     result=dict(rows=30000,coordinates=len(keys),square_count=len(cuts),
@@ -178,9 +204,9 @@ def main():
         result['previous_assignment_passes']=True
     else:
         attempts=[]
-        for label,lower,margin in [('sufficient',sufficient,0.002),('necessary',necessary,0.002),
-                                   ('necessary',necessary,0)]:
-            values,status=fit(rows,keys,{k:exp[k] for k in keys},lower,margin)
+        for label,lower,margin in [('chords',necessary,0.0003),('tangents',necessary,0.0003),
+                                   ('tangents',necessary,0)]:
+            values,status=fit(rows,keys,{k:exp[k] for k in keys},lower,margin,pairs,label)
             attempts.append(dict(model=label,buffer=margin,status=status))
             if values is None: continue
             bs,fs=audit(values,pairs)
