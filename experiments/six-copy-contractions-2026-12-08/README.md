@@ -9,3 +9,5 @@ Using the same generated equations, solve with the opposite pivot order, set fre
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 120s prlimit --as=1073741824 python3 -B experiments/six-copy-contractions-2026-12-08/replay.py
 
 Save stdout in replay.json. A rational assignment concerns only these sampled linear equations. Establishing an AME state requires a physical tensor satisfying all 462 five-site marginal identities.
+
+The replay verified rank 4,357 and zero residuals over the rationals in all 30,000 substitutions with constant coordinate one. Thus this particular system admits a rational assignment. No linear combination of its rows can give a nonzero constant. The unrestricted existence question remains open. [Replay output](replay.json)
