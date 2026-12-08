@@ -1,0 +1,6 @@
+{
+  "complex_qutrit_factorizations": 24,
+  "cycle_flat_erasures": 60,
+  "product_rejected": true,
+  "one_erasure_with_nonflat_own_side": true
+}
