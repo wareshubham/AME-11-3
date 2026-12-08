@@ -1,0 +1,20 @@
+{
+  "rows": 1816,
+  "columns": 8295,
+  "grid_denominator": 12,
+  "attempts": [
+    {
+      "section": "input_fourth",
+      "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "pins": 27
+    },
+    {
+      "section": "input_third",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "pins": 6,
+      "exact": true,
+      "positive_cells": 1109
+    }
+  ],
+  "certificate": "coupling-flat-12.json.gz"
+}

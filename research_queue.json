@@ -401,6 +401,7 @@
     "four_copy_shared_boundary": "experiments/four-copy-shared-boundary/README.md",
     "single_site_sectors_and_shared_boundary": "experiments/joint-single-site-sectors/README.md",
     "three_copy_positivity_and_shared_boundary": "experiments/three-copy-positivity-bridge/README.md",
-    "six_copy_spectra_and_two_site_boundary": "experiments/six-copy-spectral-moments/README.md"
+    "six_copy_spectra_and_two_site_boundary": "experiments/six-copy-spectral-moments/README.md",
+    "nested_partial_transpose_spectra": "experiments/nested-partial-transpose/README.md"
   }
 ]

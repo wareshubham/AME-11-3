@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from fractions import Fraction as Q
 from itertools import combinations,islice
+import gzip
 import json
 from pathlib import Path
 import sys
@@ -133,7 +134,10 @@ def main():
     assert pinned<=set(order)
     order+=sorted((spectral_keys|touched)-set(order))
     if args.extra_pins:
-        additions={(k,tuple(w)):Q(v) for (k,w),v in json.loads(args.extra_pins.read_text())['assignment']}
+        raw=args.extra_pins.read_bytes()
+        if args.extra_pins.suffix=='.gz':
+            raw=gzip.decompress(raw)
+        additions={(k,tuple(w)):Q(v) for (k,w),v in json.loads(raw)['assignment']}
         for k in pinned & additions.keys():
             assert old.get(k,0)==additions[k]
         order+=sorted(additions.keys()-set(order))

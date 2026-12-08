@@ -1,0 +1,12 @@
+{
+  "rows": 3304,
+  "columns": 30255,
+  "grid_denominator": 24,
+  "attempts": [
+    {
+      "section": "shared_prefix",
+      "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "pins": 70
+    }
+  ]
+}

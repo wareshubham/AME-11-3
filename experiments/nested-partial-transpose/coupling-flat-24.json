@@ -1,0 +1,15 @@
+{
+  "rows": 3304,
+  "columns": 30255,
+  "grid_denominator": 24,
+  "attempts": [
+    {
+      "section": "input_fourth",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "pins": 27,
+      "exact": true,
+      "positive_cells": 1991
+    }
+  ],
+  "certificate": "coupling-flat-24.json.gz"
+}

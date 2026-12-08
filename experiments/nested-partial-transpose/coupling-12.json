@@ -1,0 +1,25 @@
+{
+  "rows": 1691,
+  "columns": 8295,
+  "grid_denominator": 12,
+  "attempts": [
+    {
+      "section": "nested",
+      "status": "(HiGHS Status 0: Not Set)",
+      "pins": 105
+    },
+    {
+      "section": "input_fourth",
+      "status": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+      "pins": 27
+    },
+    {
+      "section": "input_third",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "pins": 6,
+      "exact": true,
+      "positive_cells": 345
+    }
+  ],
+  "certificate": "coupling-12.json.gz"
+}

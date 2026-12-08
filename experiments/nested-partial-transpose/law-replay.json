@@ -1,0 +1,44 @@
+{
+  "coupling-12": {
+    "fractional_mass": {
+      "checked": 36,
+      "failures": []
+    },
+    "preserved_fourier_and_low_degree": 6,
+    "cubic_quartic_violations": [],
+    "edge_laws": 18,
+    "marginal_laws": 14,
+    "positive_cells": 345,
+    "mixed_moment_identities": 504,
+    "conditional_square_failures": 50,
+    "terminal_bounds": 105
+  },
+  "coupling-flat-12": {
+    "fractional_mass": {
+      "checked": 36,
+      "failures": []
+    },
+    "preserved_fourier_and_low_degree": 6,
+    "cubic_quartic_violations": [],
+    "edge_laws": 18,
+    "marginal_laws": 14,
+    "positive_cells": 1109,
+    "mixed_moment_identities": 504,
+    "conditional_square_failures": 0,
+    "terminal_bounds": 105
+  },
+  "coupling-flat-24": {
+    "fractional_mass": {
+      "checked": 36,
+      "failures": []
+    },
+    "preserved_fourier_and_low_degree": 27,
+    "cubic_quartic_violations": [],
+    "edge_laws": 18,
+    "marginal_laws": 14,
+    "positive_cells": 1991,
+    "mixed_moment_identities": 504,
+    "conditional_square_failures": 0,
+    "terminal_bounds": 105
+  }
+}
