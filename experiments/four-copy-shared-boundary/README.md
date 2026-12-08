@@ -9,3 +9,7 @@ Use one CPU, one numerical-library thread, a 1 GiB address-space cap and 240 sec
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 240s prlimit --as=1073741824 python3 -B experiments/four-copy-shared-boundary/check.py
 
 Save the audit and independent replay in result.json and replay.json in this directory. Preserve exact witnesses or separating weights alongside the results.
+
+## Conic recovery and separation
+
+The first audit at `2dda992` finds 564 frequency masks with a failing fully specified principal submatrix of the incumbent. Fit the 794 distinct fourth moments as variables in the affine Fourier blocks. Start with the previous 24 third moments fixed and then release them for any unrestricted separation attempt. Compress masks by counts in consecutive site runs common to the four partitions. Scale each complementary vector by 243 and include optimized diagram radii. Use a bounded conic solve or separating cuts with rational post-verification. If the solver suggests strict infeasibility, independently check rational positive-semidefinite dual tests with an outward rather than inward bound on each variable. If feasible, verify rational substitution on every uncompressed mask and attempt to join with the previous six-copy constraints. Retain numerical-only outcomes as such.
