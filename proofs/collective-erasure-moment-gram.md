@@ -35,3 +35,11 @@ From the repository root run:
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 120s prlimit --as=1073741824 python3 -B experiments/collective-erasure-moment-gram/check.py . /tmp/ame-collective-erasure.json
 
 Save the script and exact report in experiments/collective-erasure-moment-gram.
+
+## Exact outcome
+
+The fitted matrix witness and the denominator-24 flat grid witness each fail two of the 60 principal-minor tests. Both failures occur for the (2,5,4) parent. The negative minors use (Z,V,R) and (Z,W,V,R). For this size z=g=4/81. The independent calculation projects the uncentered Gram with individual erased matrices onto the four listed operators and gives the same entries. It also obtains the grid's input moments directly from its rational atom and cell weights. [Exact rational minors](../experiments/collective-erasure-moment-gram/result.json) · [Replay code](../experiments/collective-erasure-moment-gram/check.py)
+
+An initial control compared the two outgoing arms of the (4,5,2) child. Their parents are (5,5,1) and (4,6,1). The corrected balanced calculation uses the edge to (5,5,1). Its two orientations come from exchanging the labeled sides of the balanced parent, which transposes the matrices in the trace.
+
+The new six-copy condition rules out both published assignments. The joint model with free moments and the unrestricted pure-state question remain open. [Source assignments and scope](../experiments/nested-partial-transpose/README.md)
