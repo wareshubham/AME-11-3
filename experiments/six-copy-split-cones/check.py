@@ -127,7 +127,33 @@ def facets(refinement, outer):
     return out
 
 
-def fit(rows, keys, exp, constraints, signs, extra, refinement, margin, outer=False):
+def simplified(z, a, b, h, fixed, step, margin):
+    """Return sufficient linear rows, or None for a genuine three-variable cone."""
+    c = power(h)
+    if z == b:
+        a,b = b,a
+    if z == a:
+        coeff = Counter({a:c})
+        coeff[b] -= 1
+        return [(coeff, F())]
+    if a == b:
+        root = power(h//2)*(F(1732050807569,10**12) if h%2 else 1)
+        return [({z:sign*root, a:-1}, margin*step.get(a,0)) for sign in (-1,1)]
+    if b in fixed:
+        a,b = b,a
+    if a not in fixed:
+        return None
+    factor = c/fixed[a]
+    if z in fixed:
+        return [({b:-1},factor*fixed[z]**2 + margin*step.get(b,0))]
+    grid = [F(1,2**j) for j in range(23)]
+    grid += [(l+r)/2 for l,r in zip(grid,grid[1:])]
+    knots = sorted({F(0), *(sign*u*step[z] for u in grid for sign in (-1,1))})
+    return [({z:factor*(lo+hi), b:-1}, -factor*lo*hi+margin*step.get(b,0))
+            for lo,hi in zip(knots,knots[1:])]
+
+
+def fit(rows, keys, exp, constraints, signs, extra, refinement, margin, outer=False, reduce=False):
     import numpy as np
     from scipy.optimize import linprog
     from scipy.sparse import coo_matrix
@@ -160,6 +186,11 @@ def fit(rows, keys, exp, constraints, signs, extra, refinement, margin, outer=Fa
     shape = facets(refinement,outer)
     def conditions():
         for (z,a,b),h in constraints.items():
+            if reduce:
+                lines = simplified(z,a,b,h,fixed,step,margin)
+                if lines is not None:
+                    yield from lines
+                    continue
             # P=3^-s a, Q=3^(s-h) b. The Gram determinant is P Q - z^2.
             s = (2*h+exp.get(b,0)-exp.get(a,0)+2)//4
             pa,pb = power(-s),power(s-h)
@@ -180,17 +211,21 @@ def fit(rows, keys, exp, constraints, signs, extra, refinement, margin, outer=Fa
     res=linprog(np.zeros(len(keys)),A_ub=U,b_ub=ub,A_eq=A,b_eq=rhs,bounds=bounds,
                 method='highs',options={'time_limit':45})
     if not res.success: return None,res.message
+    stats = {}
     pivots,_=ref.order.solve(rows)
     for denominator in (10**10,10**15):
         free={k:step[k]*F(round(float(x)*denominator),denominator)
               for k,x in zip(keys,res.x) if k not in pivots and x}
         values=ref.order.repair(rows,free)
         values.update(extra)
+        if reduce:
+            stats = dict(failed_radii=sum(v>1 for v in ref.order.ratios(values,exp).values()),
+                         failed_signs_and_cones=audit(values,signs,constraints))
         if (values[()]==1 and ref.order.residuals(rows,values)==0 and
             all(v<=1 for v in ref.order.ratios(values,exp).values()) and
             audit(values,signs,constraints)==(0,0)):
             return values,res.message
-    return None,'fit did not recover an exact feasible point'
+    return None,('fit did not recover an exact feasible point' if not reduce else stats)
 
 
 def main():
@@ -198,6 +233,7 @@ def main():
     parser.add_argument('mirrors')
     parser.add_argument('orders')
     parser.add_argument('--witness',type=Path)
+    parser.add_argument('--recovery',action='store_true')
     args=parser.parse_args()
     controls()
     rows,keys,cuts,terms=ref.get_problem(args.mirrors)
@@ -215,9 +251,12 @@ def main():
     attempts=[]
     trial={**current,**extra}
     if audit(trial,signs,cones)!=(0,0):
-        for refinement,margin,outer in [(4,F(1,10000),False),(12,F(1,10**6),False),
-                                      (4,F(),True)]:
-            trial,status=fit(rows,keys,exponents,cones,signs,extra,refinement,margin,outer)
+        if args.recovery:
+            configs = [(4,F(1,10000),False),(12,F(1,10**6),False),(8,F(),False)]
+        else:
+            configs = [(4,F(1,10000),False),(12,F(1,10**6),False),(4,F(),True)]
+        for refinement,margin,outer in configs:
+            trial,status=fit(rows,keys,exponents,cones,signs,extra,refinement,margin,outer,args.recovery)
             attempts.append(dict(grid=refinement,margin=str(margin),outer=outer,status=status))
             if trial is not None: break
     result['attempts']=attempts
