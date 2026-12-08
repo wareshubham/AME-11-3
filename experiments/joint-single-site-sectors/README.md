@@ -9,3 +9,11 @@ Run from the repository root. The required C++ helper builds are in the previous
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 240s prlimit --as=1073741824 python3 -B experiments/joint-single-site-sectors/search_joint.py /tmp/ame113-mirrors /tmp/ame113-order-bounds
 
 Archive the search and replay as result.json and replay.json in this directory and any exact assignment alongside them.
+
+## Joint check across all eleven sites of the same cut
+
+The sector fit returned a rational candidate. Its newly assigned one-site exchanges allow a separate exact check on each of the 180 ket-pair cuts without introducing any additional moments. Let A be the two-ket boundary and S_i exchange the two open wires at site i. The vectors S_i A − A/3 are orthogonal to A and mutually orthogonal. For distinct sites the inner product of S_i A with S_j A is the two-site purity 1/9. Each residual vector has squared norm 8/9. Projecting B onto these twelve orthogonal directions gives the unrestricted necessity
+
+    d ≥ g² + (9/8) Σ_i (h_i − g/3)².
+
+Use the same input and limits. Compute exact slack for each cut from the archived joint point, and check it by a separate Gram elimination. If this collective bound fails, try including rational secants or supporting cuts in the joint search. A contradiction for one assignment has scope only on that assignment.
