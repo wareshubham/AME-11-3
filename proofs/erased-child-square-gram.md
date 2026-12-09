@@ -22,3 +22,9 @@ From the repository root run:
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 120s prlimit --as=1073741824 python3 -B experiments/erased-child-square-gram/check.py . /tmp/ame-erased-child-square.json
 
 Archive the script and exact results in experiments/erased-child-square-gram.
+
+## Exact outcome
+
+The replay evaluated all 248 principal minors across the two archived nested witnesses from Shub Ware. At the (2,5,4) cut, each has two negative minors containing U. The first such negative minor uses (Z,V,R,U). The corresponding full five-vector determinant is also negative. Each witness still fails the two previous minors on the same cut. All minors at the other three cut types pass. This tests an additional order-five mixed moment and leaves the joint feasibility question with free moments open. [Exact results](../experiments/erased-child-square-gram/result.json) · [Source witnesses](../experiments/nested-partial-transpose/README.md)
+
+For the control, the script verifies all ten two-qubit marginals of the five-qubit cycle state, then forms the normalized erasures as dense exact matrices. It recovers the added column (1/16, 0, 1/16, 1/16, 1/32) including a strictly positive squared norm for the new vector. The grid replay recomputes the child third and fourth moments, both mixed moments and every parent moment directly from the law and compares them to the cycle-contraction values. [Replay code](../experiments/erased-child-square-gram/check.py)
