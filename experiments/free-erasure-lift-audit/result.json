@@ -1,0 +1,60 @@
+{
+  "rows": 30000,
+  "nonempty": 5940,
+  "touched": 1481,
+  "fully_pinned": 0,
+  "unknown_coordinates": 6572,
+  "exact_counts": {
+    "free": {
+      "compatible": 1481,
+      "incompatible": 0
+    },
+    "nested": {
+      "compatible": 1481,
+      "incompatible": 0
+    }
+  },
+  "certificates": {},
+  "inward_completions": {
+    "free": 1481,
+    "nested": 1481
+  },
+  "independent_tightest": {
+    "free": {
+      "row": 327,
+      "background": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        414,
+        414,
+        414,
+        414,
+        414
+      ],
+      "base": 414,
+      "usage": "603643369/1000000000",
+      "unknown_terms": 1
+    },
+    "nested": {
+      "row": 327,
+      "background": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        414,
+        414,
+        414,
+        414,
+        414
+      ],
+      "base": 414,
+      "usage": "3780168967049104248417759/6276318210400000000000000",
+      "unknown_terms": 1
+    }
+  }
+}

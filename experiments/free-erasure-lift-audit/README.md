@@ -10,3 +10,11 @@ From the root run:
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 180s prlimit --as=1073741824 python3 -B experiments/free-erasure-lift-audit/check.py /tmp/ame-erasure-lift-widths /tmp/ame-erasure-lift-audit.json
 
 Archive exact results and any separation certificate in this directory.
+
+## Exact outcome
+
+Of 30,000 regenerations, 5,940 gave nonempty equations and 1,481 involved a pinned term. The affected rows collectively involved 6,572 unpinned coordinates and none was fully pinned. Every affected row meets the outward bound for both the free-erasure witness and Shub Ware's earlier nested matrix witness. [Earlier nested assignment](../nested-partial-transpose/README.md)
+
+In addition, each affected row has a rational completion within the true magnitude bounds when considered individually. To check this, use 577350269/10^9 as a rational lower bound on 1/sqrt(3) in the odd-exponent radius. The required total residual is at most the sum of the inner radii times the absolute coefficients. A common signed fraction of those inner radii then cancels the pinned residual exactly. The script independently rebuilt the tightest row for both assignments, row 327, with explicit alternating wire permutations, checked the needed exponents by a separate vertex-order recurrence and verified the resulting completions. The radius computation uses Shub Ware's [contraction-order bound](../six-copy-order-bounds/README.md).
+
+Individual completions may assign different values to the same terminal moment. A simultaneous completion of all equations and Gram constraints remains open. [Exact audit](result.json)
