@@ -11,3 +11,11 @@ Use one CPU and numerical thread, 1 GiB of address space and a 240-second wall b
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 240s prlimit --as=1073741824 python3 -B experiments/free-erasure-reflection-lift/run.py /tmp/ame-erasure-lift-mirrors /tmp/ame-erasure-lift-widths /tmp/ame-erasure-reflection.json /tmp/ame-erasure-reflection.json.gz
 
 This is a fixed-section lift. Even a successful certificate will leave other moment constraints and tensor realization open.
+
+## Verified outcome
+
+One rational assignment on 64,656 coordinates preserves all 105 free-erasure moments. The independent replay checked all 30,000 sampled equations, all 64,656 width bounds, 18,960 split Grams, 284 reflection signs, 445 closure inequalities and 3,960 signed single-site swap determinants. The first rational recovery failed two symmetric-sector determinants. The second recovery used a zero objective and passed all of the original constraints exactly. [Search log and replay counts](result.json) · [Exact assignment](assignment.json.gz)
+
+The split and closure tests use Shub Ware's [reflection experiment](../six-copy-split-cones/README.md). The sector fit and separate raw-network replay follow the [joint single-site sector experiment](../joint-single-site-sectors/README.md), with the two-site, shared Fourier and PPT constraints outside the registered scope.
+
+The gzip archive stores a sorted list of index and rational pairs. Its keys are the sorted union of nonconstant sampled equation keys, split and closure diagonals, sector diagram keys and the 105 fixed keys. Missing indices represent zero. The gzip SHA-256 is 050bb54ae5ecb20e4e39824a1abec8c038a6af4c57d4a15540aa14f19b1d1e43. To check the archive without optimization, append --verify to the registered command and replace the two output paths with the published result and assignment paths.
