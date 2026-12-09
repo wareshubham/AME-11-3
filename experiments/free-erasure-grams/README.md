@@ -12,3 +12,11 @@ From the repository root run:
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 240s prlimit --as=1073741824 python3 -B experiments/free-erasure-grams/run.py /tmp/ame-free-erasure-widths /tmp/ame-free-erasure.json
 
 Archive the command outcome and any exact keyed witness in experiments/free-erasure-grams/result.json.
+
+## Verified outcome
+
+With the 27 inherited values pinned, the numerical run returned a negative optimized margin. This pinned result has no exact infeasibility certificate. With those pins released, the search recovered a rational point on all 105 coordinates. The solver-free replay checked 360 nested and scalar blocks by exact characteristic polynomials, all 105 tensor-order bounds, all five full-support cubic–quartic inequalities and all 36 fractional-mass endpoints. It also independently checked 124 principal minors of the four child-square Grams and 15 for the balanced ten-erasure Gram. [Exact witness and solver log](result.json)
+
+The nested model, original proposal procedure and pinned point come from Shub Ware's [nested spectral experiment](../nested-partial-transpose/README.md). The new constraints use the [collective erasure](../../proofs/collective-erasure-moment-gram.md) and [erased child-square](../../proofs/erased-child-square-gram.md) derivations. This establishes consistency of the tested finite conditions with free moments. Compatibility with the full contraction assignment and realization by a pure AME tensor remain open.
+
+The initial script invocation stopped at a mismatched parenthesis before reaching the solver. The corrected invocation ran both fits. To replay the archived certificate with no optimization, append `--verify` to the command and replace the output path with `experiments/free-erasure-grams/result.json`.
