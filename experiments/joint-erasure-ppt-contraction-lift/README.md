@@ -9,3 +9,7 @@ Build the width and mirror helpers as in the [previous two-site experiment](../f
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 300s prlimit --as=1073741824 python3 -B experiments/joint-erasure-ppt-contraction-lift/run.py /tmp/ame-two-lift-mirrors /tmp/ame-two-lift-widths /tmp/ame-joint-ppt-lift.json /tmp/ame-joint-ppt-lift.json.gz
 
 Archive exact results and the attempts.
+
+The first sufficient LP reported infeasibility after one round. To localize this outcome, use a bounded necessary-equation screen on the same 123 pins. Allow every other sampled moment to move within the width envelope. Use the previous common-equation solver's two LP attempts and exact rational recovery or dual replay. A feasible point for these equations isolates the remaining issue to the additional positivity constraints or the sufficient approximations. An exact separator based on the outward radii excludes the fixed section outright.
+
+Run the same command with --equations, using a separate report and witness path. Keep the same seed, one core, one library thread, 1 GiB and a 150-second bound for this diagnostic. Archive it alongside the sufficient-fit report.
