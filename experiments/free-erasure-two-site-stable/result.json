@@ -1,0 +1,151 @@
+{
+  "seed": 113006,
+  "pins": 105,
+  "coordinates": 64737,
+  "buffer": "1/50",
+  "initial_cuts": 22,
+  "attempts": [
+    {
+      "mode": "secants",
+      "variables": 64632,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 87965,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60257,
+          "reduced_rows": 6011,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {},
+      "failed_projections": 27,
+      "worst_projection_slack": "-2944445345367852655517402896930419765994175577578398272955165825251420000930389993863991859676284199333634839962326089866583/34081117990443624046599696846175962828304572278740348888733267783080578800850041336191015536347537267176243200000000000000000000000000",
+      "added_cuts": 15
+    },
+    {
+      "mode": "secants",
+      "variables": 64632,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 87984,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60262,
+          "reduced_rows": 6000,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {},
+      "failed_projections": 17,
+      "worst_projection_slack": "-6112747165157577344624226272699839896726670173621505568632234179620864276072251003273745329128136540651730044378304832406273947599480845455199862879107/100426480671911785846391407847351182028582659976549451978641282234915380428625614966751766378413141435607700661227948495445851952751050752000000000000000000000000",
+      "added_cuts": 9
+    },
+    {
+      "mode": "secants",
+      "variables": 64632,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 87993,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60253,
+          "reduced_rows": 6038,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {},
+      "failed_projections": 6,
+      "worst_projection_slack": "-6877253122368707449374698668992974457697413506230726832347242701349824732901638907029912494700438568881438042928010300398232757/335887476170438303426278279372769858521464807645712193451652195932037143355796467322559302673348040163120381952000000000000000000000000000",
+      "added_cuts": 3
+    },
+    {
+      "mode": "secants",
+      "variables": 64632,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 87998,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60257,
+          "reduced_rows": 6020,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {},
+      "failed_projections": 5,
+      "worst_projection_slack": "-56924800593445820443359441509611573771248758633337204272170807376974294702497748482167970891626253353945367837395144026024078691513973868977399343950863669/15256655652377011779955042036447321484358826057430623486350430702947938752719075265591430744648630940719210530772834978687044700673838940160000000000000000000000000000",
+      "added_cuts": 2
+    },
+    {
+      "mode": "secants",
+      "variables": 64632,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 88000,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60270,
+          "reduced_rows": 6007,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {},
+      "failed_projections": 0,
+      "worst_projection_slack": "91731314838158082032515673063631239630262730254617074322757221220227619533803640623087508298258259211662119117863404374148716959491012733332830202367/360247444004314469359025039568134809218716425085037848183771080541182891426287095496384250535924270847384038099377893694314820455628800000000000000000000000000000",
+      "added_cuts": 0
+    }
+  ],
+  "replay": {
+    "original_rows": 30000,
+    "nonempty_rows": 5940,
+    "width_bounds": 64737,
+    "signs": 284,
+    "closures": 445,
+    "split_grams": 18960,
+    "pins": 105,
+    "signed_sector_determinants": 3960,
+    "projection_grams": 180,
+    "two_site_terms": 9900,
+    "minimum_projection_slacks": {
+      "3": "3688252270213/826497043200000000",
+      "4": "91731314838158082032515673063631239630262730254617074322757221220227619533803640623087508298258259211662119117863404374148716959491012733332830202367/360247444004314469359025039568134809218716425085037848183771080541182891426287095496384250535924270847384038099377893694314820455628800000000000000000000000000000"
+    }
+  },
+  "exact_lift": true
+}
