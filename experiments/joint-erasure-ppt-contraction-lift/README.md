@@ -13,3 +13,13 @@ Archive exact results and the attempts.
 The first sufficient LP reported infeasibility after one round. To localize this outcome, use a bounded necessary-equation screen on the same 123 pins. Allow every other sampled moment to move within the width envelope. Use the previous common-equation solver's two LP attempts and exact rational recovery or dual replay. A feasible point for these equations isolates the remaining issue to the additional positivity constraints or the sufficient approximations. An exact separator based on the outward radii excludes the fixed section outright.
 
 Run the same command with --equations, using a separate report and witness path. Keep the same seed, one core, one library thread, 1 GiB and a 150-second bound for this diagnostic. Archive it alongside the sufficient-fit report.
+
+## Verified outcome
+
+One rational assignment on 64,339 coordinates preserves all 123 joint erasure and PPT moments, satisfies all 30,000 sampled equations and obeys every individual magnitude bound. The optimizer-free replay checked every row and squared radius. This implies that any obstruction to the full lift would have to use information beyond these sampled equations and individual radii. [Exact equation report](equations.json) · [Rational assignment](equations-assignment.json.gz)
+
+The first stabilized sufficient LP reported infeasibility with the reflection, sector and projection conditions present. There were no wholly pinned equations. This numerical result leaves compatibility with the exact Gram inequalities open. [Sufficient-fit record](result.json)
+
+The lift reuses the [two-site setup](../free-erasure-two-site-stable/README.md) and [sampled equation solver](../free-erasure-common-equations/README.md). The three-copy block model comes from Shub Ware's [positivity bridge](../three-copy-positivity-bridge/README.md).
+
+The gzip indices follow the sorted union of nonconstant sampled row keys and the 123 pinned keys. Missing indices represent zero. The SHA-256 is 4e19cf1e2c2023fc10cbcfe4227795ab4168863e5e53746d9d792bd6cc3160bd. Append --equations --verify to the registered command and substitute the published equation report and gzip paths to replay it without solving.

@@ -1,0 +1,22 @@
+{
+  "rows": 30000,
+  "nonempty": 5940,
+  "pins": 123,
+  "coordinates": 64339,
+  "attempts": [
+    {
+      "buffer": "1/100",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "residual_objective": 0.0,
+      "rank": 4357,
+      "recoveries": [
+        {
+          "denominator": 10000000000,
+          "magnitude_failures": 0
+        }
+      ]
+    }
+  ],
+  "exact_equation_completion": true,
+  "nonzero": 64332
+}

@@ -1,0 +1,20 @@
+{
+  "seed": 113006,
+  "fixed_moments": 123,
+  "coordinates": 64737,
+  "complete_fixed_rows": 0,
+  "starting_projection_failures": 2,
+  "initial_cuts": 2,
+  "attempts": [
+    {
+      "mode": "secants",
+      "variables": 64614,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 83217,
+      "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    }
+  ]
+}
