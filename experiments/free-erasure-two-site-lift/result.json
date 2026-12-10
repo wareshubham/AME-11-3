@@ -1,0 +1,202 @@
+{
+  "seed": 113006,
+  "pins": 105,
+  "coordinates": 64737,
+  "additional_coordinates": 81,
+  "baseline": {
+    "complete": 100,
+    "violations": 37,
+    "complete_violations": 16,
+    "omitted_forms": 133
+  },
+  "initial_cuts": 22,
+  "attempts": [
+    {
+      "mode": "secants",
+      "variables": 64632,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 87965,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60257,
+          "reduced_rows": 6011,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {},
+      "anchor": true,
+      "failed_projections": 27,
+      "worst_projection_slack": "-2944445345367175501676360150343053529069925129205915698785550031376766103981733126750119159929395793288806134138680338816343/34081117990443624046599696846175962828304572278740348888733267783080578800850041336191015536347537267176243200000000000000000000000000",
+      "added_cuts": 15
+    },
+    {
+      "mode": "secants",
+      "variables": 64632,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 87984,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60350,
+          "reduced_rows": 5991,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {},
+      "anchor": false,
+      "failed_projections": 32,
+      "worst_projection_slack": "-189522323720434551188463011163184115689957623285607285193/427144146988227149381516616820080388741376313600000000000000000000",
+      "added_cuts": 20
+    },
+    {
+      "mode": "secants",
+      "variables": 64632,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 87958,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60360,
+          "reduced_rows": 5989,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {},
+      "anchor": false,
+      "failed_projections": 34,
+      "worst_projection_slack": "-417041389602485033598324740963841404882303721198031730588243518776278770237183/1836183342827331097332376780631075324897235928793637680581798760849863354877629905764352",
+      "added_cuts": 21
+    },
+    {
+      "mode": "secants",
+      "variables": 64632,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 87898,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60340,
+          "reduced_rows": 6029,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {},
+      "anchor": false,
+      "failed_projections": 31,
+      "worst_projection_slack": "-446504756159917895935119579746915222878159916115265339937547742369889259156130221002048374984029769/5060889257203788367062329291250424355803270133572679799966949519354526013849600000000000000000000000000000000",
+      "added_cuts": 18
+    },
+    {
+      "mode": "secants",
+      "variables": 64632,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 87913,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60336,
+          "reduced_rows": 6019,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {},
+      "anchor": false,
+      "failed_projections": 28,
+      "worst_projection_slack": "-7407975787564307430467223279848524649624174423475356680187170591428975252233685474359213/54746588214600731460124348030629741272826534905075833964349664035199228415941017600000000000000000",
+      "added_cuts": 17
+    },
+    {
+      "mode": "secants",
+      "variables": 64632,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 88043,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "status": "inconsistent active set"
+        },
+        {
+          "tolerance": 1e-11,
+          "status": "inconsistent active set"
+        },
+        {
+          "tolerance": 1e-13,
+          "status": "inconsistent active set"
+        }
+      ],
+      "anchor": false
+    }
+  ],
+  "baseline_replay": {
+    "counts": {
+      "complete": 100,
+      "violations": 37,
+      "complete_violations": 16,
+      "unknown_pair_occurrences": 1648
+    },
+    "example": {
+      "center": [
+        4,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          7,
+          7,
+          7,
+          7,
+          17
+        ]
+      ],
+      "ket_pair": [
+        0,
+        2
+      ],
+      "slack": "-719336003726706073637/162679413013056000000000000000000",
+      "available_pairs": 55
+    }
+  }
+}

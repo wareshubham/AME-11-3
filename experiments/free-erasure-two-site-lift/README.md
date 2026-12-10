@@ -11,3 +11,11 @@ Use one core and one numerical-library thread, no new seed, 1 GiB of address spa
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 280s prlimit --as=1073741824 python3 -B experiments/free-erasure-two-site-lift/run.py /tmp/ame-two-lift-mirrors /tmp/ame-two-lift-widths /tmp/ame-two-lift.json /tmp/ame-two-lift.json.gz
 
 Archive the audit, attempts and exact certificate in this directory.
+
+## Exact audit and repair outcome
+
+The reflection and single-site witness fails 37 of the 180 necessary two-site bounds. One hundred cuts have every term assigned, and 16 of those cuts fail. The other 21 violations already appear with unassigned squares omitted. In all, 1,648 pair occurrences have unassigned terminal moments. The independent audit regenerated the permutations and used an uncentered Gram Schur complement to confirm the first failure. Its cut is the four-copy word (0,0,0,0,0,7,7,7,7,7,17) with ket pair (0,2), where the exact slack is -719336003726706073637/162679413013056000000000000000000. [Exact audit](result.json)
+
+Five numerically successful LP rounds recovered rational points that passed the earlier tested constraints but still failed 27, 32, 34, 31 and 28 two-site projections, respectively. The sixth numerical fit had no exact active-set recovery at the tried tolerances. No common assignment for the two-site constraints was recovered in the registered budget. The exact exclusions apply to the audited assignments. Feasibility with the 105 pins, and feasibility with the shared moments free, remain open.
+
+The projection proof comes from the [centered boundary bound](../../proofs/two-site-centered-boundary.md). The buffered cuts and independent raw-network calculation follow Shub Ware's [spectral and two-site experiment](../six-copy-spectral-moments/README.md). To replay the archived baseline audit without optimization, add --verify-baseline and use a writable copy of result.json as the report path.
