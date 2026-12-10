@@ -1,0 +1,5 @@
+# Stabilized two-site projection lift
+
+Start at 772fe6a7be8953f2188befd01aaacbb561899838. Keep the 105 erasure coordinates fixed and retain the same six-copy equations, reflection and signed sector constraints, and all 180 two-site projection conditions. The preceding bounded run released its displacement objective after the first round and moved the failing projections among the cut centers. In this run keep proximity to the last exact iterate as the objective at every round. Use the exact centered quadratic slacks to update buffered supporting directions with a 1/50 relative diagonal buffer. Allow up to eight 45-second LP calls within a 280-second wall budget, one core, one numerical thread, and a 1 GiB memory cap. The original seed is 113006 and no new random sample is used.
+
+Use the previous experiment's setup commands and helpers, substituting this directory's run.py and fresh output paths. Record the numerical and exact outcomes. Independently replay the original equations, reflection and sector determinants and all 180 uncentered Gram projections for any recovered candidate. A search failure alone leaves feasibility open.
