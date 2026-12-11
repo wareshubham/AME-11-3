@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "centers": 123,
+    "reflection_squares": 36,
+    "negative_squares": 0,
+    "splits": 34435,
+    "both_diagonals_pinned": 32463,
+    "negative_diagonal_splits": 0,
+    "failed_envelopes": 0
+  },
+  "distinct_widths": 418,
+  "rational_diagonals": {
+    "new_coordinates": 418,
+    "failed_splits": 0
+  },
+  "first_negative_square": null,
+  "first_split": null
+}
