@@ -1,0 +1,36 @@
+{
+  "seed": 113006,
+  "coordinates": 64645,
+  "pinned": 123,
+  "split_grams": 34435,
+  "unique_grams": 1255,
+  "diagonal_lower_bounds": 418,
+  "attempts": [
+    {
+      "method": "sufficient box",
+      "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "method": "sufficient polygon",
+      "info": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60194,
+          "reduced_rows": 6053,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ]
+    }
+  ],
+  "replay": {
+    "sampled_rows": 30000,
+    "nonempty_rows": 5940,
+    "bounds": 64645,
+    "split_grams": 34435,
+    "pins": 123
+  },
+  "exact_common_completion": true
+}
