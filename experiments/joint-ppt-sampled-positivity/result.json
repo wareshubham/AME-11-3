@@ -1,0 +1,69 @@
+{
+  "pins": 123,
+  "coordinates": 64865,
+  "merged_gram_constraints": 2451,
+  "fixed_failures": [],
+  "fully_pinned_sectors": 694,
+  "fixed_sector_failures": {},
+  "attempts": [
+    {
+      "signed": false,
+      "mode": "secants",
+      "variables": 64742,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 101739,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60302,
+          "reduced_rows": 6168,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {}
+    },
+    {
+      "signed": true,
+      "mode": "secants",
+      "variables": 64742,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 117169,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60266,
+          "reduced_rows": 6240,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {}
+    }
+  ],
+  "signed": true,
+  "replay": {
+    "sampled_rows": 30000,
+    "nonempty_rows": 5940,
+    "bounds": 64865,
+    "split_grams": 34435,
+    "pins": 123,
+    "sampled_split_grams": 18960,
+    "reflection_signs": 284,
+    "closures": 445,
+    "signed_sector_tests": 3960
+  },
+  "exact_completion": true
+}
