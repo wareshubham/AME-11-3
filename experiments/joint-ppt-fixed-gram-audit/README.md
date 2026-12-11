@@ -9,3 +9,5 @@ Use exact BigInt rational arithmetic, no seed, one JavaScript isolate, at most 9
 A failed fit or a passing fixed screen does not answer unrestricted feasibility.
 
 The first invocation reached the registered 64,000-network cap. Increase only that cap to 120,000 for a complete run. The largest number of unordered splits of a 12-vertex diagram with both halves at most six is 462, so twice that times 123 is at most 113,652 doubled networks. Keep the 90-second limit and all other parameters.
+
+The outward-envelope run found no violated split. Test a simultaneous rational completion of this finite split system by assigning each unpinned diagonal one inward positive radius. In this particular system every center is pinned, so increasing a free diagonal never worsens another split inequality. Use 577350269/10^9 for the odd-exponent factor and verify the squared radius exactly. Rebuild both matchings on every split using the independent raw-wire recipe. Use the explicit cut-size recurrence for each needed width as an independent check. This replay adds no new centers or splits and keeps the 90-second per-pass bound.
