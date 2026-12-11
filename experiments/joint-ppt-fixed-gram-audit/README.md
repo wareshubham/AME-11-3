@@ -7,3 +7,5 @@ Use exact BigInt rational arithmetic, no seed, one JavaScript isolate, at most 9
     node experiments/joint-ppt-fixed-gram-audit/check.js experiments/joint-erasure-ppt/result.json
 
 A failed fit or a passing fixed screen does not answer unrestricted feasibility.
+
+The first invocation reached the registered 64,000-network cap. Increase only that cap to 120,000 for a complete run. The largest number of unordered splits of a 12-vertex diagram with both halves at most six is 462, so twice that times 123 is at most 113,652 doubled networks. Keep the 90-second limit and all other parameters.
