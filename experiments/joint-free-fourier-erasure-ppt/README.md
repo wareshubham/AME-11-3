@@ -9,3 +9,11 @@ No additional seed. One core and one numerical thread, 1 GiB of memory and 270 s
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 270s prlimit --as=1073741824 python3 -B experiments/joint-free-fourier-erasure-ppt/run.py /tmp/ame-two-lift-widths /tmp/ame-free-fourier-ppt.json
 
 Archive the outcome, rational assignment or exact separator and the independent replay.
+
+## Verified outcome
+
+One rational assignment on 896 contraction coordinates satisfies all three models with the shared entries free. The union contains 45 common coordinates. The first rational reconstruction at denominator 10^9 passed every block and width check. The independent replay verifies all 2,048 Fourier blocks by 9,920 principal minors of the 320 representatives, all 1,241 principal minors of the 303 original and transposed three-copy blocks, and all 139 erasure principal minors. It also checks the 360 earlier spectral blocks, all 36 fractional-mass endpoints, the five full-support inequalities and all 896 width bounds. [Exact assignment and replay](result.json)
+
+The Fourier model and raw gluing follow Shub Ware's [shared-boundary experiment](../four-copy-shared-boundary/README.md). The Schur transform and PPT checks come from the [positivity bridge](../three-copy-positivity-bridge/README.md). The earlier joint erasure–PPT calculation supplies the [spectral and erasure replay](../joint-erasure-ppt/README.md).
+
+To replay without optimization, append --verify to the command and use the archived result.json. The sampled contraction equations, split and swap Grams and eventual tensor realization still require a common extension of these moments.
