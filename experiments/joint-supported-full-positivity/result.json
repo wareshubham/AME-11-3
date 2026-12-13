@@ -1,0 +1,33 @@
+{
+  "seed": 113006,
+  "pins": 896,
+  "coordinates": 65032,
+  "outward_audit": {
+    "tightened_diagonals": 393,
+    "excluded_row_occurrences": 51
+  },
+  "attempts": [
+    {
+      "signed": false,
+      "mode": "secants",
+      "variables": 64136,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 63382,
+      "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "signed": true,
+      "mode": "secants",
+      "variables": 64136,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 69932,
+      "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    }
+  ]
+}
