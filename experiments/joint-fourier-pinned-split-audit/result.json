@@ -1,0 +1,232 @@
+{
+  "seed": 113006,
+  "centers": 896,
+  "distinct_diagonals": 11873,
+  "new_diagonals": 11448,
+  "shared_only": {
+    "counts": {
+      "tests": 126422,
+      "fully_specified": 96424,
+      "sign_failures": 0,
+      "determinant_failures": 1,
+      "complete_failures": 1,
+      "bounded_failures": 0
+    },
+    "independent_examples": {
+      "fully_specified": {
+        "center": [
+          4,
+          [
+            0,
+            0,
+            0,
+            0,
+            7,
+            7,
+            7,
+            7,
+            17,
+            17,
+            17
+          ]
+        ],
+        "vertices": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "center_value": "142823153/88573500000000",
+        "diagonals": [
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                0,
+                7,
+                7,
+                7,
+                7,
+                16,
+                16,
+                16
+              ]
+            ],
+            "reduction_exponent": 0,
+            "width_exponent": null,
+            "pinned": true,
+            "upper": "5231581/6561000000000"
+          },
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                0,
+                7,
+                7,
+                7,
+                7,
+                16,
+                16,
+                16
+              ]
+            ],
+            "reduction_exponent": 0,
+            "width_exponent": null,
+            "pinned": true,
+            "upper": "5231581/6561000000000"
+          }
+        ],
+        "kind": "negative_determinant_upper_bound",
+        "residual": "-61641490546725667/31381059609000000000000000000"
+      }
+    }
+  },
+  "full_assignment": {
+    "counts": {
+      "tests": 126422,
+      "fully_specified": 108508,
+      "sign_failures": 0,
+      "determinant_failures": 1019,
+      "complete_failures": 1018,
+      "bounded_failures": 1
+    },
+    "independent_examples": {
+      "fully_specified": {
+        "center": [
+          3,
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4
+          ]
+        ],
+        "vertices": [
+          0,
+          3
+        ],
+        "center_value": "328807889/6561000000000",
+        "diagonals": [
+          {
+            "key": [],
+            "reduction_exponent": 5,
+            "width_exponent": null,
+            "pinned": true,
+            "upper": "1/243"
+          },
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                7,
+                7,
+                7,
+                17,
+                17,
+                17
+              ]
+            ],
+            "reduction_exponent": 0,
+            "width_exponent": null,
+            "pinned": true,
+            "upper": "1/43046721"
+          }
+        ],
+        "kind": "negative_determinant_upper_bound",
+        "residual": "-25271854572078626003/10460353203000000000000000000"
+      },
+      "width_bounded": {
+        "center": [
+          4,
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            10,
+            10,
+            10,
+            13,
+            13,
+            16
+          ]
+        ],
+        "vertices": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "center_value": "22806563/398580750000000",
+        "diagonals": [
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                7,
+                9,
+                9,
+                9,
+                18,
+                18
+              ]
+            ],
+            "reduction_exponent": 0,
+            "width_exponent": null,
+            "pinned": true,
+            "upper": "1/387420489"
+          },
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                1,
+                3,
+                6,
+                7,
+                7,
+                22,
+                22,
+                22
+              ]
+            ],
+            "reduction_exponent": 0,
+            "width_exponent": 26,
+            "pinned": false,
+            "upper": "1/1594323"
+          }
+        ],
+        "kind": "negative_determinant_upper_bound",
+        "residual": "-63893853757131467/38604587267746687500000000000000"
+      }
+    }
+  }
+}
