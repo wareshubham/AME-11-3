@@ -7,3 +7,11 @@ Seed 113006 for sampled networks, one core, one thread, 2 GiB and 290 seconds fo
     PYTHONPATH=/tmp/ame-sdp-deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 290s prlimit --as=2147483648 python3 -B experiments/joint-reflection-cuts-feasibility/run.py /tmp/ame-two-lift-mirrors /tmp/ame-two-lift-widths /tmp/ame-reflection-cuts-feasibility.json
 
 Archive exact witness or bounded outcome as result.json. Full sampled reflection and two-site completion are outside this experiment.
+
+## Verified outcome
+
+A rational assignment on all 896 coordinates satisfies the four normalized reflection cuts, with strict slack in each. It also satisfies both exact affine identities, all 146 earlier projected inequalities, all 896 width bounds, 2,048 Fourier blocks, 303 original and partially transposed three-copy positivity blocks, and 139 erasure principal minors. The independent sampled replay verifies 1,897 split Grams, 32 reflection squares, 42 closures and 2,272 signed-sector determinants on the supported coordinates. [Exact assignment and replay counts](result.json)
+
+The numerical solver proposed the point. Exact substitution and the archived raw network reducers certify all listed tests. The raw reductions and normalizations are those of the [supported joint model](../joint-fourier-fixed-support-positivity/README.md) and [normalized closure projection](../joint-normalized-closure-projection/README.md). Append --verify and substitute the archived result.json path for the output path to replay independently from the assignment.
+
+A common lift through the full sampled equations and reflection constraints involving omitted moments remains open. Satisfying these four necessary inequalities leaves the unrestricted AME(11,3) question open.
