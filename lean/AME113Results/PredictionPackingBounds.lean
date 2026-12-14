@@ -44,7 +44,8 @@ theorem three_extension_point_cap (p : Fin 6 → ℝ) (hp : ∀ k, 0 ≤ p k)
       ring
     _ ≤ _ := by
       simp only [sum_add_distrib, ← mul_sum]
-      rw [hmass, h1, h2] <;> norm_num
+      rw [hmass, h1, h2]
+      norm_num
 
 theorem four_extension_point_cap (p : Fin 9 → ℝ) (hp : ∀ k, 0 ≤ p k)
     (hmass : ∑ k, p k = 1)
@@ -65,7 +66,8 @@ theorem four_extension_point_cap (p : Fin 9 → ℝ) (hp : ∀ k, 0 ≤ p k)
       ring
     _ ≤ _ := by
       simp only [sum_add_distrib, ← mul_sum]
-      rw [hmass, h1, h2, h3, h4] <;> norm_num
+      rw [hmass, h1, h2, h3, h4]
+      norm_num
 
 theorem five_extension_point_cap (p : Fin 10 → ℝ) (hp : ∀ k, 0 ≤ p k)
     (hmass : ∑ k, p k = 1)
@@ -86,7 +88,8 @@ theorem five_extension_point_cap (p : Fin 10 → ℝ) (hp : ∀ k, 0 ≤ p k)
       ring
     _ ≤ _ := by
       simp only [sum_add_distrib, ← mul_sum]
-      rw [hmass, h1, h2, h3, h4] <;> norm_num
+      rw [hmass, h1, h2, h3, h4]
+      norm_num
 
 theorem six_extension_point_cap (p : Fin 11 → ℝ) (hp : ∀ k, 0 ≤ p k)
     (hmass : ∑ k, p k = 1)
@@ -107,7 +110,8 @@ theorem six_extension_point_cap (p : Fin 11 → ℝ) (hp : ∀ k, 0 ≤ p k)
       ring
     _ ≤ _ := by
       simp only [sum_add_distrib, ← mul_sum]
-      rw [hmass, h1, h2, h3, h4] <;> norm_num
+      rw [hmass, h1, h2, h3, h4]
+      norm_num
 
 
 /-- The lower bound obtained by summing the exact radius-one overlap

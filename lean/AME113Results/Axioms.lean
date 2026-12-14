@@ -226,3 +226,15 @@ import AME113Results
 #print axioms AME113Results.PredictionPackingBounds.aggregate_prediction_losses
 #print axioms AME113Results.PredictionPackingBounds.erasure_fidelity_bound
 #print axioms AME113Results.PredictionPackingBounds.neighboring_fourth_bound
+#print axioms AME113Results.ErasureBounds.reflection_cut
+#print axioms AME113Results.ErasureBounds.archived_residual
+#print axioms AME113Results.ErasureBounds.pinned_impossible
+#print axioms AME113Results.ErasureBounds.integer_gap
+#print axioms AME113Results.ErasureBounds.purity_saturation
+#print axioms AME113Results.ErasureBounds.reference_flatness
+#print axioms AME113Results.ErasureBounds.balanced_trace
+#print axioms AME113Results.ErasureBounds.erased_gram
+#print axioms AME113Results.ErasureBounds.traced_square
+#print axioms AME113Results.ErasureBounds.balanced_tests
+#print axioms AME113Results.ErasureBounds.matched_tests
+#print axioms AME113Results.ErasureBounds.child_square_bound
