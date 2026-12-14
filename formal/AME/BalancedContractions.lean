@@ -28,7 +28,7 @@ theorem forward (X : Left → Left → Q → Q → ℂ) (Y : Right → Right →
     by_cases h : b = d
     · subst d
       norm_num [flat]
-    · simp [flat, h, Ne.symm h]
+    · simp [h, Ne.symm h]
   · simp [hx, flat, hef]
 
 private theorem unit_purity (C : Q → Q → ℂ)

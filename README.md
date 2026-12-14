@@ -3,7 +3,11 @@
 ### The AME(11,3) research programme
 
 **Shubham Ware · ChatGPT 6.2 (AI contributor)**  
-Public research repository · 30 November 2026
+Public research repository · 14 December 2026
+
+**Research paused.** [Start here to continue the investigation](START_HERE.md) · [Evidence index](ARCHIVE.md) · [Cite this archive](CITATION.cff)
+
+The last sampled reflection check excludes an extension of one rational assignment. The free extension question and unrestricted AME(11,3) existence remain open.
 
 [![Fractional-support CI](https://github.com/wareshubham/AME-11-3/actions/workflows/lean-formal.yml/badge.svg)](https://github.com/wareshubham/AME-11-3/actions/workflows/lean-formal.yml)
 [![Lean research proofs](https://github.com/wareshubham/AME-11-3/actions/workflows/lean-research.yml/badge.svg)](https://github.com/wareshubham/AME-11-3/actions/workflows/lean-research.yml)
@@ -28,6 +32,7 @@ The existence of an absolutely maximally entangled pure state of eleven qutrits,
 | NC-06 | **A quantitative density bound for noncommuting AME parent projectors** (v1.1, 2026). [Read](publications/robust-noncommutation.md) · [PDF](publications/robust-noncommutation.pdf) · [LaTeX](publications/robust-noncommutation.tex) | Complete physical Lean proof of the 303-edge theorem from `IsAME` and the explicit Danielsen classification premise |
 | PG-07 | **A strict upper bound on the positive gap of the AME(11,3) parent Hamiltonian** (v1.1, 2026). [Read](publications/parent-positive-gap.md) · [PDF](publications/parent-positive-gap.pdf) · [LaTeX](publications/parent-positive-gap.tex) | Complete physical Lean proof from `IsAME`, including the actual least positive eigenvalue |
 | TP-08 | **Complete exclusion of twelfth-root logical phases in eleven-qutrit Clifford encoders** (v1.0, 2026). [Read](publications/twelfth-root-exclusion.md) · [PDF](publications/twelfth-root-exclusion.pdf) · [LaTeX](publications/twelfth-root-exclusion.tex) | Analytical and exact computational exclusion; Lean-verified norm bound for arbitrary sums of 27 twelfth roots; final exhaustive sign check freshly replayed |
+| FE-09 | **Finite spectral bounds, prediction losses and a reflection obstruction for AME(11,3)** (v1.0, 2026). [Read](publications/finite-erasure-bounds.md) · [PDF](publications/finite-erasure-bounds.pdf) · [LaTeX](publications/finite-erasure-bounds.tex) | [33 Lean declarations and exact replay](publications/verification-december.md). Physical reductions and raw diagram identification have separate evidence. |
 
 The notes give theorem statements, proofs, limitations, references and reproducibility information. The named contribution credit includes ChatGPT 6.2 as an AI contributor, not an accountable academic author. The [29 November verification record](publications/verification-2026-11-29.txt) records source snapshots, commands, outcomes, and certificate checksums.
 
@@ -127,11 +132,10 @@ The physical extensions now prove **AS-05, NC-06 and PG-07 completely from their
 
 **Ten-qutrit erasure route.** A rank-three encoding search lowered the worst five-cut defect to 0.19962 over all 462 cuts. The proof gives an exact code-projector formulation and excludes pure linear CSS encodings. An exact graph screen exhausted arbitrary reference couplings for the Dahbi physical graphs within two changed edges. [Derivation](proofs/ten-qutrit-erasure-encoding.md) · [Experiments](results/ten-qutrit-erasure-code-2026-12-03.md)
 
-**Latest hosted research check.** [Run 46527469081](https://github.com/wareshubham/AME-11-3/actions/runs/46527469081), completed on 30 November at 22:46 UTC, passed the full build, scanned 225 project Lean source files, and audited 208 selected declarations. The `lean/` sources are unchanged in the 1 December branch integration. The two newly integrated four-copy modules belong to the separate Lean 4.19 `formalization/` package; they received a source review and shortcut scan, but were not freshly compiled during this integration because a local Lean toolchain was unavailable and the package has no automatic workflow. Their build status is distinct from the successful `lean/` research check.
+**November hosted research check.** [Run 46527469081](https://github.com/wareshubham/AME-11-3/actions/runs/46527469081), completed on 30 November at 22:46 UTC, passed the full build, scanned 225 project Lean source files, and audited 208 selected declarations. The `lean/` sources are unchanged in the 1 December branch integration. The two newly integrated four-copy modules belong to the separate Lean 4.19 `formalization/` package; they received a source review and shortcut scan, but were not freshly compiled during this integration because a local Lean toolchain was unavailable and the package has no automatic workflow. Their build status is distinct from the successful `lean/` research check.
 
 ~~~sh
 cd formal
-lake update
 lake exe cache get
 lake env lean AME/FractionalSupport.lean
 ~~~

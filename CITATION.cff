@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite the relevant technical note and this release. ChatGPT 6.2 contributed AI-assisted mathematical development, formalization and writing."
+title: "Structural Obstructions to Absolutely Maximally Entangled States — AME(11,3) research archive"
+authors:
+  - family-names: Ware
+    given-names: Shubham
+version: "1.1.0"
+date-released: 2026-12-14
+repository-code: "https://github.com/wareshubham/AME-11-3"
+url: "https://github.com/wareshubham/AME-11-3/releases/tag/lean-results-v1.1.0"
