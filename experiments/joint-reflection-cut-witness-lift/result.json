@@ -1,0 +1,68 @@
+{
+  "seed": 113006,
+  "pins": 896,
+  "coordinates": 65032,
+  "outward_audit": {
+    "tightened_diagonals": 393,
+    "excluded_row_occurrences": 0
+  },
+  "attempts": [
+    {
+      "signed": false,
+      "mode": "secants",
+      "variables": 64136,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 63382,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60594,
+          "reduced_rows": 5957,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {}
+    },
+    {
+      "signed": true,
+      "mode": "secants",
+      "variables": 64136,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 69902,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 60558,
+          "reduced_rows": 5999,
+          "failed_signs": 0,
+          "failed_cones": 0,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ],
+      "negative_sectors": {}
+    }
+  ],
+  "signed": true,
+  "replay": {
+    "original_rows": 30000,
+    "nonempty_rows": 5940,
+    "width_bounds": 65032,
+    "signs": 284,
+    "closures": 445,
+    "split_grams": 18960,
+    "pins": 896,
+    "signed_sector_determinants": 3960
+  }
+}
