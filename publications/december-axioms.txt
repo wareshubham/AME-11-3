@@ -44,6 +44,8 @@ Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 'AME113Results.ErasureBounds.balanced_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AME113Results.ErasureBounds.matched_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AME113Results.ErasureBounds.child_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-scanned 3 Lean files in temporary directory
+'AME.BalancedContractions.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AME.BalancedContractions.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+scanned 4 Lean files in temporary directory
 no sorry / admit / native_decide / axiom / implemented_by / extern / unsafe / opaque in code
-Checked 31 public declarations.
+Checked 33 public declarations.

@@ -1,0 +1,5 @@
+{'tightened_diagonals': 393, 'excluded_row_occurrences': 51}
+Exact positive lower bound 177187327/3000000000
+exact supported positivity replayed
+{'atoms': 46, 'spectral_minors': 324, 'strictly_improved_endpoints': 15, 'old_endpoint_reproduction': 18, 'new_endpoint_checks': 36, 'new_endpoint_failures': 0}
+PASS
