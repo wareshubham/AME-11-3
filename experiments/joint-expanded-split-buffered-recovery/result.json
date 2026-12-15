@@ -1,0 +1,29 @@
+{
+  "seed": 113006,
+  "coordinates": 76444,
+  "pins": 896,
+  "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "buffer": 1e-05,
+  "recovery": [
+    {
+      "tolerance": 1e-09,
+      "denominator": 1000000000000000,
+      "fixed": 72213,
+      "negative_diagonals": 0,
+      "failed_determinants": 0,
+      "width_failures": 0,
+      "equation_failures": 0
+    }
+  ],
+  "replay": {
+    "original_rows": 30000,
+    "nonempty_rows": 5940,
+    "width_bounds": 76444,
+    "signs": 284,
+    "closures": 445,
+    "split_grams": 18960,
+    "pins": 896,
+    "signed_sector_determinants": 0,
+    "shared_center_splits": 126422
+  }
+}
