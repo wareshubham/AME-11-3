@@ -1,0 +1,72 @@
+{
+  "seed": 113006,
+  "pins": 896,
+  "coordinates": 76444,
+  "split_occurrences": 126422,
+  "distinct_expanded_splits": 17858,
+  "outward": {
+    "tightened_diagonals": 11881,
+    "excluded_row_occurrences": 0
+  },
+  "attempts": [
+    {
+      "method": "box",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "pinned": 72321,
+          "reduced_rows": 5605,
+          "failed_signs": 0,
+          "failed_cones": 557,
+          "failed_radii": 0,
+          "failed_rows": 0
+        },
+        {
+          "tolerance": 1e-11,
+          "pinned": 72321,
+          "reduced_rows": 5605,
+          "failed_signs": 0,
+          "failed_cones": 557,
+          "failed_radii": 0,
+          "failed_rows": 0
+        },
+        {
+          "tolerance": 1e-13,
+          "pinned": 72321,
+          "reduced_rows": 5605,
+          "failed_signs": 0,
+          "failed_cones": 557,
+          "failed_radii": 0,
+          "failed_rows": 0
+        }
+      ]
+    },
+    {
+      "method": "sampled_polygon_with_expanded_box",
+      "mode": "secants",
+      "variables": 75548,
+      "constant_failures": [
+        0,
+        0
+      ],
+      "inequalities": 75202,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "status": "inconsistent active set"
+        },
+        {
+          "tolerance": 1e-11,
+          "status": "inconsistent active set"
+        },
+        {
+          "tolerance": 1e-13,
+          "status": "inconsistent active set"
+        }
+      ]
+    }
+  ],
+  "interrupted_polygon": "HiGHS raised MemoryError: std::bad_alloc in the direct expanded polygon."
+}
