@@ -1,0 +1,50 @@
+{
+  "seed": 113006,
+  "coordinates": 76487,
+  "pins": 896,
+  "new_coordinates": 43,
+  "zero_fill_signed_failures": {
+    "4:1": 110,
+    "4:-1": 21
+  },
+  "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "buffer": 1e-05,
+  "recovery": [
+    {
+      "tolerance": 1e-09,
+      "denominator": 1000000000000000,
+      "fixed": 72192,
+      "negative_diagonals": 0,
+      "failed_determinants": 0,
+      "width_failures": 0,
+      "equation_failures": 0,
+      "signed_failures": {
+        "4:-1": 6
+      }
+    },
+    {
+      "tolerance": 1e-11,
+      "denominator": 10000000000000000,
+      "fixed": 72192,
+      "negative_diagonals": 0,
+      "failed_determinants": 0,
+      "width_failures": 0,
+      "equation_failures": 0,
+      "signed_failures": {
+        "4:-1": 6
+      }
+    },
+    {
+      "tolerance": 0,
+      "denominator": 100000000000000000,
+      "fixed": 72048,
+      "negative_diagonals": 0,
+      "failed_determinants": 0,
+      "width_failures": 0,
+      "equation_failures": 0,
+      "signed_failures": {
+        "4:-1": 6
+      }
+    }
+  ]
+}
