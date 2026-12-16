@@ -1,0 +1,166 @@
+{
+  "seed": 113006,
+  "coordinates": 76547,
+  "pins": 896,
+  "new_coordinates": 60,
+  "baseline": {
+    "counts": {
+      "complete": 118,
+      "violations": 32,
+      "complete_violations": 12,
+      "missing_pair_occurrences": 1204
+    },
+    "example": {
+      "center": [
+        4,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          7,
+          7,
+          7,
+          9,
+          23
+        ]
+      ],
+      "ket_pair": [
+        0,
+        3
+      ],
+      "slack": "-30606421474392914771795755000163/1807549033478400000000000000000000000000000",
+      "available_pairs": 55
+    }
+  },
+  "attempts": [
+    {
+      "call": 1,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 20,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 72165,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_projections": 22,
+      "worst_projection_slack": "-3362328802155499076892170599478351/40669853253264000000000000000000000000000000"
+    },
+    {
+      "call": 2,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 32,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 72167,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_projections": 9,
+      "worst_projection_slack": "-525890650127029577486345906035553/13556617751088000000000000000000000000000000"
+    },
+    {
+      "call": 3,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 37,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 72171,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_projections": 7,
+      "worst_projection_slack": "-336550747605665908554490710876847/54226471004352000000000000000000000000000000"
+    },
+    {
+      "call": 4,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 41,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 72173,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_projections": 1,
+      "worst_projection_slack": "-33966081537235326811285887518383/27113235502176000000000000000000000000000000"
+    },
+    {
+      "call": 5,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 42,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 72179,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_projections": 0,
+      "worst_projection_slack": "4106014540968262209398481054409/81339706506528000000000000000000000000000000"
+    }
+  ],
+  "replay": {
+    "original_rows": 30000,
+    "nonempty_rows": 5940,
+    "width_bounds": 76547,
+    "signs": 284,
+    "closures": 445,
+    "split_grams": 18960,
+    "pins": 896,
+    "signed_sector_determinants": 3960,
+    "shared_center_splits": 126422,
+    "projection_grams": 180,
+    "minimum_projection_slacks": {
+      "3": "365140913251529490214573/66119763456000000000000000000",
+      "4": "4106014540968262209398481054409/81339706506528000000000000000000000000000000"
+    }
+  }
+}
