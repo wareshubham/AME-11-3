@@ -1,0 +1,255 @@
+{
+  "training_seed": 113006,
+  "audit_seed": 113007,
+  "fresh_occurrences": 30000,
+  "fresh_nonzero": 6567,
+  "prior_duplicate_occurrences": 1275,
+  "distinct_new_rows": 4816,
+  "shared_only": {
+    "counts": {
+      "tested": 5292,
+      "fully_specified": 0,
+      "excluded": 0,
+      "fully_specified_excluded": 0
+    },
+    "certificates": {}
+  },
+  "full_assignment": {
+    "counts": {
+      "tested": 5292,
+      "fully_specified": 134,
+      "excluded": 154,
+      "fully_specified_excluded": 85
+    },
+    "certificates": {
+      "width_bounded": {
+        "sample_index_zero_based": 26138,
+        "background": [
+          0,
+          0,
+          0,
+          98,
+          98,
+          386,
+          386,
+          607,
+          607,
+          607
+        ],
+        "tail": 98,
+        "fixed_sum": "-1982050807/250000000",
+        "omitted_allowance": "3",
+        "exact_gap": "1232050807/250000000",
+        "terms": [
+          {
+            "key": [],
+            "coefficient": "-1",
+            "value": "1"
+          },
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                0,
+                7,
+                7,
+                9,
+                9,
+                9,
+                23,
+                23
+              ]
+            ],
+            "coefficient": "4782969",
+            "value": "1/4782969"
+          },
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                6,
+                6,
+                7,
+                17,
+                17,
+                17
+              ]
+            ],
+            "coefficient": "-4782969",
+            "value": "1/1594323"
+          },
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                6,
+                6,
+                9,
+                17,
+                17,
+                17
+              ]
+            ],
+            "coefficient": "19131876",
+            "value": "-577350269/1594323000000000"
+          },
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                6,
+                6,
+                16,
+                17,
+                17,
+                17
+              ]
+            ],
+            "coefficient": "-9565938",
+            "value": "-1/4782969"
+          },
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                1,
+                1,
+                6,
+                6,
+                17,
+                17,
+                17,
+                22
+              ]
+            ],
+            "coefficient": "4782969",
+            "width_exponent": 26,
+            "outward_radius": "1/1594323"
+          }
+        ]
+      },
+      "fully_specified": {
+        "sample_index_zero_based": 1759,
+        "background": [
+          0,
+          57,
+          57,
+          57,
+          57,
+          541,
+          541,
+          541,
+          549,
+          669
+        ],
+        "tail": 518,
+        "fixed_sum": "612686168538713/500000000000000",
+        "omitted_allowance": "0",
+        "exact_gap": "612686168538713/500000000000000",
+        "terms": [
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                6,
+                16,
+                16,
+                16,
+                16,
+                17
+              ]
+            ],
+            "coefficient": "3188646",
+            "value": "17515588292473/33215062500000000000"
+          },
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                7,
+                16,
+                16,
+                16,
+                16,
+                17
+              ]
+            ],
+            "coefficient": "-3188646",
+            "value": "704770291/1594323000000000"
+          },
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                8,
+                16,
+                16,
+                16,
+                16,
+                17
+              ]
+            ],
+            "coefficient": "-3188646",
+            "value": "-520055500001/177147000000000000000"
+          },
+          {
+            "key": [
+              4,
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                9,
+                16,
+                16,
+                16,
+                16,
+                17
+              ]
+            ],
+            "coefficient": "3188646",
+            "value": "78671287/265720500000000"
+          }
+        ]
+      }
+    }
+  }
+}
