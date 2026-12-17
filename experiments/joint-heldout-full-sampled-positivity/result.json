@@ -1,0 +1,92 @@
+{
+  "seeds": [
+    113006,
+    113007
+  ],
+  "coordinates": 143972,
+  "pins": 896,
+  "sampled_occurrences": 60000,
+  "nonempty_rows": 12507,
+  "new_coordinates": 67425,
+  "baseline": {
+    "counts": {
+      "complete": 180,
+      "violations": 0,
+      "complete_violations": 0,
+      "missing_pair_occurrences": 0
+    },
+    "example": null
+  },
+  "attempts": [
+    {
+      "call": 1,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 0,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135086,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_projections": 1,
+      "worst_projection_slack": "-5365680272261676699188015560699/9037745167392000000000000000000000000000000"
+    },
+    {
+      "call": 2,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 1,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135108,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_projections": 0,
+      "worst_projection_slack": "8212029081869375626842228206093/162679413013056000000000000000000000000000000"
+    }
+  ],
+  "replay": {
+    "original_rows": 30000,
+    "nonempty_rows": 5940,
+    "width_bounds": 143972,
+    "signs": 284,
+    "closures": 445,
+    "split_grams": 18960,
+    "pins": 896,
+    "signed_sector_determinants": 3960,
+    "shared_center_splits": 126422,
+    "projection_grams": 180,
+    "heldout_rows": 30000,
+    "heldout_nonempty": 6567,
+    "heldout_replay": {
+      "nonzero": 143900,
+      "independently_reduced_rows": [
+        31760,
+        56139
+      ],
+      "independently_checked_widths": 9
+    },
+    "minimum_projection_slacks": {
+      "3": "365140913251529490214573/66119763456000000000000000000",
+      "4": "8212029081869375626842228206093/162679413013056000000000000000000000000000000"
+    }
+  }
+}
