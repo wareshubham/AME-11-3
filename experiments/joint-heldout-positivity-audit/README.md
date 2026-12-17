@@ -7,3 +7,13 @@ Seeds 113006 and 113007, one core, one numerical thread, 2 GiB and 290 seconds. 
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 290s prlimit --as=2147483648 python3 -B experiments/joint-heldout-positivity-audit/run.py /tmp/ame-two-lift-mirrors /tmp/ame-two-lift-widths /tmp/ame-heldout-positivity.json
 
 Archive exact diagnostics and raw certificates.
+
+## Verified outcome
+
+The second sample contributes 67,497 terminal keys outside the original row sample and the shared keys. The initial center-count assertion required 20 keys in each class. There are no eligible three-copy keys, so the replay uses the first 20 in each of the four-, five-, and six-copy classes.
+
+The audit found 3,055 distinct new split tests, including 2,715 with both diagonals specified by the witness. Of those, 222 fail. A further 50 tests with missing diagonals fail by a known negative diagonal or an outward determinant bound. The reflection audit found 23 negative squares among 80 and 55 failed closures among 126. [Exact counts and raw certificates](result.json)
+
+For example, the four-copy key $(4,(0,0,0,0,1,6,9,9,9,9,23))$ has a reflection closure to the normalized constant with five splices and six identity pairs. It requires its moment to be at least $3^{-16}$. The archived value falls below that bound by exactly $217743437500003/43046721000000000000000$. The raw network independently reproduces the reflection cut and closure exponents. This condition rules out the fixed assignment even if each missing coordinate is allowed to vary.
+
+The new tests reuse Shub Ware's [split networks](../six-copy-split-cones/README.md) and [reflection closure construction](../six-copy-reflection/README.md). The registered command replays the exact audit with the available centers. Feasibility with free omitted moments and unrestricted AME(11,3) remains open.
