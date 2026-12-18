@@ -1,0 +1,482 @@
+{
+  "seeds": [
+    113006,
+    113007
+  ],
+  "coordinates": 144214,
+  "pins": 896,
+  "sampled_occurrences": 60000,
+  "nonempty_rows": 12507,
+  "baseline_three_site_failures": 380,
+  "baseline_three_site_slack": "-45272385725533502728244326000027/133892520998400000000000000000000000000000",
+  "baseline": {
+    "counts": {
+      "complete": 180,
+      "violations": 0,
+      "complete_violations": 0,
+      "missing_pair_occurrences": 0
+    },
+    "example": null
+  },
+  "forced_zero_centers": 0,
+  "attempts": [
+    {
+      "call": 1,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 96,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135262,
+          "negative_diagonals": 0,
+          "failed_determinants": 4,
+          "width_failures": 0,
+          "equation_failures": 0
+        },
+        {
+          "tolerance": 1e-11,
+          "denominator": 10000000000000000,
+          "fixed": 135262,
+          "negative_diagonals": 0,
+          "failed_determinants": 3,
+          "width_failures": 0,
+          "equation_failures": 0
+        },
+        {
+          "tolerance": 0,
+          "denominator": 100000000000000000,
+          "fixed": 134938,
+          "negative_diagonals": 0,
+          "failed_determinants": 3,
+          "width_failures": 0,
+          "equation_failures": 0
+        }
+      ],
+      "failed_cones": [
+        [
+          [
+            4,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              7,
+              7,
+              9,
+              10,
+              13,
+              16
+            ]
+          ],
+          [
+            4,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              7,
+              7,
+              9,
+              9,
+              18,
+              23
+            ]
+          ],
+          [
+            4,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              7,
+              7,
+              9,
+              9,
+              18,
+              23
+            ]
+          ]
+        ],
+        [
+          [
+            4,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              7,
+              9,
+              9,
+              16,
+              18,
+              18
+            ]
+          ],
+          [
+            4,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              7,
+              7,
+              9,
+              9,
+              18,
+              18
+            ]
+          ],
+          [
+            4,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              7,
+              7,
+              9,
+              9,
+              18,
+              18
+            ]
+          ]
+        ],
+        [
+          [
+            6,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              127,
+              127,
+              127,
+              127,
+              157,
+              346
+            ]
+          ],
+          [
+            6,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              127,
+              127,
+              127,
+              127,
+              153,
+              323
+            ]
+          ],
+          [
+            6,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              127,
+              127,
+              127,
+              127,
+              153,
+              467
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "call": 2,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 132,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135236,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_projections": 110,
+      "worst_projection_slack": "-301023827215217401022093818151347/4820130755942400000000000000000000000000000"
+    },
+    {
+      "call": 3,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 164,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135228,
+          "negative_diagonals": 0,
+          "failed_determinants": 2,
+          "width_failures": 0,
+          "equation_failures": 0
+        },
+        {
+          "tolerance": 1e-11,
+          "denominator": 10000000000000000,
+          "fixed": 135228,
+          "negative_diagonals": 0,
+          "failed_determinants": 3,
+          "width_failures": 0,
+          "equation_failures": 0
+        },
+        {
+          "tolerance": 0,
+          "denominator": 100000000000000000,
+          "fixed": 134915,
+          "negative_diagonals": 0,
+          "failed_determinants": 2,
+          "width_failures": 0,
+          "equation_failures": 0
+        }
+      ],
+      "failed_cones": [
+        [
+          [
+            6,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              127,
+              127,
+              127,
+              304,
+              304,
+              330
+            ]
+          ],
+          [
+            6,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              127,
+              127,
+              127,
+              160,
+              160,
+              668
+            ]
+          ],
+          [
+            6,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              127,
+              127,
+              127,
+              160,
+              160,
+              693
+            ]
+          ]
+        ],
+        [
+          [
+            4,
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              6,
+              9,
+              16,
+              16,
+              16,
+              18
+            ]
+          ],
+          [
+            4,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              7,
+              7,
+              7,
+              9,
+              18,
+              23
+            ]
+          ],
+          [
+            4,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              7,
+              7,
+              7,
+              9,
+              18,
+              23
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "call": 4,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 198,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135225,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_projections": 45,
+      "worst_projection_slack": "-2973580089720752455902534471741979/433811768034816000000000000000000000000000000"
+    },
+    {
+      "call": 5,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 210,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135248,
+          "negative_diagonals": 0,
+          "failed_determinants": 1,
+          "width_failures": 0,
+          "equation_failures": 0
+        },
+        {
+          "tolerance": 1e-11,
+          "denominator": 10000000000000000,
+          "fixed": 135248,
+          "negative_diagonals": 0,
+          "failed_determinants": 1,
+          "width_failures": 0,
+          "equation_failures": 0
+        },
+        {
+          "tolerance": 0,
+          "denominator": 100000000000000000,
+          "fixed": 134931,
+          "negative_diagonals": 0,
+          "failed_determinants": 1,
+          "width_failures": 0,
+          "equation_failures": 0
+        }
+      ],
+      "failed_cones": [
+        [
+          [
+            4,
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              6,
+              9,
+              9,
+              9,
+              16,
+              18
+            ]
+          ],
+          [
+            4,
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              6,
+              7,
+              9,
+              9,
+              9,
+              18
+            ]
+          ],
+          [
+            4,
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              6,
+              7,
+              9,
+              9,
+              9,
+              18
+            ]
+          ]
+        ]
+      ]
+    }
+  ]
+}
