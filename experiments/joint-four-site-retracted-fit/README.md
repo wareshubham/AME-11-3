@@ -1,0 +1,7 @@
+# Exact retraction during the degree-four fit
+
+Start at 79e0e4e584ab9c96ff52a0bcfc0f41e68e37b525. Test whether keeping a verified incumbent between LP calls reduces the 30 degree-four violations. Keep the current 144,293 coordinate support, 896 shared values, equations, positivity tests and evaluator. Use the archived rational incumbent as the starting point and as the first anchor. Accumulate the degree-four and degree-three supports from the recovered points. When a recovered point fails the coupled degree-three tests, bracket the passing portion of the segment from the current incumbent by four exact dyadic bisections. Test the largest certified passing endpoint. Move the LP anchor only on strict improvement in the number of failed or unclassified degree-four tests, breaking ties by minimum certified degree-four slack. Independently replay a retained assignment on raw networks.
+
+Seeds 113006 and 113007, at most five 45-second LP calls, one core, one thread, 2 GiB and 295 seconds. The run saves its report and assignment after each improvement. A separate raw replay has the same resources and a 190-second wall limit. Archive bounded diagnostics, interruption or exact replay.
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 295s prlimit --as=2147483648 python3 -B experiments/joint-four-site-retracted-fit/run.py /tmp/ame-two-lift-mirrors /tmp/ame-two-lift-widths /workspace/scratch/ame-four-site-retracted/result.json /workspace/scratch/ame-four-site-retracted/assignment.json.gz
