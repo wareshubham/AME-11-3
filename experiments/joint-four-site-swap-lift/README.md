@@ -7,3 +7,9 @@ Seeds 113006 and 113007, one core, one thread and 2 GiB.
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 295s prlimit --as=2147483648 python3 -B experiments/joint-four-site-swap-lift/run.py /tmp/ame-two-lift-mirrors /tmp/ame-two-lift-widths /tmp/ame-four-site-lift.json /tmp/ame-four-site-lift.json.gz
 
 Archive verified recovery or bounded diagnostics.
+
+## Bounded outcome
+
+The initial assignment reproduced the 61 exact degree-four violations in the prior audit. Over six LP calls, the recovered points had 42, 28, 19, 17, 15 and nine degree-four failures. The final recovery still had one coupled triple failure. No candidate with a lower degree-four failure count preserved every earlier test. [Exact recovery diagnostics](result.json)
+
+The fit uses the [degree-four Walsh bound and raw audit](../joint-four-site-swap-audit/README.md) and the [earlier full triple overlap model](../joint-all-triple-overlap-lift/README.md). The logged failure counts are rational evaluations of trial assignments. A simultaneous lift through all the stated constraints remains open.
