@@ -1,0 +1,274 @@
+{
+  "seeds": [
+    113006,
+    113007
+  ],
+  "coordinates": 144293,
+  "pins": 896,
+  "added_overlap_coordinates": 79,
+  "sampled_occurrences": 60000,
+  "nonempty_rows": 12507,
+  "baseline_coupled_failures": 11,
+  "baseline_coupled_slack": "-192105202862499507861937027506968347517006549/5811307335000000000000000000000000000000000000000000000",
+  "baseline": {
+    "counts": {
+      "complete": 180,
+      "violations": 0,
+      "complete_violations": 0,
+      "missing_pair_occurrences": 0
+    },
+    "example": null
+  },
+  "forced_zero_centers": 0,
+  "initial_cushioned_cones": 9,
+  "attempts": [
+    {
+      "call": 1,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 94,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135252,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "unclassified_projections": 0,
+      "failed_projections": 9,
+      "worst_projection_slack": "-296336811030473056767134793701890608024570345847/1412147682405000000000000000000000000000000000000000000000",
+      "failed_two_site_projections": 5
+    },
+    {
+      "call": 2,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 108,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135246,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "unclassified_projections": 0,
+      "failed_projections": 7,
+      "worst_projection_slack": "-18749379940328755643709086537993350674189105169/353036920601250000000000000000000000000000000000000000000",
+      "failed_two_site_projections": 5
+    },
+    {
+      "call": 3,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 120,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135240,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "unclassified_projections": 0,
+      "failed_projections": 7,
+      "worst_projection_slack": "-9556732245119250338790006719363494317898936867/353036920601250000000000000000000000000000000000000000000",
+      "failed_two_site_projections": 0
+    },
+    {
+      "call": 4,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 132,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135253,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "unclassified_projections": 0,
+      "failed_projections": 4,
+      "worst_projection_slack": "-1096763483046174374867131164311234507740087351/156905298045000000000000000000000000000000000000000000000",
+      "failed_two_site_projections": 0
+    },
+    {
+      "call": 5,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 141,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135236,
+          "negative_diagonals": 0,
+          "failed_determinants": 1,
+          "width_failures": 0,
+          "equation_failures": 0
+        },
+        {
+          "tolerance": 1e-11,
+          "denominator": 10000000000000000,
+          "fixed": 135236,
+          "negative_diagonals": 0,
+          "failed_determinants": 1,
+          "width_failures": 0,
+          "equation_failures": 0
+        },
+        {
+          "tolerance": 0,
+          "denominator": 100000000000000000,
+          "fixed": 134928,
+          "negative_diagonals": 0,
+          "failed_determinants": 1,
+          "width_failures": 0,
+          "equation_failures": 0
+        }
+      ],
+      "failed_cones": [
+        [
+          [
+            6,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              127,
+              127,
+              127,
+              127,
+              160,
+              442
+            ]
+          ],
+          [
+            6,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              127,
+              127,
+              127,
+              127,
+              153,
+              467
+            ]
+          ],
+          [
+            6,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              127,
+              127,
+              127,
+              127,
+              316,
+              323
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "call": 6,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 173,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135235,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "unclassified_projections": 0,
+      "failed_projections": 0,
+      "worst_projection_slack": "1258860117928298724605426254225747328204752813/6354664570822500000000000000000000000000000000000000000000"
+    }
+  ],
+  "best_failed_or_unclassified_projections": 0,
+  "replay": {
+    "original_rows": 30000,
+    "nonempty_rows": 5940,
+    "width_bounds": 144293,
+    "signs": 284,
+    "closures": 445,
+    "split_grams": 18960,
+    "pins": 896,
+    "signed_sector_determinants": 3960,
+    "shared_center_splits": 126422,
+    "projection_grams": 180,
+    "coupled_projections": 180,
+    "triple_occurrences": 29700,
+    "failed_coupled": 0,
+    "unclassified_coupled": 0,
+    "minimum_certified_coupled_slack": "1258860117928298724605426254225747328204752813/6354664570822500000000000000000000000000000000000000000000",
+    "three_site_projections": 1980,
+    "failed_three_site_projections": 0,
+    "minimum_three_site_slack": "13643681173922131564910983008799/3615098066956800000000000000000000000000000",
+    "heldout_rows": 30000,
+    "heldout_nonempty": 6567,
+    "heldout_replay": {
+      "nonzero": 144151,
+      "independently_reduced_rows": [
+        31760,
+        56139
+      ],
+      "independently_checked_widths": 9
+    },
+    "new_positivity": {
+      "split_grams": 3055,
+      "reflection_signs": 80,
+      "closures": 126
+    },
+    "minimum_projection_slacks": {
+      "3": "365140913251529490214573/66119763456000000000000000000",
+      "4": "24926210793776566923098915866693/1807549033478400000000000000000000000000000"
+    }
+  },
+  "initial_replay_interruption": "The inherited common-site replay received the expanded key set and rejected its changed count. The corrected replay uses the original key set for those legacy projections."
+}
