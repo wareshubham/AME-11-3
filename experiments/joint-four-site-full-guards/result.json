@@ -1,0 +1,283 @@
+{
+  "seeds": [
+    113006,
+    113007
+  ],
+  "coordinates": 144293,
+  "pins": 896,
+  "sampled_occurrences": 60000,
+  "nonempty_rows": 12507,
+  "baseline_degree_four_failures": 8,
+  "baseline_degree_four_slack": "-4794451603431045283873780760619807048273329/228767924549610000000000000000000000000000000000000000",
+  "baseline": {
+    "counts": {
+      "complete": 180,
+      "violations": 0,
+      "complete_violations": 0,
+      "missing_pair_occurrences": 0
+    },
+    "example": null
+  },
+  "initial_degree_three_guards": 180,
+  "initial_degree_four_guards": 180,
+  "forced_zero_centers": 0,
+  "initial_cushioned_cones": 9,
+  "attempts": [
+    {
+      "call": 1,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 438,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135170,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_or_unclassified_triples": 5,
+      "unclassified_projections": 0,
+      "failed_projections": 9,
+      "worst_projection_slack": "-1852066046817972255252881160442346832522607/25418658283290000000000000000000000000000000000000000",
+      "retraction_bracket": [
+        {
+          "weight": "1/2",
+          "failed_or_unclassified_triples": 0
+        },
+        {
+          "weight": "3/4",
+          "failed_or_unclassified_triples": 0
+        },
+        {
+          "weight": "7/8",
+          "failed_or_unclassified_triples": 0
+        },
+        {
+          "weight": "15/16",
+          "failed_or_unclassified_triples": 0
+        }
+      ],
+      "accepted_trial_weight": "15/16",
+      "trial_failed_or_unclassified_degree_four": 9,
+      "trial_minimum_degree_four_slack": "-59841893161466742672136429552229020903838859037/937033418955202560000000000000000000000000000000000000000",
+      "trial_failed_two_site_projections": 0
+    },
+    {
+      "call": 2,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 452,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135175,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_or_unclassified_triples": 1,
+      "unclassified_projections": 0,
+      "failed_projections": 9,
+      "worst_projection_slack": "-405454611007211228608538206131175615834637/2824295364810000000000000000000000000000000000000000",
+      "retraction_bracket": [
+        {
+          "weight": "1/2",
+          "failed_or_unclassified_triples": 0
+        },
+        {
+          "weight": "3/4",
+          "failed_or_unclassified_triples": 0
+        },
+        {
+          "weight": "7/8",
+          "failed_or_unclassified_triples": 1
+        },
+        {
+          "weight": "13/16",
+          "failed_or_unclassified_triples": 0
+        }
+      ],
+      "accepted_trial_weight": "13/16",
+      "trial_failed_or_unclassified_degree_four": 9,
+      "trial_minimum_degree_four_slack": "-9858110693843454521990531783973999222725856413/104114824328355840000000000000000000000000000000000000000",
+      "trial_failed_two_site_projections": 0
+    },
+    {
+      "call": 3,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 462,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135194,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_or_unclassified_triples": 6,
+      "unclassified_projections": 0,
+      "failed_projections": 9,
+      "worst_projection_slack": "-1462208057840180570569084351145280353277109/6354664570822500000000000000000000000000000000000000",
+      "retraction_bracket": [
+        {
+          "weight": "1/2",
+          "failed_or_unclassified_triples": 5
+        },
+        {
+          "weight": "1/4",
+          "failed_or_unclassified_triples": 4
+        },
+        {
+          "weight": "1/8",
+          "failed_or_unclassified_triples": 4
+        },
+        {
+          "weight": "1/16",
+          "failed_or_unclassified_triples": 0
+        }
+      ],
+      "accepted_trial_weight": "1/16",
+      "trial_failed_or_unclassified_degree_four": 8,
+      "trial_minimum_degree_four_slack": "-3570577782528470695516554646275635244924107/180754903347840000000000000000000000000000000000000000",
+      "trial_failed_two_site_projections": 0
+    },
+    {
+      "call": 4,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 477,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135188,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_or_unclassified_triples": 4,
+      "unclassified_projections": 0,
+      "failed_projections": 8,
+      "worst_projection_slack": "-4788194614508056236307502916864531290483323/114383962274805000000000000000000000000000000000000000",
+      "retraction_bracket": [
+        {
+          "weight": "1/2",
+          "failed_or_unclassified_triples": 4
+        },
+        {
+          "weight": "1/4",
+          "failed_or_unclassified_triples": 0
+        },
+        {
+          "weight": "3/8",
+          "failed_or_unclassified_triples": 4
+        },
+        {
+          "weight": "5/16",
+          "failed_or_unclassified_triples": 0
+        }
+      ],
+      "accepted_trial_weight": "5/16",
+      "trial_failed_or_unclassified_degree_four": 8,
+      "trial_minimum_degree_four_slack": "-65589568082700072505355762306926314389735879627/3748133675820810240000000000000000000000000000000000000000",
+      "trial_failed_two_site_projections": 0
+    },
+    {
+      "call": 5,
+      "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "projection_cuts": 489,
+      "cushioned_sectors": 1,
+      "buffer": 1e-05,
+      "recovery": [
+        {
+          "tolerance": 1e-09,
+          "denominator": 1000000000000000,
+          "fixed": 135186,
+          "negative_diagonals": 0,
+          "failed_determinants": 0,
+          "width_failures": 0,
+          "equation_failures": 0,
+          "signed_failures_before_repair": 0,
+          "signed_failures": 0
+        }
+      ],
+      "failed_or_unclassified_triples": 0,
+      "unclassified_projections": 0,
+      "failed_projections": 5,
+      "worst_projection_slack": "-58498724503437870369066742245429271615007/9150716981984400000000000000000000000000000000000000",
+      "accepted_trial_weight": "1",
+      "trial_failed_or_unclassified_degree_four": 5,
+      "trial_minimum_degree_four_slack": "-58498724503437870369066742245429271615007/9150716981984400000000000000000000000000000000000000",
+      "trial_failed_two_site_projections": 0
+    }
+  ],
+  "best_failed_or_unclassified_projections": 5,
+  "replay": {
+    "original_rows": 30000,
+    "nonempty_rows": 5940,
+    "width_bounds": 144293,
+    "signs": 284,
+    "closures": 445,
+    "split_grams": 18960,
+    "pins": 896,
+    "signed_sector_determinants": 3960,
+    "shared_center_splits": 126422,
+    "projection_grams": 180,
+    "coupled_projections": 180,
+    "triple_occurrences": 29700,
+    "failed_coupled": 0,
+    "unclassified_coupled": 0,
+    "minimum_certified_coupled_slack": "697871975376251049745355905282843182580786835617/114383962274805000000000000000000000000000000000000000000000",
+    "degree_four_projections": 180,
+    "failed_degree_four": 5,
+    "unclassified_degree_four": 0,
+    "minimum_degree_four_slack": "-58498724503437870369066742245429271615007/9150716981984400000000000000000000000000000000000000",
+    "three_site_projections": 1980,
+    "failed_three_site_projections": 0,
+    "minimum_three_site_slack": "1923200633627686691916539631557/214228033597440000000000000000000000000000",
+    "heldout_rows": 30000,
+    "heldout_nonempty": 6567,
+    "heldout_replay": {
+      "nonzero": 144157,
+      "independently_reduced_rows": [
+        31760,
+        56139
+      ],
+      "independently_checked_widths": 9
+    },
+    "new_positivity": {
+      "split_grams": 3055,
+      "reflection_signs": 80,
+      "closures": 126
+    },
+    "minimum_projection_slacks": {
+      "3": "365140913251529490214573/66119763456000000000000000000",
+      "4": "114678248359325073761005452781277/9037745167392000000000000000000000000000000"
+    }
+  }
+}
