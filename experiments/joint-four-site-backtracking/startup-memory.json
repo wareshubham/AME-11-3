@@ -1,0 +1,21 @@
+{
+  "seeds": [
+    113006,
+    113007
+  ],
+  "coordinates": 144293,
+  "pins": 896,
+  "sampled_occurrences": 60000,
+  "nonempty_rows": 12507,
+  "baseline_degree_four_failures": 4,
+  "baseline_degree_four_slack": "-20629988097414933478565547722721519900701/228767924549610000000000000000000000000000000000000000",
+  "baseline": {
+    "counts": {
+      "complete": 180,
+      "violations": 0,
+      "complete_violations": 0,
+      "missing_pair_occurrences": 0
+    },
+    "example": null
+  }
+}
