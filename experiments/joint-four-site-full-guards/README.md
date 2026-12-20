@@ -1,0 +1,7 @@
+# Guard every degree-four projection at the incumbent
+
+Start at f0fdb7f880c67cb28abdf4d62fed3f53cf2aee62. Test whether seeding supports for all 180 degree-four Gram tests at the current rational incumbent allows improvement beyond its eight violations. Seed each passing test with a cushion equal to half its exact certified lower slack. Seed each failing test with positive padding equal to one quarter of its diagonal, with a minimum of 2^-80. Keep the same 144,293 coordinates, 896 fixed shared values, both equation samples and all positivity checks. Use the previous exact retraction on any recovered point that fails the coupled degree-three tests. Rank candidates first by failed or unclassified degree-four count and then by worst certified slack. Independently replay any strict improvement from raw networks. The Gram evaluator stays fixed.
+
+Seeds 113006 and 113007, up to five 45-second LP calls, one core, one thread, 2 GiB and 295 seconds. If the fit reaches its wall limit before replay, check any checkpoint in a separate 190-second pass. Archive exact evidence or bounded diagnostics.
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 timeout 295s prlimit --as=2147483648 python3 -B experiments/joint-four-site-full-guards/run.py /tmp/ame-two-lift-mirrors /tmp/ame-two-lift-widths /workspace/scratch/ame-four-site-full-guards/result.json /workspace/scratch/ame-four-site-full-guards/assignment.json.gz
